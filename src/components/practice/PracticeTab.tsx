@@ -4,6 +4,8 @@ import { CodingTab } from '../coding/CodingTab';
 import { Segmented } from '../layout/ui';
 import { MockExamTab } from '../mock/MockExamTab';
 import { QuizTab } from '../quiz/QuizTab';
+import { StudyListProvider, useStudyList } from '../study/StudyListContext';
+import { StudyListTab } from '../study/StudyListTab';
 
 interface PracticeTabProps {
   quizData: QuizData;
@@ -17,9 +19,18 @@ interface PracticeTabProps {
   onImportCustomQuiz: (data: QuizData) => string | null;
 }
 
-type PracticeMode = 'quiz' | 'coding' | 'mock';
+type PracticeMode = 'quiz' | 'coding' | 'mock' | 'study';
 
-export function PracticeTab({ onRecordWrong, ...quizProps }: PracticeTabProps) {
+export function PracticeTab(props: PracticeTabProps) {
+  return (
+    <StudyListProvider>
+      <PracticeContent {...props} />
+    </StudyListProvider>
+  );
+}
+
+function PracticeContent({ onRecordWrong, ...quizProps }: PracticeTabProps) {
+  const { entries } = useStudyList();
   const [mode, setMode] = useState<PracticeMode>('quiz');
 
   return (
@@ -31,16 +42,18 @@ export function PracticeTab({ onRecordWrong, ...quizProps }: PracticeTabProps) {
           setMode(value);
           window.scrollTo({ top: 0, behavior: 'instant' });
         }}
-        className="w-full sm:w-auto"
+        className="w-full max-sm:grid max-sm:grid-cols-2 sm:w-auto"
         options={[
           { value: 'quiz', label: 'Trắc nghiệm' },
           { value: 'coding', label: 'Lập trình' },
           { value: 'mock', label: 'Thi thử' },
+          { value: 'study', label: 'Cần học', count: Object.values(entries).filter((entry) => !entry.learned).length },
         ]}
       />
       {mode === 'quiz' && <QuizTab {...quizProps} />}
       {mode === 'coding' && <CodingTab />}
       {mode === 'mock' && <MockExamTab questions={quizProps.quizData.questions} onRecordWrong={onRecordWrong} />}
+      {mode === 'study' && <StudyListTab questions={quizProps.quizData.questions} />}
     </div>
   );
 }

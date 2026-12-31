@@ -27,6 +27,10 @@ function checkText(where, value) {
 const quizDir = join(root, 'src/data/quiz');
 const deckIds = new Set();
 const questionIds = new Set();
+const knowledge = JSON.parse(readFileSync(join(root, 'src/data/knowledge.json'), 'utf8'));
+const knowledgeTopics = new Set(knowledge.map((entry) => entry.topic));
+check(knowledgeTopics.size === knowledge.length, 'knowledge.json: trùng topic');
+checkText('knowledge.json', knowledge);
 for (const file of readdirSync(quizDir).filter((name) => name.endsWith('.json'))) {
   const { deck, questions } = JSON.parse(readFileSync(join(quizDir, file), 'utf8'));
   check(deck?.id && deck.title, `${file}: thiếu deck.id hoặc deck.title`);
@@ -43,6 +47,7 @@ for (const file of readdirSync(quizDir).filter((name) => name.endsWith('.json'))
     check(['theory', 'code'].includes(q.type), `${where}: type không hợp lệ`);
     check(q.chapter === undefined || (Number.isInteger(q.chapter) && q.chapter >= 1 && q.chapter <= 6), `${where}: chapter phải từ 1 đến 6`);
     check(LEVELS.includes(q.level), `${where}: level không hợp lệ`);
+    check(knowledgeTopics.has(q.topic), `${where}: chủ đề "${q.topic}" chưa có trong knowledge.json`);
     const keys = q.options.map((o) => o.key);
     check(keys.length >= 2 && new Set(keys).size === keys.length, `${where}: phương án thiếu hoặc trùng key`);
     check(keys.includes(q.correctKey), `${where}: correctKey không có trong options`);

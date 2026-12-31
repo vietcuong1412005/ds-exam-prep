@@ -54,6 +54,7 @@ Ví dụ thêm Quiz 7: tạo `src/data/quiz/quiz-7.json`, không cần sửa cod
 - `steps` (lời giải từng bước) và `reference` (vị trí trong slide) không bắt buộc.
 - Khối code trong `question`: ` ``` ` cho mã giả, ` ```cpp ` cho C/C++, ` ```text ` cho ma trận hoặc dữ liệu.
 - Trong mọi đoạn chữ: `` `code` ``, `10^19`, `2^{n-1}`, `x_n`, `a_{k-1}` được hiển thị thành code, số mũ, chỉ số dưới.
+- `topic` phải có trong `knowledge.json`. Chủ đề mới thì thêm `{ "topic", "points": [...] }` vào đó, tab **Cần học** sẽ hiện các ý này.
 
 ### Nhập đề ngay trên web
 

@@ -28,7 +28,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
    - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
-   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`.
+   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`.
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
@@ -37,10 +37,11 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
-- `src/components/practice/PracticeTab.tsx`: Khung tab Luyện đề, chuyển giữa ba phần dưới đây.
+- `src/components/practice/PracticeTab.tsx`: Khung tab Luyện đề, chuyển giữa các phần dưới đây.
   - `src/components/quiz/`: Trắc nghiệm. `QuizSetList.tsx` (màn hình đầu, chọn chương hoặc đề), `QuizTab.tsx` (bộ trên 15 câu tự chia phần khoảng 10 câu, `src/utils/quizParts.ts`), `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
   - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
   - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
+  - `src/components/study/`: Cần học. `StudyListContext.tsx` (danh sách đã lưu và nút "Lưu kiến thức" ở mọi `QuizCard`), `StudyListTab.tsx`; kiến thức theo chủ đề ở `src/data/knowledge.json`.
 - `src/components/layout/RichText.tsx`: Hiển thị `code`, số mũ, chỉ số dưới và khối code trong câu hỏi.
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
 - `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.
