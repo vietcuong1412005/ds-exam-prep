@@ -1,60 +1,78 @@
 # Hướng dẫn mở rộng dữ liệu (`src/data/`)
 
-Toàn bộ nội dung lý thuyết và ngân hàng câu hỏi của ứng dụng được tách biệt hoàn toàn khỏi giao diện React và lưu trong 2 file JSON:
-- `src/data/cheatsheet.json`: Bảng độ phức tạp Big-O, tóm tắt nguyên lý, mẹo thi và code C/C++.
-- `src/data/quiz.json`: Danh sách bộ đề (`decks`) và ngân hàng câu hỏi (`questions`).
+Nội dung tách hoàn toàn khỏi giao diện React:
+- `cheatsheet.json`: lý thuyết, bảng Big-O, code mẫu.
+- `quiz/*.json`: mỗi file là một bộ đề trắc nghiệm, **tự động được nạp**.
+- `coding/problems.json` và `coding/solutions/<id>.cpp`: bài lập trình HUSTack.
 
-Bạn có thể thêm slide lý thuyết hoặc đề thi mới bằng cách chỉnh sửa trực tiếp 2 file JSON này (hoặc dùng nút **Import JSON** ngay trong tab **Quiz & Ôn tập** để nạp nhanh vào trình duyệt).
+Sau khi sửa dữ liệu, chạy `npm run check:data` rồi `npm run build`.
+
+**Không đưa dữ liệu cá nhân của sinh viên (họ tên, ngày sinh, MSSV, điểm) vào repo.**
 
 ---
 
-## 1. Cấu trúc `src/data/quiz.json`
+## 1. Thêm một bộ trắc nghiệm: `quiz/<tên>.json`
 
-```json
+Ví dụ thêm Quiz 7: tạo `src/data/quiz/quiz-7.json`, không cần sửa code.
+
+````json
 {
-  "version": "1.0.0",
-  "decks": [
-    {
-      "id": "quiz-7",
-      "title": "Quiz 7 — Sorting & Searching",
-      "description": "Các câu hỏi về thuật toán sắp xếp và tìm kiếm",
-      "sourceFile": "Data_Structures_Quiz_7.pdf"
-    }
-  ],
+  "deck": {
+    "id": "quiz-7",
+    "title": "Quiz 7: Sắp xếp và tìm kiếm",
+    "group": "quiz",
+    "order": 7,
+    "sourceFile": "Data_Structures_Quiz_7_EN_MSForms.pdf"
+  },
   "questions": [
     {
       "id": "q7-1",
       "deckId": "quiz-7",
-      "source": "Quiz 7 - Q1",
-      "topic": "Sorting",
+      "source": "Quiz 7, câu 1",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Quick Sort",
       "type": "code",
-      "question": "Nội dung câu hỏi...",
-      "code": "// Tùy chọn: đoạn code C/C++ hoặc pseudocode",
-      "codeLanguage": "cpp",
+      "question": "What does F return?\n```\nF(n){\n    return n;\n}\n```",
       "options": [
-        { "key": "A", "text": "Đáp án A" },
-        { "key": "B", "text": "Đáp án B" },
-        { "key": "C", "text": "Đáp án C" },
-        { "key": "D", "text": "Đáp án D" }
+        { "key": "A", "text": "n" },
+        { "key": "B", "text": "0" }
       ],
-      "correctKey": "B",
-      "explanation": "Giải thích chi tiết vì sao B đúng và phân tích các phương án còn lại."
+      "correctKey": "A",
+      "explanation": "Giải thích ngắn bằng tiếng Việt.",
+      "steps": ["Bước 1", "Bước 2"],
+      "reference": "chap5_Sorting_2026.pdf, trang 115"
     }
   ]
 }
-```
+````
 
-### Quy tắc bắt buộc
-- `id` của mỗi câu hỏi phải **duy nhất**.
-- `deckId` phải trùng với `id` của một phần tử trong mảng `decks`.
-- `type` nhận một trong hai giá trị: `"theory"` hoặc `"code"`.
-- `correctKey` phải trùng khớp với `key` của một phương án trong `options`.
+- `deck.group`: `quiz` (quiz của lớp), `slide` (ôn tập từ slide) hoặc `other`. `deck.order` là thứ tự hiển thị.
+- `id` câu hỏi phải duy nhất và **không đổi về sau**, vì tiến độ của người học lưu theo id.
+- `chapter`: 1 đến 6. Bỏ trống nếu câu nằm ngoài sáu chương (ví dụ Đồ thị); câu đó không vào phần thi thử.
+- `level`: `basic`, `medium`, `advanced`. `type`: `theory`, `code`.
+- `steps` (lời giải từng bước) và `reference` (vị trí trong slide) không bắt buộc.
+- Khối code trong `question`: ` ``` ` cho mã giả, ` ```cpp ` cho C/C++, ` ```text ` cho ma trận hoặc dữ liệu.
+- Trong mọi đoạn chữ: `` `code` ``, `10^19`, `2^{n-1}`, `x_n`, `a_{k-1}` được hiển thị thành code, số mũ, chỉ số dưới.
+
+### Nhập đề ngay trên web
+
+Nút **Tùy chọn > Nhập đề (.json)** nhận dạng gộp `{ "version", "decks": [...], "questions": [...] }`, mỗi phần tử giống `deck` và `questions` ở trên. Đề nhập theo cách này chỉ lưu trong trình duyệt. Các trường `code` và `codeLanguage` của dạng cũ vẫn dùng được.
 
 ---
 
-## 2. Cấu trúc `src/data/cheatsheet.json`
+## 2. Thêm bài lập trình
 
-Gồm 3 mảng chính:
-1. `dataStructures`: mỗi phần tử có `id`, `name`, `englishTerm`, `category: "data-structure"`, `tagline`, `complexity`, `summary`, `keyPoints[]`, `examTips[]`, `codeTitle`, `codeCpp`.
-2. `sortingAlgorithms`: mỗi phần tử có `id`, `name`, `englishTerm`, `category: "sorting"`, `tagline`, `stable`, `inPlace`, `complexity: { best, average, worst, space }`, `summary`, `keyPoints[]`, `examTips[]`, `codeTitle`, `codeCpp`.
-3. `quickFormulas`: các thẻ công thức ôn nhanh (`id`, `title`, `englishTerm`, `items: [{ label, detail }]`).
+1. Thêm một phần tử vào `problems` trong `coding/problems.json`: `id`, `order`, `title`, `group`, `level`, `statement`, `input`, `output`, `constraints[]`, `samples[]`, `hint`, `complexity`, `source`.
+2. Tạo `coding/solutions/<id>.cpp` với lời giải C++17.
+
+- `group` là `id` của một phần tử trong `groups`.
+- `samples[]`: `{ input, output, note?, selfMade? }`. Đặt `selfMade: true` nếu test không có trong đề gốc.
+
+---
+
+## 3. `cheatsheet.json`
+
+1. `dataStructures`: `id`, `name`, `englishTerm`, `category: "data-structure"`, `tagline`, `complexity`, `summary`, `keyPoints[]`, `examTips[]`, `codeTitle`, `codeCpp`.
+2. `sortingAlgorithms`: như trên với `category: "sorting"`, `stable`, `inPlace`, `complexity: { best, average, worst, space }`.
+3. `quickFormulas`: `id`, `title`, `englishTerm`, `items: [{ label, detail }]`.

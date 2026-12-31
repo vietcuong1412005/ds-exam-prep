@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import cheatsheetRaw from './data/cheatsheet.json';
-import quizRaw from './data/quiz.json';
 import type {
   ActiveCourse,
   ActiveTab,
@@ -10,16 +9,16 @@ import type {
   QuizStorageState,
 } from './types/dsa';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { baseQuiz } from './utils/practiceData';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
 import { ExamCountdown } from './components/layout/ExamCountdown';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
-import { QuizTab } from './components/quiz/QuizTab';
+import { PracticeTab } from './components/practice/PracticeTab';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
 import { MlStudyView } from './components/ml/MlStudyView';
 
 const baseCheatSheet = cheatsheetRaw as CheatSheetData;
-const baseQuiz = quizRaw as QuizData;
 
 const INITIAL_QUIZ_STORAGE: QuizStorageState = {
   answers: {},
@@ -41,7 +40,7 @@ export function App() {
   );
   const [customQuiz, setCustomQuiz] = useLocalStorage<QuizData | null>('dsa-prep-custom-quiz', null);
 
-  // Merge base src/data/quiz.json with any optional user-imported JSON deck
+  // Merge base decks in src/data/quiz/ with any optional user-imported JSON deck
   const mergedQuizData: QuizData = useMemo(() => {
     if (!customQuiz) return baseQuiz;
     const existingDeckIds = new Set(baseQuiz.decks.map((d) => d.id));
@@ -79,6 +78,22 @@ export function App() {
         answers: { ...prev.answers, [question.id]: chosenKey },
         wrongAnswers: nextWrong,
       };
+    });
+  };
+
+  // Thi thử: ghi các câu sai vào danh sách ôn lại, không đổi đáp án ở phần luyện từng câu
+  const handleRecordWrong = (entries: { questionId: string; chosenKey: string }[]) => {
+    setQuizStorage((prev) => {
+      const nextWrong = { ...prev.wrongAnswers };
+      for (const { questionId, chosenKey } of entries) {
+        nextWrong[questionId] = {
+          questionId,
+          wrongCount: (nextWrong[questionId]?.wrongCount ?? 0) + 1,
+          lastWrongChoice: chosenKey,
+          lastAttemptAt: new Date().toISOString(),
+        };
+      }
+      return { ...prev, wrongAnswers: nextWrong };
     });
   };
 
@@ -170,10 +185,11 @@ export function App() {
             )}
 
             {activeTab === 'quiz' && (
-              <QuizTab
+              <PracticeTab
                 quizData={mergedQuizData}
                 storage={quizStorage}
                 onAnswer={handleAnswer}
+                onRecordWrong={handleRecordWrong}
                 onClearAnswer={handleClearAnswer}
                 onResetAnswers={handleResetAnswers}
                 onRemoveWrong={handleRemoveWrong}

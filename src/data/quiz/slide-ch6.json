@@ -1,0 +1,939 @@
+{
+  "deck": {
+    "id": "slide-ch6",
+    "title": "Ôn tập Slide: Ch.6 Tìm kiếm",
+    "group": "slide",
+    "order": 26,
+    "sourceFile": "Eng_HuyDQ_chap6-Searching.pdf"
+  },
+  "questions": [
+    {
+      "id": "s6-1",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Tìm kiếm tuần tự",
+      "type": "theory",
+      "question": "Which statement about linear (sequential) search is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It requires the list to be sorted"
+        },
+        {
+          "key": "B",
+          "text": "It does not require a sorted list, and its complexity is O(n)"
+        },
+        {
+          "key": "C",
+          "text": "It runs in O(log n) on any list"
+        },
+        {
+          "key": "D",
+          "text": "It always examines all n elements"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Tìm tuần tự xét từng phần tử từ đầu, dừng khi gặp x hoặc hết danh sách. Không cần sắp xếp trước, xấu nhất phải xét cả n phần tử.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 6"
+    },
+    {
+      "id": "s6-2",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Tìm kiếm nhị phân",
+      "type": "code",
+      "question": "binsearch(0, 14, A, 33) is called on the array below. Which elements are compared with the target, in order?\n```cpp\nindex: 0  1  2  3  4  5  6  7  8  9  10 11 12 13 14\nA:     6  13 14 25 33 43 51 53 64 72 84 93 95 96 97\n\nint binsearch(int low, int high, int A[], int target) {\n    if (low <= high) {\n        int mid = (low + high) / 2;\n        if (A[mid] == target) return mid;\n        else if (target < A[mid])\n            return binsearch(low, mid-1, A, target);\n        else\n            return binsearch(mid+1, high, A, target);\n    }\n    else return -1;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "53, 25, 33"
+        },
+        {
+          "key": "B",
+          "text": "64, 25, 43, 33"
+        },
+        {
+          "key": "C",
+          "text": "53, 25, 43, 33"
+        },
+        {
+          "key": "D",
+          "text": "53, 14, 25, 33"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Mỗi bước lấy phần tử giữa mid = (low + high)/2 rồi bỏ đi một nửa.",
+      "steps": [
+        "low = 0, high = 14: mid = 7, A[7] = 53 > 33, tìm bên trái.",
+        "low = 0, high = 6: mid = 3, A[3] = 25 < 33, tìm bên phải.",
+        "low = 4, high = 6: mid = 5, A[5] = 43 > 33, tìm bên trái.",
+        "low = 4, high = 4: mid = 4, A[4] = 33, tìm thấy. Trả về 4."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 22-31"
+    },
+    {
+      "id": "s6-3",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Tìm kiếm nhị phân",
+      "type": "code",
+      "question": "On the sorted array A = [6, 13, 14, 25, 33, 43, 51, 53, 64, 72, 84, 93, 95, 96, 97], how many calls to binsearch are made in total (including the first one) when searching for 31, which is not in the array?\n```cpp\nint binsearch(int low, int high, int A[], int target) {\n    if (low <= high) {\n        int mid = (low + high) / 2;\n        if (A[mid] == target) return mid;\n        else if (target < A[mid])\n            return binsearch(low, mid-1, A, target);\n        else\n            return binsearch(mid+1, high, A, target);\n    }\n    else return -1;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "15"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Bốn lần đầu so sánh với phần tử giữa, lần thứ năm có low > high nên trả về -1.",
+      "steps": [
+        "binsearch(0, 14): so với 53, sang trái.",
+        "binsearch(0, 6): so với 25, sang phải.",
+        "binsearch(4, 6): so với 43, sang trái.",
+        "binsearch(4, 4): so với 33, sang trái.",
+        "binsearch(4, 3): low > high, trả về -1. Tổng 5 lời gọi."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 22-31"
+    },
+    {
+      "id": "s6-4",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Tìm kiếm nhị phân",
+      "type": "code",
+      "question": "A student writes the last recursive call of binary search with mid instead of mid+1. What happens for A = [10, 20], target = 20, called as binsearch(0, 1, A, 20)?\n```cpp\nint mid = (low + high) / 2;\nif (A[mid] == target) return mid;\nelse if (target < A[mid])\n    return binsearch(low, mid-1, A, target);\nelse\n    return binsearch(mid, high, A, target);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Infinite recursion, leading to stack overflow"
+        },
+        {
+          "key": "B",
+          "text": "It returns 1"
+        },
+        {
+          "key": "C",
+          "text": "It returns -1"
+        },
+        {
+          "key": "D",
+          "text": "It returns 0"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Khi đoạn còn 2 phần tử, mid bằng low nên lời gọi (mid, high) lặp lại đúng đoạn cũ. Vì vậy phải dùng mid+1.",
+      "steps": [
+        "low = 0, high = 1: mid = 0, A[0] = 10 < 20.",
+        "Gọi binsearch(mid, high) = binsearch(0, 1).",
+        "Tham số không đổi, đệ quy không bao giờ dừng."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 22"
+    },
+    {
+      "id": "s6-5",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "What is the recurrence for the running time of recursive binary search and its solution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T(n) = 2T(n/2) + C, so O(n)"
+        },
+        {
+          "key": "B",
+          "text": "T(n) = T(n/2) + C, so O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "T(n) = T(n-1) + C, so O(n)"
+        },
+        {
+          "key": "D",
+          "text": "T(n) = T(n/2) + n, so O(n)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Mỗi lần so sánh tốn hằng số C và chỉ đi tiếp vào một nửa.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 32"
+    },
+    {
+      "id": "s6-6",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "Which traversal of a binary search tree always gives the keys in sorted (ascending) order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Preorder"
+        },
+        {
+          "key": "B",
+          "text": "Postorder"
+        },
+        {
+          "key": "C",
+          "text": "Breadth-first"
+        },
+        {
+          "key": "D",
+          "text": "Inorder"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Với mỗi nút, mọi khóa bên trái nhỏ hơn và mọi khóa bên phải lớn hơn. Duyệt trái, gốc, phải nên cho dãy tăng dần.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 65"
+    },
+    {
+      "id": "s6-7",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "A binary tree has N = 15 nodes. Counting height as the number of levels, what are its minimum and maximum possible heights?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 and 14"
+        },
+        {
+          "key": "B",
+          "text": "4 and 8"
+        },
+        {
+          "key": "C",
+          "text": "4 and 15"
+        },
+        {
+          "key": "D",
+          "text": "5 and 15"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thấp nhất khi cây đầy đủ: log₂(15 + 1) = 4 mức. Cao nhất khi cây suy biến như danh sách liên kết: 15 mức.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 37"
+    },
+    {
+      "id": "s6-8",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "code",
+      "question": "The keys 43, 31, 64, 20, 28, 33, 40, 56, 89, 47, 59 are inserted in this order into an empty BST. What is the preorder traversal of the resulting tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "43, 31, 20, 28, 33, 40, 64, 56, 47, 59, 89"
+        },
+        {
+          "key": "B",
+          "text": "20, 28, 31, 33, 40, 43, 47, 56, 59, 64, 89"
+        },
+        {
+          "key": "C",
+          "text": "43, 31, 64, 20, 33, 56, 89, 28, 40, 47, 59"
+        },
+        {
+          "key": "D",
+          "text": "43, 31, 28, 20, 40, 33, 64, 56, 47, 59, 89"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chèn từng khóa: nhỏ hơn thì sang trái, lớn hơn thì sang phải, đến khi gặp chỗ trống.",
+      "steps": [
+        "43 là gốc. 31 bên trái, 64 bên phải.",
+        "20 bên trái 31. 28 bên phải 20.",
+        "33 bên phải 31. 40 bên phải 33.",
+        "56 bên trái 64. 89 bên phải 64. 47 bên trái 56. 59 bên phải 56.",
+        "Preorder: 43, (31, 20, 28, 33, 40), (64, 56, 47, 59, 89)."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 100-105, 133"
+    },
+    {
+      "id": "s6-9",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "A BST has root 15; 15 has children 6 and 18; 6 has children 3 and 7; 18 has children 17 and 20; 3 has children 2 and 4; 7 has only a right child 13; 13 has only a left child 9. What is the successor of 13?",
+      "options": [
+        {
+          "key": "A",
+          "text": "17"
+        },
+        {
+          "key": "B",
+          "text": "18"
+        },
+        {
+          "key": "C",
+          "text": "15"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Successor là khóa nhỏ nhất lớn hơn 13. Trong cây, khóa đó là 15.",
+      "steps": [
+        "Nút 13 không có con phải nên phải đi lên.",
+        "13 là con phải của 7, đi tiếp lên 7. 7 là con phải của 6, đi tiếp lên 6.",
+        "6 là con trái của 15, dừng. Successor là 15.",
+        "Kiểm tra bằng inorder: 2, 3, 4, 6, 7, 9, 13, 15, 17, 18, 20."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 90-91"
+    },
+    {
+      "id": "s6-10",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "code",
+      "question": "Given the function below, in which case does the while loop do the work of finding the predecessor of x?\n```cpp\nTreeNode *Predecessor(TreeNode *root, TreeNode *x) {\n    if (x->left != NULL)\n        return find_max(x->left);\n    TreeNode *p = x->parent;\n    while (p != NULL && x == p->left) {\n        x = p; p = p->parent;\n    }\n    return p;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "When x has a left child"
+        },
+        {
+          "key": "B",
+          "text": "When x has no left child: climb until the current node is a right child, then return its parent"
+        },
+        {
+          "key": "C",
+          "text": "When x has no right child: climb until the current node is a left child"
+        },
+        {
+          "key": "D",
+          "text": "Only when x is the root"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Có con trái thì predecessor là nút lớn nhất của cây con trái. Không có con trái thì đi lên cho đến khi nút hiện tại là con phải, nút cha của nó là predecessor. Nếu đi hết lên gốc, x là khóa nhỏ nhất và kết quả là NULL.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 94-95"
+    },
+    {
+      "id": "s6-11",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "code",
+      "question": "The keys 15, 5, 16, 3, 12, 20, 10, 13, 18, 23, 6, 7 are inserted in this order into an empty BST. Then node 5 is deleted by replacing it with its successor. After the deletion, which key takes the place of 5, and which key becomes the left child of 10?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3 takes the place of 5; 6 is the left child of 10"
+        },
+        {
+          "key": "B",
+          "text": "12 takes the place of 5; 6 is the left child of 10"
+        },
+        {
+          "key": "C",
+          "text": "10 takes the place of 5; 7 is the left child of 12"
+        },
+        {
+          "key": "D",
+          "text": "6 takes the place of 5; 7 is the left child of 10"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Nút 5 có hai con nên thay bằng successor, là nút nhỏ nhất của cây con phải.",
+      "steps": [
+        "Cây con phải của 5 có gốc 12, đi trái tới 10, rồi tới 6. 6 không có con trái nên là successor của 5.",
+        "Chép khóa 6 vào vị trí của 5.",
+        "Xóa nút 6 cũ: nó chỉ có con phải là 7, nên 7 được nối vào chỗ của nó, thành con trái của 10."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 111-116"
+    },
+    {
+      "id": "s6-12",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Sắp xếp bằng BST",
+      "type": "theory",
+      "question": "An array is sorted by inserting its elements into a BST and then traversing it in inorder. How many key comparisons are needed in total to insert 1, 3, 7, 9, 11, 15 in this order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "15"
+        },
+        {
+          "key": "C",
+          "text": "12"
+        },
+        {
+          "key": "D",
+          "text": "36"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Dãy đã tăng dần nên cây suy biến thành một nhánh. Phần tử thứ i+1 phải so sánh i lần, đây là trường hợp xấu nhất O(n²).",
+      "steps": [
+        "1: 0 lần. 3: 1 lần. 7: 2 lần.",
+        "9: 3 lần. 11: 4 lần. 15: 5 lần.",
+        "Tổng 0 + 1 + 2 + 3 + 4 + 5 = 15."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 126-127"
+    },
+    {
+      "id": "s6-13",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "code",
+      "question": "A binary tree has root 10 with left child 5 and right child 15. Node 15 has left child 6 and right child 20. What does isBST(root, INT_MIN, INT_MAX) return, and why?\n```cpp\nbool isBST(Node* root, int minVal, int maxVal) {\n    if (root == NULL) return true;\n    if (root->data <= minVal || root->data >= maxVal)\n        return false;\n    return isBST(root->left, minVal, root->data) &&\n           isBST(root->right, root->data, maxVal);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "true, because every node lies between its left and right child"
+        },
+        {
+          "key": "B",
+          "text": "true, because the tree is balanced"
+        },
+        {
+          "key": "C",
+          "text": "false, because node 6 lies in the right subtree of 10 but is smaller than 10"
+        },
+        {
+          "key": "D",
+          "text": "false, because node 20 is greater than 15"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chỉ so nút với hai con trực tiếp là chưa đủ. Mọi khóa của cây con phải đều phải lớn hơn gốc 10.",
+      "steps": [
+        "Nút 10: khoảng (-∞, +∞), hợp lệ.",
+        "Nút 5: khoảng (-∞, 10), hợp lệ.",
+        "Nút 15: khoảng (10, +∞), hợp lệ.",
+        "Nút 6: khoảng (10, 15), nhưng 6 ≤ 10 nên trả về false."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 130"
+    },
+    {
+      "id": "s6-14",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây đỏ đen",
+      "type": "theory",
+      "question": "Which of the following is NOT a property of a red-black tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The heights of the two subtrees of every node differ by at most 1"
+        },
+        {
+          "key": "B",
+          "text": "The root and the NULL leaves are black"
+        },
+        {
+          "key": "C",
+          "text": "If a node is red, its children must be black"
+        },
+        {
+          "key": "D",
+          "text": "Every path from the root to a NULL leaf has the same number of black nodes"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chênh lệch chiều cao tối đa 1 là điều kiện của cây cân bằng kiểu AVL. Cây đỏ đen lỏng hơn: nhánh dài nhất không quá 2 lần nhánh ngắn nhất.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 139"
+    },
+    {
+      "id": "s6-15",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây đỏ đen",
+      "type": "theory",
+      "question": "Why is a newly inserted node of a red-black tree coloured red (unless it is the root)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because red nodes are found faster"
+        },
+        {
+          "key": "B",
+          "text": "Because the root must be red"
+        },
+        {
+          "key": "C",
+          "text": "Because a black node cannot have NULL children"
+        },
+        {
+          "key": "D",
+          "text": "Because a red node does not change the number of black nodes on any path, so at most the \"no two consecutive reds\" rule can be violated"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Nếu tô đen, đường đi qua nút mới sẽ có thêm một nút đen và vi phạm luật đường đi. Tô đỏ thì chỉ có thể vi phạm luật hai nút đỏ liền nhau, sửa bằng đổi màu hoặc xoay.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 147-149"
+    },
+    {
+      "id": "s6-16",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây đỏ đen",
+      "type": "theory",
+      "question": "After inserting a red node X, its parent P is also red. Which case is handled only by recolouring (no rotation at that step)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The uncle is black and X, P, G form a straight line"
+        },
+        {
+          "key": "B",
+          "text": "The uncle is red"
+        },
+        {
+          "key": "C",
+          "text": "The uncle is black and X, P, G form a triangle"
+        },
+        {
+          "key": "D",
+          "text": "The uncle is NULL"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Chú đỏ: đổi màu ông, cha và chú (nếu ông là gốc thì giữ đen). Chú đen (NULL cũng là đen) thì phải xoay: thẳng hàng xoay một lần, hình tam giác xoay hai lần.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 153-157"
+    },
+    {
+      "id": "s6-17",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Cây đỏ đen",
+      "type": "code",
+      "question": "Keys 3, 1, 5, 7, 6 are inserted in this order into an empty red-black tree. What does the right subtree of the root 3 look like at the end?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 (black) with right child 7 (red), whose left child is 6 (red)"
+        },
+        {
+          "key": "B",
+          "text": "7 (black) with left child 5 (red), whose right child is 6 (red)"
+        },
+        {
+          "key": "C",
+          "text": "6 (black) with children 5 (red) and 7 (red)"
+        },
+        {
+          "key": "D",
+          "text": "6 (red) with children 5 (black) and 7 (black)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chèn 6 tạo hình tam giác 5, 7, 6 với chú là NULL (đen), nên xoay hai lần rồi đổi màu.",
+      "steps": [
+        "Chèn 3: gốc, đen. Chèn 1 và 5: đều đỏ.",
+        "Chèn 7: cha 5 đỏ, chú 1 đỏ. Đổi màu 1 và 5 thành đen, gốc 3 giữ đen.",
+        "Chèn 6: là con trái của 7 (đỏ). Ông là 5, chú là NULL (đen), dạng tam giác.",
+        "Xoay phải tại 7: 5 có con phải 6, 6 có con phải 7.",
+        "Xoay trái tại 5 rồi đổi màu: 6 đen, 5 và 7 đỏ."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 158-159"
+    },
+    {
+      "id": "s6-18",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây đỏ đen",
+      "type": "theory",
+      "question": "What does the red-black tree guarantee about its height for n internal nodes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The height is at most 2·log₂(n + 1)"
+        },
+        {
+          "key": "B",
+          "text": "The height is exactly log₂ n"
+        },
+        {
+          "key": "C",
+          "text": "The height is at most n/2"
+        },
+        {
+          "key": "D",
+          "text": "The height can reach n in the worst case"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Ít nhất một nửa số nút trên mỗi đường đi là nút đen, nên chiều cao không quá 2·log₂(n + 1). Vì vậy tìm, chèn, xóa đều O(log n).",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 142, 172"
+    },
+    {
+      "id": "s6-19",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây đỏ đen",
+      "type": "theory",
+      "question": "What is preserved by a left or right rotation in a binary search tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The height of every node"
+        },
+        {
+          "key": "B",
+          "text": "The preorder sequence"
+        },
+        {
+          "key": "C",
+          "text": "The inorder sequence of keys"
+        },
+        {
+          "key": "D",
+          "text": "The root of the tree"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Xoay chỉ đổi quan hệ cha con giữa hai nút x, y và cây con ở giữa. Thứ tự A x B y C khi duyệt inorder không đổi nên cây vẫn là cây tìm kiếm.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 150-152"
+    },
+    {
+      "id": "s6-20",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "What is the main drawback of the direct-address table when the keys are 32-bit integers but only a few elements are stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Searching takes O(n)"
+        },
+        {
+          "key": "B",
+          "text": "It must allocate and initialise about 2³² cells, wasting memory"
+        },
+        {
+          "key": "C",
+          "text": "Collisions are too frequent"
+        },
+        {
+          "key": "D",
+          "text": "Keys cannot be deleted"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Bảng địa chỉ trực tiếp cần một ô cho mỗi khóa có thể có. Tìm kiếm là O(1) và không có va chạm, nhưng rất tốn bộ nhớ. Hàm băm giải quyết việc này bằng cách đưa khóa về khoảng nhỏ 0..m-1.",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 185-188"
+    },
+    {
+      "id": "s6-21",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "code",
+      "question": "A hash table with m = 11 slots uses chaining with h(k) = k mod 11. Each new key is inserted at the HEAD of its list. After inserting 22, 1, 13, 11, 24, 33, 18, 42, 31 in this order, what is the list at slot 0 from head to tail?",
+      "options": [
+        {
+          "key": "A",
+          "text": "22 → 11 → 33"
+        },
+        {
+          "key": "B",
+          "text": "11 → 22 → 33"
+        },
+        {
+          "key": "C",
+          "text": "33 → 22 → 11"
+        },
+        {
+          "key": "D",
+          "text": "33 → 11 → 22"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Các khóa chia hết cho 11 đều vào ô 0. Khóa chèn sau đứng trước.",
+      "steps": [
+        "22 mod 11 = 0: ô 0 là 22.",
+        "11 mod 11 = 0: ô 0 là 11 → 22.",
+        "33 mod 11 = 0: ô 0 là 33 → 11 → 22.",
+        "Các khóa khác: 1 vào ô 1; 13, 24 vào ô 2; 18 vào ô 7; 42, 31 vào ô 9."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 198-216"
+    },
+    {
+      "id": "s6-22",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "code",
+      "question": "Keys 22, 1, 13, 11, 24, 33, 18, 42, 31 are inserted in this order into an empty table with m = 11 using linear probing h(k, i) = (k mod 11 + i) mod 11. At which index is 33 stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "0"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "6"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "33 băm vào ô 0 nhưng các ô 0 đến 4 đều đã có khóa, nên phải dò đến ô 5.",
+      "steps": [
+        "22 vào ô 0, 1 vào ô 1, 13 vào ô 2.",
+        "11: ô 0, 1, 2 đã đầy, vào ô 3.",
+        "24: 24 mod 11 = 2, ô 2, 3 đã đầy, vào ô 4.",
+        "33: 33 mod 11 = 0, ô 0 đến 4 đã đầy, vào ô 5."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 240-262, 284"
+    },
+    {
+      "id": "s6-23",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Bảng băm",
+      "type": "code",
+      "question": "Keys 22, 1, 13, 11, 24, 33, 18, 42, 31 are inserted in this order into an empty table with m = 11 using double hashing h(k, i) = (h1(k) + i·h2(k)) mod 11. At which index is 18 stored?\n```\nh1(k) = k mod 11\nh2(k) = 1 + (k mod 10)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "7"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "9"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "18 băm vào ô 7 nhưng ô này đã có 24, nên nhảy thêm h2(18) = 9 ô.",
+      "steps": [
+        "22 vào ô 0, 1 vào ô 1, 13 vào ô 2.",
+        "11: h1 = 0 đã đầy, h2 = 2, ô 2 đầy, vào ô 4.",
+        "24: h1 = 2 đã đầy, h2 = 5, vào ô 7.",
+        "33: h1 = 0 đã đầy, h2 = 4, ô 4 đầy, vào ô 8.",
+        "18: h1 = 7 đã đầy, h2 = 9, (7 + 9) mod 11 = 5, vào ô 5."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 240, 263-284"
+    },
+    {
+      "id": "s6-24",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "code",
+      "question": "Keys 76, 40, 48, 5, 55 are inserted in this order into an empty table of size 7 using quadratic probing h(k, i) = (k mod 7 + i²) mod 7. At which index is 55 stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "0"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "55 băm vào ô 6. Ô 6 và ô 0 đã đầy nên lần thử i = 2 cho ô 3.",
+      "steps": [
+        "76 mod 7 = 6: ô 6. 40 mod 7 = 5: ô 5.",
+        "48 mod 7 = 6: ô 6 đầy, (6 + 1) mod 7 = 0, vào ô 0.",
+        "5: ô 5 đầy, ô 6 đầy, (5 + 4) mod 7 = 2, vào ô 2.",
+        "55 mod 7 = 6: ô 6 đầy, ô 0 đầy, (6 + 4) mod 7 = 3, vào ô 3."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 232-233"
+    },
+    {
+      "id": "s6-25",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "advanced",
+      "topic": "Bảng băm",
+      "type": "code",
+      "question": "After inserting 76, 40, 48, 5, 55 into a table of size 7 with quadratic probing h(k, i) = (k mod 7 + i²) mod 7, the occupied slots are 0, 2, 3, 5, 6. What happens when 47 is inserted?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is stored at index 1"
+        },
+        {
+          "key": "B",
+          "text": "It is stored at index 4"
+        },
+        {
+          "key": "C",
+          "text": "It replaces the key at index 5"
+        },
+        {
+          "key": "D",
+          "text": "No empty slot is found, although slots 1 and 4 are free"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Dò bậc hai chỉ chắc chắn tìm được ô trống khi m là số nguyên tố và hệ số nạp α < 1/2. Ở đây α = 5/7.",
+      "steps": [
+        "47 mod 7 = 5.",
+        "i = 0: ô 5. i = 1: ô 6. i = 2: (5 + 4) mod 7 = 2. i = 3: (5 + 9) mod 7 = 0.",
+        "i = 4, 5, 6 lặp lại các ô 0, 2, 6.",
+        "Chỉ thử được các ô 5, 6, 2, 0, đều đã đầy."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 233-234"
+    },
+    {
+      "id": "s6-26",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "A hash table with chaining has m = 500 slots and stores n = 2000 keys. Under simple uniform hashing, what are the load factor and the average cost of a search?",
+      "options": [
+        {
+          "key": "A",
+          "text": "α = 4, and O(1 + α)"
+        },
+        {
+          "key": "B",
+          "text": "α = 0.25, and O(1)"
+        },
+        {
+          "key": "C",
+          "text": "α = 4, and O(n)"
+        },
+        {
+          "key": "D",
+          "text": "α = 2000, and O(log n)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hệ số nạp α = n/m = 2000/500 = 4, là độ dài trung bình của mỗi danh sách. Chi phí tìm trung bình là tính hàm băm cộng duyệt danh sách: O(1 + α).",
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 197"
+    },
+    {
+      "id": "s6-27",
+      "deckId": "slide-ch6",
+      "source": "Ôn tập Slide",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "In open addressing, why must a deleted slot be marked as \"deleted\" instead of simply being set to empty?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To save memory"
+        },
+        {
+          "key": "B",
+          "text": "To keep the load factor constant"
+        },
+        {
+          "key": "C",
+          "text": "Because a search stops at an empty slot and could miss keys placed after it"
+        },
+        {
+          "key": "D",
+          "text": "Because the hash function would change"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Khi tìm, gặp ô trống là kết luận không có khóa. Nếu ô bị xóa thành trống, những khóa từng dò qua ô đó sẽ không còn tìm thấy.",
+      "steps": [
+        "m = 7, dò tuyến tính: chèn 10 vào ô 3, chèn 17 (cũng băm vào 3) sang ô 4.",
+        "Xóa 10 và để ô 3 trống.",
+        "Tìm 17: xem ô 3 thấy trống, kết luận sai là không có 17.",
+        "Nếu đánh dấu \"đã xóa\", phép tìm sẽ đi tiếp tới ô 4 và thấy 17."
+      ],
+      "reference": "Eng_HuyDQ_chap6-Searching.pdf, trang 217, 230"
+    }
+  ]
+}

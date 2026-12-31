@@ -7,8 +7,10 @@ import {
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
-import type { QuizData, QuizQuestion, QuizStorageState } from '../../types/dsa';
+import type { Level, QuizData, QuizDeck, QuizQuestion, QuizStorageState } from '../../types/dsa';
+import { CHAPTERS, LEVEL_LABELS } from '../../utils/practiceData';
 import { QuizCard } from './QuizCard';
+import { QuestionPalette } from './QuestionPalette';
 import { WrongAnswersTab } from './WrongAnswersTab';
 import { BUTTON, BUTTON_PRIMARY, CARD, FIELD, Segmented } from '../layout/ui';
 
@@ -26,6 +28,12 @@ interface QuizTabProps {
 type QuizSubTab = 'practice' | 'wrong';
 type ViewMode = 'focus' | 'list';
 
+const DECK_GROUPS: { id: NonNullable<QuizDeck['group']>; label: string }[] = [
+  { id: 'quiz', label: 'Quiz của lớp' },
+  { id: 'slide', label: 'Ôn tập từ slide' },
+  { id: 'other', label: 'Bộ khác' },
+];
+
 export function QuizTab({
   quizData,
   storage,
@@ -38,6 +46,8 @@ export function QuizTab({
 }: QuizTabProps) {
   const [subTab, setSubTab] = useState<QuizSubTab>('practice');
   const [selectedDeck, setSelectedDeck] = useState<string>('all');
+  const [selectedChapter, setSelectedChapter] = useState<string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<'all' | Level>('all');
   const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<'all' | 'theory' | 'code'>('all');
   const [viewMode, setViewMode] = useState<ViewMode>('focus');
@@ -48,18 +58,25 @@ export function QuizTab({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const questionRef = useRef<HTMLDivElement>(null);
 
-  const topics = useMemo(() => {
-    const set = new Set(quizData.questions.map((q) => q.topic));
-    return Array.from(set);
-  }, [quizData.questions]);
+  // Câu thuộc nguồn và chương đang chọn; các tùy chọn khác lọc tiếp trên tập này
+  const scope = useMemo(
+    () =>
+      quizData.questions.filter(
+        (q) =>
+          (selectedDeck === 'all' || q.deckId === selectedDeck) &&
+          (selectedChapter === 'all' || String(q.chapter) === selectedChapter)
+      ),
+    [quizData.questions, selectedDeck, selectedChapter]
+  );
+  const topics = useMemo(() => Array.from(new Set(scope.map((q) => q.topic))), [scope]);
 
   const filteredQuestions = useMemo(() => {
-    const base = quizData.questions.filter((q) => {
-      if (selectedDeck !== 'all' && q.deckId !== selectedDeck) return false;
-      if (selectedTopic !== 'all' && q.topic !== selectedTopic) return false;
-      if (selectedType !== 'all' && q.type !== selectedType) return false;
-      return true;
-    });
+    const base = scope.filter(
+      (q) =>
+        (selectedTopic === 'all' || q.topic === selectedTopic) &&
+        (selectedLevel === 'all' || q.level === selectedLevel) &&
+        (selectedType === 'all' || q.type === selectedType)
+    );
 
     if (shuffleSeed === 0) return base;
 
@@ -72,7 +89,7 @@ export function QuizTab({
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
-  }, [quizData.questions, selectedDeck, selectedTopic, selectedType, shuffleSeed]);
+  }, [scope, selectedTopic, selectedLevel, selectedType, shuffleSeed]);
 
   const safeIndex = Math.min(currentIndex, Math.max(0, filteredQuestions.length - 1));
   const currentQuestion = filteredQuestions[safeIndex];
@@ -98,13 +115,26 @@ export function QuizTab({
 
   const wrongCount = Object.keys(storage.wrongAnswers).length;
   const activeOptions =
-    Number(selectedTopic !== 'all') + Number(selectedType !== 'all') + Number(shuffleSeed > 0) + Number(viewMode === 'list');
+    Number(selectedLevel !== 'all') + Number(selectedTopic !== 'all') + Number(selectedType !== 'all') + Number(shuffleSeed > 0) + Number(viewMode === 'list');
 
   const goTo = (index: number) => {
     setCurrentIndex(index);
     // Đang ở cuối câu dài thì đưa câu mới về đầu màn hình
     const top = questionRef.current?.getBoundingClientRect().top ?? 0;
     if (top < 0 || top > window.innerHeight) questionRef.current?.scrollIntoView({ block: 'start' });
+  };
+
+  const countIn = (deckId: string, chapter: string) =>
+    quizData.questions.filter(
+      (q) => (deckId === 'all' || q.deckId === deckId) && (chapter === 'all' || String(q.chapter) === chapter)
+    ).length;
+
+  const changeScope = (deck: string, chapter: string) => {
+    setSelectedDeck(deck);
+    // Bộ đề không có câu nào thuộc chương đang chọn thì bỏ lọc chương
+    setSelectedChapter(countIn(deck, chapter) > 0 ? chapter : 'all');
+    setSelectedTopic('all');
+    setCurrentIndex(0);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -133,48 +163,69 @@ export function QuizTab({
 
   return (
     <div className="space-y-5">
-      {/* Một hàng điều khiển: chế độ, bộ đề, tùy chọn */}
+      {/* Một hàng điều khiển: nguồn, chương, câu sai, tùy chọn */}
       <div className="flex flex-wrap items-center gap-3">
-        <Segmented
-          label="Chế độ luyện tập"
-          value={subTab}
-          onChange={setSubTab}
-          className="w-full sm:w-auto"
-          options={[
-            { value: 'practice', label: 'Làm đề' },
-            { value: 'wrong', label: 'Câu làm sai', count: wrongCount },
-          ]}
-        />
-
-        {subTab === 'practice' && (
+        {subTab === 'practice' ? (
           <>
             <select
-              aria-label="Bộ đề"
+              aria-label="Nguồn câu hỏi"
               value={selectedDeck}
-              onChange={(e) => {
-                setSelectedDeck(e.target.value);
-                setCurrentIndex(0);
-              }}
-              className={`${FIELD} min-w-0 flex-1 sm:max-w-md`}
+              onChange={(e) => changeScope(e.target.value, selectedChapter)}
+              className={`${FIELD} w-full min-w-0 sm:w-auto sm:flex-1 lg:max-w-sm`}
             >
-              <option value="all">Tất cả bộ đề ({quizData.questions.length} câu)</option>
-              {quizData.decks.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.title} ({quizData.questions.filter((q) => q.deckId === d.id).length} câu)
-                </option>
-              ))}
+              <option value="all">Mọi nguồn ({quizData.questions.length} câu)</option>
+              {DECK_GROUPS.map((group) => {
+                const decks = quizData.decks.filter((d) => (d.group ?? 'other') === group.id);
+                return (
+                  decks.length > 0 && (
+                    <optgroup key={group.id} label={group.label}>
+                      {decks.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.title} ({countIn(d.id, 'all')} câu)
+                        </option>
+                      ))}
+                    </optgroup>
+                  )
+                );
+              })}
             </select>
-            <button
-              type="button"
-              onClick={() => setShowOptions((v) => !v)}
-              aria-expanded={showOptions}
-              aria-controls="quiz-options"
-              className={`${BUTTON} sm:ml-auto`}
+            <select
+              aria-label="Chương"
+              value={selectedChapter}
+              onChange={(e) => changeScope(selectedDeck, e.target.value)}
+              className={`${FIELD} w-full min-w-0 sm:w-auto sm:flex-1 lg:max-w-xs`}
             >
-              <SlidersHorizontal className="h-4 w-4" />
-              Tùy chọn{activeOptions > 0 && ` (${activeOptions})`}
-            </button>
+              <option value="all">Mọi chương</option>
+              {CHAPTERS.map((c) => {
+                const count = countIn(selectedDeck, String(c.id));
+                return (
+                  <option key={c.id} value={c.id} disabled={count === 0}>
+                    Ch.{c.id} {c.label} ({count} câu)
+                  </option>
+                );
+              })}
+            </select>
+            <div className="flex w-full gap-3 lg:ml-auto lg:w-auto">
+              <button type="button" onClick={() => setSubTab('wrong')} className={`${BUTTON} flex-1 whitespace-nowrap`}>
+                Câu làm sai
+                {wrongCount > 0 && <span className="tabular-nums text-rose-600 dark:text-rose-400">{wrongCount}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowOptions((v) => !v)}
+                aria-expanded={showOptions}
+                aria-controls="quiz-options"
+                className={`${BUTTON} flex-1 whitespace-nowrap`}
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                Tùy chọn{activeOptions > 0 && ` (${activeOptions})`}
+              </button>
+            </div>
           </>
+        ) : (
+          <button type="button" onClick={() => setSubTab('practice')} className={BUTTON}>
+            <ChevronLeft className="h-4 w-4" /> Luyện từng câu
+          </button>
         )}
       </div>
 
@@ -194,6 +245,22 @@ export function QuizTab({
                 <option value="all">Mọi chủ đề</option>
                 {topics.map((t) => (
                   <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <label className="w-full text-sm font-medium sm:w-44">
+              Mức độ
+              <select
+                value={selectedLevel}
+                onChange={(e) => {
+                  setSelectedLevel(e.target.value as 'all' | Level);
+                  setCurrentIndex(0);
+                }}
+                className={`${FIELD} mt-1.5 block w-full font-normal`}
+              >
+                <option value="all">Mọi mức độ</option>
+                {Object.entries(LEVEL_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
                 ))}
               </select>
             </label>
@@ -241,7 +308,7 @@ export function QuizTab({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              title="Nạp thêm bộ đề JSON theo cấu trúc src/data/quiz.json"
+              title="Nạp thêm bộ đề JSON theo cấu trúc trong src/data/SCHEMA.md"
               className={BUTTON}
             >
               <Upload className="h-4 w-4" />
@@ -272,7 +339,7 @@ export function QuizTab({
         />
       ) : filteredQuestions.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400">
-          Không có câu hỏi nào khớp. Thử đổi bộ đề hoặc chủ đề.
+          Không có câu hỏi nào khớp. Thử đổi nguồn, chương hoặc bớt tùy chọn.
         </p>
       ) : (
         <>
@@ -290,6 +357,7 @@ export function QuizTab({
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
               <div ref={questionRef} className="min-w-0 scroll-mt-28 space-y-4 lg:scroll-mt-20">
                 <QuizCard
+                  key={currentQuestion.id}
                   question={currentQuestion}
                   indexLabel={`Câu ${safeIndex + 1}/${filteredQuestions.length}`}
                   selectedKey={storage.answers[currentQuestion.id]}
@@ -313,35 +381,14 @@ export function QuizTab({
               </div>
 
               <aside className="lg:sticky lg:top-20">
-                <h3 className="mb-2 text-sm font-semibold">Chọn câu</h3>
-                <div className="grid max-h-80 grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-1.5 overflow-y-auto p-1 lg:max-h-[calc(100vh-12rem)]">
-                  {filteredQuestions.map((q, idx) => {
+                <QuestionPalette
+                  currentIndex={safeIndex}
+                  onSelect={goTo}
+                  items={filteredQuestions.map((q, idx) => {
                     const ans = storage.answers[q.id];
-                    const isCurrent = idx === safeIndex;
-                    let cls =
-                      'border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400';
-                    if (ans) {
-                      cls =
-                        ans === q.correctKey
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-300'
-                          : 'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-300';
-                    }
-                    return (
-                      <button
-                        key={q.id}
-                        type="button"
-                        onClick={() => goTo(idx)}
-                        aria-label={`Câu ${idx + 1}${ans ? (ans === q.correctKey ? ', đúng' : ', sai') : ''}`}
-                        aria-current={isCurrent ? 'true' : undefined}
-                        className={`h-9 rounded-lg border text-sm font-medium tabular-nums transition ${cls} ${
-                          isCurrent ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : ''
-                        }`}
-                      >
-                        {idx + 1}
-                      </button>
-                    );
+                    return { id: q.id, number: idx + 1, status: !ans ? 'none' : ans === q.correctKey ? 'correct' : 'wrong' };
                   })}
-                </div>
+                />
               </aside>
             </div>
           ) : (

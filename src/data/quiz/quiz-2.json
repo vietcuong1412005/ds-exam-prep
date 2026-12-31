@@ -1,0 +1,498 @@
+{
+  "deck": {
+    "id": "quiz-2",
+    "title": "Quiz 2: Quay lui và nhánh cận",
+    "group": "quiz",
+    "order": 2,
+    "sourceFile": "Data_Structures_Quiz_2_EN_MSForms.pdf"
+  },
+  "questions": [
+    {
+      "id": "q2-1",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 1",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Quay lui",
+      "type": "code",
+      "question": "Given the following backtracking program (written in pseudocode):\n```\na[100]; // integer array, globally declared\nn, v, cnt; // integer variables, globally declared\nTry(k){\n    for v = 0 to 1 do { // variable v is globally declared above\n        a[k] = v;\n        if k = n then cnt = cnt + 1;\n        else Try(k+1);\n    }\n}\nMain(){\n    n = 3; cnt = 0;\n    Try(1);\n    print(cnt); // print the value of variable cnt to the screen\n}\n```\nWhat is the output printed to the screen when executing this program?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "6"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Biến v là biến toàn cục nên các lời gọi Try sâu hơn làm thay đổi v của lời gọi bên ngoài. Kết quả in ra là 2, không phải 8.",
+      "steps": [
+        "Try(1): v = 0, gọi Try(2).",
+        "Try(2): v = 0, gọi Try(3).",
+        "Try(3): v = 0 thì cnt = 1, v = 1 thì cnt = 2. Hết vòng lặp, v = 2.",
+        "Quay về Try(2): v đang là 2, vượt quá 1, vòng lặp kết thúc ngay.",
+        "Quay về Try(1): v cũng vượt quá 1, kết thúc. In ra 2."
+      ]
+    },
+    {
+      "id": "q2-2",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 2",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Quay lui",
+      "type": "code",
+      "question": "Given the following backtracking program (written in pseudocode):\n```\na[100]; // integer array, globally declared\nn, cnt; // integer variables, globally declared\nTry(k){\n    for v = 0 to 1 do { // variable v is locally declared\n        if (k = 1) or (k > 1 and a[k] + v > 0) then {\n            a[k] = v;\n            if k = n then cnt = cnt + 1;\n            else Try(k+1);\n        }\n    }\n}\nMain(){\n    n = 3; cnt = 0;\n    Try(1);\n    print(cnt); // print the value of variable cnt to the screen\n}\n```\nWhat is the output printed to the screen when executing this program?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "6"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        },
+        {
+          "key": "E",
+          "text": "5"
+        }
+      ],
+      "correctKey": "E",
+      "explanation": "Chạy đúng từng chữ của đề (điều kiện dùng a[k], mảng toàn cục ban đầu bằng 0) thì cnt = 5.\nNếu hiểu theo ý định thông thường là a[k-1] + v > 0 (không có hai số 0 liền nhau), số xâu độ dài 3 cũng là 5: 010, 011, 101, 110, 111.",
+      "steps": [
+        "k = 1, v = 0. Ở k = 2: a[2] = 0 nên chỉ nhận v = 1. Ở k = 3: a[3] = 0 nên chỉ nhận v = 1. Được (0,1,1), cnt = 1.",
+        "k = 1, v = 1. Lúc này a[2] = 1 và a[3] = 1 còn giữ từ trước.",
+        "k = 2, v = 0 được nhận (1 + 0 > 0). k = 3: nhận cả v = 0 và v = 1 (sau v = 0 thì a[3] = 0, thử v = 1 vẫn thỏa). cnt = 3.",
+        "k = 2, v = 1 được nhận. k = 3: a[3] = 1 nên nhận cả hai giá trị. cnt = 5."
+      ]
+    },
+    {
+      "id": "q2-3",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 3",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Quay lui",
+      "type": "code",
+      "question": "Given the following program segment (described in pseudocode):\n```\nx[100]; // integer array, globally declared\nn, cnt; // integer variables, globally declared\nvisited[100]; // integer array, globally declared\nTry(k){\n    for v = 1 to n do {\n        if visited[v] = 0 then {\n            x[k] = v;\n            visited[v] = 1;\n            if(k = n) then cnt = cnt + 1;\n            else Try(k+1);\n        }\n    }\n}\nMain(){\n    n = 3;\n    for v = 1 to n do visited[v] = 0;\n    cnt = 0;\n    Try(1);\n    print(cnt); // print the value of variable cnt to the screen\n}\n```\nWhat is the output printed to the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        },
+        {
+          "key": "E",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "E",
+      "explanation": "Code thiếu dòng `visited[v] = 0;` sau khi quay lui, nên chỉ sinh được đúng 1 hoán vị.",
+      "steps": [
+        "Try(1) chọn 1, Try(2) chọn 2, Try(3) chọn 3. Được (1,2,3), cnt = 1.",
+        "Lúc này visited[1], visited[2], visited[3] đều bằng 1 và không bao giờ trở về 0.",
+        "Quay lại các mức trên, mọi giá trị v còn lại đều bị coi là đã dùng.",
+        "In ra 1. Nếu có dòng khôi phục thì kết quả là 3! = 6."
+      ]
+    },
+    {
+      "id": "q2-4",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 4",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Quay lui",
+      "type": "code",
+      "question": "Given the following program segment (presented in pseudocode) in which function P takes a, n, W, T, k as parameters (a is an array with elements indexed from 1 to n) and cnt is a globally declared variable.\n```\nP(a, n, W, T, k){\n    for v = 0 to 1 do {\n        if (k = n) then {\n            if (T + v*a[k] = W) then\n                cnt = cnt + 1;\n        } else\n            P(a, n, W, T + v*a[k], k+1);\n    }\n}\nMain { // main function\n    a = {2,3,6,1,4,5}; // elements indexed from 1 to 6\n    cnt = 0;\n    P(a, 6, 10, 0, 1);\n    print(cnt); // print the value of variable cnt to the screen\n}\n```\nWhat is the output printed to the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5"
+        },
+        {
+          "key": "B",
+          "text": "21"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        },
+        {
+          "key": "E",
+          "text": "8"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "P đếm số tập con của a có tổng bằng W = 10. Có đúng 5 tập.",
+      "steps": [
+        "Mỗi phần tử a[k] có hai lựa chọn: v = 0 (không lấy) hoặc v = 1 (lấy). T là tổng đang có.",
+        "Tập 2 phần tử: {6, 4}.",
+        "Tập 3 phần tử: {2, 3, 5}, {3, 6, 1}, {1, 4, 5}.",
+        "Tập 4 phần tử: {2, 3, 1, 4}.",
+        "Tổng cộng 1 + 3 + 1 = 5."
+      ]
+    },
+    {
+      "id": "q2-5",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 5",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Quay lui",
+      "type": "code",
+      "question": "Given the following program segment (described in pseudocode):\n```\nx[100]; // integer array, globally declared\nn, cnt; // integer variables, globally declared\nvisited[100]; // integer array, globally declared\nTry(k){\n    for v = 1 to n do {\n        if (visited[v] = 0 and (k = 1 or v != x[k-1] + 1)) then {\n            x[k] = v;\n            visited[v] = 1;\n            if(k = n) then cnt = cnt + 1;\n            else Try(k+1);\n            visited[v] = 0;\n        }\n    }\n}\nMain(){\n    n = 3;\n    for v = 1 to n do visited[v] = 0;\n    cnt = 0;\n    Try(1);\n    print(cnt); // print the value of variable cnt to the screen\n}\n```\nWhat is the output printed to the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        },
+        {
+          "key": "E",
+          "text": "6"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chương trình đếm hoán vị của {1, 2, 3} mà không có phần tử nào bằng phần tử đứng trước cộng 1.",
+      "steps": [
+        "(1,2,3): 2 = 1 + 1, loại.",
+        "(1,3,2): nhận.",
+        "(2,1,3): nhận.",
+        "(2,3,1): 3 = 2 + 1, loại.",
+        "(3,1,2): 2 = 1 + 1, loại.",
+        "(3,2,1): nhận. Tổng cộng 3 hoán vị."
+      ]
+    },
+    {
+      "id": "q2-6",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 6",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Nhánh cận",
+      "type": "theory",
+      "question": "In the branch-and-bound algorithmic scheme, which of the following statements is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every combinatorial optimization problem always has only a single lower bound evaluation function (for minimization problems) or a single upper bound evaluation function (for maximization problems)"
+        },
+        {
+          "key": "B",
+          "text": "Every combinatorial optimization problem can have multiple lower bound evaluation functions (for minimization problems) or multiple upper bound evaluation functions (for maximization problems)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Một bài toán có thể có nhiều hàm cận. Với TSP, có thể dùng cận đơn giản f + (n-k+1)·c_min, hoặc cận chặt hơn là cộng cạnh nhỏ nhất đi ra từ mỗi đỉnh chưa thăm. Cận càng chặt thì cắt được càng nhiều nhánh."
+    },
+    {
+      "id": "q2-7",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 7",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy",
+      "type": "code",
+      "question": "Given the following program segment written in pseudocode:\n```\nn = 5;\na[1..n] = [1,2,3,4,5]; // globally declared array\nF(i){\n    if i > n/2 then return;\n    swap(a[i], a[n+1-i]); // swap the values of variables a[i] and a[n+1-i]\n    F(i+1);\n}\nmain(){\n    F(1);\n    print(a[1..n]); // print array a to the screen\n}\n```\nWhen the main() function is executed, what will be displayed on the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "5, 4, 3, 2, 1"
+        },
+        {
+          "key": "C",
+          "text": "1, 2, 3, 4, 5"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "F đổi chỗ các cặp đối xứng nên đảo ngược mảng.",
+      "steps": [
+        "i = 1: đổi a[1] và a[5], được [5,2,3,4,1].",
+        "i = 2: đổi a[2] và a[4], được [5,4,3,2,1].",
+        "i = 3 > 5/2, dừng.",
+        "In ra 5, 4, 3, 2, 1."
+      ]
+    },
+    {
+      "id": "q2-8",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 8",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Nhánh cận",
+      "type": "theory",
+      "question": "In the branch-and-bound algorithmic scheme, which of the following statements is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A branch-and-bound algorithm always has a computational complexity that is polynomial in the size of the input data"
+        },
+        {
+          "key": "B",
+          "text": "In general, a branch-and-bound algorithm still does not reduce the theoretical computational complexity"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Nhánh cận giúp cắt bớt cây tìm kiếm, thường chạy nhanh hơn nhiều trong thực tế. Nhưng ở trường hợp xấu nhất vẫn có thể phải duyệt gần hết cây, nên độ phức tạp lý thuyết không giảm."
+    },
+    {
+      "id": "q2-9",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 9",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy",
+      "type": "theory",
+      "question": "Is the conclusion \"If a recursive function does not contain code handling the base case (which makes no recursive calls), a Stack overflow will occur\" true or false?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Đúng. Không có trường hợp cơ sở, hàm tự gọi mãi. Mỗi lời gọi thêm một khung vào call stack cho đến khi tràn (Stack Overflow)."
+    },
+    {
+      "id": "q2-10",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 10",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy có nhớ",
+      "type": "theory",
+      "question": "Is the statement \"In memoized recursion, we do not need to handle the base case\" true or false?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Sai. Đệ quy có nhớ vẫn là đệ quy, nên vẫn cần trường hợp cơ sở để dừng và để có những giá trị đầu tiên ghi vào bảng."
+    },
+    {
+      "id": "q2-11",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 11",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Nhánh cận",
+      "type": "code",
+      "question": "Consider the branch-and-bound algorithm for solving the Traveling Salesman Problem below (described in pseudocode):\n```\nc[1..n,1..n]; // input cost matrix\nCm; // smallest element of matrix c\nx[1..n]; // array representing the tour\nvisited[1..n]; // visited marker array\nf; // length of the tour currently being constructed\nf_min; // shortest tour length found so far\ncnt; // count of complete solutions recorded\nTry(k){\n    for v = 1 to n do {\n        if visited[v] = 0 then {\n            x[k] = v;\n            visited[v] = 1;\n            f = f + c[x[k-1],v];\n            if k = n then {\n                cnt = cnt + 1;\n                if f + c[x[n],x[1]] < f_min then\n                    f_min = f + c[x[n],x[1]];\n            } else {\n                if f + Cm*(n-k+1) < f_min then\n                    Try(k+1);\n            }\n            visited[v] = 0;\n            f = f - c[x[k-1],v];\n        }\n    }\n}\nMain(){\n    f = 0;\n    f_min = infinity; // infinitely large value\n    for v = 1 to n do visited[v] = 0;\n    Cm = min{c[i,j] | for all i,j = 1..n, i != j};\n    x[1] = 1; visited[1] = 1; cnt = 0;\n    Try(2);\n    print(cnt); // print the value of cnt to the screen\n}\n```\nGiven the input cost matrix c[1..4,1..4] as follows:\n```text\n0 1 2 1\n3 0 1 2\n3 2 0 1\n1 2 1 0\n```\nWhat is the output printed to the screen (counter variable cnt)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "4"
+        },
+        {
+          "key": "C",
+          "text": "Other answer"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        },
+        {
+          "key": "E",
+          "text": "6"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hành trình đầu tiên đã có chi phí 4, bằng đúng cận dưới nhỏ nhất có thể (4 cạnh × Cm = 1). Mọi nhánh còn lại bị cắt nên cnt = 1.",
+      "steps": [
+        "Cm = 1. Điều kiện đi tiếp là f + Cm·(n-k+1) < f_min.",
+        "Nhánh đầu: 1→2 (f = 1), 2→3 (f = 2), 3→4 (f = 3). k = 4 = n nên cnt = 1, f_min = 3 + c[4,1] = 4.",
+        "Nhánh 1→2→4: k = 3, f = 3, cận = 3 + 2 = 5, không nhỏ hơn 4, cắt.",
+        "Nhánh 1→3: k = 2, f = 2, cận = 2 + 3 = 5, cắt.",
+        "Nhánh 1→4: k = 2, f = 1, cận = 1 + 3 = 4, không nhỏ hơn 4, cắt.",
+        "In ra cnt = 1."
+      ]
+    },
+    {
+      "id": "q2-12",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 12",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy",
+      "type": "code",
+      "question": "Given the following program segment (represented in pseudocode):\n```\nF(n){\n    if n = 1 then return;\n    F(n-1);\n    print(n); // print the value of n to the screen\n}\nmain(){\n    F(4);\n}\n```\nWhen main() is executed, what is the output displayed on the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "234"
+        },
+        {
+          "key": "C",
+          "text": "432"
+        },
+        {
+          "key": "D",
+          "text": "1234"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Lời gọi F(n-1) đứng trước lệnh print, nên số được in khi đệ quy quay về, từ nhỏ đến lớn. Riêng F(1) chỉ return, không in.",
+      "steps": [
+        "F(4) gọi F(3), F(3) gọi F(2), F(2) gọi F(1).",
+        "F(1): return, không in gì.",
+        "Quay về F(2): in 2.",
+        "Quay về F(3): in 3.",
+        "Quay về F(4): in 4. Kết quả 234."
+      ]
+    },
+    {
+      "id": "q2-13",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 13",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Nhánh cận",
+      "type": "code",
+      "question": "Consider the branch-and-bound algorithm for solving the Traveling Salesman Problem below (described in pseudocode):\n```\nc[1..n,1..n]; // input cost matrix\nCm; // smallest element of matrix c\nx[1..n]; // array representing the tour\nvisited[1..n]; // visited marker array\nf; // length of the tour currently being constructed\nf_min; // shortest tour length found so far\ncnt; // count of complete solutions recorded\nTry(k){\n    for v = 1 to n do {\n        if visited[v] = 0 then {\n            x[k] = v;\n            visited[v] = 1;\n            f = f + c[x[k-1],v];\n            if k = n then {\n                cnt = cnt + 1;\n                if f + c[x[n],x[1]] < f_min then\n                    f_min = f + c[x[n],x[1]];\n            } else {\n                if f + Cm*(n-k+1) < f_min then\n                    Try(k+1);\n            }\n            visited[v] = 0;\n            f = f - c[x[k-1],v];\n        }\n    }\n}\nMain(){\n    f = 0;\n    f_min = infinity; // infinitely large value\n    for v = 1 to n do visited[v] = 0;\n    Cm = min{c[i,j] | for all i,j = 1..n, i != j};\n    x[1] = 1; visited[1] = 1; cnt = 0;\n    Try(2);\n    print(f_min); // print the value of f_min to the screen\n}\n```\nGiven the input cost matrix c[1..4,1..4] as follows:\n```text\n0 1 2 1\n3 0 1 2\n3 2 0 1\n1 2 1 0\n```\nWhat is the output printed to the screen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "Other answer"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        },
+        {
+          "key": "E",
+          "text": "6"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Chi phí nhỏ nhất là 4, đạt được ngay ở hành trình đầu tiên 1→2→3→4→1.",
+      "steps": [
+        "c[1,2] + c[2,3] + c[3,4] + c[4,1] = 1 + 1 + 1 + 1 = 4, nên f_min = 4.",
+        "Mọi hành trình đều gồm 4 cạnh, mỗi cạnh ít nhất Cm = 1, nên không thể nhỏ hơn 4.",
+        "Các nhánh còn lại bị cắt: 1→2→4 có cận 5, 1→3 có cận 5, 1→4 có cận 4.",
+        "In ra f_min = 4."
+      ]
+    },
+    {
+      "id": "q2-14",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 14",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy có nhớ",
+      "type": "theory",
+      "question": "Is the statement \"The purpose of memoized recursion is to use memory to store the result of a recursive function for each specific set of parameters and to avoid repeatedly executing the recursive function multiple times with the same set of parameters\" true or false?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Đúng. Mỗi bộ tham số chỉ tính một lần, các lần sau lấy lại từ bảng. Ví dụ C(n,k) giảm từ thời gian mũ xuống O(n·k)."
+    },
+    {
+      "id": "q2-15",
+      "deckId": "quiz-2",
+      "source": "Quiz 2, câu 15",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Nhánh cận",
+      "type": "theory",
+      "question": "In a branch-and-bound algorithm for solving a combinatorial optimization problem, which of the following statements is correct (assuming an optimal solution to the problem exists)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A branch-and-bound algorithm may fail to find the optimal solution"
+        },
+        {
+          "key": "B",
+          "text": "A branch-and-bound algorithm is always guaranteed to find an optimal solution"
+        },
+        {
+          "key": "C",
+          "text": "The order in which variables are considered for branching never affects the performance (computation time) of a branch-and-bound algorithm"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Nhánh cận chỉ cắt nhánh mà cận cho thấy không thể tốt hơn kỷ lục, nên luôn tìm được nghiệm tối ưu. Phương án C sai vì thứ tự chọn nhánh ảnh hưởng nhiều đến tốc độ: có kỷ lục tốt sớm thì cắt được nhiều hơn."
+    }
+  ]
+}

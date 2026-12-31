@@ -1,0 +1,366 @@
+{
+  "deck": {
+    "id": "quiz-6",
+    "title": "Quiz 6: Cây tổng quát và cây nhị phân",
+    "group": "quiz",
+    "order": 6,
+    "sourceFile": "Data_Structures_Quiz_6_EN_MSForms.pdf"
+  },
+  "questions": [
+    {
+      "id": "q6-1",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 1",
+      "chapter": 4,
+      "level": "medium",
+      "topic": "Cây tổng quát",
+      "type": "code",
+      "question": "The data structure for each Node of a general tree consists of the following information:\n```\nNode{\n    id; // identifier of the node\n    lc; // pointer to the leftmost child node\n    rs; // pointer to the right sibling node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return 0;\n    p = r.lc;\n    mH = 0;\n    while p != NULL do {\n        h = F(p);\n        if h > mH then\n            mH = h;\n        p = p.rs;\n    }\n    return mH + 1;\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Computes the height of the tree rooted at r"
+        },
+        {
+          "key": "B",
+          "text": "Other answer"
+        },
+        {
+          "key": "C",
+          "text": "Counts the number of leaf nodes in the tree rooted at r"
+        },
+        {
+          "key": "D",
+          "text": "Counts and returns the total number of nodes in the tree rooted at r"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hàm lấy chiều cao lớn nhất trong các cây con rồi cộng 1, đó là chiều cao của cây.",
+      "steps": [
+        "Nút lá: r.lc = NULL, vòng while không chạy, trả về 0 + 1 = 1.",
+        "Nút có con: duyệt lần lượt các con bằng p = r.lc, p = p.rs và giữ lại giá trị lớn nhất mH.",
+        "Trả về mH + 1, tức số mức tính từ r đến lá sâu nhất."
+      ]
+    },
+    {
+      "id": "q6-2",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 2",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "The data structure for each Node of a general tree consists of the following information:\n```\nNode{\n    id; // identifier of the node\n    lc; // pointer to the leftmost child node\n    rs; // pointer to the right sibling node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return;\n    p = r.lc;\n    while p != NULL do {\n        F(p);\n        p = p.rs;\n    }\n    print(r.id); // print the id of node r to the screen\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traverses the nodes of the tree rooted at r in pre-order"
+        },
+        {
+          "key": "B",
+          "text": "Traverses the nodes of the tree rooted at r in post-order"
+        },
+        {
+          "key": "C",
+          "text": "Other answer"
+        },
+        {
+          "key": "D",
+          "text": "Traverses the nodes of the tree rooted at r in in-order"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Các cây con được duyệt trước, nút r in sau cùng. Đó là duyệt sau (post-order).",
+      "steps": [
+        "Ví dụ gốc A có con B, C.",
+        "F(A) gọi F(B): B không có con, in B.",
+        "Tiếp theo F(C): in C.",
+        "Hết con, in A. Thứ tự B, C, A."
+      ]
+    },
+    {
+      "id": "q6-3",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 3",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "The data structure for each Node of a binary tree consists of the following information:\n```\nNode{\n    value; // value of the node\n    lc; // pointer to the left child node\n    rc; // pointer to the right child node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return;\n    F(r.lc);\n    print(r.value); // print the value of node r to the screen\n    F(r.rc);\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in pre-order"
+        },
+        {
+          "key": "B",
+          "text": "Other answer"
+        },
+        {
+          "key": "C",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in in-order"
+        },
+        {
+          "key": "D",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in post-order"
+        },
+        {
+          "key": "E",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thứ tự trái, gốc, phải (LNR) là duyệt giữa (in-order). (Đề gốc có hai phương án \"Other answer\".)"
+    },
+    {
+      "id": "q6-4",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 4",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "The data structure for each Node of a binary tree consists of the following information:\n```\nNode{\n    value; // value of the node\n    lc; // pointer to the left child node\n    rc; // pointer to the right child node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return;\n    print(r.value); // print the value of node r to the screen\n    F(r.lc);\n    F(r.rc);\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in in-order"
+        },
+        {
+          "key": "B",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in post-order"
+        },
+        {
+          "key": "C",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in pre-order"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thứ tự gốc, trái, phải (NLR) là duyệt trước (pre-order)."
+    },
+    {
+      "id": "q6-5",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 5",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "theory",
+      "question": "Given a binary tree T described as follows:\n- The root node is 8\n- Node 8 has left child 4 and right child 15\n- Node 4 has left child 2 and right child 6\n- Node 15 has left child 10 and right child 20\nProvide the sequence of nodes visited in pre-order traversal.",
+      "options": [
+        {
+          "key": "A",
+          "text": "20, 15, 10, 8, 6, 4, 2"
+        },
+        {
+          "key": "B",
+          "text": "2, 6, 4, 10, 20, 15, 8"
+        },
+        {
+          "key": "C",
+          "text": "8, 4, 2, 6, 15, 10, 20"
+        },
+        {
+          "key": "D",
+          "text": "2, 4, 6, 8, 10, 15, 20"
+        },
+        {
+          "key": "E",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Pre-order: gốc, cây con trái, cây con phải. Bạn có thể xem từng bước trên đúng cây này ở tab Mô phỏng.",
+      "steps": [
+        "Thăm gốc 8.",
+        "Cây con trái: thăm 4, rồi 2, rồi 6.",
+        "Cây con phải: thăm 15, rồi 10, rồi 20.",
+        "Kết quả 8, 4, 2, 6, 15, 10, 20."
+      ]
+    },
+    {
+      "id": "q6-6",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 6",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "theory",
+      "question": "Given a binary tree T described as follows:\n- The root node is 8\n- Node 8 has left child 4 and right child 15\n- Node 4 has left child 2 and right child 6\n- Node 15 has left child 10 and right child 20\nProvide the sequence of nodes visited in post-order traversal.",
+      "options": [
+        {
+          "key": "A",
+          "text": "2, 6, 4, 10, 20, 15, 8"
+        },
+        {
+          "key": "B",
+          "text": "20, 15, 10, 8, 6, 4, 2"
+        },
+        {
+          "key": "C",
+          "text": "2, 4, 6, 8, 10, 15, 20"
+        },
+        {
+          "key": "D",
+          "text": "2, 4, 6, 8, 10, 15, 20"
+        },
+        {
+          "key": "E",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Post-order: cây con trái, cây con phải, rồi mới tới gốc. (Trong đề gốc, phương án C và D giống hệt nhau.)",
+      "steps": [
+        "Cây con trái gốc 4: 2, 6, 4.",
+        "Cây con phải gốc 15: 10, 20, 15.",
+        "Cuối cùng là gốc 8.",
+        "Kết quả 2, 6, 4, 10, 20, 15, 8."
+      ]
+    },
+    {
+      "id": "q6-7",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 7",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "The data structure for each Node of a binary tree consists of the following information:\n```\nNode{\n    value; // value of the node\n    lc; // pointer to the left child node\n    rc; // pointer to the right child node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return;\n    F(r.lc);\n    F(r.rc);\n    print(r.value); // print the value of node r to the screen\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in pre-order"
+        },
+        {
+          "key": "B",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in in-order"
+        },
+        {
+          "key": "C",
+          "text": "Traverses the nodes (prints node values) of the binary tree rooted at r in post-order"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thứ tự trái, phải, gốc (LRN) là duyệt sau (post-order)."
+    },
+    {
+      "id": "q6-8",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 8",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "The data structure for each Node of a general tree consists of the following information:\n```\nNode{\n    id; // identifier of the node\n    lc; // pointer to the leftmost child node\n    rs; // pointer to the right sibling node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return;\n    print(r.id); // print the id of node r to the screen\n    p = r.lc;\n    while p != NULL do {\n        F(p);\n        p = p.rs;\n    }\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "Traverses the nodes of the tree rooted at r in pre-order"
+        },
+        {
+          "key": "C",
+          "text": "Traverses the nodes of the tree rooted at r in post-order"
+        },
+        {
+          "key": "D",
+          "text": "Traverses the nodes of the tree rooted at r in in-order"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "In nút r trước, sau đó mới duyệt các con từ trái sang phải. Đó là duyệt trước (pre-order).",
+      "steps": [
+        "Ví dụ gốc A có con B, C.",
+        "F(A): in A trước.",
+        "Rồi F(B): in B. F(C): in C.",
+        "Thứ tự A, B, C."
+      ]
+    },
+    {
+      "id": "q6-9",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 9",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "theory",
+      "question": "Given a binary tree T described as follows:\n- The root node is 8\n- Node 8 has left child 4 and right child 15\n- Node 4 has left child 2 and right child 6\n- Node 15 has left child 10 and right child 20\nWhich traversal order visits the nodes in the sequence 2, 4, 6, 8, 10, 15, 20?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "Post-order"
+        },
+        {
+          "key": "C",
+          "text": "In-order"
+        },
+        {
+          "key": "D",
+          "text": "Pre-order"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thứ tự trái, gốc, phải cho ra 2, 4, 6, 8, 10, 15, 20. T là cây tìm kiếm nhị phân nên in-order luôn cho dãy tăng dần.",
+      "steps": [
+        "Cây con trái gốc 4 theo in-order: 2, 4, 6.",
+        "Gốc: 8.",
+        "Cây con phải gốc 15 theo in-order: 10, 15, 20."
+      ]
+    },
+    {
+      "id": "q6-10",
+      "deckId": "quiz-6",
+      "source": "Quiz 6, câu 10",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "code",
+      "question": "The data structure for each Node of a binary tree consists of the following information:\n```\nNode{\n    value; // value of the node\n    lc; // pointer to the left child node\n    rc; // pointer to the right child node\n}\n```\nGiven function F(r) taking a pointer r to the root node of a tree as input:\n```\nF(r) {\n    if r = NULL then return 0;\n    return MAX{F(r.lc), F(r.rc)} + 1;\n}\n```\nWhat does function F(r) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "Counts the total number of nodes in the tree rooted at r"
+        },
+        {
+          "key": "C",
+          "text": "Computes and returns the sum of values of all nodes in the tree rooted at r"
+        },
+        {
+          "key": "D",
+          "text": "Counts the number of leaf nodes in the tree rooted at r"
+        },
+        {
+          "key": "E",
+          "text": "Computes the height of the tree rooted at r"
+        }
+      ],
+      "correctKey": "E",
+      "explanation": "Cây rỗng có chiều cao 0. Cây khác rỗng có chiều cao bằng 1 cộng chiều cao lớn hơn trong hai cây con.",
+      "steps": [
+        "Nút lá: MAX{0, 0} + 1 = 1.",
+        "Nút có hai con lá: MAX{1, 1} + 1 = 2.",
+        "Mỗi mức cộng thêm 1 nên kết quả là số mức của cây."
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@
   code,
   pre {
     font-family: var(--font-mono);
+    /* Giữ nguyên !=, .., -> như trong đề, không gộp thành một ký hiệu */
+    font-variant-ligatures: none;
   }
 }
 

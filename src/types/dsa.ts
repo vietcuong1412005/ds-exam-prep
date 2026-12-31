@@ -63,9 +63,15 @@ export interface CheatSheetData {
 export interface QuizDeck {
   id: string;
   title: string;
-  description: string;
-  sourceFile: string;
+  description?: string;
+  sourceFile?: string;
+  /** Nhóm trong ô chọn nguồn: quiz gốc, ôn tập từ slide, hoặc bộ khác. */
+  group?: 'quiz' | 'slide' | 'other';
+  order?: number;
 }
+
+export type Chapter = 1 | 2 | 3 | 4 | 5 | 6;
+export type Level = 'basic' | 'medium' | 'advanced';
 
 export interface QuizOption {
   key: string;
@@ -76,14 +82,22 @@ export interface QuizQuestion {
   id: string;
   deckId: string;
   source: string;
+  /** Không có: câu nằm ngoài Ch.1 đến Ch.6, không dùng trong thi thử. */
+  chapter?: Chapter;
+  level?: Level;
   topic: string;
   type: 'theory' | 'code';
+  /** Có thể xen khối code: ```cpp, ``` (mã giả) hoặc ```text. */
   question: string;
   code?: string;
   codeLanguage?: 'cpp' | 'pseudocode';
   options: QuizOption[];
   correctKey: string;
   explanation: string;
+  /** Lời giải từng bước (trace). */
+  steps?: string[];
+  /** Vị trí trong slide. */
+  reference?: string;
 }
 
 export interface QuizData {
@@ -102,6 +116,47 @@ export interface WrongAnswerRecord {
 export interface QuizStorageState {
   answers: Record<string, string>;
   wrongAnswers: Record<string, WrongAnswerRecord>;
+}
+
+export interface CodingSample {
+  input: string;
+  output: string;
+  note?: string;
+  /** Ví dụ tự tạo vì đề gốc không có. */
+  selfMade?: boolean;
+}
+
+export interface CodingProblem {
+  id: string;
+  order: number;
+  title: string;
+  group: string;
+  level: Level;
+  statement: string;
+  input: string;
+  output: string;
+  constraints: string[];
+  samples: CodingSample[];
+  hint: string;
+  complexity: string;
+  source: string;
+  /** Nội dung src/data/coding/solutions/<id>.cpp */
+  solution: string;
+}
+
+export interface CodingGroup {
+  id: string;
+  label: string;
+}
+
+export type CodingStatus = 'done' | 'review';
+
+export interface MockExamState {
+  questionIds: string[];
+  answers: Record<string, string>;
+  startedAt: number;
+  endsAt: number;
+  submittedAt: number | null;
 }
 
 export type ActiveTab = 'cheatsheet' | 'quiz' | 'visualizer';
