@@ -9,6 +9,7 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
+- **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/ds-exam-prep/`).
 
 ## Quy tắc kiến trúc quan trọng
 1. **Tách biệt hoàn toàn dữ liệu khỏi UI (phần DSA)**:
