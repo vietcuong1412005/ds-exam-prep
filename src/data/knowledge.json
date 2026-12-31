@@ -356,5 +356,15 @@
       "DFS dùng stack hoặc đệ quy, đi sâu trước.",
       "Với danh sách kề, cả hai đều O(V + E)."
     ]
+  },
+  {
+    "topic": "Mảng",
+    "points": [
+      "Các phần tử nằm liền nhau trong bộ nhớ. Địa chỉ của a[i] là base + i × kích thước phần tử, nên truy cập O(1).",
+      "Chèn, xóa ở đầu hoặc giữa phải dịch các phần tử phía sau, O(n).",
+      "Tìm trong mảng chưa sắp xếp O(n), đã sắp xếp dùng tìm kiếm nhị phân O(log n).",
+      "Mảng động khi hết chỗ sẽ cấp vùng nhớ lớn hơn và chép sang: `push_back` trung bình O(1), xấu nhất O(n).",
+      "So với danh sách liên kết: mảng thắng ở truy cập theo chỉ số, thua ở chèn và xóa đầu."
+    ]
   }
 ]

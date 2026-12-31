@@ -1,0 +1,2620 @@
+[
+  {
+    "topicId": "overview",
+    "questions": [
+      {
+        "id": "th-overview-1",
+        "topic": "Bảng băm",
+        "question": "Cần tra cứu theo khóa nhanh nhất ở mức trung bình, không cần thứ tự. Nên chọn cấu trúc nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Danh sách liên kết"
+          },
+          {
+            "key": "B",
+            "text": "Cây AVL"
+          },
+          {
+            "key": "C",
+            "text": "Bảng băm"
+          },
+          {
+            "key": "D",
+            "text": "Max-heap"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Bảng băm tìm trung bình O(1). AVL là O(log n), hai cấu trúc còn lại là O(n)."
+      },
+      {
+        "id": "th-overview-2",
+        "topic": "Cây AVL",
+        "question": "Cấu trúc nào đảm bảo tìm kiếm O(log n) cả trong trường hợp xấu nhất?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cây AVL"
+          },
+          {
+            "key": "B",
+            "text": "Max-heap"
+          },
+          {
+            "key": "C",
+            "text": "BST thường"
+          },
+          {
+            "key": "D",
+            "text": "Bảng băm"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "BST thường có thể lệch và bảng băm có thể dồn hết vào một ô, cả hai xấu nhất đều O(n). Heap không hỗ trợ tìm khóa bất kỳ."
+      },
+      {
+        "id": "th-overview-3",
+        "topic": "Mảng",
+        "question": "Chương trình liên tục đọc phần tử thứ i với i bất kỳ, hiếm khi chèn. Nên chọn cấu trúc nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Danh sách liên kết đôi"
+          },
+          {
+            "key": "B",
+            "text": "Mảng"
+          },
+          {
+            "key": "C",
+            "text": "Danh sách liên kết đơn"
+          },
+          {
+            "key": "D",
+            "text": "Queue"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Chỉ mảng truy cập theo chỉ số trong O(1). Danh sách liên kết phải đi từng nút."
+      },
+      {
+        "id": "th-overview-4",
+        "topic": "Selection Sort",
+        "question": "Thuật toán nào có thời gian O(n^2) ngay cả khi mảng đã sắp xếp sẵn?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Merge Sort"
+          },
+          {
+            "key": "B",
+            "text": "Heap Sort"
+          },
+          {
+            "key": "C",
+            "text": "Insertion Sort"
+          },
+          {
+            "key": "D",
+            "text": "Selection Sort"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Selection Sort luôn quét hết phần còn lại để tìm phần tử nhỏ nhất. Insertion Sort chỉ mất O(n) với mảng đã sắp xếp, hai thuật toán kia là O(n log n)."
+      },
+      {
+        "id": "th-overview-5",
+        "topic": "Cây AVL",
+        "question": "Cần chèn, xóa thường xuyên và lúc nào cũng in được dữ liệu theo thứ tự tăng dần trong O(n). Nên chọn cấu trúc nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cây AVL"
+          },
+          {
+            "key": "B",
+            "text": "Bảng băm"
+          },
+          {
+            "key": "C",
+            "text": "Stack"
+          },
+          {
+            "key": "D",
+            "text": "Max-heap"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Duyệt giữa cây AVL cho dãy tăng dần trong O(n), chèn và xóa O(log n). Ba cấu trúc kia không giữ thứ tự khóa."
+      }
+    ]
+  },
+  {
+    "topicId": "array",
+    "chapter": 3,
+    "questions": [
+      {
+        "id": "th-array-1",
+        "topic": "Mảng",
+        "question": "Mảng int bắt đầu ở địa chỉ 1000, mỗi int 4 byte, chỉ số từ 0. a[7] nằm ở địa chỉ nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1028"
+          },
+          {
+            "key": "B",
+            "text": "1024"
+          },
+          {
+            "key": "C",
+            "text": "1007"
+          },
+          {
+            "key": "D",
+            "text": "1032"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Địa chỉ = 1000 + 7 × 4 = 1028. Tính thẳng bằng công thức nên truy cập là O(1)."
+      },
+      {
+        "id": "th-array-2",
+        "topic": "Mảng",
+        "question": "Chèn một phần tử vào đầu mảng đang có n phần tử (còn chỗ trống) phải dịch bao nhiêu phần tử?",
+        "options": [
+          {
+            "key": "A",
+            "text": "n / 2"
+          },
+          {
+            "key": "B",
+            "text": "log n"
+          },
+          {
+            "key": "C",
+            "text": "1"
+          },
+          {
+            "key": "D",
+            "text": "n"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Mọi phần tử đang có đều phải lùi một ô, nên là O(n)."
+      },
+      {
+        "id": "th-array-3",
+        "topic": "Tìm kiếm nhị phân",
+        "question": "Khi nào tìm được một giá trị trong mảng với O(log n)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Khi mảng có số phần tử chẵn"
+          },
+          {
+            "key": "B",
+            "text": "Khi mảng không có phần tử trùng"
+          },
+          {
+            "key": "C",
+            "text": "Khi mảng đã sắp xếp"
+          },
+          {
+            "key": "D",
+            "text": "Với mọi mảng"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Tìm kiếm nhị phân cần thứ tự để biết bỏ nửa nào. Mảng chưa sắp xếp phải tìm tuần tự O(n)."
+      },
+      {
+        "id": "th-array-4",
+        "topic": "Mảng",
+        "question": "`push_back` của `std::vector` trung bình O(1), vậy khi nào nó mất O(n)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Khi phần tử mới nhỏ hơn phần tử cuối"
+          },
+          {
+            "key": "B",
+            "text": "Khi hết dung lượng, phải cấp vùng nhớ mới và chép sang"
+          },
+          {
+            "key": "C",
+            "text": "Khi vector chưa sắp xếp"
+          },
+          {
+            "key": "D",
+            "text": "Khi vector đang rỗng"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Dung lượng thường tăng theo cấp số nhân, nên việc chép hiếm khi xảy ra và chia đều ra vẫn là O(1) mỗi lần."
+      },
+      {
+        "id": "th-array-5",
+        "topic": "Mảng",
+        "question": "So với danh sách liên kết đơn chỉ có `head`, mảng chậm hơn ở thao tác nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Chèn vào đầu"
+          },
+          {
+            "key": "B",
+            "text": "Đọc phần tử cuối"
+          },
+          {
+            "key": "C",
+            "text": "Tìm nhị phân trên dữ liệu đã sắp xếp"
+          },
+          {
+            "key": "D",
+            "text": "Đọc phần tử thứ i"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Chèn đầu: danh sách O(1), mảng O(n) vì phải dịch. Ba thao tác còn lại mảng đều nhanh hơn."
+      }
+    ]
+  },
+  {
+    "topicId": "linked-list",
+    "chapter": 3,
+    "questions": [
+      {
+        "id": "th-linked-list-1",
+        "topic": "Danh sách liên kết",
+        "question": "Chèn new_node sau cur nhưng viết ngược thứ tự. Chuyện gì xảy ra?\n```cpp\ncur->next = new_node;\nnew_node->next = cur->next;\n```",
+        "options": [
+          {
+            "key": "A",
+            "text": "new_node nằm trước cur"
+          },
+          {
+            "key": "B",
+            "text": "Vẫn chèn đúng"
+          },
+          {
+            "key": "C",
+            "text": "new_node trỏ vào chính nó, mất phần sau của danh sách"
+          },
+          {
+            "key": "D",
+            "text": "cur bị xóa khỏi danh sách"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Sau dòng đầu, `cur->next` đã là new_node, nên dòng hai gán new_node trỏ vào chính nó."
+      },
+      {
+        "id": "th-linked-list-2",
+        "topic": "Danh sách liên kết",
+        "question": "Danh sách liên kết đơn, có con trỏ p tới một nút ở giữa. Muốn gỡ đúng nút p bằng cách nối nút trước với nút sau thì xấu nhất mất bao lâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(log n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n)"
+          },
+          {
+            "key": "C",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "O(1)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Phải đi từ `head` để tìm nút đứng trước p. Danh sách liên kết đôi có sẵn `p->prev` nên chỉ O(1)."
+      },
+      {
+        "id": "th-linked-list-3",
+        "topic": "Danh sách liên kết",
+        "question": "Đảo ngược danh sách n nút bằng đệ quy (mỗi lời gọi xử lý một nút) tốn thêm bao nhiêu bộ nhớ?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "C",
+            "text": "O(1)"
+          },
+          {
+            "key": "D",
+            "text": "O(log n)"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Có n lời gọi chồng lên call stack. Cách lặp với ba con trỏ chỉ tốn O(1)."
+      },
+      {
+        "id": "th-linked-list-4",
+        "topic": "Danh sách liên kết",
+        "question": "Vì sao tìm kiếm nhị phân không đạt O(log n) trên danh sách liên kết đã sắp xếp?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Không so sánh được hai nút"
+          },
+          {
+            "key": "B",
+            "text": "Danh sách liên kết không lưu được dữ liệu đã sắp xếp"
+          },
+          {
+            "key": "C",
+            "text": "Con trỏ tốn thêm bộ nhớ"
+          },
+          {
+            "key": "D",
+            "text": "Không nhảy thẳng tới phần tử giữa được"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Đến được nút giữa phải đi từng nút, riêng việc đó đã là O(n)."
+      },
+      {
+        "id": "th-linked-list-5",
+        "topic": "Danh sách liên kết",
+        "question": "Đoạn code tìm nút cuối sau gặp vấn đề gì?\n```cpp\nNode* p = head;\nwhile (p->next != NULL) p = p->next;\n```",
+        "options": [
+          {
+            "key": "A",
+            "text": "Lặp vô hạn với mọi danh sách"
+          },
+          {
+            "key": "B",
+            "text": "Dừng ở nút áp chót"
+          },
+          {
+            "key": "C",
+            "text": "Lỗi khi danh sách rỗng"
+          },
+          {
+            "key": "D",
+            "text": "Lỗi khi danh sách có đúng một nút"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Danh sách rỗng thì p là NULL, nên `p->next` truy cập con trỏ NULL. Cần kiểm tra `head == NULL` trước."
+      }
+    ]
+  },
+  {
+    "topicId": "stack",
+    "chapter": 3,
+    "questions": [
+      {
+        "id": "th-stack-1",
+        "topic": "Stack",
+        "question": "Stack rỗng, thực hiện push 1, push 2, push 3, pop, push 4, pop, pop. Trong stack còn gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "1"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "1 và 2"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Ba lần pop lần lượt lấy ra 3, 4, 2."
+      },
+      {
+        "id": "th-stack-2",
+        "topic": "Stack",
+        "question": "Push lần lượt 1, 2, 3, được pop xen kẽ bất cứ lúc nào. Thứ tự lấy ra nào KHÔNG thể xảy ra?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1, 2, 3"
+          },
+          {
+            "key": "B",
+            "text": "3, 2, 1"
+          },
+          {
+            "key": "C",
+            "text": "2, 1, 3"
+          },
+          {
+            "key": "D",
+            "text": "3, 1, 2"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Lấy được 3 đầu tiên nghĩa là 1 và 2 còn trong stack với 2 ở trên, nên 2 phải ra trước 1."
+      },
+      {
+        "id": "th-stack-3",
+        "topic": "Stack",
+        "question": "Tính hậu tố `8 3 -` bằng stack. Phát biểu nào đúng?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Số pop ra đầu tiên là 3 và là vế trái, kết quả -5"
+          },
+          {
+            "key": "B",
+            "text": "Thứ tự pop không quan trọng với phép trừ"
+          },
+          {
+            "key": "C",
+            "text": "Số pop ra đầu tiên là 3 và là vế phải, kết quả 5"
+          },
+          {
+            "key": "D",
+            "text": "Số pop ra đầu tiên là 8 và là vế trái, kết quả 5"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "3 vào sau nên ra trước, và nó là vế phải: 8 - 3 = 5."
+      },
+      {
+        "id": "th-stack-4",
+        "topic": "Stack",
+        "question": "Kiểm tra ngoặc bằng stack: đọc hết chuỗi mà không gặp lỗi nào, nhưng stack chưa rỗng. Kết luận gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Thừa ngoặc mở"
+          },
+          {
+            "key": "B",
+            "text": "Thừa ngoặc đóng"
+          },
+          {
+            "key": "C",
+            "text": "Chuỗi cân bằng"
+          },
+          {
+            "key": "D",
+            "text": "Không kết luận được"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Trong stack chỉ có ngoặc mở chưa được ghép. Vì vậy cuối hàm phải trả về `S.empty()`."
+      },
+      {
+        "id": "th-stack-5",
+        "topic": "Stack",
+        "question": "Đổi 10 sang nhị phân: chia liên tiếp cho 2, push từng số dư, rồi pop hết. In ra gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1001"
+          },
+          {
+            "key": "B",
+            "text": "1100"
+          },
+          {
+            "key": "C",
+            "text": "0101"
+          },
+          {
+            "key": "D",
+            "text": "1010"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Số dư lần lượt là 0, 1, 0, 1. Pop ra theo thứ tự ngược lại: 1010."
+      }
+    ]
+  },
+  {
+    "topicId": "queue",
+    "chapter": 3,
+    "questions": [
+      {
+        "id": "th-queue-1",
+        "topic": "Queue",
+        "question": "Queue vòng có 5 ô (0 đến 4), phần tử cuối đang ở ô 4 và ô 0 trống. Phần tử tiếp theo vào ô nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Ô 1"
+          },
+          {
+            "key": "B",
+            "text": "Ô 4"
+          },
+          {
+            "key": "C",
+            "text": "Ô 5"
+          },
+          {
+            "key": "D",
+            "text": "Ô 0"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "(4 + 1) % 5 = 0, chỉ số quay về đầu mảng."
+      },
+      {
+        "id": "th-queue-2",
+        "topic": "Queue",
+        "question": "Queue rỗng: thêm A, B, C, lấy ra một phần tử, thêm D, lấy ra một phần tử. Đầu queue là gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "D"
+          },
+          {
+            "key": "B",
+            "text": "C"
+          },
+          {
+            "key": "C",
+            "text": "B"
+          },
+          {
+            "key": "D",
+            "text": "A"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Hai lần lấy ra là A rồi B. Queue còn C, D với C ở đầu."
+      },
+      {
+        "id": "th-queue-3",
+        "topic": "Queue",
+        "question": "Thuật toán nào dùng queue một cách tự nhiên?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Kiểm tra ngoặc"
+          },
+          {
+            "key": "B",
+            "text": "Tính biểu thức hậu tố"
+          },
+          {
+            "key": "C",
+            "text": "Duyệt cây theo mức"
+          },
+          {
+            "key": "D",
+            "text": "Duyệt cây theo thứ tự giữa"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Nút gặp trước được xử lý trước nên các mức ra lần lượt. Ba thuật toán kia dựa trên stack hoặc đệ quy."
+      },
+      {
+        "id": "th-queue-4",
+        "topic": "Queue",
+        "question": "Cài queue bằng danh sách liên kết đơn có `head` và `tail`. Vì sao thêm ở `tail`, lấy ở `head` chứ không ngược lại?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì xóa ở `tail` phải tìm nút đứng trước, mất O(n)"
+          },
+          {
+            "key": "B",
+            "text": "Vì làm ngược lại sẽ thành stack"
+          },
+          {
+            "key": "C",
+            "text": "Vì thêm ở `head` mất O(n)"
+          },
+          {
+            "key": "D",
+            "text": "Vì `tail` không có dữ liệu"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Thêm ở hai đầu đều O(1), nhưng xóa chỉ O(1) ở `head`."
+      },
+      {
+        "id": "th-queue-5",
+        "topic": "Queue",
+        "question": "Queue vòng chỉ lưu hai chỉ số: `front` là phần tử đầu, `rear` là ô trống kế tiếp. Khi front = rear thì sao?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Chưa phân biệt được rỗng hay đầy"
+          },
+          {
+            "key": "B",
+            "text": "Chắc chắn rỗng"
+          },
+          {
+            "key": "C",
+            "text": "Chắc chắn đầy"
+          },
+          {
+            "key": "D",
+            "text": "Queue bị lỗi"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Cả hai trường hợp đều cho front = rear. Cách xử lý: lưu thêm số phần tử, hoặc luôn chừa một ô trống."
+      }
+    ]
+  },
+  {
+    "topicId": "bst",
+    "chapter": 6,
+    "questions": [
+      {
+        "id": "th-bst-1",
+        "topic": "Cây tìm kiếm nhị phân",
+        "question": "Chèn 50, 30, 70, 20, 40 vào BST rỗng rồi duyệt trước. Kết quả?",
+        "options": [
+          {
+            "key": "A",
+            "text": "50, 30, 70, 20, 40"
+          },
+          {
+            "key": "B",
+            "text": "20, 40, 30, 70, 50"
+          },
+          {
+            "key": "C",
+            "text": "50, 30, 20, 40, 70"
+          },
+          {
+            "key": "D",
+            "text": "20, 30, 40, 50, 70"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Duyệt trước: gốc 50, hết cây trái (30, 20, 40), rồi 70."
+      },
+      {
+        "id": "th-bst-2",
+        "topic": "Cây tìm kiếm nhị phân",
+        "question": "Tìm khóa nhỏ nhất của BST bằng cách nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Từ gốc đi sang phải đến khi hết con phải"
+          },
+          {
+            "key": "B",
+            "text": "Từ gốc đi sang trái đến khi hết con trái"
+          },
+          {
+            "key": "C",
+            "text": "Lấy luôn nút gốc"
+          },
+          {
+            "key": "D",
+            "text": "Lấy nút lá sâu nhất"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Mọi khóa nhỏ hơn đều nằm bên trái. Nút lá sâu nhất không chắc là nhỏ nhất."
+      },
+      {
+        "id": "th-bst-3",
+        "topic": "Cây tìm kiếm nhị phân",
+        "question": "Khi xóa nút có hai con, ta chép khóa của successor lên rồi xóa successor. Vì sao xóa successor luôn dễ?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì nó luôn là con của nút cần xóa"
+          },
+          {
+            "key": "B",
+            "text": "Vì nó luôn là lá"
+          },
+          {
+            "key": "C",
+            "text": "Vì nó luôn có đủ hai con"
+          },
+          {
+            "key": "D",
+            "text": "Vì nó không có con trái"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Successor là nút nhỏ nhất của cây con phải nên không thể có con trái. Nó có thể còn con phải, nhưng chỉ cần nối lên."
+      },
+      {
+        "id": "th-bst-4",
+        "topic": "Cây tìm kiếm nhị phân",
+        "question": "Chèn các khóa 1 đến 7 theo thứ tự nào cho BST thấp nhất?",
+        "options": [
+          {
+            "key": "A",
+            "text": "4, 2, 6, 1, 3, 5, 7"
+          },
+          {
+            "key": "B",
+            "text": "1, 7, 2, 6, 3, 5, 4"
+          },
+          {
+            "key": "C",
+            "text": "7, 6, 5, 4, 3, 2, 1"
+          },
+          {
+            "key": "D",
+            "text": "1, 2, 3, 4, 5, 6, 7"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Chèn phần tử giữa trước thì cây chia đều, chỉ có 3 tầng. Ba thứ tự còn lại cho cây 7 tầng."
+      },
+      {
+        "id": "th-bst-5",
+        "topic": "Duyệt cây",
+        "question": "Các khóa đôi một khác nhau. Cặp kết quả duyệt nào KHÔNG đủ để dựng lại duy nhất một cây nhị phân bất kỳ?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Duyệt trước và duyệt giữa"
+          },
+          {
+            "key": "B",
+            "text": "Duyệt giữa và duyệt sau"
+          },
+          {
+            "key": "C",
+            "text": "Duyệt giữa và duyệt theo mức"
+          },
+          {
+            "key": "D",
+            "text": "Duyệt trước và duyệt sau"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Khi một nút chỉ có một con, duyệt trước và sau không cho biết con đó ở bên trái hay phải. Phải có duyệt giữa."
+      }
+    ]
+  },
+  {
+    "topicId": "avl-tree",
+    "chapter": 6,
+    "questions": [
+      {
+        "id": "th-avl-tree-1",
+        "topic": "Cây AVL",
+        "question": "Chèn 10, 20, 30 vào cây AVL rỗng. Kết quả?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Gốc 10, 20 và 30 nằm bên phải"
+          },
+          {
+            "key": "B",
+            "text": "Gốc 20, con trái 30, con phải 10"
+          },
+          {
+            "key": "C",
+            "text": "Gốc 20, con trái 10, con phải 30"
+          },
+          {
+            "key": "D",
+            "text": "Gốc 30, con trái 20, cháu 10"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Cây lệch phải tại 10 (trường hợp RR), xoay trái một lần thì 20 lên làm gốc."
+      },
+      {
+        "id": "th-avl-tree-2",
+        "topic": "Cây AVL",
+        "question": "Chèn 10, 30, 20 vào cây AVL rỗng. Cần phép xoay nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Chỉ xoay phải tại 10"
+          },
+          {
+            "key": "B",
+            "text": "Xoay trái tại 30 rồi xoay phải tại 10"
+          },
+          {
+            "key": "C",
+            "text": "Chỉ xoay trái tại 10"
+          },
+          {
+            "key": "D",
+            "text": "Xoay phải tại 30 rồi xoay trái tại 10"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Lệch phải rồi trái (trường hợp RL) nên cần xoay hai lần. Kết quả gốc là 20."
+      },
+      {
+        "id": "th-avl-tree-3",
+        "topic": "Cây AVL",
+        "question": "Cây AVL có 4 tầng cần ít nhất bao nhiêu nút?",
+        "options": [
+          {
+            "key": "A",
+            "text": "15"
+          },
+          {
+            "key": "B",
+            "text": "7"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "8"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "N(h) = N(h-1) + N(h-2) + 1, với N(1) = 1, N(2) = 2. Vậy N(3) = 4 và N(4) = 7."
+      },
+      {
+        "id": "th-avl-tree-4",
+        "topic": "Cây AVL",
+        "question": "Phát biểu nào đúng về số lần cân bằng lại của AVL?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Xóa có thể phải cân bằng tại O(log n) nút"
+          },
+          {
+            "key": "B",
+            "text": "Chèn và xóa đều chỉ cần xoay tối đa một lần"
+          },
+          {
+            "key": "C",
+            "text": "Xóa không bao giờ cần xoay"
+          },
+          {
+            "key": "D",
+            "text": "Chèn luôn phải xoay O(log n) lần"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Chèn chỉ cần một xoay đơn hoặc kép. Xóa có thể làm cây con thấp đi, mất cân bằng lan dần lên gốc."
+      },
+      {
+        "id": "th-avl-tree-5",
+        "topic": "Cây AVL",
+        "question": "Một nút có cây con trái cao 3, cây con phải cao 1. Hệ số cân bằng (trái trừ phải) là bao nhiêu và có hợp lệ không?",
+        "options": [
+          {
+            "key": "A",
+            "text": "2, không hợp lệ"
+          },
+          {
+            "key": "B",
+            "text": "-2, không hợp lệ"
+          },
+          {
+            "key": "C",
+            "text": "1, hợp lệ"
+          },
+          {
+            "key": "D",
+            "text": "2, hợp lệ"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "3 - 1 = 2, vượt khoảng cho phép từ -1 đến 1 nên phải xoay."
+      }
+    ]
+  },
+  {
+    "topicId": "heap",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-heap-1",
+        "topic": "Heap",
+        "question": "Heap lưu trong mảng chỉ số từ 0. Hai con của nút ở chỉ số 4 nằm ở đâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "8 và 9"
+          },
+          {
+            "key": "B",
+            "text": "10 và 11"
+          },
+          {
+            "key": "C",
+            "text": "5 và 6"
+          },
+          {
+            "key": "D",
+            "text": "9 và 10"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "2 × 4 + 1 = 9 và 2 × 4 + 2 = 10. Công thức 2i và 2i + 1 chỉ dùng khi đánh số từ 1."
+      },
+      {
+        "id": "th-heap-2",
+        "topic": "Heap",
+        "question": "Chèn 45 vào max-heap [50, 30, 40, 10, 20]. Mảng thu được?",
+        "options": [
+          {
+            "key": "A",
+            "text": "[50, 30, 40, 10, 20, 45]"
+          },
+          {
+            "key": "B",
+            "text": "[50, 30, 45, 10, 20, 40]"
+          },
+          {
+            "key": "C",
+            "text": "[50, 45, 40, 30, 20, 10]"
+          },
+          {
+            "key": "D",
+            "text": "[45, 50, 40, 10, 20, 30]"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Đặt 45 ở cuối (chỉ số 5), cha là 40 ở chỉ số 2. Đổi chỗ, rồi so với 50 thì dừng."
+      },
+      {
+        "id": "th-heap-3",
+        "topic": "Heap",
+        "question": "Tạo heap từ n phần tử bằng cách chèn từng phần tử vào heap rỗng, xấu nhất mất bao lâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "B",
+            "text": "O(log n)"
+          },
+          {
+            "key": "C",
+            "text": "O(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "O(n)"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Mỗi lần chèn có thể đi lên hết chiều cao. Vun từ dưới lên trên mảng có sẵn thì chỉ O(n)."
+      },
+      {
+        "id": "th-heap-4",
+        "topic": "Heap",
+        "question": "Trong max-heap có các khóa khác nhau và nhiều hơn một nút, phần tử nhỏ nhất nằm ở đâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Ở một nút lá"
+          },
+          {
+            "key": "B",
+            "text": "Luôn ở ô cuối mảng"
+          },
+          {
+            "key": "C",
+            "text": "Ở con trái của gốc"
+          },
+          {
+            "key": "D",
+            "text": "Ở gốc"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Nút có con thì lớn hơn con, nên không thể nhỏ nhất. Nó ở lá nào thì không biết trước."
+      },
+      {
+        "id": "th-heap-5",
+        "topic": "Heap",
+        "question": "Tìm một khóa bất kỳ trong max-heap n phần tử, xấu nhất mất bao lâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(1)"
+          },
+          {
+            "key": "B",
+            "text": "O(n)"
+          },
+          {
+            "key": "C",
+            "text": "O(log n)"
+          },
+          {
+            "key": "D",
+            "text": "O(n log n)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Heap không cho biết khóa nằm bên trái hay phải, nên có thể phải xét hết. Chỉ xem phần tử lớn nhất mới là O(1)."
+      }
+    ]
+  },
+  {
+    "topicId": "hash-table",
+    "chapter": 6,
+    "questions": [
+      {
+        "id": "th-hash-table-1",
+        "topic": "Bảng băm",
+        "question": "Bảng băm có 40 ô, đang chứa 30 phần tử. Hệ số tải là bao nhiêu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "0,25"
+          },
+          {
+            "key": "B",
+            "text": "30"
+          },
+          {
+            "key": "C",
+            "text": "0,75"
+          },
+          {
+            "key": "D",
+            "text": "1,33"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "α = n / m = 30 / 40 = 0,75."
+      },
+      {
+        "id": "th-hash-table-2",
+        "topic": "Bảng băm",
+        "question": "Phát biểu nào đúng về hệ số tải α?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cả hai cách đều buộc α < 0,5"
+          },
+          {
+            "key": "B",
+            "text": "α không ảnh hưởng tốc độ"
+          },
+          {
+            "key": "C",
+            "text": "Địa chỉ mở có thể có α > 1"
+          },
+          {
+            "key": "D",
+            "text": "Nối chuỗi có thể có α > 1"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Nối chuỗi chứa nhiều phần tử trong một ô. Địa chỉ mở mỗi ô chỉ một phần tử nên α ≤ 1."
+      },
+      {
+        "id": "th-hash-table-3",
+        "topic": "Bảng băm",
+        "question": "Trong C++, cần duyệt các khóa theo thứ tự tăng dần. Chọn gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cả hai như nhau"
+          },
+          {
+            "key": "B",
+            "text": "`map`, vì cài bằng cây cân bằng"
+          },
+          {
+            "key": "C",
+            "text": "`unordered_map`, vì nhanh hơn"
+          },
+          {
+            "key": "D",
+            "text": "`unordered_map`, vì nó tự sắp xếp khóa"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "`unordered_map` là bảng băm nên không giữ thứ tự. `map` thường cài bằng cây đỏ đen, các thao tác O(log n)."
+      },
+      {
+        "id": "th-hash-table-4",
+        "topic": "Bảng băm",
+        "question": "Hàm băm h(k) = k mod m, các khóa 10, 20, 30, 40. Giá trị m nào không gây đụng độ?",
+        "options": [
+          {
+            "key": "A",
+            "text": "7"
+          },
+          {
+            "key": "B",
+            "text": "10"
+          },
+          {
+            "key": "C",
+            "text": "5"
+          },
+          {
+            "key": "D",
+            "text": "4"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Mod 7 cho 3, 6, 2, 5, đều khác nhau. Mod 5 và mod 10 đều ra 0, mod 4 cho 2, 0, 2, 0."
+      },
+      {
+        "id": "th-hash-table-5",
+        "topic": "Bảng băm",
+        "question": "Bảng 10 ô, h(k) = k mod 10, dò tuyến tính. Đã chèn 23, 43, 13. Tìm khóa 33 (không có) phải xem mấy ô?",
+        "options": [
+          {
+            "key": "A",
+            "text": "3"
+          },
+          {
+            "key": "B",
+            "text": "4"
+          },
+          {
+            "key": "C",
+            "text": "1"
+          },
+          {
+            "key": "D",
+            "text": "10"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "23, 43, 13 nằm ở ô 3, 4, 5. Tìm 33 xem ô 3, 4, 5 rồi gặp ô 6 trống mới dừng."
+      }
+    ]
+  },
+  {
+    "topicId": "graph",
+    "questions": [
+      {
+        "id": "th-graph-1",
+        "topic": "Đồ thị",
+        "question": "Đồ thị vô hướng liên thông, không có chu trình, có 10 đỉnh. Có bao nhiêu cạnh?",
+        "options": [
+          {
+            "key": "A",
+            "text": "10"
+          },
+          {
+            "key": "B",
+            "text": "11"
+          },
+          {
+            "key": "C",
+            "text": "9"
+          },
+          {
+            "key": "D",
+            "text": "45"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Đó là một cây, luôn có n - 1 cạnh."
+      },
+      {
+        "id": "th-graph-2",
+        "topic": "Đồ thị",
+        "question": "Đồ thị vô hướng, không có khuyên, có E cạnh, lưu bằng danh sách kề. Tổng số phần tử trong các danh sách là bao nhiêu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "E"
+          },
+          {
+            "key": "B",
+            "text": "2E"
+          },
+          {
+            "key": "C",
+            "text": "V"
+          },
+          {
+            "key": "D",
+            "text": "V^2"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Mỗi cạnh (u, v) xuất hiện hai lần: v trong danh sách của u và u trong danh sách của v."
+      },
+      {
+        "id": "th-graph-3",
+        "topic": "Đồ thị",
+        "question": "Đồ thị vô hướng có các cạnh AB, AC, BD, CD, DE. DFS từ A, ưu tiên đỉnh theo bảng chữ cái. Thứ tự thăm?",
+        "options": [
+          {
+            "key": "A",
+            "text": "A, B, D, C, E"
+          },
+          {
+            "key": "B",
+            "text": "A, C, D, B, E"
+          },
+          {
+            "key": "C",
+            "text": "A, B, D, E, C"
+          },
+          {
+            "key": "D",
+            "text": "A, B, C, D, E"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "A đến B, B đến D, D chọn C trước E. C không còn đỉnh mới nên quay lại D rồi đến E. Dãy A, B, C, D, E là của BFS."
+      },
+      {
+        "id": "th-graph-4",
+        "topic": "Đồ thị",
+        "question": "Trong BFS, nên đánh dấu một đỉnh đã thăm vào lúc nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Khi đã thăm hết các đỉnh kề của nó"
+          },
+          {
+            "key": "B",
+            "text": "Không cần đánh dấu"
+          },
+          {
+            "key": "C",
+            "text": "Sau khi queue rỗng"
+          },
+          {
+            "key": "D",
+            "text": "Ngay khi đưa vào queue"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Nếu đợi đến sau, một đỉnh có thể được nhiều đỉnh kề đưa vào queue nhiều lần."
+      },
+      {
+        "id": "th-graph-5",
+        "topic": "Đồ thị",
+        "question": "Vì sao BFS trên ma trận kề mất O(V^2)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì mỗi đỉnh vào queue V lần"
+          },
+          {
+            "key": "B",
+            "text": "Vì đồ thị luôn có V^2 cạnh"
+          },
+          {
+            "key": "C",
+            "text": "Vì phải sắp xếp các đỉnh"
+          },
+          {
+            "key": "D",
+            "text": "Với mỗi đỉnh phải quét hết một hàng V ô"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Ma trận không cho biết ngay đỉnh nào kề, phải xem cả hàng. Danh sách kề thì chỉ O(V + E)."
+      }
+    ]
+  },
+  {
+    "topicId": "bubble-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-bubble-sort-1",
+        "topic": "Bubble Sort",
+        "question": "Mảng 5, 1, 4, 2, 8 sau một lượt Bubble Sort tăng dần?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1, 5, 4, 2, 8"
+          },
+          {
+            "key": "B",
+            "text": "1, 5, 2, 4, 8"
+          },
+          {
+            "key": "C",
+            "text": "1, 2, 4, 5, 8"
+          },
+          {
+            "key": "D",
+            "text": "1, 4, 2, 5, 8"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "5 lần lượt đổi chỗ với 1, 4, 2, rồi dừng trước 8."
+      },
+      {
+        "id": "th-bubble-sort-2",
+        "topic": "Bubble Sort",
+        "question": "Mảng 6 phần tử sắp ngược hoàn toàn. Bubble Sort thực hiện bao nhiêu phép so sánh (mỗi lượt bỏ phần cuối đã đúng chỗ)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "15"
+          },
+          {
+            "key": "B",
+            "text": "36"
+          },
+          {
+            "key": "C",
+            "text": "30"
+          },
+          {
+            "key": "D",
+            "text": "6"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "5 + 4 + 3 + 2 + 1 = 6 × 5 / 2 = 15."
+      },
+      {
+        "id": "th-bubble-sort-3",
+        "topic": "Bubble Sort",
+        "question": "Bubble Sort không có cờ `swapped`, chạy trên mảng đã sắp xếp mất bao lâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(1)"
+          },
+          {
+            "key": "B",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "C",
+            "text": "O(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "O(n)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Không có cờ thì thuật toán không biết mảng đã xong, vẫn chạy đủ các lượt."
+      },
+      {
+        "id": "th-bubble-sort-4",
+        "topic": "Bubble Sort",
+        "question": "Sau k lượt Bubble Sort tăng dần, chắc chắn điều gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Mảng còn đúng n - k cặp sai thứ tự"
+          },
+          {
+            "key": "B",
+            "text": "k phần tử nhỏ nhất đã ở đúng chỗ đầu mảng"
+          },
+          {
+            "key": "C",
+            "text": "k phần tử lớn nhất đã ở đúng chỗ cuối mảng"
+          },
+          {
+            "key": "D",
+            "text": "k phần tử đầu đã có thứ tự"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Mỗi lượt đẩy phần tử lớn nhất còn lại về cuối."
+      },
+      {
+        "id": "th-bubble-sort-5",
+        "topic": "Bubble Sort",
+        "question": "Đổi điều kiện từ `a[j] > a[j+1]` thành `a[j] >= a[j+1]` thì sao?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Mất tính ổn định"
+          },
+          {
+            "key": "B",
+            "text": "Chạy nhanh hơn"
+          },
+          {
+            "key": "C",
+            "text": "Không có gì thay đổi"
+          },
+          {
+            "key": "D",
+            "text": "Sắp xếp giảm dần"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Hai phần tử bằng nhau cũng bị đổi chỗ, nên thứ tự ban đầu của chúng bị đảo."
+      }
+    ]
+  },
+  {
+    "topicId": "selection-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-selection-sort-1",
+        "topic": "Selection Sort",
+        "question": "Mảng 7, 3, 9, 1 sau bước đầu tiên của Selection Sort?",
+        "options": [
+          {
+            "key": "A",
+            "text": "3, 7, 1, 9"
+          },
+          {
+            "key": "B",
+            "text": "1, 3, 9, 7"
+          },
+          {
+            "key": "C",
+            "text": "1, 3, 7, 9"
+          },
+          {
+            "key": "D",
+            "text": "1, 7, 3, 9"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Phần tử nhỏ nhất là 1, đổi chỗ với 7 ở đầu. Không dịch các phần tử khác."
+      },
+      {
+        "id": "th-selection-sort-2",
+        "topic": "Selection Sort",
+        "question": "Mảng 8 phần tử, Selection Sort đổi chỗ nhiều nhất bao nhiêu lần?",
+        "options": [
+          {
+            "key": "A",
+            "text": "8"
+          },
+          {
+            "key": "B",
+            "text": "28"
+          },
+          {
+            "key": "C",
+            "text": "7"
+          },
+          {
+            "key": "D",
+            "text": "64"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Mỗi bước đổi tối đa một lần và có n - 1 = 7 bước. 28 là số phép so sánh."
+      },
+      {
+        "id": "th-selection-sort-3",
+        "topic": "Selection Sort",
+        "question": "Mảng đã sắp xếp sẵn. Selection Sort cần bao nhiêu phép so sánh?",
+        "options": [
+          {
+            "key": "A",
+            "text": "n(n-1)/2"
+          },
+          {
+            "key": "B",
+            "text": "n log n"
+          },
+          {
+            "key": "C",
+            "text": "0"
+          },
+          {
+            "key": "D",
+            "text": "n - 1"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Thuật toán không nhận ra mảng đã xong, vẫn quét hết phần còn lại ở mỗi bước."
+      },
+      {
+        "id": "th-selection-sort-4",
+        "topic": "Selection Sort",
+        "question": "Dãy 2a, 2b, 1 (2a và 2b bằng nhau). Sau Selection Sort được gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "1, 2a, 2b"
+          },
+          {
+            "key": "B",
+            "text": "2b, 2a, 1"
+          },
+          {
+            "key": "C",
+            "text": "2a, 2b, 1"
+          },
+          {
+            "key": "D",
+            "text": "1, 2b, 2a"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Bước đầu đổi 2a với 1, đẩy 2a ra sau 2b. Vì vậy Selection Sort không ổn định."
+      },
+      {
+        "id": "th-selection-sort-5",
+        "topic": "Selection Sort",
+        "question": "Khi nào Selection Sort đáng dùng hơn các thuật toán O(n^2) khác?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Khi ghi hoặc đổi chỗ phần tử rất tốn kém"
+          },
+          {
+            "key": "B",
+            "text": "Khi mảng rất lớn"
+          },
+          {
+            "key": "C",
+            "text": "Khi mảng gần như đã sắp xếp"
+          },
+          {
+            "key": "D",
+            "text": "Khi cần giữ thứ tự phần tử bằng nhau"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Nó chỉ đổi chỗ tối đa n - 1 lần. Mảng gần như đã sắp xếp thì Insertion Sort tốt hơn."
+      }
+    ]
+  },
+  {
+    "topicId": "insertion-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-insertion-sort-1",
+        "topic": "Insertion Sort",
+        "question": "Mảng 8, 3, 5, 1. Sau khi chèn xong 3 và 5 thì mảng là gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "3, 5, 8, 1"
+          },
+          {
+            "key": "B",
+            "text": "1, 3, 8, 5"
+          },
+          {
+            "key": "C",
+            "text": "1, 3, 5, 8"
+          },
+          {
+            "key": "D",
+            "text": "3, 8, 5, 1"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Chèn 3: 3, 8, 5, 1. Chèn 5: 3, 5, 8, 1. Số 1 chưa được xét."
+      },
+      {
+        "id": "th-insertion-sort-2",
+        "topic": "Insertion Sort",
+        "question": "Insertion Sort trên 4, 3, 2, 1 dịch phần tử bao nhiêu lần?",
+        "options": [
+          {
+            "key": "A",
+            "text": "4"
+          },
+          {
+            "key": "B",
+            "text": "6"
+          },
+          {
+            "key": "C",
+            "text": "12"
+          },
+          {
+            "key": "D",
+            "text": "3"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Số lần dịch bằng số cặp nghịch thế. Dãy ngược hoàn toàn có 4 × 3 / 2 = 6 cặp."
+      },
+      {
+        "id": "th-insertion-sort-3",
+        "topic": "Insertion Sort",
+        "question": "Dữ liệu đến dần từng phần tử, cần luôn giữ phần đã nhận ở trạng thái có thứ tự. Thuật toán nào hợp nhất?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Selection Sort"
+          },
+          {
+            "key": "B",
+            "text": "Heap Sort"
+          },
+          {
+            "key": "C",
+            "text": "Insertion Sort"
+          },
+          {
+            "key": "D",
+            "text": "Quick Sort"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Insertion Sort chèn được ngay phần tử mới vào đoạn đã sắp xếp. Tính chất này gọi là online."
+      },
+      {
+        "id": "th-insertion-sort-4",
+        "topic": "Insertion Sort",
+        "question": "Vì sao Insertion Sort chỉ mất O(n) với mảng đã sắp xếp?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì nó dùng tìm kiếm nhị phân"
+          },
+          {
+            "key": "B",
+            "text": "Vì nó dừng ngay sau phần tử đầu tiên"
+          },
+          {
+            "key": "C",
+            "text": "Vì nó chia đôi mảng"
+          },
+          {
+            "key": "D",
+            "text": "Mỗi phần tử chỉ cần so sánh một lần với phần tử đứng trước"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Phần tử đứng trước không lớn hơn nên dừng ngay. Tổng cộng n - 1 phép so sánh, không dịch lần nào."
+      },
+      {
+        "id": "th-insertion-sort-5",
+        "topic": "Insertion Sort",
+        "question": "Vì sao nhiều thư viện dùng Insertion Sort cho các đoạn ngắn bên trong Quick Sort hoặc Merge Sort?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì Quick Sort không sắp được đoạn ngắn"
+          },
+          {
+            "key": "B",
+            "text": "Vì nó là O(n log n) khi n nhỏ"
+          },
+          {
+            "key": "C",
+            "text": "Vì nó cần ít phép so sánh nhất với mọi mảng"
+          },
+          {
+            "key": "D",
+            "text": "Với n nhỏ, chi phí thực tế của nó rất thấp"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Vòng lặp đơn giản, không gọi đệ quy, nên với vài chục phần tử nó nhanh hơn dù vẫn là O(n^2)."
+      }
+    ]
+  },
+  {
+    "topicId": "merge-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-merge-sort-1",
+        "topic": "Merge Sort",
+        "question": "Trộn hai dãy đã sắp xếp, mỗi dãy 4 phần tử, cần nhiều nhất bao nhiêu phép so sánh?",
+        "options": [
+          {
+            "key": "A",
+            "text": "7"
+          },
+          {
+            "key": "B",
+            "text": "4"
+          },
+          {
+            "key": "C",
+            "text": "8"
+          },
+          {
+            "key": "D",
+            "text": "16"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Mỗi phép so sánh đưa ra một phần tử, phần tử cuối cùng không cần so sánh: 4 + 4 - 1 = 7."
+      },
+      {
+        "id": "th-merge-sort-2",
+        "topic": "Merge Sort",
+        "question": "Merge Sort trên 16 phần tử phải chia đôi mấy tầng thì còn từng phần tử?",
+        "options": [
+          {
+            "key": "A",
+            "text": "15"
+          },
+          {
+            "key": "B",
+            "text": "8"
+          },
+          {
+            "key": "C",
+            "text": "16"
+          },
+          {
+            "key": "D",
+            "text": "4"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "16, 8, 4, 2, 1: chia 4 lần, tức log₂ 16. Mỗi tầng trộn mất O(n) nên tổng O(n log n)."
+      },
+      {
+        "id": "th-merge-sort-3",
+        "topic": "Merge Sort",
+        "question": "Merge Sort trên mảng đã sắp xếp sẵn mất bao lâu (bản chuẩn)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "O(1)"
+          },
+          {
+            "key": "D",
+            "text": "O(n^2)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Bản chuẩn vẫn chia và trộn đủ các tầng, không phụ thuộc dữ liệu vào."
+      },
+      {
+        "id": "th-merge-sort-4",
+        "topic": "Merge Sort",
+        "question": "Vì sao Merge Sort hợp với danh sách liên kết?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì danh sách truy cập theo chỉ số O(1)"
+          },
+          {
+            "key": "B",
+            "text": "Vì không cần chia đôi"
+          },
+          {
+            "key": "C",
+            "text": "Trộn chỉ cần nối lại con trỏ, không cần mảng phụ"
+          },
+          {
+            "key": "D",
+            "text": "Vì khi đó chỉ mất O(n)"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Trộn đi tuần tự từ đầu hai danh sách, đúng thế mạnh của danh sách liên kết. Tổng vẫn là O(n log n)."
+      },
+      {
+        "id": "th-merge-sort-5",
+        "topic": "Merge Sort",
+        "question": "Nhược điểm chính của Merge Sort trên mảng so với Heap Sort?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cần thêm O(n) bộ nhớ"
+          },
+          {
+            "key": "B",
+            "text": "Chỉ dùng được cho số nguyên"
+          },
+          {
+            "key": "C",
+            "text": "Xấu nhất O(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "Không ổn định"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Khi trộn phải có mảng tạm. Merge Sort lại ổn định, còn Heap Sort thì không."
+      }
+    ]
+  },
+  {
+    "topicId": "quick-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-quick-sort-1",
+        "topic": "Quick Sort",
+        "question": "Mảng 7, 2, 9, 4, 5, chọn pivot là 5. Sau khi phân hoạch, 5 nằm ở chỉ số nào (tính từ 0)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "4"
+          },
+          {
+            "key": "B",
+            "text": "2"
+          },
+          {
+            "key": "C",
+            "text": "3"
+          },
+          {
+            "key": "D",
+            "text": "0"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Có hai số nhỏ hơn 5 là 2 và 4, nên 5 đứng ở chỉ số 2. Đây cũng là vị trí cuối cùng của nó."
+      },
+      {
+        "id": "th-quick-sort-2",
+        "topic": "Quick Sort",
+        "question": "Nếu pivot luôn là phần tử lớn nhất thì hệ thức thời gian là gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "T(n) = T(n/2) + Θ(1)"
+          },
+          {
+            "key": "B",
+            "text": "T(n) = 2T(n/2) + Θ(n)"
+          },
+          {
+            "key": "C",
+            "text": "T(n) = T(n-1) + Θ(n)"
+          },
+          {
+            "key": "D",
+            "text": "T(n) = 2T(n-1) + Θ(1)"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Một bên rỗng, bên kia còn n - 1 phần tử. Giải ra O(n^2)."
+      },
+      {
+        "id": "th-quick-sort-3",
+        "topic": "Quick Sort",
+        "question": "Chọn pivot ngẫu nhiên có tác dụng gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Giảm xuống O(n)"
+          },
+          {
+            "key": "B",
+            "text": "Làm thuật toán ổn định"
+          },
+          {
+            "key": "C",
+            "text": "Đảm bảo luôn O(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "Trường hợp O(n^2) vẫn có thể xảy ra nhưng rất hiếm"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Không còn dữ liệu vào nào luôn gây xấu, nhưng vẫn có thể xui chọn pivot tệ liên tục."
+      },
+      {
+        "id": "th-quick-sort-4",
+        "topic": "Quick Sort",
+        "question": "Phân hoạch kiểu Lomuto (phần tử ≤ pivot dồn sang trái) trên mảng gồm toàn phần tử bằng nhau thì sao?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Mất O(n^2)"
+          },
+          {
+            "key": "B",
+            "text": "Lặp vô hạn"
+          },
+          {
+            "key": "C",
+            "text": "Mất O(n)"
+          },
+          {
+            "key": "D",
+            "text": "Mất O(n log n)"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Mọi phần tử dồn về một bên nên mỗi lần chỉ bớt được một phần tử."
+      },
+      {
+        "id": "th-quick-sort-5",
+        "topic": "Quick Sort",
+        "question": "Quick Sort không cần mảng phụ, vậy bộ nhớ O(log n) ở mức trung bình dùng vào đâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bảng đếm tần suất"
+          },
+          {
+            "key": "B",
+            "text": "Call stack của đệ quy"
+          },
+          {
+            "key": "C",
+            "text": "Mảng tạm khi phân hoạch"
+          },
+          {
+            "key": "D",
+            "text": "Lưu các pivot đã chọn vào mảng"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Độ sâu đệ quy trung bình là O(log n). Khi phân hoạch lệch, nó có thể lên O(n)."
+      }
+    ]
+  },
+  {
+    "topicId": "heap-sort",
+    "chapter": 5,
+    "questions": [
+      {
+        "id": "th-heap-sort-1",
+        "topic": "Heap Sort",
+        "question": "Max-heap [9, 7, 8, 3, 5]. Sau khi đổi gốc với phần tử cuối và vun lại gốc, mảng là gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "[5, 7, 8, 3, 9]"
+          },
+          {
+            "key": "B",
+            "text": "[7, 5, 8, 3, 9]"
+          },
+          {
+            "key": "C",
+            "text": "[8, 5, 7, 3, 9]"
+          },
+          {
+            "key": "D",
+            "text": "[8, 7, 5, 3, 9]"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Đổi chỗ: 5, 7, 8, 3 và 9 đã xong. Vun 5: con lớn hơn là 8, đổi chỗ thì được 8, 7, 5, 3."
+      },
+      {
+        "id": "th-heap-sort-2",
+        "topic": "Heap Sort",
+        "question": "Chỉ cần k phần tử lớn nhất của mảng n phần tử. Dựng max-heap rồi lấy gốc k lần mất bao lâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "B",
+            "text": "O(n + k log n)"
+          },
+          {
+            "key": "C",
+            "text": "O(k)"
+          },
+          {
+            "key": "D",
+            "text": "O(n · k)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Dựng heap O(n), mỗi lần lấy gốc O(log n)."
+      },
+      {
+        "id": "th-heap-sort-3",
+        "topic": "Heap Sort",
+        "question": "Vì sao Heap Sort không ổn định?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Các lần đổi chỗ xa có thể đảo thứ tự hai phần tử bằng nhau"
+          },
+          {
+            "key": "B",
+            "text": "Vì thời gian chạy thay đổi theo dữ liệu"
+          },
+          {
+            "key": "C",
+            "text": "Vì nó dùng đệ quy"
+          },
+          {
+            "key": "D",
+            "text": "Vì nó cần bộ nhớ phụ"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Ổn định nói về thứ tự của các phần tử bằng nhau, không liên quan tới thời gian hay bộ nhớ."
+      },
+      {
+        "id": "th-heap-sort-4",
+        "topic": "Heap Sort",
+        "question": "Cùng O(n log n), vì sao trong thực tế Heap Sort thường chậm hơn Quick Sort?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Vì dựng heap mất O(n^2)"
+          },
+          {
+            "key": "B",
+            "text": "Vì xấu nhất là O(n^2)"
+          },
+          {
+            "key": "C",
+            "text": "Truy cập nhảy xa trong mảng nên tận dụng bộ nhớ đệm kém"
+          },
+          {
+            "key": "D",
+            "text": "Vì phải cấp mảng phụ"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Từ i nhảy tới 2i + 1, các ô xa nhau. Quick Sort quét các ô liền nhau."
+      },
+      {
+        "id": "th-heap-sort-5",
+        "topic": "Heap Sort",
+        "question": "Phần nào chiếm nhiều thời gian nhất trong Heap Sort?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Chép kết quả ra mảng mới"
+          },
+          {
+            "key": "B",
+            "text": "Kiểm tra mảng đã sắp xếp chưa"
+          },
+          {
+            "key": "C",
+            "text": "Dựng heap ban đầu"
+          },
+          {
+            "key": "D",
+            "text": "Lấy gốc và vun lại n - 1 lần"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Dựng heap chỉ O(n), còn n - 1 lần vun mỗi lần O(log n), tổng O(n log n)."
+      }
+    ]
+  },
+  {
+    "topicId": "growth-order",
+    "chapter": 1,
+    "questions": [
+      {
+        "id": "th-growth-order-1",
+        "topic": "Ký hiệu tiệm cận",
+        "question": "So sánh log₂ n và log₁₀ n về mặt tiệm cận.",
+        "options": [
+          {
+            "key": "A",
+            "text": "log₁₀ n tăng nhanh hơn hẳn"
+          },
+          {
+            "key": "B",
+            "text": "Cùng bậc: log₂ n = Θ(log₁₀ n)"
+          },
+          {
+            "key": "C",
+            "text": "log₂ n tăng nhanh hơn hẳn"
+          },
+          {
+            "key": "D",
+            "text": "Không so sánh được"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Đổi cơ số chỉ nhân thêm một hằng số, khoảng 3,32."
+      },
+      {
+        "id": "th-growth-order-2",
+        "topic": "Ký hiệu tiệm cận",
+        "question": "Hàm nào là O(n^2) nhưng KHÔNG phải Θ(n^2)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "n^2 / 100"
+          },
+          {
+            "key": "B",
+            "text": "5n^2 + n"
+          },
+          {
+            "key": "C",
+            "text": "n(n - 1) / 2"
+          },
+          {
+            "key": "D",
+            "text": "n log n"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "n log n tăng chậm hơn n^2, nên chỉ có chặn trên. Ba hàm kia đều cùng bậc n^2."
+      },
+      {
+        "id": "th-growth-order-3",
+        "topic": "Ký hiệu tiệm cận",
+        "question": "Phát biểu nào đúng về 2^n và 3^n?",
+        "options": [
+          {
+            "key": "A",
+            "text": "2^n = O(3^n) nhưng 3^n không phải O(2^n)"
+          },
+          {
+            "key": "B",
+            "text": "2^n tăng nhanh hơn 3^n"
+          },
+          {
+            "key": "C",
+            "text": "Hai hàm cùng bậc Θ"
+          },
+          {
+            "key": "D",
+            "text": "3^n = O(2^n)"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Tỉ số (3/2)^n tăng vô hạn. Cơ số của logarit bỏ qua được, cơ số của hàm mũ thì không."
+      },
+      {
+        "id": "th-growth-order-4",
+        "topic": "Ký hiệu tiệm cận",
+        "question": "3n^2 + 5n log n + 100 thuộc bậc nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Θ(n^2 log n)"
+          },
+          {
+            "key": "B",
+            "text": "Θ(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "Θ(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "Θ(n^3)"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Giữ hạng tử lớn nhất và bỏ hằng số."
+      },
+      {
+        "id": "th-growth-order-5",
+        "topic": "Ký hiệu tiệm cận",
+        "question": "Khi n đủ lớn, hàm nào lớn nhất?",
+        "options": [
+          {
+            "key": "A",
+            "text": "n^{10}"
+          },
+          {
+            "key": "B",
+            "text": "n^2 log n"
+          },
+          {
+            "key": "C",
+            "text": "1,1^n"
+          },
+          {
+            "key": "D",
+            "text": "1000n^3"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Mọi hàm mũ có cơ số lớn hơn 1 cuối cùng đều vượt mọi đa thức."
+      }
+    ]
+  },
+  {
+    "topicId": "master-theorem",
+    "chapter": 2,
+    "questions": [
+      {
+        "id": "th-master-theorem-1",
+        "topic": "Định lý thợ",
+        "question": "T(n) = 4T(n/2) + n. Độ phức tạp?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Θ(n^2)"
+          },
+          {
+            "key": "B",
+            "text": "Θ(n)"
+          },
+          {
+            "key": "C",
+            "text": "Θ(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "Θ(n^2 log n)"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "a = 4, b^d = 2. Vì a > b^d nên số mũ là log₂ 4 = 2."
+      },
+      {
+        "id": "th-master-theorem-2",
+        "topic": "Định lý thợ",
+        "question": "T(n) = 2T(n/2) + n^2. Độ phức tạp?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Θ(n^2 log n)"
+          },
+          {
+            "key": "B",
+            "text": "Θ(n log n)"
+          },
+          {
+            "key": "C",
+            "text": "Θ(n^2)"
+          },
+          {
+            "key": "D",
+            "text": "Θ(n^3)"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "a = 2, b^d = 4. Vì a < b^d nên phần chia và gộp quyết định: n^2."
+      },
+      {
+        "id": "th-master-theorem-3",
+        "topic": "Định lý thợ",
+        "question": "T(n) = 4T(n/2) + n^2. Độ phức tạp?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Θ(n^4)"
+          },
+          {
+            "key": "B",
+            "text": "Θ(n^2 log n)"
+          },
+          {
+            "key": "C",
+            "text": "Θ(n log n)"
+          },
+          {
+            "key": "D",
+            "text": "Θ(n^2)"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "a = 4 = b^d nên nhân thêm log n."
+      },
+      {
+        "id": "th-master-theorem-4",
+        "topic": "Định lý thợ",
+        "question": "Hệ thức nào KHÔNG áp dụng trực tiếp định lý thợ được?",
+        "options": [
+          {
+            "key": "A",
+            "text": "T(n) = 3T(n/3) + n"
+          },
+          {
+            "key": "B",
+            "text": "T(n) = 9T(n/3) + n"
+          },
+          {
+            "key": "C",
+            "text": "T(n) = T(n/2) + 1"
+          },
+          {
+            "key": "D",
+            "text": "T(n) = T(n-1) + n"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "n phải được chia cho b > 1. Ở đây n bị trừ 1, khai triển trực tiếp ra Θ(n^2)."
+      },
+      {
+        "id": "th-master-theorem-5",
+        "topic": "Định lý thợ",
+        "question": "Trong T(n) = a · T(n/b) + Θ(n^d), số a là gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Kích thước mỗi bài toán con"
+          },
+          {
+            "key": "B",
+            "text": "Chi phí gộp kết quả"
+          },
+          {
+            "key": "C",
+            "text": "Số tầng đệ quy"
+          },
+          {
+            "key": "D",
+            "text": "Số bài toán con phải giải"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "a là số lời gọi đệ quy, n/b là kích thước mỗi bài con, n^d là chi phí chia và gộp."
+      }
+    ]
+  },
+  {
+    "topicId": "tree-formulas",
+    "chapter": 4,
+    "questions": [
+      {
+        "id": "th-tree-formulas-1",
+        "topic": "Cây nhị phân",
+        "question": "Gốc ở mức 1. Mức 5 của cây nhị phân có tối đa bao nhiêu nút?",
+        "options": [
+          {
+            "key": "A",
+            "text": "31"
+          },
+          {
+            "key": "B",
+            "text": "16"
+          },
+          {
+            "key": "C",
+            "text": "5"
+          },
+          {
+            "key": "D",
+            "text": "32"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Mức i có tối đa 2^{i-1} nút: 2^4 = 16. 31 là tổng số nút của cả 5 mức."
+      },
+      {
+        "id": "th-tree-formulas-2",
+        "topic": "Cây nhị phân",
+        "question": "Cây lưu trong mảng chỉ số từ 0. Cha của nút ở chỉ số 10 nằm ở đâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "9"
+          },
+          {
+            "key": "B",
+            "text": "20"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "5"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "(10 - 1) / 2 = 4 (chia lấy phần nguyên). Kiểm tra lại: 2 × 4 + 2 = 10."
+      },
+      {
+        "id": "th-tree-formulas-3",
+        "topic": "Cây tổng quát",
+        "question": "Chuyển cây tổng quát sang dạng con trái nhất, em kề phải. Con trỏ phải của một nút trỏ tới đâu?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cha của nút đó"
+          },
+          {
+            "key": "B",
+            "text": "Con cuối cùng của nút đó"
+          },
+          {
+            "key": "C",
+            "text": "Con thứ hai của nút đó"
+          },
+          {
+            "key": "D",
+            "text": "Em kế tiếp có cùng cha"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Con trỏ trái tới con đầu tiên, con trỏ phải tới em kế tiếp. Nhờ vậy mỗi nút chỉ cần hai con trỏ."
+      },
+      {
+        "id": "th-tree-formulas-4",
+        "topic": "Cây nhị phân",
+        "question": "Cây nhị phân có 100 nút, chiều cao nhỏ nhất là bao nhiêu (gốc ở mức 1)?",
+        "options": [
+          {
+            "key": "A",
+            "text": "7"
+          },
+          {
+            "key": "B",
+            "text": "10"
+          },
+          {
+            "key": "C",
+            "text": "6"
+          },
+          {
+            "key": "D",
+            "text": "50"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "6 mức chứa tối đa 63 nút, chưa đủ. 7 mức chứa được 127 nút."
+      },
+      {
+        "id": "th-tree-formulas-5",
+        "topic": "Cây nhị phân",
+        "question": "Cây nhị phân có mọi mức đều đầy, tổng cộng 31 nút. Có bao nhiêu lá?",
+        "options": [
+          {
+            "key": "A",
+            "text": "30"
+          },
+          {
+            "key": "B",
+            "text": "16"
+          },
+          {
+            "key": "C",
+            "text": "15"
+          },
+          {
+            "key": "D",
+            "text": "8"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "31 = 2^5 - 1 nên cây có 5 mức. Mức cuối có 2^4 = 16 nút, đều là lá."
+      }
+    ]
+  },
+  {
+    "topicId": "paradigms",
+    "chapter": 2,
+    "questions": [
+      {
+        "id": "th-paradigms-1",
+        "topic": "Quy hoạch động",
+        "question": "Dấu hiệu nào cho thấy nên dùng quy hoạch động thay vì chia để trị?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bài toán không chia nhỏ được"
+          },
+          {
+            "key": "B",
+            "text": "Các bài toán con trùng nhau nhiều lần"
+          },
+          {
+            "key": "C",
+            "text": "Các bài toán con độc lập"
+          },
+          {
+            "key": "D",
+            "text": "Dữ liệu đã sắp xếp"
+          }
+        ],
+        "correctKey": "B",
+        "explanation": "Trùng lặp thì lưu lại kết quả sẽ tiết kiệm. Nếu các bài con độc lập thì chia để trị là đủ."
+      },
+      {
+        "id": "th-paradigms-2",
+        "topic": "Nhánh cận",
+        "question": "Bài toán tìm chi phí nhỏ nhất, kỷ lục hiện tại là 20. Một nhánh có cận dưới là 23. Làm gì?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Bỏ nhánh này"
+          },
+          {
+            "key": "B",
+            "text": "Đi tiếp vì 23 lớn hơn 20"
+          },
+          {
+            "key": "C",
+            "text": "Cập nhật kỷ lục thành 23"
+          },
+          {
+            "key": "D",
+            "text": "Dừng cả thuật toán"
+          }
+        ],
+        "correctKey": "A",
+        "explanation": "Mọi lời giải trong nhánh đều tốn ít nhất 23, không thể tốt hơn 20. Các nhánh khác vẫn phải xét."
+      },
+      {
+        "id": "th-paradigms-3",
+        "topic": "Đệ quy có nhớ",
+        "question": "Tính số Fibonacci thứ n bằng đệ quy có nhớ cần bao nhiêu phép cộng?",
+        "options": [
+          {
+            "key": "A",
+            "text": "O(2^n)"
+          },
+          {
+            "key": "B",
+            "text": "O(n^2)"
+          },
+          {
+            "key": "C",
+            "text": "O(log n)"
+          },
+          {
+            "key": "D",
+            "text": "O(n)"
+          }
+        ],
+        "correctKey": "D",
+        "explanation": "Mỗi giá trị từ 2 đến n chỉ tính một lần rồi lưu lại. Không lưu thì số phép cộng tăng theo hàm mũ."
+      },
+      {
+        "id": "th-paradigms-4",
+        "topic": "Tham lam",
+        "question": "Có các đồng 1, 3, 4. Cần trả 6. Tham lam (luôn lấy đồng lớn nhất có thể) so với tối ưu thế nào?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cả hai đều 3 đồng"
+          },
+          {
+            "key": "B",
+            "text": "Tham lam 2 đồng, tối ưu 3 đồng"
+          },
+          {
+            "key": "C",
+            "text": "Tham lam 3 đồng, tối ưu 2 đồng"
+          },
+          {
+            "key": "D",
+            "text": "Cả hai đều 2 đồng"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Tham lam lấy 4 + 1 + 1. Tối ưu là 3 + 3. Tham lam nhanh nhưng không phải lúc nào cũng tối ưu."
+      },
+      {
+        "id": "th-paradigms-5",
+        "topic": "Chia để trị",
+        "question": "Thuật toán nào là chia để trị?",
+        "options": [
+          {
+            "key": "A",
+            "text": "Selection Sort"
+          },
+          {
+            "key": "B",
+            "text": "Bubble Sort"
+          },
+          {
+            "key": "C",
+            "text": "Merge Sort"
+          },
+          {
+            "key": "D",
+            "text": "Insertion Sort"
+          }
+        ],
+        "correctKey": "C",
+        "explanation": "Merge Sort chia đôi mảng, giải từng nửa rồi gộp. Ba thuật toán kia sắp dần từng phần tử."
+      }
+    ]
+  }
+]

@@ -10,7 +10,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
-- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json` hoặc `src/data/review.json`.
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json` hoặc `src/data/review.json`.
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
@@ -28,7 +28,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
    - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
-   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`.
+   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
@@ -42,6 +42,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
   - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
   - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
   - `src/components/study/`: Cần học. `StudyListContext.tsx` (danh sách đã lưu và nút "Lưu kiến thức" ở mọi `QuizCard`), `StudyListTab.tsx`; kiến thức theo chủ đề ở `src/data/knowledge.json`.
+- `src/components/cheatsheet/TheoryQuiz.tsx`: quiz 5 câu cuối mỗi mục Lý thuyết, dữ liệu ở `src/data/theory-quiz.json` (không tính vào 187 câu Luyện đề).
 - `src/components/layout/RichText.tsx`: Hiển thị `code`, số mũ, chỉ số dưới và khối code trong câu hỏi.
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
 - `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.

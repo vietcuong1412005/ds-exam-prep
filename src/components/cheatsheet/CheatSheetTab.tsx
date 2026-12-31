@@ -3,6 +3,7 @@ import { CheckCircle2, ChevronLeft, ChevronRight, Search, Table2 } from 'lucide-
 import type { CheatSheetData } from '../../types/dsa';
 import { BUTTON, CARD, FIELD } from '../layout/ui';
 import { BigOTables } from './BigOTables';
+import { TheoryQuiz } from './TheoryQuiz';
 import { TopicDetail } from './TopicDetail';
 
 interface CheatSheetTabProps {
@@ -154,6 +155,9 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
             </dl>
           </article>
         )}
+
+        {/* key: đổi mục thì quiz tự đóng lại */}
+        <TheoryQuiz key={currentId} topicId={currentId} />
 
         {position >= 0 && (
           <div className="mt-4 flex justify-between gap-3">

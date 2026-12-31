@@ -4,8 +4,9 @@ import { CodingTab } from '../coding/CodingTab';
 import { Segmented } from '../layout/ui';
 import { MockExamTab } from '../mock/MockExamTab';
 import { QuizTab } from '../quiz/QuizTab';
-import { StudyListProvider, useStudyList } from '../study/StudyListContext';
+import { useStudyList } from '../study/StudyListContext';
 import { StudyListTab } from '../study/StudyListTab';
+import { theoryQuestions } from '../../utils/practiceData';
 
 interface PracticeTabProps {
   quizData: QuizData;
@@ -21,15 +22,7 @@ interface PracticeTabProps {
 
 type PracticeMode = 'quiz' | 'coding' | 'mock' | 'study';
 
-export function PracticeTab(props: PracticeTabProps) {
-  return (
-    <StudyListProvider>
-      <PracticeContent {...props} />
-    </StudyListProvider>
-  );
-}
-
-function PracticeContent({ onRecordWrong, ...quizProps }: PracticeTabProps) {
+export function PracticeTab({ onRecordWrong, ...quizProps }: PracticeTabProps) {
   const { entries } = useStudyList();
   const [mode, setMode] = useState<PracticeMode>('quiz');
 
@@ -53,7 +46,7 @@ function PracticeContent({ onRecordWrong, ...quizProps }: PracticeTabProps) {
       {mode === 'quiz' && <QuizTab {...quizProps} />}
       {mode === 'coding' && <CodingTab />}
       {mode === 'mock' && <MockExamTab questions={quizProps.quizData.questions} onRecordWrong={onRecordWrong} />}
-      {mode === 'study' && <StudyListTab questions={quizProps.quizData.questions} />}
+      {mode === 'study' && <StudyListTab questions={[...quizProps.quizData.questions, ...theoryQuestions]} />}
     </div>
   );
 }
