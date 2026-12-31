@@ -1,0 +1,476 @@
+{
+  "version": "1.0.0",
+  "dataStructures": [
+    {
+      "id": "array",
+      "name": "Mảng (Array)",
+      "englishTerm": "Static / Dynamic Array",
+      "category": "data-structure",
+      "tagline": "Vùng nhớ liên tiếp, truy cập ngẫu nhiên O(1)",
+      "complexity": {
+        "access": { "average": "O(1)", "worst": "O(1)" },
+        "search": { "average": "O(n)", "worst": "O(n)" },
+        "insert": { "average": "O(n)", "worst": "O(n)" },
+        "delete": { "average": "O(n)", "worst": "O(n)" },
+        "bestOverview": "O(1) truy cập / chèn cuối",
+        "averageOverview": "O(n) tìm kiếm / chèn giữa",
+        "worstOverview": "O(n) dịch chuyển phần tử",
+        "space": "O(n)"
+      },
+      "summary": "Lưu trữ các phần tử cùng kiểu tại các ô nhớ liên tiếp (contiguous memory). Địa chỉ phần tử thứ i được tính trực tiếp theo công thức base + i * sizeof(T), cho phép truy cập ngẫu nhiên (random access) trong O(1). Tuy nhiên, chèn hoặc xóa ở đầu/giữa mảng đòi hỏi dịch chuyển tối đa n phần tử.",
+      "keyPoints": [
+        "Truy cập theo chỉ số a[i] cực nhanh: O(1), tận dụng tốt CPU Cache Locality.",
+        "Tìm kiếm tuyến tính (Linear Search) mất O(n); nếu mảng đã sắp xếp có thể dùng Binary Search mất O(log n).",
+        "Mảng động (std::vector) tự cấp phát gấp đôi dung lượng khi đầy -> chèn cuối (push_back) đạt O(1) trung bình (amortized O(1)), xấu nhất O(n).",
+        "Kích thước mảng tĩnh cố định tại thời điểm biên dịch (compile time)."
+      ],
+      "examTips": [
+        "Khi so sánh Array vs Singly Linked List: Array thắng tuyệt đối ở Random Access O(1) và Binary Search O(log n); Linked List thắng ở chèn/xóa tại đầu danh sách O(1).",
+        "Chú ý chỉ số bắt đầu từ 0 (C/C++) hay từ 1 (pseudocode trong đề thi)."
+      ],
+      "codeTitle": "C++ — Thao tác chèn/xóa trên mảng & Binary Search",
+      "codeCpp": "// Chèn val vào vị trí pos (0-indexed) - O(n)\nvoid insertAt(int a[], int &n, int pos, int val) {\n    for (int i = n; i > pos; --i) a[i] = a[i - 1];\n    a[pos] = val;\n    ++n;\n}\n\n// Tìm kiếm nhị phân trên mảng tăng dần - O(log n)\nint binarySearch(const int a[], int n, int target) {\n    int l = 0, r = n - 1;\n    while (l <= r) {\n        int m = l + (r - l) / 2;\n        if (a[m] == target) return m;\n        if (a[m] < target) l = m + 1;\n        else r = m - 1;\n    }\n    return -1;\n}"
+    },
+    {
+      "id": "linked-list",
+      "name": "Danh sách liên kết (Linked List)",
+      "englishTerm": "Singly & Doubly Linked List",
+      "category": "data-structure",
+      "tagline": "Cấp phát động không liên tiếp, chèn/xóa bằng cập nhật con trỏ",
+      "complexity": {
+        "access": { "average": "O(n)", "worst": "O(n)" },
+        "search": { "average": "O(n)", "worst": "O(n)" },
+        "insert": { "average": "O(1)*", "worst": "O(n)" },
+        "delete": { "average": "O(1)*", "worst": "O(n)" },
+        "bestOverview": "O(1) chèn/xóa đầu (hoặc có con trỏ)",
+        "averageOverview": "O(n) duyệt tìm phần tử",
+        "worstOverview": "O(n) truy cập / tìm khóa v",
+        "space": "O(n)"
+      },
+      "summary": "Tập hợp các nút (Node) cấp phát động nằm rải rác trong bộ nhớ, liên kết với nhau qua con trỏ next (danh sách liên kết đơn - Singly Linked List) hoặc cả prev & next (danh sách liên kết đôi - Doubly Linked List). Không cần biết trước kích thước tối đa lúc biên dịch.",
+      "keyPoints": [
+        "Chèn đầu (insertHead): luôn O(1). Chèn cuối (insertTail): O(n) nếu chỉ có con trỏ head, O(1) nếu quản lý thêm con trỏ tail.",
+        "Xóa nút trỏ bởi p trong Doubly Linked List (có head & tail): O(1) vì truy cập trực tiếp được p->prev và p->next.",
+        "Chèn khóa u trước/sau phần tử có khóa v (chỉ cho giá trị v, không cho con trỏ): phải duyệt tìm v nên xấu nhất O(n).",
+        "Không hỗ trợ truy cập ngẫu nhiên (phải duyệt tuần tự từ head)."
+      ],
+      "examTips": [
+        "Thứ tự gán con trỏ khi chèn new_node sau cur: BẮT BUỘC gán `new_node->next = cur->next;` TRƯỚC rồi mới `cur->next = new_node;` (nếu làm ngược sẽ mất dấu phần sau danh sách).",
+        "Trong Doubly Linked List không rỗng có head & tail: luôn thỏa mãn `head->prev == NULL && tail->next == NULL`.",
+        "Đảo ngược Singly Linked List lặp (3 con trỏ prev, cur, next): thời gian O(n), không gian phụ O(1)."
+      ],
+      "codeTitle": "C++ — Chèn sau nút cur & Đảo ngược Singly Linked List",
+      "codeCpp": "struct Node {\n    int val;\n    Node* next;\n    Node(int v) : val(v), next(nullptr) {}\n};\n\n// Chèn newNode ngay sau cur - O(1)\nvoid insertAfter(Node* cur, int val) {\n    if (!cur) return;\n    Node* newNode = new Node(val);\n    newNode->next = cur->next;\n    cur->next = newNode;\n}\n\n// Đảo ngược danh sách liên kết đơn - O(n) time, O(1) space\nNode* reverseList(Node* head) {\n    Node *prev = nullptr, *cur = head;\n    while (cur != nullptr) {\n        Node* nxt = cur->next;\n        cur->next = prev;\n        prev = cur;\n        cur = nxt;\n    }\n    return prev;\n}"
+    },
+    {
+      "id": "stack",
+      "name": "Ngăn xếp (Stack)",
+      "englishTerm": "Stack (LIFO — Last In, First Out)",
+      "category": "data-structure",
+      "tagline": "Vào sau ra trước (LIFO), nền tảng của đệ quy & biểu thức",
+      "complexity": {
+        "access": { "average": "O(n)", "worst": "O(n)" },
+        "search": { "average": "O(n)", "worst": "O(n)" },
+        "insert": { "average": "O(1)", "worst": "O(1)" },
+        "delete": { "average": "O(1)", "worst": "O(1)" },
+        "bestOverview": "O(1) push / pop / top",
+        "averageOverview": "O(1) các thao tác đỉnh",
+        "worstOverview": "O(n) tìm kiếm phần tử bên dưới",
+        "space": "O(n)"
+      },
+      "summary": "Cấu trúc dữ liệu tuyến tính hoạt động theo nguyên lý LIFO (Last In, First Out): mọi thao tác thêm (push) và lấy ra (pop) chỉ diễn ra ở một đầu duy nhất gọi là đỉnh (top). Có thể cài đặt bằng mảng tĩnh/động hoặc danh sách liên kết đơn (thêm/xóa ở head).",
+      "keyPoints": [
+        "Stack Underflow xảy ra khi gọi pop() hoặc top() trên ngăn xếp rỗng; Stack Overflow xảy ra khi push() vào ngăn xếp mảng đã đầy hoặc đệ quy không có điều kiện dừng (base case).",
+        "Hệ thống runtime tự động dùng Call Stack để lưu địa chỉ trả về và biến cục bộ của các lời gọi hàm đệ quy.",
+        "Ứng dụng kinh điển: kiểm tra ngoặc hợp lệ (Balanced Parentheses), chuyển Infix -> Postfix, tính giá trị biểu thức Postfix, đổi cơ số 10 sang nhị phân, bài toán Stock Span, duyệt DFS."
+      ],
+      "examTips": [
+        "Khi kiểm tra ngoặc cân bằng, cuối hàm BẮT BUỘC trả về `S.empty()` (nếu trả về `true` luôn sẽ sai với chuỗi còn ngoặc mở thừa như `\"((()\"`).",
+        "Khi tính Postfix với toán tử trừ (-) hoặc chia (/): toán hạng lấy ra ĐẦU TIÊN là vế PHẢI (`b = pop()`), toán hạng lấy ra THỨ HAI là vế TRÁI (`a = pop()`), tính `a - b`."
+      ],
+      "codeTitle": "C++ — Kiểm tra ngoặc cân bằng bằng Stack",
+      "codeCpp": "#include <stack>\n#include <string>\nusing namespace std;\n\nbool isBalanced(const string& expr) {\n    stack<char> S;\n    for (char c : expr) {\n        if (c == '(' || c == '[' || c == '{') {\n            S.push(c);\n        } else if (c == ')' || c == ']' || c == '}') {\n            if (S.empty()) return false;\n            char top = S.top(); S.pop();\n            if ((c == ')' && top != '(') ||\n                (c == ']' && top != '[') ||\n                (c == '}' && top != '{')) return false;\n        }\n    }\n    return S.empty(); // Quan trọng: phải rỗng hoàn toàn!\n}"
+    },
+    {
+      "id": "queue",
+      "name": "Hàng đợi (Queue)",
+      "englishTerm": "Queue (FIFO — First In, First Out)",
+      "category": "data-structure",
+      "tagline": "Vào trước ra trước (FIFO), lõi của BFS & duyệt theo mức",
+      "complexity": {
+        "access": { "average": "O(n)", "worst": "O(n)" },
+        "search": { "average": "O(n)", "worst": "O(n)" },
+        "insert": { "average": "O(1)", "worst": "O(1)" },
+        "delete": { "average": "O(1)", "worst": "O(1)" },
+        "bestOverview": "O(1) enqueue / dequeue / front",
+        "averageOverview": "O(1) các thao tác hai đầu",
+        "worstOverview": "O(n) nếu mảng tuyến tính không vòng",
+        "space": "O(n)"
+      },
+      "summary": "Cấu trúc tuyến tính theo nguyên lý FIFO (First In, First Out): thêm phần tử ở cuối hàng (enqueue / rear) và lấy phần tử ra ở đầu hàng (dequeue / front). Để tránh lãng phí bộ nhớ hoặc dịch chuyển O(n) trên mảng thẳng, người ta cài đặt Circular Queue (mảng vòng) hoặc Linked List có cả head & tail.",
+      "keyPoints": [
+        "Cài đặt bằng mảng thường (không vòng) kém hiệu quả hơn Stack: hoặc phải dịch toàn bộ phần tử O(n) mỗi lần dequeue, hoặc lãng phí các ô trống phía trước front.",
+        "Circular Queue dùng phép chia lấy dư: `rear = (rear + 1) % CAP`, `front = (front + 1) % CAP` -> cả enqueue và dequeue đều O(1).",
+        "Ứng dụng kinh điển: Duyệt đồ thị theo chiều rộng (BFS), duyệt cây theo mức (Level-order Traversal), lập lịch tiến trình (CPU scheduling), kiểm tra chuỗi Palindrome kết hợp Stack."
+      ],
+      "examTips": [
+        "Đẩy toàn bộ Queue Q sang Stack S rồi đẩy ngược từ S về Q sẽ ĐẢO NGƯỢC hoàn toàn thứ tự các phần tử trong Q.",
+        "Kiểm tra Palindrome: đẩy từng ký tự vào cả Stack và Queue -> lặp dequeue(Q) và pop(S) nếu khớp nhau ở mọi bước thì là Palindrome."
+      ],
+      "codeTitle": "C++ — Circular Queue (Mảng vòng O(1))",
+      "codeCpp": "class CircularQueue {\n    int *arr, frontIdx, rearIdx, count, cap;\npublic:\n    CircularQueue(int k) : frontIdx(0), rearIdx(0), count(0), cap(k) {\n        arr = new int[k];\n    }\n    bool enqueue(int x) {\n        if (count == cap) return false; // Overflow\n        arr[rearIdx] = x;\n        rearIdx = (rearIdx + 1) % cap;\n        ++count;\n        return true;\n    }\n    bool dequeue() {\n        if (count == 0) return false; // Underflow\n        frontIdx = (frontIdx + 1) % cap;\n        --count;\n        return true;\n    }\n    int front() const { return arr[frontIdx]; }\n    bool empty() const { return count == 0; }\n};"
+    },
+    {
+      "id": "bst",
+      "name": "Cây tìm kiếm nhị phân (BST)",
+      "englishTerm": "Binary Search Tree (BST)",
+      "category": "data-structure",
+      "tagline": "Cây con trái < Nút gốc < Cây con phải, duyệt In-order ra dãy tăng dần",
+      "complexity": {
+        "access": { "average": "O(log n)", "worst": "O(n)" },
+        "search": { "average": "O(log n)", "worst": "O(n)" },
+        "insert": { "average": "O(log n)", "worst": "O(n)" },
+        "delete": { "average": "O(log n)", "worst": "O(n)" },
+        "bestOverview": "O(log n) khi cây cân bằng",
+        "averageOverview": "O(log n) dữ liệu ngẫu nhiên",
+        "worstOverview": "O(n) khi cây suy biến (skewed)",
+        "space": "O(n)"
+      },
+      "summary": "Cây nhị phân mà tại mọi nút u: tất cả khóa thuộc cây con trái đều nhỏ hơn u->key, và tất cả khóa thuộc cây con phải đều lớn hơn u->key. Độ phức tạp các thao tác tỷ lệ thuận với chiều cao h của cây: O(h).",
+      "keyPoints": [
+        "Duyệt trung thứ tự (In-order: Left - Node - Right) trên BST luôn cho ra dãy khóa TĂNG DẦN.",
+        "Xóa nút trong BST có 3 trường hợp: (1) Nút lá -> xóa trực tiếp; (2) Có 1 con -> nối thẳng cha với con; (3) Có 2 con -> thay khóa bằng phần tử nhỏ nhất cây con phải (In-order Successor) hoặc lớn nhất cây con trái (In-order Predecessor), sau đó xóa nút thay thế đó.",
+        "Trường hợp xấu nhất: chèn dãy đã sắp xếp (tăng/giảm dần) làm BST suy biến thành Linked List có h = n, mọi thao tác giảm xuống O(n)."
+      ],
+      "examTips": [
+        "Phân biệt 3 thứ tự duyệt: Pre-order (N-L-R), In-order (L-N-R), Post-order (L-R-N). Biểu thức hậu tố (Postfix / RPN) thu được bằng duyệt Post-order trên cây biểu thức.",
+        "Từ Pre-order + In-order (hoặc Post-order + In-order) luôn dựng lại duy nhất 1 cây nhị phân."
+      ],
+      "codeTitle": "C++ — Chèn & Xóa nút trên BST",
+      "codeCpp": "struct BSTNode {\n    int key;\n    BSTNode *left, *right;\n    BSTNode(int k) : key(k), left(nullptr), right(nullptr) {}\n};\n\nBSTNode* insertBST(BSTNode* root, int key) {\n    if (!root) return new BSTNode(key);\n    if (key < root->key) root->left = insertBST(root->left, key);\n    else if (key > root->key) root->right = insertBST(root->right, key);\n    return root;\n}\n\nBSTNode* findMin(BSTNode* node) {\n    while (node && node->left) node = node->left;\n    return node;\n}\n\nBSTNode* deleteBST(BSTNode* root, int key) {\n    if (!root) return nullptr;\n    if (key < root->key) root->left = deleteBST(root->left, key);\n    else if (key > root->key) root->right = deleteBST(root->right, key);\n    else {\n        if (!root->left) { BSTNode* r = root->right; delete root; return r; }\n        if (!root->right) { BSTNode* l = root->left; delete root; return l; }\n        BSTNode* succ = findMin(root->right); // In-order successor\n        root->key = succ->key;\n        root->right = deleteBST(root->right, succ->key);\n    }\n    return root;\n}"
+    },
+    {
+      "id": "avl-tree",
+      "name": "Cây AVL (AVL Tree)",
+      "englishTerm": "AVL Tree (Self-Balancing BST)",
+      "category": "data-structure",
+      "tagline": "BST tự cân bằng chặt, đảm bảo chiều cao O(log n) trong mọi trường hợp",
+      "complexity": {
+        "access": { "average": "O(log n)", "worst": "O(log n)" },
+        "search": { "average": "O(log n)", "worst": "O(log n)" },
+        "insert": { "average": "O(log n)", "worst": "O(log n)" },
+        "delete": { "average": "O(log n)", "worst": "O(log n)" },
+        "bestOverview": "O(log n) mọi thao tác",
+        "averageOverview": "O(log n) ổn định",
+        "worstOverview": "O(log n) không bao giờ suy biến",
+        "space": "O(n)"
+      },
+      "summary": "Là BST tự cân bằng (Adelson-Velsky & Landis) duy trì bất biến hệ số cân bằng Balance Factor BF(u) = height(left) - height(right) ∈ {-1, 0, +1} tại mọi nút. Khi chèn/xóa làm |BF| = 2, cây tự cân bằng lại bằng 4 phép xoay cơ bản trong O(1).",
+      "keyPoints": [
+        "4 trường hợp mất cân bằng: LL (xoay phải đơn), RR (xoay trái đơn), LR (xoay trái con trái rồi xoay phải gốc), RL (xoay phải con phải rồi xoay trái gốc).",
+        "Chiều cao tối đa của cây AVL với n nút luôn bị chặn bởi ~1.44 log₂(n + 2) => đảm bảo O(log n) ngay cả trường hợp xấu nhất.",
+        "Khi chèn (Insert): tối đa 1 lần xoay đơn hoặc 1 lần xoay kép là khôi phục toàn bộ cân bằng; khi xóa (Delete): có thể phải xoay ngược lên tới gốc O(log n) lần.",
+        "Tìm kiếm nhanh hơn Red-Black Tree do cân bằng chặt hơn, nhưng chèn/xóa cần xoay nhiều hơn đôi chút."
+      ],
+      "examTips": [
+        "Số nút tối thiểu của cây AVL chiều cao h (quy ước lá h=1): N(1)=1, N(2)=2, N(h) = N(h-1) + N(h-2) + 1 (liên hệ dãy Fibonacci).",
+        "Nhớ mẹo nhận diện xoay: Lệch Trái-Trái (BF > 1, key < left->key) => Xoay Phải; Lệch Phải-Phải (BF < -1, key > right->key) => Xoay Trái."
+      ],
+      "codeTitle": "C++ — Phép xoay phải (Right Rotate) & hệ số cân bằng AVL",
+      "codeCpp": "struct AVLNode {\n    int key, height;\n    AVLNode *left, *right;\n};\n\nint h(AVLNode* n) { return n ? n->height : 0; }\nint getBF(AVLNode* n) { return n ? h(n->left) - h(n->right) : 0; }\n\n// Xoay phải (xử lý mất cân bằng LL) - O(1)\nAVLNode* rightRotate(AVLNode* y) {\n    AVLNode* x = y->left;\n    AVLNode* T2 = x->right;\n    x->right = y;\n    y->left = T2;\n    y->height = 1 + max(h(y->left), h(y->right));\n    x->height = 1 + max(h(x->left), h(x->right));\n    return x; // x là gốc mới\n}"
+    },
+    {
+      "id": "heap",
+      "name": "Đống nhị phân (Binary Heap)",
+      "englishTerm": "Binary Heap (Min-Heap / Max-Heap)",
+      "category": "data-structure",
+      "tagline": "Cây nhị phân hoàn chỉnh lưu trên mảng, lấy Min/Max trong O(1)",
+      "complexity": {
+        "access": { "average": "O(1) đỉnh", "worst": "O(1) đỉnh" },
+        "search": { "average": "O(n)", "worst": "O(n)" },
+        "insert": { "average": "O(log n)", "worst": "O(log n)" },
+        "delete": { "average": "O(log n)", "worst": "O(log n)" },
+        "bestOverview": "O(1) xem đỉnh / O(n) Build-Heap",
+        "averageOverview": "O(log n) push / pop đỉnh",
+        "worstOverview": "O(log n) heapify / O(n) tìm bất kỳ",
+        "space": "O(n)"
+      },
+      "summary": "Cây nhị phân hoàn chỉnh (Complete Binary Tree) thỏa mãn tính chất đống: mọi nút cha đều lớn hơn hoặc bằng hai con (Max-Heap) hoặc nhỏ hơn hoặc bằng hai con (Min-Heap). Nhờ tính hoàn chỉnh, Heap được lưu gọn trên mảng 1 chiều không cần con trỏ.",
+      "keyPoints": [
+        "Công thức chỉ số mảng 0-indexed: cha = (i - 1) / 2, con trái = 2i + 1, con phải = 2i + 2.",
+        "Thao tác chèn (push): đặt vào cuối mảng rồi đẩy lên (sift-up / heapify-up) -> O(log n).",
+        "Thao tác xóa đỉnh (extract-max/min): đưa phần tử cuối lên gốc rồi đẩy xuống (sift-down / heapify-down) -> O(log n).",
+        "Xây dựng Heap từ mảng ngẫu nhiên (Floyd's Build-Heap, sift-down từ n/2 - 1 về 0) chỉ mất O(n) chứ KHÔNG phải O(n log n)!"
+      ],
+      "examTips": [
+        "Cẩn thận bẫy đề thi: Build-Heap bằng thuật toán bottom-up (sift-down) có độ phức tạp O(n), còn chèn từng phần tử từ đầu vào Heap rỗng mất O(n log n).",
+        "Heap là cấu trúc chuẩn để cài đặt Hàng đợi ưu tiên (Priority Queue), Heap Sort, thuật toán Dijkstra và Prim."
+      ],
+      "codeTitle": "C++ — Sift-Down (Heapify) & Build Max-Heap O(n)",
+      "codeCpp": "// Đẩy phần tử tại i xuống đúng vị trí Max-Heap - O(log n)\nvoid heapifyDown(int a[], int n, int i) {\n    int largest = i, l = 2 * i + 1, r = 2 * i + 2;\n    if (l < n && a[l] > a[largest]) largest = l;\n    if (r < n && a[r] > a[largest]) largest = r;\n    if (largest != i) {\n        swap(a[i], a[largest]);\n        heapifyDown(a, n, largest);\n    }\n}\n\n// Xây dựng Max-Heap từ mảng bất kỳ - O(n)\nvoid buildMaxHeap(int a[], int n) {\n    for (int i = n / 2 - 1; i >= 0; --i)\n        heapifyDown(a, n, i);\n}"
+    },
+    {
+      "id": "hash-table",
+      "name": "Bảng băm (Hash Table)",
+      "englishTerm": "Hash Table (Separate Chaining / Open Addressing)",
+      "category": "data-structure",
+      "tagline": "Ánh xạ khóa qua hàm băm h(k), tra cứu trung bình O(1)",
+      "complexity": {
+        "access": { "average": "N/A", "worst": "N/A" },
+        "search": { "average": "O(1)", "worst": "O(n)" },
+        "insert": { "average": "O(1)", "worst": "O(n)" },
+        "delete": { "average": "O(1)", "worst": "O(n)" },
+        "bestOverview": "O(1) không đụng độ",
+        "averageOverview": "O(1) với hệ số tải α thấp",
+        "worstOverview": "O(n) mọi khóa băm cùng 1 ô",
+        "space": "O(n)"
+      },
+      "summary": "Ánh xạ khóa (key) thành chỉ số mảng (bucket) bằng hàm băm h(key) (ví dụ h(k) = k mod m với m là số nguyên tố). Khi hai khóa khác nhau cho cùng chỉ số (đụng độ — collision), sử dụng Separate Chaining (danh sách liên kết tại mỗi bucket) hoặc Open Addressing (dò tuyến tính, dò bậc hai, băm kép).",
+      "keyPoints": [
+        "Hệ số tải (Load Factor) α = n / m (số phần tử / số bucket). Khi α vượt ngưỡng (thường 0.7 - 0.75), cần Rehashing (tăng kích thước bảng và băm lại toàn bộ).",
+        "Separate Chaining: đơn giản, α có thể > 1, xóa dễ; tốn thêm bộ nhớ cho con trỏ.",
+        "Open Addressing (Linear Probing: (h(k) + i) % m): tiết kiệm bộ nhớ, cache-friendly nhưng dễ bị tụ cụm sơ cấp (Primary Clustering); xóa cần đánh dấu Tombstone (Deleted).",
+        "Không duy trì thứ tự khóa (khác với BST/std::map)."
+      ],
+      "examTips": [
+        "Trong C++ STL: `unordered_map` / `unordered_set` dùng Hash Table (trung bình O(1), xấu nhất O(n)); còn `map` / `set` dùng Red-Black Tree (luôn O(log n) và có thứ tự).",
+        "Double Hashing `h(k, i) = (h1(k) + i * h2(k)) % m` khắc phục cả Primary và Secondary Clustering."
+      ],
+      "codeTitle": "C++ — Hash Table đơn giản với Separate Chaining",
+      "codeCpp": "#include <vector>\n#include <list>\nusing namespace std;\n\nclass HashTable {\n    int M;\n    vector<list<int>> buckets;\n    int hashFn(int key) const { return (key % M + M) % M; }\npublic:\n    HashTable(int size = 101) : M(size), buckets(size) {}\n    void insert(int key) {\n        int idx = hashFn(key);\n        for (int x : buckets[idx]) if (x == key) return;\n        buckets[idx].push_back(key);\n    }\n    bool search(int key) const {\n        for (int x : buckets[hashFn(key)])\n            if (x == key) return true;\n        return false;\n    }\n};"
+    },
+    {
+      "id": "graph",
+      "name": "Đồ thị (Graph)",
+      "englishTerm": "Graph (Adjacency List & Adjacency Matrix)",
+      "category": "data-structure",
+      "tagline": "Mô hình hóa quan hệ đỉnh V và cạnh E; duyệt BFS & DFS mất O(V + E)",
+      "complexity": {
+        "access": { "average": "O(1) Matrix", "worst": "O(V) List" },
+        "search": { "average": "O(V + E)", "worst": "O(V²)" },
+        "insert": { "average": "O(1) cạnh", "worst": "O(V²)" },
+        "delete": { "average": "O(deg(v))", "worst": "O(V)" },
+        "bestOverview": "O(1) kiểm tra cạnh (Matrix)",
+        "averageOverview": "O(V + E) duyệt BFS/DFS (List)",
+        "worstOverview": "O(V²) bộ nhớ & duyệt (Matrix)",
+        "space": "O(V + E) / O(V²)"
+      },
+      "summary": "Gồm tập đỉnh V và tập cạnh E (có hướng Directed hoặc vô hướng Undirected, có trọng số hoặc không). Hai cách biểu diễn kinh điển: Danh sách kề (Adjacency List) tối ưu cho đồ thị thưa O(V + E) bộ nhớ, và Ma trận kề (Adjacency Matrix) kiểm tra cạnh (u, v) trong O(1) nhưng tốn O(V²) bộ nhớ.",
+      "keyPoints": [
+        "BFS (Breadth-First Search): dùng Queue (FIFO), duyệt loang theo từng tầng; tìm đường đi ngắn nhất trên đồ thị KHÔNG trọng số.",
+        "DFS (Depth-First Search): dùng Stack (LIFO) hoặc Đệ quy; phát hiện chu trình, tìm thành phần liên thông, sắp xếp topo (Topological Sort).",
+        "Độ phức tạp BFS & DFS: O(V + E) với Adjacency List, O(V²) với Adjacency Matrix.",
+        "Các thuật toán đồ thị quan trọng khác: Dijkstra O((V+E) log V) cho đường đi ngắn nhất trọng số không âm; Kruskal/Prim tìm cây khung nhỏ nhất (MST)."
+      ],
+      "examTips": [
+        "Đồ thị vô hướng n đỉnh liên thông không có chu trình chính là Cây (Tree) và có đúng n - 1 cạnh.",
+        "Khi trace tay BFS/DFS trong đề thi: luôn đánh dấu `visited[v] = true` NGAY LÚC đẩy v vào Queue (BFS) để tránh đẩy trùng nhiều lần."
+      ],
+      "codeTitle": "C++ — Duyệt đồ thị BFS & DFS trên Adjacency List",
+      "codeCpp": "#include <vector>\n#include <queue>\nusing namespace std;\n\n// BFS - O(V + E), tìm đường đi ngắn nhất không trọng số\nvoid bfs(int start, const vector<vector<int>>& adj, vector<bool>& vis) {\n    queue<int> q;\n    vis[start] = true;\n    q.push(start);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u]) {\n            if (!vis[v]) {\n                vis[v] = true;\n                q.push(v);\n            }\n        }\n    }\n}\n\n// DFS đệ quy - O(V + E)\nvoid dfs(int u, const vector<vector<int>>& adj, vector<bool>& vis) {\n    vis[u] = true;\n    for (int v : adj[u])\n        if (!vis[v]) dfs(v, adj, vis);\n}"
+    }
+  ],
+  "sortingAlgorithms": [
+    {
+      "id": "bubble-sort",
+      "name": "Bubble Sort (Sắp xếp nổi bọt)",
+      "englishTerm": "Bubble Sort",
+      "category": "sorting",
+      "tagline": "So sánh và đổi chỗ cặp phần tử kề nhau, đưa phần tử lớn nhất về cuối",
+      "stable": true,
+      "inPlace": true,
+      "complexity": {
+        "best": "O(n)",
+        "average": "O(n²)",
+        "worst": "O(n²)",
+        "space": "O(1)"
+      },
+      "summary": "Lặp qua mảng nhiều lượt, so sánh từng cặp phần tử liên tiếp a[j] và a[j+1] và hoán đổi nếu sai thứ tự. Sau mỗi lượt i, phần tử lớn thứ i sẽ 'nổi' về đúng vị trí cuối mảng. Nếu có cờ kiểm tra `swapped`, trường hợp tốt nhất (mảng đã sắp xếp) dừng sau 1 lượt với O(n).",
+      "keyPoints": [
+        "Ổn định (Stable) vì chỉ đổi chỗ khi a[j] > a[j+1] (không đổi khi bằng nhau).",
+        "Tại chỗ (In-place): chỉ dùng O(1) bộ nhớ phụ.",
+        "Trường hợp xấu nhất (mảng sắp xếp ngược): thực hiện n(n-1)/2 phép so sánh và hoán đổi."
+      ],
+      "examTips": [
+        "Nếu đề không dùng cờ `swapped` để dừng sớm thì ngay cả Best Case cũng là O(n²)."
+      ],
+      "codeTitle": "C++ — Bubble Sort có tối ưu dừng sớm",
+      "codeCpp": "void bubbleSort(int a[], int n) {\n    for (int i = 0; i < n - 1; ++i) {\n        bool swapped = false;\n        for (int j = 0; j < n - 1 - i; ++j) {\n            if (a[j] > a[j + 1]) {\n                swap(a[j], a[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) break; // Đã có thứ tự -> O(n)\n    }\n}"
+    },
+    {
+      "id": "selection-sort",
+      "name": "Selection Sort (Sắp xếp chọn)",
+      "englishTerm": "Selection Sort",
+      "category": "sorting",
+      "tagline": "Chọn phần tử nhỏ nhất đoạn chưa sắp xếp đưa về đầu đoạn",
+      "stable": false,
+      "inPlace": true,
+      "complexity": {
+        "best": "O(n²)",
+        "average": "O(n²)",
+        "worst": "O(n²)",
+        "space": "O(1)"
+      },
+      "summary": "Chia mảng thành 2 phần: đã sắp xếp (trái) và chưa sắp xếp (phải). Ở mỗi bước i, tìm chỉ số minIdx của phần tử nhỏ nhất trong đoạn [i..n-1] rồi hoán đổi nó với a[i].",
+      "keyPoints": [
+        "Số lần so sánh LUÔN là n(n-1)/2 bất kể mảng đầu vào đã sắp xếp hay chưa => Best = Average = Worst = O(n²).",
+        "Ưu điểm duy nhất: số lần hoán đổi (swap) rất ít, tối đa n - 1 lần (hữu ích khi chi phí ghi bộ nhớ rất đắt).",
+        "KHÔNG ổn định (Unstable) do phép swap xa có thể đảo thứ tự các phần tử bằng nhau."
+      ],
+      "examTips": [
+        "Hay bị hỏi so sánh với Insertion Sort: trên mảng gần như đã sắp xếp, Insertion Sort chạy O(n) còn Selection Sort vẫn là O(n²)."
+      ],
+      "codeTitle": "C++ — Selection Sort",
+      "codeCpp": "void selectionSort(int a[], int n) {\n    for (int i = 0; i < n - 1; ++i) {\n        int minIdx = i;\n        for (int j = i + 1; j < n; ++j)\n            if (a[j] < a[minIdx]) minIdx = j;\n        if (minIdx != i) swap(a[i], a[minIdx]);\n    }\n}"
+    },
+    {
+      "id": "insertion-sort",
+      "name": "Insertion Sort (Sắp xếp chèn)",
+      "englishTerm": "Insertion Sort",
+      "category": "sorting",
+      "tagline": "Chèn từng phần tử vào đúng vị trí trong đoạn đã sắp xếp phía trước",
+      "stable": true,
+      "inPlace": true,
+      "complexity": {
+        "best": "O(n)",
+        "average": "O(n²)",
+        "worst": "O(n²)",
+        "space": "O(1)"
+      },
+      "summary": "Giống cách xếp bài trên tay: ở bước i, lấy `key = a[i]` rồi dịch các phần tử lớn hơn `key` trong đoạn đã sắp xếp [0..i-1] sang phải 1 vị trí để chèn `key` vào đúng chỗ.",
+      "keyPoints": [
+        "Cực nhanh trên mảng nhỏ (n <= 32) hoặc mảng gần như đã sắp xếp (nearly sorted): Best Case đạt O(n).",
+        "Ổn định (Stable), tại chỗ (In-place) và là thuật toán Online (có thể sắp xếp ngay khi dữ liệu mới tiếp tục đổ vào).",
+        "Thường được kết hợp làm bước cơ sở cho TimSort / IntroSort."
+      ],
+      "examTips": [
+        "Số lần dịch chuyển của Insertion Sort bằng đúng số cặp nghịch thế (inversions) trong mảng."
+      ],
+      "codeTitle": "C++ — Insertion Sort",
+      "codeCpp": "void insertionSort(int a[], int n) {\n    for (int i = 1; i < n; ++i) {\n        int key = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > key) {\n            a[j + 1] = a[j];\n            --j;\n        }\n        a[j + 1] = key;\n    }\n}"
+    },
+    {
+      "id": "merge-sort",
+      "name": "Merge Sort (Sắp xếp trộn)",
+      "englishTerm": "Merge Sort (Divide & Conquer)",
+      "category": "sorting",
+      "tagline": "Chia đôi đệ quy rồi trộn hai nửa đã sắp xếp — luôn O(n log n) và ổn định",
+      "stable": true,
+      "inPlace": false,
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)",
+        "space": "O(n)"
+      },
+      "summary": "Áp dụng chiến lược Chia để trị (Divide and Conquer): chia đôi mảng thành 2 nửa kích thước n/2, đệ quy sắp xếp từng nửa, rồi trộn (merge) hai mảng con đã sắp xếp trong O(n). Công thức đệ quy: T(n) = 2T(n/2) + Θ(n) => Θ(n log n).",
+      "keyPoints": [
+        "Đảm bảo O(n log n) trong MỌI trường hợp (Best, Average, Worst).",
+        "Ổn định (Stable), đặc biệt lý tưởng để sắp xếp Linked List (không cần bộ nhớ phụ O(n) như mảng) và External Sorting (dữ liệu lớn trên ổ cứng).",
+        "Nhược điểm trên mảng: cần O(n) bộ nhớ phụ để lưu mảng tạm khi trộn."
+      ],
+      "examTips": [
+        "Theo Định lý Thợ (Master Theorem): a = 2, b = 2, d = 1 => a = b^d => T(n) = Θ(n log n)."
+      ],
+      "codeTitle": "C++ — Merge Sort",
+      "codeCpp": "void mergeArr(int a[], int l, int m, int r) {\n    vector<int> tmp;\n    int i = l, j = m + 1;\n    while (i <= m && j <= r)\n        tmp.push_back(a[i] <= a[j] ? a[i++] : a[j++]);\n    while (i <= m) tmp.push_back(a[i++]);\n    while (j <= r) tmp.push_back(a[j++]);\n    for (int k = 0; k < (int)tmp.size(); ++k) a[l + k] = tmp[k];\n}\n\nvoid mergeSort(int a[], int l, int r) {\n    if (l >= r) return;\n    int m = l + (r - l) / 2;\n    mergeSort(a, l, m);\n    mergeSort(a, m + 1, r);\n    mergeArr(a, l, m, r);\n}"
+    },
+    {
+      "id": "quick-sort",
+      "name": "Quick Sort (Sắp xếp nhanh)",
+      "englishTerm": "Quick Sort (Partitioning)",
+      "category": "sorting",
+      "tagline": "Phân hoạch quanh chốt (pivot), thực tế nhanh nhất nhờ cache-friendly",
+      "stable": false,
+      "inPlace": true,
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n²)",
+        "space": "O(log n)"
+      },
+      "summary": "Chọn một phần tử làm chốt (pivot), phân hoạch (partition) mảng sao cho các phần tử <= pivot nằm bên trái và > pivot nằm bên phải, rồi đệ quy sắp xếp hai phân đoạn. Trong thực tế chạy rất nhanh do hằng số ẩn nhỏ và tận dụng tốt bộ nhớ đệm.",
+      "keyPoints": [
+        "Worst Case O(n²) xảy ra khi pivot luôn là phần tử nhỏ nhất hoặc lớn nhất (ví dụ mảng đã sắp xếp mà chọn pivot ở đầu/cuối): T(n) = T(n-1) + Θ(n).",
+        "Khắc phục Worst Case bằng chọn pivot ngẫu nhiên (Randomized QuickSort) hoặc Median-of-Three.",
+        "Không ổn định (Unstable); bộ nhớ phụ O(log n) cho Call Stack trung bình (xấu nhất O(n) nếu không tối ưu đuôi)."
+      ],
+      "examTips": [
+        "Nắm chắc hai lược đồ phân hoạch phổ biến: Lomuto Partition (dễ code) và Hoare Partition (ít swap hơn)."
+      ],
+      "codeTitle": "C++ — Quick Sort (Lomuto Partition)",
+      "codeCpp": "int partitionLomuto(int a[], int l, int r) {\n    int pivot = a[r], i = l - 1;\n    for (int j = l; j < r; ++j) {\n        if (a[j] <= pivot) swap(a[++i], a[j]);\n    }\n    swap(a[i + 1], a[r]);\n    return i + 1;\n}\n\nvoid quickSort(int a[], int l, int r) {\n    if (l >= r) return;\n    int p = partitionLomuto(a, l, r);\n    quickSort(a, l, p - 1);\n    quickSort(a, p + 1, r);\n}"
+    },
+    {
+      "id": "heap-sort",
+      "name": "Heap Sort (Sắp xếp vun đống)",
+      "englishTerm": "Heap Sort",
+      "category": "sorting",
+      "tagline": "Xây Max-Heap O(n), liên tục đổi gốc về cuối và heapify — In-place O(n log n)",
+      "stable": false,
+      "inPlace": true,
+      "complexity": {
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)",
+        "space": "O(1)"
+      },
+      "summary": "Gồm 2 pha: (1) Biến mảng thành Max-Heap trong O(n); (2) Lặp n - 1 lần việc hoán đổi phần tử lớn nhất ở gốc a[0] về cuối mảng a[i], giảm kích thước heap đi 1 và gọi heapifyDown(0) trong O(log n).",
+      "keyPoints": [
+        "Kết hợp ưu điểm của cả Merge Sort và Quick Sort: Worst Case luôn O(n log n) VÀ không gian phụ O(1) (In-place).",
+        "Không ổn định (Unstable) và kém cache-friendly hơn Quick Sort do các bước nhảy chỉ số 2i + 1 không liên tiếp.",
+        "Hữu ích trong các hệ thống nhúng giới hạn RAM hoặc khi cần tìm k phần tử lớn nhất."
+      ],
+      "examTips": [
+        "Nhớ rõ: Xây dựng Heap ban đầu tốn O(n), vòng lặp rút đỉnh tốn O(n log n) => tổng thể luôn O(n log n)."
+      ],
+      "codeTitle": "C++ — Heap Sort hoàn chỉnh",
+      "codeCpp": "void heapSort(int a[], int n) {\n    // Pha 1: Build Max-Heap - O(n)\n    for (int i = n / 2 - 1; i >= 0; --i)\n        heapifyDown(a, n, i);\n    // Pha 2: Đưa max về cuối và thu hẹp heap - O(n log n)\n    for (int i = n - 1; i > 0; --i) {\n        swap(a[0], a[i]);\n        heapifyDown(a, i, 0);\n    }\n}"
+    }
+  ],
+  "quickFormulas": [
+    {
+      "id": "growth-order",
+      "title": "Thứ tự tăng trưởng tiệm cận",
+      "englishTerm": "Asymptotic Growth Order",
+      "items": [
+        { "label": "Thứ tự chuẩn", "detail": "O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)" },
+        { "label": "Cơ số Logarit", "detail": "log₂ n = Θ(log₁₀ n) = Θ(ln n) — cơ số logarit chỉ khác nhau hằng số nên cùng lớp Big-O." },
+        { "label": "Quan hệ Big-O, Ω, Θ", "detail": "f(n) = Θ(g(n)) ⇔ f(n) = O(g(n)) và f(n) = Ω(g(n)); f(n) = O(g(n)) ⇔ g(n) = Ω(f(n))." }
+      ]
+    },
+    {
+      "id": "master-theorem",
+      "title": "Định lý Thợ (Master Theorem)",
+      "englishTerm": "T(n) = a·T(n/b) + Θ(n^d)",
+      "items": [
+        { "label": "Trường hợp 1 (a < b^d)", "detail": "T(n) = Θ(n^d) — công việc ở gốc chi phối." },
+        { "label": "Trường hợp 2 (a = b^d)", "detail": "T(n) = Θ(n^d · log n) — ví dụ Merge Sort (a=2, b=2, d=1), Binary Search (a=1, b=2, d=0)." },
+        { "label": "Trường hợp 3 (a > b^d)", "detail": "T(n) = Θ(n^(log_b a)) — số lá đệ quy chi phối." },
+        { "label": "Lưu ý không áp dụng", "detail": "Không áp dụng trực tiếp dạng chuẩn nếu hạng tử cộng không phải đa thức n^d (ví dụ 2^n)." }
+      ]
+    },
+    {
+      "id": "tree-formulas",
+      "title": "Công thức Cây nhị phân & Cây tổng quát",
+      "englishTerm": "Binary Tree & LCRS Representation",
+      "items": [
+        { "label": "Số nút tối đa (gốc mức 1)", "detail": "Cây chiều cao h có tối đa 2^h - 1 nút (mức k có tối đa 2^(k-1) nút)." },
+        { "label": "Mảng 0-indexed", "detail": "Nút i > 0: Cha = (i - 1) / 2, Con trái = 2i + 1, Con phải = 2i + 2." },
+        { "label": "Chuyển đổi LCRS", "detail": "Leftmost-Child làm con trái, Right-Sibling làm con phải trong cây nhị phân tương ứng." },
+        { "label": "Full vs Complete", "detail": "Full (Perfect theo tài liệu lớp): mọi nút trong có 2 con & lá cùng độ sâu; Complete: các tầng đầy từ trên xuống, tầng cuối điền từ trái sang phải." }
+      ]
+    },
+    {
+      "id": "paradigms",
+      "title": "Chiến lược thiết kế thuật toán",
+      "englishTerm": "D&C vs DP vs Greedy vs Branch & Bound",
+      "items": [
+        { "label": "Divide & Conquer", "detail": "Bài toán con ĐỘC LẬP (independent), giải top-down rồi gộp kết quả." },
+        { "label": "Dynamic Programming", "detail": "Đòi hỏi 2 tính chất: Optimal Substructure & Overlapping Subproblems (bài toán con phụ thuộc dữ liệu nhau)." },
+        { "label": "Branch & Bound", "detail": "Luôn đảm bảo tìm ra nghiệm tối ưu (nếu cận đúng), có thể có nhiều hàm đánh giá cận, nhưng tổng quát KHÔNG giảm độ phức tạp lý thuyết." },
+        { "label": "Memoized Recursion", "detail": "Vẫn BẮT BUỘC phải xử lý Base Case; đánh đổi thêm bộ nhớ bảng lưu để tránh tính lặp." }
+      ]
+    }
+  ]
+}
