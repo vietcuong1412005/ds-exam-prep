@@ -42,6 +42,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
   - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
   - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
   - `src/components/study/`: Cần học. `StudyListContext.tsx` (danh sách đã lưu và nút "Lưu kiến thức" ở mọi `QuizCard`), `StudyListTab.tsx`; kiến thức theo chủ đề ở `src/data/knowledge.json`.
+- `src/components/lesson/`: bài học tương tác (hình dung, tự đoán, phá thử, chốt lại), khai báo trong `LESSONS` ở `CheatSheetTab.tsx`. Hiện có Quick Sort (bản thử), thuật toán ở `src/utils/quickSort.ts` theo Partition trong slide của lớp.
 - `src/components/cheatsheet/TheoryQuiz.tsx`: quiz 5 câu cuối mỗi mục Lý thuyết, dữ liệu ở `src/data/theory-quiz.json` (không tính vào 187 câu Luyện đề).
 - `src/components/layout/RichText.tsx`: Hiển thị `code`, số mũ, chỉ số dưới và khối code trong câu hỏi.
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.

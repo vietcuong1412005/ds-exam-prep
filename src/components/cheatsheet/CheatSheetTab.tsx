@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Search, Table2 } from 'lucide-react';
 import type { CheatSheetData } from '../../types/dsa';
+import { QuickSortLesson } from '../lesson/QuickSortLesson';
 import { BUTTON, CARD, FIELD } from '../layout/ui';
 import { BigOTables } from './BigOTables';
 import { TheoryQuiz } from './TheoryQuiz';
@@ -13,6 +14,9 @@ interface CheatSheetTabProps {
 }
 
 const OVERVIEW_ID = 'overview';
+
+// Các mục đã có bài học tương tác, theo id trong cheatsheet.json
+const LESSONS: Partial<Record<string, typeof QuickSortLesson>> = { 'quick-sort': QuickSortLesson };
 
 export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatSheetTabProps) {
   const [search, setSearch] = useState('');
@@ -48,6 +52,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
   const previous = position > 0 ? order[position - 1] : undefined;
   const next = position >= 0 ? order[position + 1] : undefined;
   const topic = topics.find((t) => t.id === currentId);
+  const Lesson = LESSONS[currentId];
   const formula = data.quickFormulas.find((f) => f.id === currentId);
 
   const open = (id: string | null) => {
@@ -133,12 +138,32 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
 
         {currentId === OVERVIEW_ID && <BigOTables data={data} onOpen={open} />}
 
-        {topic && (
+        {topic && !Lesson && (
           <TopicDetail
             item={topic}
             isMastered={masteredIds.includes(topic.id)}
             onToggleMastered={() => onToggleMastered(topic.id)}
           />
+        )}
+
+        {/* Mục đã có bài học tương tác: phần chữ gập lại để tra cứu */}
+        {topic && Lesson && (
+          <div key={`lesson-${topic.id}`} className="space-y-4">
+            <Lesson isMastered={masteredIds.includes(topic.id)} onToggleMastered={() => onToggleMastered(topic.id)} />
+            <details className="group/reference">
+              <summary className={`${BUTTON} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                <ChevronRight className="h-4 w-4 transition-transform group-open/reference:rotate-90" />
+                Bảng độ phức tạp và code để tra cứu
+              </summary>
+              <div className="mt-4">
+                <TopicDetail
+                  item={topic}
+                  isMastered={masteredIds.includes(topic.id)}
+                  onToggleMastered={() => onToggleMastered(topic.id)}
+                />
+              </div>
+            </details>
+          </div>
         )}
 
         {formula && (
