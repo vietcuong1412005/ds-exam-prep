@@ -55,6 +55,18 @@ for (const file of readdirSync(quizDir).filter((name) => name.endsWith('.json'))
   }
 }
 
+// Ôn tập
+const review = JSON.parse(readFileSync(join(root, 'src/data/review.json'), 'utf8'));
+checkText('review.json', review);
+for (const topic of review.topics) {
+  check(topic.points.length > 0 && topic.exercises.length > 0, `review.json > ${topic.id}: thiếu points hoặc exercises`);
+  const titles = topic.exercises.map((e) => e.title);
+  check(new Set(titles).size === titles.length, `review.json > ${topic.id}: trùng tên bài`);
+  for (const e of topic.exercises) {
+    check(e.question && e.answer && Number.isInteger(e.time), `review.json > ${topic.id} > ${e.title}: thiếu question, answer hoặc time`);
+  }
+}
+
 // Lập trình
 const codingDir = join(root, 'src/data/coding');
 const { groups, problems } = JSON.parse(readFileSync(join(codingDir, 'problems.json'), 'utf8'));

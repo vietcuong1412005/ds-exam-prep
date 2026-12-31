@@ -152,6 +152,16 @@ export interface CodingGroup {
 /** Câu đã lưu vào tab Cần học, theo id câu hỏi. */
 export type StudyListState = Record<string, { addedAt: string; learned: boolean }>;
 
+/** Một bài mẫu trong mục Ôn tập (src/data/review.json). `time` là giây trong video. */
+export interface ReviewExercise {
+  title: string;
+  time: number;
+  question: string;
+  answer: string;
+  steps?: string[];
+  note?: string;
+}
+
 export type CodingStatus = 'done' | 'review';
 
 export interface MockExamState {

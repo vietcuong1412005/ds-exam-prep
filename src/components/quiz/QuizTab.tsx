@@ -13,6 +13,7 @@ import { CHAPTERS, LEVEL_LABELS } from '../../utils/practiceData';
 import { splitIntoParts } from '../../utils/quizParts';
 import { QuizCard } from './QuizCard';
 import { QuizSetList } from './QuizSetList';
+import { ReviewList } from './ReviewList';
 import { QuestionPalette } from './QuestionPalette';
 import { WrongAnswersTab } from './WrongAnswersTab';
 import { BUTTON, BUTTON_PRIMARY, CARD, FIELD, Segmented } from '../layout/ui';
@@ -29,7 +30,7 @@ interface QuizTabProps {
 }
 
 type QuizSubTab = 'home' | 'practice' | 'wrong';
-type GroupBy = 'chapter' | 'deck';
+type GroupBy = 'chapter' | 'deck' | 'review';
 
 // Câu nằm ngoài sáu chương, ví dụ Đồ thị
 const OTHER_CHAPTER = 'other';
@@ -242,6 +243,7 @@ export function QuizTab({
               options={[
                 { value: 'chapter', label: 'Theo chương' },
                 { value: 'deck', label: 'Theo đề' },
+                { value: 'review', label: 'Ôn tập' },
               ]}
             />
             <button type="button" onClick={() => setSubTab('wrong')} className={`${BUTTON} ml-auto whitespace-nowrap`}>
@@ -376,7 +378,7 @@ export function QuizTab({
 
       {subTab === 'home' ? (
         <>
-          <QuizSetList sections={sections} onOpen={openSet} />
+          {groupBy === 'review' ? <ReviewList /> : <QuizSetList sections={sections} onOpen={openSet} />}
           {groupBy === 'deck' && (
             <div>
               <input ref={fileInputRef} type="file" accept=".json,application/json" onChange={handleFileUpload} className="hidden" />
