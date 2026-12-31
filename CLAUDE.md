@@ -1,16 +1,17 @@
-# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS)
+# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS + Viva)
 
-Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
+Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
 
 1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 3. **IELTS** (`src/components/ielts/`): 4 kỹ năng, mỗi kỹ năng có phần tóm tắt cấu trúc và cách làm (`src/data/ielts.json`) cùng sổ kinh nghiệm người học tự ghi. Chưa có đề thi.
+4. **Viva** (`src/components/viva/`): Luyện trả lời câu hỏi bảo vệ đồ án hộp giảm tốc. "Thầy" hỏi từng câu, so câu trả lời với từ khóa (`src/utils/vivaMatch.js`), chỉ ra ý còn thiếu rồi hỏi xoáy. Dữ liệu ở `src/data/viva.json`; không ghi tên, MSSV, tên giảng viên.
 
 ## Tech Stack & Commands
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
-- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json` hoặc `src/data/review.json`.
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json`, `src/data/review.json` hoặc `src/data/viva.json`.
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
@@ -30,6 +31,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
    - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
+   - Viva: `viva-progress`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính

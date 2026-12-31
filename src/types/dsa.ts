@@ -173,4 +173,4 @@ export interface MockExamState {
 }
 
 export type ActiveTab = 'cheatsheet' | 'quiz' | 'visualizer';
-export type ActiveCourse = 'dsa' | 'ml' | 'ielts';
+export type ActiveCourse = 'dsa' | 'ml' | 'ielts' | 'viva';
