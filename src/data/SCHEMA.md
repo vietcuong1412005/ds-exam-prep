@@ -57,7 +57,7 @@ Ví dụ thêm Quiz 7: tạo `src/data/quiz/quiz-7.json`, không cần sửa cod
 
 ### Nhập đề ngay trên web
 
-Nút **Tùy chọn > Nhập đề (.json)** nhận dạng gộp `{ "version", "decks": [...], "questions": [...] }`, mỗi phần tử giống `deck` và `questions` ở trên. Đề nhập theo cách này chỉ lưu trong trình duyệt. Các trường `code` và `codeLanguage` của dạng cũ vẫn dùng được.
+Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng gộp `{ "version", "decks": [...], "questions": [...] }`, mỗi phần tử giống `deck` và `questions` ở trên. Đề nhập theo cách này chỉ lưu trong trình duyệt. Các trường `code` và `codeLanguage` của dạng cũ vẫn dùng được.
 
 ---
 
