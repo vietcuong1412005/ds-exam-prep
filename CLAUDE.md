@@ -36,7 +36,7 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
 - `src/components/practice/PracticeTab.tsx`: Khung tab Luyện đề, chuyển giữa ba phần dưới đây.
-  - `src/components/quiz/`: Trắc nghiệm. `QuizTab.tsx`, `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
+  - `src/components/quiz/`: Trắc nghiệm. `QuizSetList.tsx` (màn hình đầu, chọn chương hoặc đề), `QuizTab.tsx` (bộ trên 15 câu tự chia phần khoảng 10 câu, `src/utils/quizParts.ts`), `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
   - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
   - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
 - `src/components/layout/RichText.tsx`: Hiển thị `code`, số mũ, chỉ số dưới và khối code trong câu hỏi.
