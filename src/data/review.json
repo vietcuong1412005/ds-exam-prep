@@ -1,0 +1,619 @@
+{
+  "videoId": "iUGUdGKotEE",
+  "videoTitle": "Cấu trúc dữ liệu và thuật toán HUST, ôn tập cuối kỳ (kênh Hiệp Hoàng công)",
+  "notesUrl": "https://drive.google.com/file/d/1oXgF4PpEWjib_ETA5TFPU2RUsxxKojEQ/view",
+  "topics": [
+    {
+      "id": "complexity",
+      "title": "Độ phức tạp",
+      "points": [
+        "Từ chậm đến nhanh: logarit, đa thức, hàm mũ. Hằng số nhân phía trước không ảnh hưởng.",
+        "Logarit không phụ thuộc cơ số. Đa thức so theo số mũ. Hàm mũ so theo cơ số.",
+        "f(n) cùng bậc với g(n) thì đúng cả ba: O, Ω và Θ.",
+        "Các vòng lặp lồng nhau và độc lập thì nhân số lần lặp. Biến nhân 2 hay nhân 3 mỗi bước đều là O(log n)."
+      ],
+      "exercises": [
+        {
+          "title": "1000n^2 và O, Ω, Θ",
+          "time": 464,
+          "question": "f(n) = 1000n^2 có đồng thời là O(n^2), Ω(n^2) và Θ(n^2) không?",
+          "answer": "Có. Hai hàm cùng bậc 2, hằng số 1000 không ảnh hưởng."
+        },
+        {
+          "title": "Đa thức và logarit",
+          "time": 536,
+          "question": "F1 là một đa thức bậc dương, F2 là một hàm logarit. Hàm nào tăng nhanh hơn?",
+          "answer": "F1. Mọi đa thức bậc dương đều tăng nhanh hơn logarit."
+        },
+        {
+          "title": "10n^2 có là O(n log n)?",
+          "time": 4700,
+          "question": "Phát biểu 10n^2 = O(n log n) đúng hay sai?",
+          "answer": "Sai. Chia hai vế cho n thì còn n so với log n, mà n tăng nhanh hơn. Một vòng `for` cộng dồn từ 1 đến n thì là O(n)."
+        },
+        {
+          "title": "Xếp thứ tự các hàm",
+          "time": 10041,
+          "question": "Xếp tăng dần theo tốc độ tăng: n, n^3, √n, log(log n), √n · log n.",
+          "answer": "log(log n), √n, √n · log n, n, n^3.",
+          "steps": [
+            "√n = n^{1/2} nên lớn hơn mọi hàm logarit.",
+            "So √n · log n với n: chia cho √n còn log n và √n, nên n lớn hơn."
+          ]
+        },
+        {
+          "title": "100n và n log n",
+          "time": 9653,
+          "question": "Hàm nào tăng nhanh hơn: 100n hay n log n?",
+          "answer": "n log n. Hệ số 100 là hằng số, còn log n tăng mãi nên sẽ vượt 100 khi n đủ lớn."
+        },
+        {
+          "title": "Ba vòng for lồng nhau",
+          "time": 10159,
+          "question": "Độ phức tạp của đoạn sau?\n```cpp\nfor (int i = 1; i <= n / 2; i++)\n    for (int j = 1; j <= n; j *= 2)\n        for (int k = 1; k <= n; k *= 3)\n            count++;\n```",
+          "answer": "O(n · (log n)^2).",
+          "steps": [
+            "Vòng i chạy n/2 lần: O(n).",
+            "Vòng j nhân 2 mỗi bước: O(log n).",
+            "Vòng k nhân 3 mỗi bước: O(log n).",
+            "Ba vòng độc lập nên nhân lại."
+          ]
+        },
+        {
+          "title": "Cộng dồn đến khi s ≥ n",
+          "time": 11067,
+          "question": "Độ phức tạp của đoạn sau?\n```cpp\nint s = 0, a = 1;\nwhile (s < n) {\n    s += a;\n    a++;\n}\n```",
+          "answer": "O(√n).",
+          "steps": [
+            "Sau k bước, s = 1 + 2 + ... + k = k(k + 1)/2.",
+            "Dừng khi k(k + 1)/2 ≥ n, tức k khoảng √(2n)."
+          ]
+        },
+        {
+          "title": "T(n) = 3T(n-1)",
+          "time": 10201,
+          "question": "Hệ thức T(n) = 3T(n-1) cho độ phức tạp nào?",
+          "answer": "O(3^n). Trong đề không có phương án nào khớp, nên chọn “không có đáp án đúng”.",
+          "steps": [
+            "T(n) = 3T(n-1) = 3 · 3T(n-2) = ... = 3^n · T(0).",
+            "Định lý thợ không dùng được, vì n bị trừ 1 chứ không bị chia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-queue",
+      "title": "Stack, Queue và hậu tố",
+      "points": [
+        "Stack: vào sau ra trước. Queue: vào trước ra trước. Cả hai là cấu trúc tuyến tính.",
+        "Tính hậu tố: gặp số thì push. Gặp toán tử thì pop hai số, số pop trước là vế phải.",
+        "Đổi sang hậu tố: đặt ngoặc đầy đủ theo thứ tự ưu tiên, rồi đưa mỗi toán tử ra sau hai vế của nó."
+      ],
+      "exercises": [
+        {
+          "title": "Vào cuối cùng thì ra khi nào?",
+          "time": 614,
+          "question": "“Phần tử đưa vào cuối cùng sẽ lấy ra cuối cùng” đúng với stack hay queue?",
+          "answer": "Đúng với queue, sai với stack. Ở stack, phần tử vào cuối được lấy ra đầu tiên."
+        },
+        {
+          "title": "push(i + 2) rồi pop",
+          "time": 685,
+          "question": "In ra gì?\n```cpp\nfor (int i = 1; i <= 5; i++) push(i + 2);\nE1 = pop();\npush(8);\nE2 = pop();\nprint(E2);\n```",
+          "answer": "8",
+          "steps": [
+            "Sau vòng lặp, stack là 3, 4, 5, 6, 7 với 7 ở đỉnh.",
+            "E1 = 7.",
+            "push(8) rồi pop ngay, nên E2 = 8."
+          ]
+        },
+        {
+          "title": "Queue: lần pop thứ ba",
+          "time": 4650,
+          "question": "Đưa 1, 2, 3, 4, 5 vào queue rồi pop ba lần vào E1, E2, E3. E3 bằng bao nhiêu?",
+          "answer": "3. Queue lấy ra đúng thứ tự đưa vào: 1, 2, 3."
+        },
+        {
+          "title": "Stack: push 10 về 1",
+          "time": 10472,
+          "question": "Push lần lượt 10, 9, ..., 1 vào stack. Pop 4 lần rồi pop thêm một lần vào x. x bằng bao nhiêu?",
+          "answer": "5. Bốn lần đầu lấy ra 1, 2, 3, 4."
+        },
+        {
+          "title": "Queue: push 10 về 1",
+          "time": 10472,
+          "question": "Đưa lần lượt 10, 9, ..., 1 vào queue. Pop 3 lần rồi pop thêm một lần vào x. x bằng bao nhiêu?",
+          "answer": "7. Ba lần đầu lấy ra 10, 9, 8.",
+          "note": "Bản tóm tắt video ghi đáp án là 6. Số 6 chỉ đúng khi pop 4 lần trước đó. Lúc thi nhớ đếm kỹ số lần pop."
+        },
+        {
+          "title": "Tính biểu thức hậu tố",
+          "time": 5320,
+          "question": "Tính `4 6 3 / + 7 10 2 / - *`.",
+          "answer": "12",
+          "steps": [
+            "`6 3 /` = 2, `4 2 +` = 6.",
+            "`10 2 /` = 5, `7 5 -` = 2.",
+            "6 × 2 = 12."
+          ]
+        },
+        {
+          "title": "Đổi sang hậu tố, có lũy thừa",
+          "time": 9466,
+          "question": "Đổi `(2 - a) ^ (b + 9) / (d + 4)` sang hậu tố.",
+          "answer": "`2 a - b 9 + ^ d 4 + /`",
+          "steps": [
+            "`2 - a` thành `2 a -`, `b + 9` thành `b 9 +`.",
+            "Lũy thừa ưu tiên hơn chia: `2 a - b 9 + ^`.",
+            "Ghép `d 4 +` rồi đến `/`."
+          ]
+        },
+        {
+          "title": "Đổi sang hậu tố, có chia",
+          "time": 9737,
+          "question": "Đổi `5 + (4 + 2) / 3 + 3` sang hậu tố.",
+          "answer": "`5 4 2 + 3 / + 3 +`. Tính ra 10, bằng biểu thức gốc.",
+          "steps": [
+            "`(4 + 2) / 3` thành `4 2 + 3 /`.",
+            "Cộng với 5 trước: `5 4 2 + 3 / +`.",
+            "Cộng 3 sau cùng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Danh sách liên kết",
+      "points": [
+        "Các nút nằm rải rác trong bộ nhớ, nối nhau bằng con trỏ `next`.",
+        "Đọc code đệ quy: xem hàm `return` ngay sau khi xử lý (chỉ một nút) hay gọi tiếp phần còn lại (mọi nút).",
+        "Có `first` và `last`: thêm ở hai đầu, xóa đầu đều O(1). Xóa cuối là O(n) vì phải tìm nút đứng trước `last`.",
+        "Liên kết đôi tốn thêm con trỏ `prev`, bù lại đi được hai chiều và xóa nút đã biết trong O(1)."
+      ],
+      "exercises": [
+        {
+          "title": "Đọc code: xóa một nút",
+          "time": 1095,
+          "question": "Hàm sau làm gì?\n```cpp\nNode* f1(Node* f, int v) {\n    if (f == NULL) return NULL;\n    if (f->id == v) {\n        Node* tmp = f;\n        f = f->next;\n        free(tmp);\n        return f;\n    }\n    f->next = f1(f->next, v);\n    return f;\n}\n```",
+          "answer": "Xóa nút đầu tiên từ trái sang có id bằng v. `return f` ngay sau khi xóa nên các nút sau không được xét."
+        },
+        {
+          "title": "Đọc code: xóa nhiều nút",
+          "time": 1431,
+          "question": "Hàm này khác hàm xóa một nút ở đâu?\n```cpp\nNode* f2(Node* f, int v) {\n    if (f == NULL) return NULL;\n    if (f->id == v) {\n        Node* tmp = f;\n        f = f->next;\n        free(tmp);\n        return f2(f, v);\n    }\n    f->next = f2(f->next, v);\n    return f;\n}\n```",
+          "answer": "Xóa tất cả các nút có id bằng v. Sau khi xóa, hàm vẫn gọi tiếp trên phần còn lại."
+        },
+        {
+          "title": "Đọc code: chèn vào đầu",
+          "time": 1548,
+          "question": "Hàm sau làm gì?\n```cpp\nNode* f3(Node* f, int v) {\n    Node* p = makeNode(v);\n    p->next = f;\n    return p;\n}\n```",
+          "answer": "Tạo nút có id bằng v, chèn vào đầu và trả về đầu mới. O(1)."
+        },
+        {
+          "title": "Đọc code: chèn vào cuối",
+          "time": 2931,
+          "question": "Hàm sau làm gì?\n```cpp\nNode* f4(Node* f, int v) {\n    if (f == NULL) return makeNode(v);\n    f->next = f4(f->next, v);\n    return f;\n}\n```",
+          "answer": "Thêm nút có id bằng v vào cuối danh sách. Đệ quy đi đến `NULL` rồi mới tạo nút, O(n)."
+        },
+        {
+          "title": "Đọc code: ba con trỏ",
+          "time": 3565,
+          "question": "Hàm sau làm gì?\n```cpp\nNode* f5(Node* f) {\n    Node *p = f, *pp = NULL;\n    while (p != NULL) {\n        Node* np = p->next;\n        p->next = pp;\n        pp = p;\n        p = np;\n    }\n    return pp;\n}\n```",
+          "answer": "Đảo ngược danh sách. `np` giữ phần còn lại, `pp` là đầu của phần đã đảo."
+        },
+        {
+          "title": "Đệ quy tính giá trị",
+          "time": 4446,
+          "question": "Danh sách 2 → 3 → 6. f(h, v) = h.val + v · f(h.next, v), danh sách rỗng trả về 0. Tính f(h, 3).",
+          "answer": "65",
+          "steps": [
+            "Nút 6: 6 + 3 · 0 = 6.",
+            "Nút 3: 3 + 3 · 6 = 21.",
+            "Nút 2: 2 + 3 · 21 = 65."
+          ]
+        },
+        {
+          "title": "Vòng lặp tính giá trị",
+          "time": 10874,
+          "question": "Danh sách 3 → 2 → 4, v = 2, t = 0. Mỗi nút gán t = t · v + val. Cuối cùng t bằng bao nhiêu?",
+          "answer": "20",
+          "steps": [
+            "Nút 3: 0 · 2 + 3 = 3.",
+            "Nút 2: 3 · 2 + 2 = 8.",
+            "Nút 4: 8 · 2 + 4 = 20."
+          ]
+        },
+        {
+          "title": "Xóa toàn bộ số 3",
+          "time": 11305,
+          "question": "Dãy 1, 3, 2, 4, 3, 2, 5. Vòng lặp chạy đến `NULL` và nối bỏ qua mọi nút có giá trị v = 3. Kết quả?",
+          "answer": "1, 2, 4, 2, 5. Vòng lặp không dừng sau lần xóa đầu nên cả hai số 3 đều mất."
+        },
+        {
+          "title": "Bộ nhớ của danh sách",
+          "time": 1668,
+          "question": "Các nút của danh sách liên kết có nằm liền nhau trong bộ nhớ không?",
+          "answer": "Không. Chúng được cấp phát riêng và nối bằng con trỏ, nên không truy cập theo chỉ số trong O(1) được."
+        },
+        {
+          "title": "Thao tác phụ thuộc độ dài",
+          "time": 10074,
+          "question": "Danh sách liên kết đơn có `first` và `last`. Thao tác nào phụ thuộc vào độ dài: thêm đầu, thêm cuối, xóa đầu, xóa cuối?",
+          "answer": "Xóa cuối. Phải duyệt từ đầu để tìm nút đứng trước `last`."
+        },
+        {
+          "title": "Mệnh đề sai về liên kết đôi",
+          "time": 9511,
+          "question": "“Thêm và xóa một nút ở danh sách liên kết đôi tốn thời gian hơn liên kết đơn” đúng hay sai?",
+          "answer": "Sai. Phải sửa nhiều con trỏ hơn nhưng vẫn O(1). Xóa một nút đã biết còn nhanh hơn, vì không phải tìm nút đứng trước."
+        },
+        {
+          "title": "Chèn giữa danh sách đôi",
+          "time": 11599,
+          "question": "Chèn một nút vào giữa hai nút của danh sách liên kết đôi cần cập nhật mấy con trỏ?",
+          "answer": "4: `prev` và `next` của nút mới, `next` của nút trước, `prev` của nút sau."
+        }
+      ]
+    },
+    {
+      "id": "binary-tree",
+      "title": "Cây nhị phân và duyệt cây",
+      "points": [
+        "Trước: gốc, trái, phải. Giữa: trái, gốc, phải. Sau: trái, phải, gốc.",
+        "Cây nhị phân đầy đủ cao h có 2^h - 1 nút. Cây có n nút cao tối đa n (tính gốc là tầng 1).",
+        "Đọc code đệ quy trên cây: xem trường hợp dừng, rồi xem hàm cộng, lấy max hay đi theo tầng.",
+        "Cây tổng quát: lưu con đầu tiên và em kế tiếp là tiết kiệm bộ nhớ nhất, mỗi nút chỉ cần hai con trỏ."
+      ],
+      "exercises": [
+        {
+          "title": "Nhận diện kiểu duyệt",
+          "time": 3086,
+          "question": "Cây gốc 10, trái là 7 (con 5, 9), phải là 14 (con 12, 15). Dãy duyệt bắt đầu bằng 5, 7, 9. Đây là kiểu duyệt nào?",
+          "answer": "Duyệt giữa (inorder): 5, 7, 9, 10, 12, 14, 15."
+        },
+        {
+          "title": "Chiều cao cây",
+          "time": 5436,
+          "question": "Hàm trả về `1 + max(h(left), h(right))`, cây rỗng là 0. Kết quả với cây sau?\n```text\n        6\n      /   \\\n     1     9\n      \\   / \\\n       4 7   8\n      / \\   / \\\n     2   5 3   10\n```",
+          "answer": "4. Ví dụ đường 6, 1, 4, 2 có 4 nút."
+        },
+        {
+          "title": "Tổng các nút ở tầng 4",
+          "time": 5904,
+          "question": "Tổng các nút ở tầng 4 (gốc là tầng 1) của cây sau?\n```text\n        6\n      /   \\\n     1     9\n      \\   / \\\n       4 7   8\n      / \\   / \\\n     2   5 3   10\n```",
+          "answer": "20 = 2 + 5 + 3 + 10."
+        },
+        {
+          "title": "Độ sâu của một nút",
+          "time": 6125,
+          "question": "Gốc có độ sâu 1. Nút 5 có độ sâu bao nhiêu?\n```text\n        6\n      /   \\\n     1     9\n      \\   / \\\n       4 7   8\n      / \\   / \\\n     2   5 3   10\n```",
+          "answer": "4. Đường đi là 6, 1, 4, 5."
+        },
+        {
+          "title": "Tổng lá của cây con",
+          "time": 7143,
+          "question": "Tính tổng các nút lá, gọi từ nút 1.\n```text\n        6\n      /   \\\n     1     9\n      \\   / \\\n       4 7   8\n      / \\   / \\\n     2   5 3   10\n```",
+          "answer": "7. Cây con của nút 1 có hai lá là 2 và 5."
+        },
+        {
+          "title": "Tổng từ tầng 3 trở xuống",
+          "time": 7508,
+          "question": "Tính tổng mọi nút từ tầng 3 trở xuống, gọi từ gốc.\n```text\n        6\n      /   \\\n     1     9\n      \\   / \\\n       4 7   8\n      / \\   / \\\n     2   5 3   10\n```",
+          "answer": "39",
+          "steps": [
+            "Tầng 3: 4 + 7 + 8 = 19.",
+            "Tầng 4: 2 + 5 + 3 + 10 = 20.",
+            "19 + 20 = 39."
+          ]
+        },
+        {
+          "title": "Đếm nút có đủ 2 con",
+          "time": 10335,
+          "question": "Điền A và B để đếm số nút có đúng 2 con.\n```cpp\nint count(Node* r) {\n    if (r == NULL) return 0;\n    if (r->left == NULL || r->right == NULL)\n        return A;\n    return B;\n}\n```",
+          "answer": "A: `count(r->left) + count(r->right)`. B: `1 + count(r->left) + count(r->right)`. Chỉ nút đủ hai con mới được cộng 1."
+        },
+        {
+          "title": "Cây đầy đủ cao 4",
+          "time": 10472,
+          "question": "Cây nhị phân đầy đủ chiều cao 4 có bao nhiêu nút?",
+          "answer": "15 = 2^4 - 1."
+        },
+        {
+          "title": "Chiều cao lớn nhất",
+          "time": 11751,
+          "question": "Cây nhị phân có n nút cao tối đa bao nhiêu?",
+          "answer": "n, khi mỗi nút chỉ có một con. Nếu đề tính chiều cao theo số cạnh thì là n - 1."
+        },
+        {
+          "title": "Lưu cây tổng quát",
+          "time": 9793,
+          "question": "Cách nào lưu cây tổng quát tiết kiệm bộ nhớ nhất?",
+          "answer": "Con đầu tiên và em kế tiếp (first-child, next-sibling). Mỗi nút chỉ hai con trỏ, dù có bao nhiêu con."
+        }
+      ]
+    },
+    {
+      "id": "bst-avl",
+      "title": "BST và AVL",
+      "points": [
+        "BST: mọi khóa bên trái nhỏ hơn nút, mọi khóa bên phải lớn hơn nút. Duyệt giữa cho dãy tăng dần.",
+        "Đừng nhầm với max-heap: heap chỉ yêu cầu cha không nhỏ hơn con, không phân biệt trái phải.",
+        "AVL là BST có chênh lệch chiều cao hai bên tại mọi nút không quá 1.",
+        "Tìm kiếm xấu nhất: BST thường O(n) khi cây lệch, AVL luôn O(log n)."
+      ],
+      "exercises": [
+        {
+          "title": "Chèn dãy khóa vào BST",
+          "time": 1352,
+          "question": "Chèn lần lượt 3, 4, 8, 20, 5, 1, 15, 2 vào BST rỗng. Nút 5 nằm ở đâu?",
+          "answer": "5 là con trái của 8.\n```text\n   3\n  / \\\n 1   4\n  \\   \\\n   2   8\n      / \\\n     5   20\n        /\n       15\n```",
+          "steps": [
+            "3 là gốc, 4 bên phải 3, 8 bên phải 4, 20 bên phải 8.",
+            "5 lớn hơn 3 và 4, nhỏ hơn 8: con trái của 8.",
+            "1 bên trái 3, 15 bên trái 20, 2 bên phải 1."
+          ]
+        },
+        {
+          "title": "Ba cách duyệt cây trên",
+          "time": 1716,
+          "question": "Duyệt trước, giữa, sau của BST tạo từ 3, 4, 8, 20, 5, 1, 15, 2.",
+          "answer": "Trước: 3, 1, 2, 4, 8, 5, 20, 15.\nGiữa: 1, 2, 3, 4, 5, 8, 15, 20.\nSau: 2, 1, 5, 15, 20, 8, 4, 3."
+        },
+        {
+          "title": "Duyệt trước của BST",
+          "time": 11692,
+          "question": "Dựng BST từ 12, 5, 7, 16, 8, 3, 4 rồi duyệt trước.",
+          "answer": "12, 5, 3, 4, 7, 8, 16.",
+          "steps": [
+            "12 là gốc, trái là 5, phải là 16.",
+            "5 có con trái 3 (phải là 4) và con phải 7 (phải là 8)."
+          ]
+        },
+        {
+          "title": "Số phép so sánh khi tìm",
+          "time": 4974,
+          "question": "BST cân bằng có 15 khóa, gốc 14, con phải của 14 là 29, con trái của 29 là 20. Tìm 20 cần mấy phép so sánh?",
+          "answer": "3: so với 14, 29 rồi 20."
+        },
+        {
+          "title": "Tìm trên BST tổng quát",
+          "time": 10293,
+          "question": "Tìm kiếm trên BST bất kỳ, trường hợp xấu nhất là bao nhiêu?",
+          "answer": "O(n). Ví dụ chèn dãy đã sắp xếp thì cây thành một đường thẳng."
+        },
+        {
+          "title": "Kiểm tra cây AVL",
+          "time": 3823,
+          "question": "Cây gốc 8, trái là 4 (con 2, 6), phải là 15 (con 10, 20). Có phải AVL không?",
+          "answer": "Có. Đúng thứ tự BST và hai bên mỗi nút cao bằng nhau."
+        },
+        {
+          "title": "AVL có duy nhất không?",
+          "time": 6319,
+          "question": "“Chỉ có một cây AVL lưu dãy 3, 4, 7, 8, 9, 12, 13” đúng hay sai?",
+          "answer": "Sai. Gốc 8 cho cây cân hoàn toàn, nhưng vẫn dựng được cây AVL hợp lệ khác, ví dụ với gốc 7."
+        },
+        {
+          "title": "Thêm nút làm mất cân bằng",
+          "time": 11504,
+          "question": "Cây AVL có nhánh phải là 20, 20 chỉ có con phải 30. Thêm 40 thì sao?",
+          "answer": "Không còn là AVL. Tại nút 20, bên trái cao 0 còn bên phải cao 2, lệch 2. Xoay trái tại 20 thì cân lại."
+        }
+      ]
+    },
+    {
+      "id": "sorting",
+      "title": "Sắp xếp và Heap",
+      "points": [
+        "Selection: luôn O(n^2), ít đổi chỗ nhất vì mỗi lượt đổi tối đa một lần.",
+        "Bubble: O(n) khi đã có thứ tự, nếu có dừng sớm (một lượt không đổi chỗ thì thôi). Xấu nhất O(n^2).",
+        "Merge và Heap: luôn O(n log n). Quick: trung bình O(n log n), xấu nhất O(n^2).",
+        "Dựng heap: vun từ nút trong cuối cùng về gốc, đổi với con lớn hơn, O(n)."
+      ],
+      "exercises": [
+        {
+          "title": "Dựng max-heap, dãy 1",
+          "time": 3166,
+          "question": "Dựng max-heap từ 3, 2, 5, 7, 1, 6, 8, 9, 4.",
+          "answer": "9, 7, 8, 4, 1, 6, 5, 2, 3",
+          "steps": [
+            "Vun 7: đổi với 9. Dãy: 3, 2, 5, 9, 1, 6, 8, 7, 4.",
+            "Vun 5: đổi với 8. Dãy: 3, 2, 8, 9, 1, 6, 5, 7, 4.",
+            "Vun 2: đổi với 9 rồi 7. Dãy: 3, 9, 8, 7, 1, 6, 5, 2, 4.",
+            "Vun 3: đổi với 9, 7 rồi 4. Dãy: 9, 7, 8, 4, 1, 6, 5, 2, 3."
+          ]
+        },
+        {
+          "title": "Dựng max-heap, dãy 2",
+          "time": 4780,
+          "question": "Dựng max-heap từ 3, 1, 4, 5, 2, 6, 7, 9, 8.",
+          "answer": "9, 8, 7, 5, 2, 6, 4, 3, 1",
+          "steps": [
+            "Vun 5: đổi với 9. Dãy: 3, 1, 4, 9, 2, 6, 7, 5, 8.",
+            "Vun 4: đổi với 7. Dãy: 3, 1, 7, 9, 2, 6, 4, 5, 8.",
+            "Vun 1: đổi với 9 rồi 8. Dãy: 3, 9, 7, 8, 2, 6, 4, 5, 1.",
+            "Vun 3: đổi với 9, 8 rồi 5. Dãy: 9, 8, 7, 5, 2, 6, 4, 3, 1."
+          ]
+        },
+        {
+          "title": "Có phải max-heap không?",
+          "time": 4780,
+          "question": "Dãy 9, 7, 5, 1, 6, 4, 2 có phải max-heap không?",
+          "answer": "Có. 9 ≥ 7, 5. 7 ≥ 1, 6. 5 ≥ 4, 2."
+        },
+        {
+          "title": "Heap Sort xấu nhất",
+          "time": 2638,
+          "question": "“Heap Sort xấu nhất là O(n^2)” đúng hay sai?",
+          "answer": "Sai. Dựng heap O(n), lấy ra n lần mỗi lần O(log n), tổng O(n log n)."
+        },
+        {
+          "title": "Selection Sort từng bước",
+          "time": 7772,
+          "question": "Dãy 4, 2, 1, 7, 5, 6, 3 sau 3 bước Selection Sort?",
+          "answer": "1, 2, 3, 7, 5, 6, 4",
+          "steps": [
+            "Bước 1: đổi 4 với 1, được 1, 2, 4, 7, 5, 6, 3.",
+            "Bước 2: 2 đã đúng chỗ, dãy giữ nguyên nhưng vẫn tính một bước.",
+            "Bước 3: đổi 4 với 3, được 1, 2, 3, 7, 5, 6, 4."
+          ]
+        },
+        {
+          "title": "Insertion Sort từng bước",
+          "time": 8035,
+          "question": "Dãy 4, 2, 1, 7, 5, 6, 3 sau 6 bước Insertion Sort, tính cả phần tử đầu là bước 1?",
+          "answer": "1, 2, 4, 5, 6, 7, 3",
+          "steps": [
+            "Bước 1: 4.",
+            "Bước 2, 3: chèn 2 rồi 1, được 1, 2, 4.",
+            "Bước 4: chèn 7, dãy giữ nguyên.",
+            "Bước 5, 6: chèn 5 rồi 6, được 1, 2, 4, 5, 6, 7. Số 3 chưa xét."
+          ],
+          "note": "Nếu đề tính bước 1 là chèn phần tử thứ hai thì dãy này là bước 5, và bước 6 đã xếp xong. Đọc kỹ cách đề đếm bước."
+        },
+        {
+          "title": "Insertion Sort với 12, 5, 8",
+          "time": 10201,
+          "question": "Insertion Sort xử lý 12, 5, 8 thế nào?",
+          "answer": "5 chèn trước 12, được 5, 12, 8. Rồi 8 chèn vào giữa 5 và 12, được 5, 8, 12."
+        },
+        {
+          "title": "Ít đổi chỗ nhất",
+          "time": 9653,
+          "question": "Thuật toán sắp xếp nào ít đổi chỗ nhất?",
+          "answer": "Selection Sort, nhiều nhất n - 1 lần."
+        },
+        {
+          "title": "Dừng sớm",
+          "time": 9864,
+          "question": "Thuật toán nào dừng sớm được nhờ đếm số lần đổi chỗ?",
+          "answer": "Bubble Sort. Một lượt không đổi chỗ nào nghĩa là dãy đã có thứ tự."
+        },
+        {
+          "title": "Không cần nạp hết vào RAM",
+          "time": 11751,
+          "question": "Thuật toán nào sắp xếp được dữ liệu lớn hơn RAM?",
+          "answer": "Merge Sort. Chia dữ liệu thành từng khối vừa RAM, sắp từng khối, ghi ra đĩa rồi trộn dần (external sort).",
+          "note": "Bản tóm tắt video ghi Heap Sort theo kết quả tra cứu tại chỗ. Heap Sort nhảy khắp mảng nên cần cả mảng trong RAM. Đáp án chuẩn là Merge Sort."
+        }
+      ]
+    },
+    {
+      "id": "search-hash",
+      "title": "Tìm kiếm và bảng băm",
+      "points": [
+        "Tìm kiếm nhị phân cần dãy đã sắp xếp. Tốt nhất O(1) khi khóa ở giữa, xấu nhất O(log n).",
+        "Hai khóa khác nhau có thể cùng giá trị băm, gọi là xung đột (collision).",
+        "Open addressing: dò trên chính bảng để tìm ô trống. Chaining: mỗi ô giữ một danh sách các khóa trùng.",
+        "Dò tuyến tính: ô bị chiếm thì thử ô kế tiếp, hết bảng thì quay về ô 0."
+      ],
+      "exercises": [
+        {
+          "title": "Khóa phải là số dương?",
+          "time": 812,
+          "question": "“Chỉ áp dụng bảng băm khi khóa là số nguyên dương” đúng hay sai?",
+          "answer": "Sai. Số âm, ký tự, chuỗi đều dùng được, miễn hàm băm đưa khóa về một chỉ số hợp lệ."
+        },
+        {
+          "title": "Dò tuyến tính, m = 10",
+          "time": 3899,
+          "question": "h(k, i) = (k mod 10 + i) mod 10. Chèn 5, 7, 27, 15, 17. Bảng cuối cùng?",
+          "answer": "Ô 5: 5, ô 6: 15, ô 7: 7, ô 8: 27, ô 9: 17. Ô 0 đến 4 trống.",
+          "steps": [
+            "5 vào ô 5, 7 vào ô 7.",
+            "27 đụng ô 7, sang ô 8.",
+            "15 đụng ô 5, sang ô 6.",
+            "17 đụng ô 7, 8, sang ô 9."
+          ]
+        },
+        {
+          "title": "Dò tuyến tính, m = 7",
+          "time": 9306,
+          "question": "h(k) = k mod 7. Chèn 44, 45, 79, 55, 91, 18. Số 18 nằm ở ô nào?",
+          "answer": "Ô 5",
+          "steps": [
+            "44 vào ô 2, 45 vào ô 3.",
+            "79 dư 2, đụng ô 2 và 3, sang ô 4.",
+            "55 vào ô 6, 91 vào ô 0.",
+            "18 dư 4, đụng ô 4, sang ô 5."
+          ]
+        },
+        {
+          "title": "Băm ký tự ASCII",
+          "time": 10739,
+          "question": "h(x) = (ASCII(x) - ASCII('A')) mod 10. Tính ô của B, D và M. Có đụng độ không?",
+          "answer": "B vào ô 1, D vào ô 3, M vào ô 2. Ba ký tự này không đụng nhau.",
+          "steps": [
+            "B cách A 1, D cách A 3.",
+            "M cách A 12, mà 12 mod 10 = 2."
+          ],
+          "note": "Bản tóm tắt video ghi M cách A 11 nên đụng với B. Thật ra ký tự cách A 11 là L. Mẹo: A là 0, K là 10, nên M là 12."
+        },
+        {
+          "title": "Khóa khác nhau, băm khác nhau?",
+          "time": 4179,
+          "question": "“Hai khóa khác nhau luôn có giá trị băm khác nhau” đúng hay sai?",
+          "answer": "Sai. Trùng giá trị băm là xung đột, xử lý bằng open addressing hoặc chaining."
+        },
+        {
+          "title": "Điều kiện tìm nhị phân",
+          "time": 2846,
+          "question": "Tìm kiếm nhị phân cần điều kiện gì và tốn bao lâu?",
+          "answer": "Dãy phải có thứ tự (tăng hoặc giảm). O(log n), tốt nhất O(1) khi khóa nằm ngay giữa."
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Đệ quy, quay lui và tham lam",
+      "points": [
+        "Truy vết đệ quy: tính từ trường hợp cơ sở đi lên, ghi lại từng giá trị.",
+        "Lệnh in trước lời gọi chạy lúc đi vào, lệnh in sau chạy lúc quay ra.",
+        "Tham lam không phải lúc nào cũng cho lời giải đúng."
+      ],
+      "exercises": [
+        {
+          "title": "Tính f(5)",
+          "time": 6567,
+          "question": "f(n) = 1 nếu n ≤ 1. n chẵn: 3f(n-1) + 2f(n-2). n lẻ: 2f(n-1) + 3f(n-2). Tính f(5).",
+          "answer": "137",
+          "steps": [
+            "f(2) = 3 · 1 + 2 · 1 = 5.",
+            "f(3) = 2 · 5 + 3 · 1 = 13.",
+            "f(4) = 3 · 13 + 2 · 5 = 49.",
+            "f(5) = 2 · 49 + 3 · 13 = 137."
+          ]
+        },
+        {
+          "title": "printPattern(12)",
+          "time": 10631,
+          "question": "Gọi `printPattern(12)` in ra gì?\n```cpp\nvoid printPattern(int m) {\n    if (m <= 0) {\n        printf(\"%d \", m);\n        return;\n    }\n    printf(\"%d \", m);\n    printPattern(m - 5);\n    printf(\"%d \", m);\n}\n```",
+          "answer": "12, 7, 2, -3, 2, 7, 12",
+          "steps": [
+            "Đi vào in 12, 7, 2.",
+            "m = -3 thì in một lần rồi dừng.",
+            "Quay ra in lại 2, 7, 12."
+          ]
+        },
+        {
+          "title": "Đếm cách phân tích",
+          "time": 6836,
+          "question": "Có bao nhiêu cách viết 11 thành tổng 3 số nguyên dương tăng dần, không có số nào bằng nhau?",
+          "answer": "5: 1+2+8, 1+3+7, 1+4+6, 2+3+6, 2+4+5."
+        },
+        {
+          "title": "Tham lam luôn đúng?",
+          "time": 6836,
+          "question": "“Bài toán nào cũng có thuật toán tham lam cho lời giải chính xác” đúng hay sai?",
+          "answer": "Sai. Ví dụ TSP: luôn đi tới thành phố gần nhất có thể cho hành trình dài hơn tối ưu."
+        },
+        {
+          "title": "Hàm C trả về chuỗi",
+          "time": 7711,
+          "question": "Hai hàm sau có cho kết quả giống nhau không?\n```cpp\nchar* a() { char s[] = \"abc\"; return s; }\nconst char* b() { const char* s = \"abc\"; return s; }\n```",
+          "answer": "Khác nhau. Hàm b trả về đúng “abc”. Hàm a trả về địa chỉ mảng cục bộ đã bị hủy khi hàm kết thúc, nên kết quả không xác định."
+        }
+      ]
+    }
+  ]
+}

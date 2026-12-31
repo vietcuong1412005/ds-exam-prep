@@ -10,7 +10,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
-- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/` hoặc `src/data/coding/`.
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json` hoặc `src/data/review.json`.
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
@@ -38,7 +38,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
 - `src/components/practice/PracticeTab.tsx`: Khung tab Luyện đề, chuyển giữa các phần dưới đây.
-  - `src/components/quiz/`: Trắc nghiệm. `QuizSetList.tsx` (màn hình đầu, chọn chương hoặc đề), `QuizTab.tsx` (bộ trên 15 câu tự chia phần khoảng 10 câu, `src/utils/quizParts.ts`), `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
+  - `src/components/quiz/`: Trắc nghiệm. `QuizSetList.tsx` (màn hình đầu, chọn chương hoặc đề), `ReviewList.tsx` (mục Ôn tập, dữ liệu ở `src/data/review.json`), `QuizTab.tsx` (bộ trên 15 câu tự chia phần khoảng 10 câu, `src/utils/quizParts.ts`), `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
   - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
   - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
   - `src/components/study/`: Cần học. `StudyListContext.tsx` (danh sách đã lưu và nút "Lưu kiến thức" ở mọi `QuizCard`), `StudyListTab.tsx`; kiến thức theo chủ đề ở `src/data/knowledge.json`.

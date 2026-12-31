@@ -60,6 +60,10 @@ Ví dụ thêm Quiz 7: tạo `src/data/quiz/quiz-7.json`, không cần sửa cod
 
 Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng gộp `{ "version", "decks": [...], "questions": [...] }`, mỗi phần tử giống `deck` và `questions` ở trên. Đề nhập theo cách này chỉ lưu trong trình duyệt. Các trường `code` và `codeLanguage` của dạng cũ vẫn dùng được.
 
+### Mục Ôn tập
+
+`review.json`: `topics[]` gồm `id`, `title`, `points[]`, `exercises[]`. Mỗi bài có `title`, `time` (giây trong video), `question`, `answer`, có thể thêm `steps[]` và `note`.
+
 ---
 
 ## 2. Thêm bài lập trình
