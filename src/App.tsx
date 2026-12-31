@@ -9,6 +9,7 @@ import type {
   QuizStorageState,
 } from './types/dsa';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import type { IeltsSkill } from './types/ielts';
 import { baseQuiz } from './utils/practiceData';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
@@ -16,6 +17,7 @@ import { ExamCountdown } from './components/layout/ExamCountdown';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
 import { PracticeTab } from './components/practice/PracticeTab';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
+import { IeltsView } from './components/ielts/IeltsView';
 import { MlStudyView } from './components/ml/MlStudyView';
 
 const baseCheatSheet = cheatsheetRaw as CheatSheetData;
@@ -32,6 +34,7 @@ export function App() {
     'dsa'
   );
   const [activeTab, setActiveTab] = useState<ActiveTab>('cheatsheet');
+  const [ieltsSkill, setIeltsSkill] = useState<IeltsSkill>('listening');
 
   const [masteredIds, setMasteredIds] = useLocalStorage<string[]>('dsa-prep-mastered-topics', []);
   const [quizStorage, setQuizStorage] = useLocalStorage<QuizStorageState>(
@@ -164,6 +167,11 @@ export function App() {
           setActiveTab(tab);
           window.scrollTo({ top: 0, behavior: 'instant' });
         }}
+        ieltsSkill={ieltsSkill}
+        onIeltsSkillChange={(skill) => {
+          setIeltsSkill(skill);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }}
         theme={theme}
         onToggleTheme={toggleTheme}
         wrongCount={wrongCount}
@@ -171,6 +179,10 @@ export function App() {
 
       {activeCourse === 'ml' ? (
         <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
+      ) : activeCourse === 'ielts' ? (
+        <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+          <IeltsView key={ieltsSkill} skill={ieltsSkill} />
+        </main>
       ) : (
         <>
           <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">

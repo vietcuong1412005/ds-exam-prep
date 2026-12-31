@@ -1,5 +1,6 @@
-import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, Moon, Sun } from 'lucide-react';
+import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, Languages, Moon, Sun } from 'lucide-react';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
+import type { IeltsSkill } from '../../types/ielts';
 import type { Theme } from '../../hooks/useTheme';
 
 interface HeaderProps {
@@ -7,6 +8,8 @@ interface HeaderProps {
   onCourseChange: (course: ActiveCourse) => void;
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
+  ieltsSkill: IeltsSkill;
+  onIeltsSkillChange: (skill: IeltsSkill) => void;
   theme: Theme;
   onToggleTheme: () => void;
   wrongCount: number;
@@ -18,11 +21,20 @@ const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
   { id: 'visualizer', label: 'Mô phỏng', icon: GitFork },
 ];
 
+const IELTS_ITEMS: { id: IeltsSkill; label: string }[] = [
+  { id: 'listening', label: 'Listening' },
+  { id: 'reading', label: 'Reading' },
+  { id: 'writing', label: 'Writing' },
+  { id: 'speaking', label: 'Speaking' },
+];
+
 export function Header({
   activeCourse,
   onCourseChange,
   activeTab,
   onTabChange,
+  ieltsSkill,
+  onIeltsSkillChange,
   theme,
   onToggleTheme,
   wrongCount,
@@ -49,7 +61,7 @@ export function Header({
               }`}
             >
               <GitFork className="h-4 w-4 shrink-0" />
-              <span>DSA Exam</span>
+              <span>DSA<span className="hidden sm:inline"> Exam</span></span>
             </button>
             <button
               type="button"
@@ -63,7 +75,21 @@ export function Header({
               }`}
             >
               <FlaskConical className="h-4 w-4 shrink-0" />
-              <span>ML Research</span>
+              <span>ML<span className="hidden sm:inline"> Research</span></span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCourse === 'ielts'}
+              onClick={() => onCourseChange('ielts')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
+                activeCourse === 'ielts'
+                  ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+              }`}
+            >
+              <Languages className="h-4 w-4 shrink-0" />
+              <span>IELTS</span>
             </button>
           </div>
         </div>
@@ -94,6 +120,27 @@ export function Header({
                 </button>
               );
             })}
+          </nav>
+        ) : activeCourse === 'ielts' ? (
+          <nav
+            aria-label="Kỹ năng IELTS"
+            className="order-3 flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900 lg:order-2 lg:w-auto"
+          >
+            {IELTS_ITEMS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={ieltsSkill === id ? 'true' : undefined}
+                onClick={() => onIeltsSkillChange(id)}
+                className={`flex-1 rounded-lg px-1.5 py-1.5 text-sm font-semibold whitespace-nowrap transition sm:px-3 lg:flex-initial ${
+                  ieltsSkill === id
+                    ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </nav>
         ) : (
           <div className="order-3 hidden items-center gap-2 text-xs text-slate-500 dark:text-slate-400 md:flex lg:order-2">

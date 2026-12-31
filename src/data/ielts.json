@@ -1,0 +1,68 @@
+[
+  {
+    "id": "listening",
+    "label": "Listening",
+    "format": [
+      "Khoảng 30 phút, 4 phần, 40 câu. Mỗi bài chỉ nghe một lần.",
+      "Phần 1 và 2 là tình huống đời thường, phần 3 và 4 là bối cảnh học tập.",
+      "Thi giấy có thêm 10 phút chép đáp án. Thi máy có 2 phút kiểm tra lại."
+    ],
+    "method": [
+      "Trước khi nghe, đọc câu hỏi, gạch từ khóa và đoán loại từ cần điền (số, tên, danh từ).",
+      "Nghe ý được nói lại bằng từ khác, đừng chờ đúng từ trong đề.",
+      "Cẩn thận khi người nói đổi ý: thông tin nói sau thường mới là đáp án.",
+      "Lỡ một câu thì bỏ qua ngay để theo kịp câu sau.",
+      "Kiểm tra chính tả, số ít hay số nhiều, và giới hạn số từ."
+    ]
+  },
+  {
+    "id": "reading",
+    "label": "Reading",
+    "format": [
+      "60 phút, 40 câu, không có thêm giờ chép đáp án.",
+      "Academic có 3 bài đọc dài. General Training có 3 phần với văn bản đời sống, công việc và một bài dài."
+    ],
+    "method": [
+      "Chia khoảng 20 phút mỗi bài. Bài cuối thường khó hơn nên cố làm nhanh bài đầu.",
+      "Đọc lướt để nắm ý từng đoạn, rồi mới tìm thông tin cho từng câu hỏi.",
+      "True/False/Not Given: False là bài nói ngược lại, Not Given là bài không nói tới.",
+      "Nối tiêu đề: chọn ý chính của cả đoạn, không chọn vì thấy một từ giống nhau.",
+      "Trả lời sai không bị trừ điểm, nên đừng bỏ trống câu nào."
+    ]
+  },
+  {
+    "id": "writing",
+    "label": "Writing",
+    "format": [
+      "60 phút, 2 bài. Task 2 có trọng số gấp đôi Task 1.",
+      "Task 1: ít nhất 150 từ, nên làm trong 20 phút. Academic mô tả biểu đồ, General Training viết thư.",
+      "Task 2: ít nhất 250 từ, nên làm trong 40 phút, viết bài luận.",
+      "Chấm theo 4 tiêu chí ngang nhau: trả lời đúng đề, mạch lạc và liên kết, từ vựng, ngữ pháp."
+    ],
+    "method": [
+      "Dành khoảng 5 phút lập dàn ý trước khi viết Task 2.",
+      "Task 1 Academic: luôn có đoạn tổng quan nêu xu hướng chính, và chỉ chọn số liệu nổi bật.",
+      "Task 2: trả lời đủ mọi vế của đề, mỗi đoạn thân bài phát triển một ý kèm giải thích và ví dụ.",
+      "Giữ quan điểm nhất quán từ mở bài đến kết bài.",
+      "Chừa 3 đến 5 phút cuối để soát thì, mạo từ, số ít hay số nhiều."
+    ]
+  },
+  {
+    "id": "speaking",
+    "label": "Speaking",
+    "format": [
+      "11 đến 14 phút, nói trực tiếp với giám khảo, 3 phần.",
+      "Phần 1: hỏi đáp về bản thân và chủ đề quen thuộc, 4 đến 5 phút.",
+      "Phần 2: chuẩn bị 1 phút, nói 1 đến 2 phút theo thẻ chủ đề.",
+      "Phần 3: thảo luận sâu hơn về chủ đề phần 2, 4 đến 5 phút.",
+      "Chấm theo 4 tiêu chí ngang nhau: trôi chảy và mạch lạc, từ vựng, ngữ pháp, phát âm."
+    ],
+    "method": [
+      "Phần 1: trả lời thẳng rồi thêm một lý do hoặc ví dụ, khoảng 2 đến 3 câu.",
+      "Phần 2: chỉ ghi từ khóa theo từng gợi ý trên thẻ, đừng viết cả câu.",
+      "Phần 3: nêu ý kiến, giải thích, cho ví dụ, rồi so sánh nếu được.",
+      "Nói sai thì sửa nhanh rồi đi tiếp. Chưa nghe rõ thì cứ xin nhắc lại câu hỏi.",
+      "Ghi âm lại để tự nghe chỗ ngập ngừng và lỗi phát âm. Đừng học thuộc cả bài mẫu."
+    ]
+  }
+]

@@ -1,9 +1,10 @@
-# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research)
+# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS)
 
-Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
+Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
 
 1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
+3. **IELTS** (`src/components/ielts/`): 4 kỹ năng, mỗi kỹ năng có phần tóm tắt cấu trúc và cách làm (`src/data/ielts.json`) cùng sổ kinh nghiệm người học tự ghi. Chưa có đề thi.
 
 ## Tech Stack & Commands
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
@@ -28,6 +29,7 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
    - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`.
+   - IELTS: `ielts-notes`, `ielts-note-drafts`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
