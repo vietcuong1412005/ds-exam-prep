@@ -60,6 +60,10 @@ Ví dụ thêm Quiz 7: tạo `src/data/quiz/quiz-7.json`, không cần sửa cod
 
 Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng gộp `{ "version", "decks": [...], "questions": [...] }`, mỗi phần tử giống `deck` và `questions` ở trên. Đề nhập theo cách này chỉ lưu trong trình duyệt. Các trường `code` và `codeLanguage` của dạng cũ vẫn dùng được.
 
+### Quiz lý thuyết
+
+`theory-quiz.json`: mỗi phần tử gồm `topicId` (id trong `cheatsheet.json`, hoặc `overview`), `chapter` (không bắt buộc) và `questions[]`: `id`, `topic`, `question`, `options` (A đến D), `correctKey`, `explanation`. Thêm mục lý thuyết mới thì phải thêm quiz. Không đổi `id` cũ.
+
 ### Mục Ôn tập
 
 `review.json`: `topics[]` gồm `id`, `title`, `points[]`, `exercises[]`. Mỗi bài có `title`, `time` (giây trong video), `question`, `answer`, có thể thêm `steps[]` và `note`.

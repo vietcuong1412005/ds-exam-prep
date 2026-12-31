@@ -1,5 +1,6 @@
 import codingRaw from '../data/coding/problems.json';
 import knowledgeRaw from '../data/knowledge.json';
+import theoryQuizRaw from '../data/theory-quiz.json';
 import type { Chapter, CodingGroup, CodingProblem, Level, QuizData, QuizDeck, QuizQuestion } from '../types/dsa';
 
 // Mỗi file trong src/data/quiz/ là một bộ đề và được nạp tự động.
@@ -28,6 +29,23 @@ export const codingProblems: CodingProblem[] = (codingRaw.problems as Omit<Codin
 
 /** Kiến thức tóm tắt theo chủ đề (topic) của câu trắc nghiệm. */
 export const knowledgeByTopic = new Map(knowledgeRaw.map((entry) => [entry.topic, entry.points]));
+
+/** Quiz ngắn theo mục lý thuyết (id trong cheatsheet.json, hoặc `overview` cho bảng Big-O). */
+export const theoryQuizByTopic = new Map(
+  theoryQuizRaw.map((entry) => [
+    entry.topicId,
+    entry.questions.map(
+      (question, index): QuizQuestion => ({
+        ...question,
+        deckId: 'theory',
+        source: `Quiz lý thuyết, câu ${index + 1}`,
+        chapter: entry.chapter as Chapter | undefined,
+        type: question.question.includes('```') ? 'code' : 'theory',
+      })
+    ),
+  ])
+);
+export const theoryQuestions = Array.from(theoryQuizByTopic.values()).flat();
 
 export const CHAPTERS: { id: Chapter; label: string }[] = [
   { id: 1, label: 'Độ phức tạp' },

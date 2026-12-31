@@ -55,6 +55,23 @@ for (const file of readdirSync(quizDir).filter((name) => name.endsWith('.json'))
   }
 }
 
+// Quiz lý thuyết: mỗi mục trong cheatsheet.json và bảng Big-O có một quiz
+const theory = JSON.parse(readFileSync(join(root, 'src/data/theory-quiz.json'), 'utf8'));
+const cheatsheet = JSON.parse(readFileSync(join(root, 'src/data/cheatsheet.json'), 'utf8'));
+const theoryIds = ['overview', ...[...cheatsheet.dataStructures, ...cheatsheet.sortingAlgorithms, ...cheatsheet.quickFormulas].map((t) => t.id)];
+check([...theoryIds].sort().join() === theory.map((t) => t.topicId).sort().join(), 'theory-quiz.json: thiếu, thừa hoặc trùng mục lý thuyết');
+checkText('theory-quiz.json', theory);
+let theoryCount = 0;
+for (const q of theory.flatMap((t) => t.questions)) {
+  const where = `theory-quiz.json > ${q.id}`;
+  theoryCount++;
+  check(!questionIds.has(q.id), `${where}: trùng id`);
+  questionIds.add(q.id);
+  check(knowledgeTopics.has(q.topic), `${where}: chủ đề "${q.topic}" chưa có trong knowledge.json`);
+  check(q.options.map((o) => o.key).join('') === 'ABCD' && new Set(q.options.map((o) => o.text)).size === 4, `${where}: cần 4 phương án khác nhau`);
+  check('ABCD'.includes(q.correctKey) && q.explanation, `${where}: thiếu correctKey hoặc explanation`);
+}
+
 // Ôn tập
 const review = JSON.parse(readFileSync(join(root, 'src/data/review.json'), 'utf8'));
 checkText('review.json', review);
@@ -90,4 +107,4 @@ if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size} câu hỏi, ${problems.length} bài lập trình.`);
+console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size - theoryCount} câu hỏi, ${theoryCount} câu quiz lý thuyết, ${problems.length} bài lập trình.`);

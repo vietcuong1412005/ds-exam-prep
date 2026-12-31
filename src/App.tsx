@@ -16,6 +16,7 @@ import { Header } from './components/layout/Header';
 import { ExamCountdown } from './components/layout/ExamCountdown';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
 import { PracticeTab } from './components/practice/PracticeTab';
+import { StudyListProvider } from './components/study/StudyListContext';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
 import { IeltsView } from './components/ielts/IeltsView';
 import { MlStudyView } from './components/ml/MlStudyView';
@@ -184,7 +185,7 @@ export function App() {
           <IeltsView key={ieltsSkill} skill={ieltsSkill} />
         </main>
       ) : (
-        <>
+        <StudyListProvider>
           <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
             <ExamCountdown />
 
@@ -216,7 +217,7 @@ export function App() {
           <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
             Tiến độ được lưu trên trình duyệt này.
           </footer>
-        </>
+        </StudyListProvider>
       )}
     </div>
   );
