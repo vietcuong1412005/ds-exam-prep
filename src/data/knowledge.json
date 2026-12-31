@@ -1,0 +1,360 @@
+[
+  {
+    "topic": "Độ phức tạp",
+    "points": [
+      "Thuật toán tốt cần đúng và hiệu quả (ít thời gian, ít bộ nhớ).",
+      "Hai khối chạy nối tiếp thì cộng, lấy bậc lớn nhất. Hai vòng lồng nhau thì nhân.",
+      "Biến tăng hoặc giảm từng đơn vị: O(n). Biến nhân đôi hoặc chia đôi: O(log n).",
+      "Vòng lặp j chạy từ i+1 đến n trong vòng i: n(n-1)/2 lần, vẫn là O(n^2).",
+      "Thứ tự tăng dần: 1, log n, n, n log n, n^2, n^3, 2^n, n!."
+    ]
+  },
+  {
+    "topic": "Ký hiệu tiệm cận",
+    "points": [
+      "O là chặn trên, Ω là chặn dưới, Θ là cả hai.",
+      "f(n) = O(g(n)) nếu có c > 0 và n₀ sao cho f(n) ≤ c·g(n) với mọi n ≥ n₀.",
+      "f = Θ(g) khi và chỉ khi f = O(g) và f = Ω(g).",
+      "Đa thức bậc d với hệ số cao nhất dương là Θ(n^d). Bỏ hằng số và các hạng tử bậc thấp.",
+      "n^2 cũng là O(n^3), vì O chỉ là chặn trên, không cần chặt."
+    ]
+  },
+  {
+    "topic": "Dãy con lớn nhất",
+    "points": [
+      "Bài toán: tìm đoạn liên tiếp có tổng lớn nhất.",
+      "Vét cạn 3 vòng lặp: n(n+1)(n+2)/6 phép cộng, O(n^3). Cộng dồn để bỏ một vòng: O(n^2).",
+      "Chia để trị: T(n) = 2T(n/2) + n, nên O(n log n). Đoạn tốt nhất nằm bên trái, bên phải hoặc vắt qua giữa.",
+      "Quy hoạch động O(n): S[i] = max(S[i-1] + a[i], a[i]), kết quả là S[i] lớn nhất."
+    ]
+  },
+  {
+    "topic": "Đệ quy",
+    "points": [
+      "Cần có trường hợp cơ sở và mỗi lời gọi phải tiến gần đến nó. Thiếu một trong hai thì tràn stack.",
+      "Mỗi lời gọi được cất vào call stack, lời gọi sau cùng kết thúc trước.",
+      "Lệnh đứng trước lời gọi đệ quy chạy theo chiều đi vào. Lệnh đứng sau chạy theo chiều quay về, nên thứ tự bị đảo.",
+      "Cách truy vết: viết các lời gọi xuống đến trường hợp cơ sở, rồi thay giá trị ngược lên.",
+      "Khi chia đôi đoạn [i, j], nửa phải phải bắt đầu từ m+1, nếu không dễ lặp vô hạn."
+    ]
+  },
+  {
+    "topic": "Đệ quy có nhớ",
+    "points": [
+      "Lưu kết quả của mỗi bộ tham số vào bảng để không tính lại.",
+      "Phải có đủ hai việc: kiểm tra bảng trước khi tính, và ghi vào bảng sau khi tính. Chỉ ghi mà không kiểm tra thì không nhanh hơn.",
+      "Vẫn cần trường hợp cơ sở.",
+      "Thời gian bằng số trạng thái khác nhau nhân với chi phí mỗi trạng thái. Ví dụ C(n, k): O(n·k) thay vì hàm mũ.",
+      "Đánh đổi: tốn thêm bộ nhớ cho bảng."
+    ]
+  },
+  {
+    "topic": "Định lý thợ",
+    "points": [
+      "Dùng cho T(n) = a·T(n/b) + Θ(n^d) với a ≥ 1, b > 1.",
+      "a < b^d: T(n) = Θ(n^d).",
+      "a = b^d: T(n) = Θ(n^d · log n).",
+      "a > b^d: T(n) = Θ(n^{log a}), với log lấy cơ số b.",
+      "Ví dụ: T(n/2) + 1 cho log n. 2T(n/2) + n cho n log n. Không áp dụng cho T(n-1) hay khi phần cộng thêm là 2^n."
+    ]
+  },
+  {
+    "topic": "Vét cạn",
+    "points": [
+      "Thử mọi khả năng rồi chọn kết quả đúng hoặc tốt nhất. Dễ viết, luôn đúng, nhưng chậm.",
+      "Stock Span: với mỗi ngày, đếm số ngày liền trước liên tiếp có giá không lớn hơn hôm nay. Gặp ngày giá cao hơn thì dừng.",
+      "Xem kỹ đề có tính cả ngày hiện tại hay không.",
+      "Vét cạn cho Stock Span là O(n^2), dùng stack thì còn O(n)."
+    ]
+  },
+  {
+    "topic": "Quay lui",
+    "points": [
+      "Khung chung: với mỗi giá trị v hợp lệ, gán x[k] = v, nếu k = n thì ghi nhận nghiệm, ngược lại gọi `Try(k+1)`.",
+      "Sau lời gọi phải khôi phục trạng thái, ví dụ `visited[v] = 0`. Quên bước này sẽ mất nghiệm.",
+      "Biến lặp v phải là biến cục bộ. Nếu là toàn cục, lời gọi sâu hơn sẽ làm hỏng vòng lặp bên ngoài.",
+      "Số nghiệm quen thuộc: xâu nhị phân 2^n, hoán vị n!, tổ hợp C(n, m).",
+      "Tổ hợp chập m của n: a_k chạy từ a_{k-1} + 1 đến n - m + k."
+    ]
+  },
+  {
+    "topic": "Nhánh cận",
+    "points": [
+      "Là quay lui kèm cắt nhánh: bỏ nhánh khi cận của nó không thể tốt hơn kỷ lục hiện có.",
+      "Bài tìm nhỏ nhất: cắt khi cận dưới ≥ f_min.",
+      "TSP: đã chọn k thành phố với chi phí f thì cận dưới là f + (n - k + 1)·c_min.",
+      "Vẫn cho nghiệm tối ưu, nhưng trường hợp xấu nhất vẫn là hàm mũ.",
+      "Một bài toán có nhiều hàm cận. Cận càng chặt, có kỷ lục tốt càng sớm, thì cắt được càng nhiều."
+    ]
+  },
+  {
+    "topic": "Quy hoạch động",
+    "points": [
+      "Dùng khi bài toán có cấu trúc con tối ưu và các bài toán con gối nhau.",
+      "Các bước: định nghĩa S, viết công thức truy hồi, đặt giá trị ban đầu, điền bảng từ nhỏ đến lớn.",
+      "Dãy con tăng dài nhất: S[i] = 1 + max S[j] với j < i và a[j] < a[i], O(n^2).",
+      "Dãy con chung dài nhất: nếu X[i] = Y[j] thì S[i,j] = S[i-1,j-1] + 1, ngược lại lấy max(S[i-1,j], S[i,j-1]), O(n·m).",
+      "Không phải lúc nào cũng đa thức: TSP bằng quy hoạch động là O(n^2 · 2^n)."
+    ]
+  },
+  {
+    "topic": "Tham lam",
+    "points": [
+      "Mỗi bước chọn phương án tốt nhất trước mắt và không quay lại.",
+      "Nhanh nhưng không đảm bảo tối ưu. Muốn dùng phải chứng minh được, muốn bác bỏ thì tìm một phản ví dụ.",
+      "Chọn nhiều đoạn không giao nhau nhất: sắp theo đầu phải, chọn đoạn kết thúc sớm nhất. Cách này tối ưu.",
+      "TSP đi tới đỉnh gần nhất và dãy con tăng lấy ngay phần tử lớn hơn: đều không luôn tối ưu."
+    ]
+  },
+  {
+    "topic": "Chia để trị",
+    "points": [
+      "Ba bước: chia, giải từng phần bằng đệ quy, gộp kết quả. Các bài toán con độc lập với nhau.",
+      "Gọi cả hai nửa, gộp O(n): O(n log n), như Merge Sort.",
+      "Gọi cả hai nửa, gộp O(1): O(n).",
+      "Chỉ gọi một nửa, thêm O(1): O(log n), như Binary Search."
+    ]
+  },
+  {
+    "topic": "Danh sách liên kết",
+    "points": [
+      "Mỗi nút có dữ liệu và con trỏ next. Không truy cập trực tiếp theo chỉ số được.",
+      "Thêm, xóa ở đầu: O(1). Tìm theo giá trị: O(n).",
+      "Thêm ở cuối: O(n) nếu chỉ có head, O(1) nếu có thêm tail.",
+      "Chèn sau cur: nối `new_node->next = cur->next` trước, rồi mới `cur->next = new_node`. Làm ngược sẽ mất phần sau.",
+      "Đảo danh sách: dùng ba con trỏ, đổi chiều next từng nút, O(n).",
+      "Xóa đệ quy: nếu gặp v mà `return h.next` ngay thì chỉ xóa nút đầu tiên có giá trị v."
+    ]
+  },
+  {
+    "topic": "Danh sách liên kết đôi",
+    "points": [
+      "Mỗi nút có cả prev và next, nên đi được hai chiều.",
+      "Có sẵn con trỏ p thì xóa p là O(1): nối `p->prev` với `p->next`.",
+      "Trường hợp đặc biệt: p là head thì cập nhật head, p là tail thì cập nhật `tail = p->prev`.",
+      "Danh sách không vòng: `head->prev` và `tail->next` đều là NULL.",
+      "Tốn thêm một con trỏ cho mỗi nút."
+    ]
+  },
+  {
+    "topic": "Stack",
+    "points": [
+      "Vào sau ra trước (LIFO). push, pop, top đều O(1).",
+      "Overflow: push khi đầy. Underflow: pop khi rỗng.",
+      "Cài bằng mảng: đáy ở S[0], đỉnh ở S[numItems-1]. Cài bằng danh sách liên kết: thêm, xóa ở đầu.",
+      "Hậu tố: gặp số thì push. Gặp toán tử thì pop hai số, số pop trước là vế phải, rồi push kết quả.",
+      "Ứng dụng: gọi hàm đệ quy, kiểm tra ngoặc, đổi cơ số, tính biểu thức."
+    ]
+  },
+  {
+    "topic": "Queue",
+    "points": [
+      "Vào trước ra trước (FIFO). Thêm ở cuối (rear), lấy ở đầu (front), đều O(1).",
+      "Truy vết: viết hàng đợi từ front đến rear, cập nhật sau từng thao tác.",
+      "Cài bằng mảng thẳng sẽ lãng phí ô đầu, nên dùng mảng vòng: `rear = (rear + 1) % maxSize`.",
+      "Chuyển hết queue sang stack rồi chuyển lại thì thứ tự bị đảo ngược.",
+      "Dùng cho duyệt theo mức của cây và BFS của đồ thị."
+    ]
+  },
+  {
+    "topic": "Cây nhị phân",
+    "points": [
+      "Mỗi nút có tối đa 2 con. Gốc ở mức 1.",
+      "Mức i có tối đa 2^{i-1} nút. Cây cao h có tối đa 2^h - 1 nút.",
+      "Chiều cao: rỗng là 0, còn lại là 1 + max(trái, phải).",
+      "Đếm lá: nút không có con trả về 1, các nút khác trả về tổng hai bên.",
+      "Lưu bằng mảng từ chỉ số 0: con trái 2i + 1, con phải 2i + 2, cha (i - 1)/2.",
+      "Cây đầy đủ: mọi nút trong đủ 2 con, lá cùng mức. Cây hoàn chỉnh: các mức đầy, mức cuối dồn trái."
+    ]
+  },
+  {
+    "topic": "Cây tổng quát",
+    "points": [
+      "Mỗi nút có số con bất kỳ. Bậc của nút là số con của nó, lá có bậc 0.",
+      "Mảng cha P: P[i] là cha của i, gốc có P[i] = 0. Số không xuất hiện trong P là lá.",
+      "Cách lưu con trái nhất, em kề phải: lc trỏ tới con đầu tiên, rs trỏ tới em kế bên phải.",
+      "Đổi sang cây nhị phân: con trái là con đầu tiên, con phải là em kế bên.",
+      "Duyệt các con: `p = r.lc`, lặp `p = p.rs` đến NULL."
+    ]
+  },
+  {
+    "topic": "Duyệt cây",
+    "points": [
+      "Trước (pre-order): gốc, trái, phải. Giữa (in-order): trái, gốc, phải. Sau (post-order): trái, phải, gốc.",
+      "Mẹo đọc code: xem lệnh print nằm trước, giữa hay sau hai lời gọi đệ quy.",
+      "Duyệt theo mức dùng queue. Cả bốn cách đều O(n).",
+      "In-order của cây tìm kiếm nhị phân cho dãy tăng dần.",
+      "Dựng lại cây từ pre-order và in-order: phần tử đầu của pre-order là gốc, vị trí của nó trong in-order chia hai cây con."
+    ]
+  },
+  {
+    "topic": "Tính chất sắp xếp",
+    "points": [
+      "Stable: các phần tử bằng khóa giữ nguyên thứ tự ban đầu.",
+      "In-place: chỉ cần thêm một lượng bộ nhớ hằng số, không cần mảng phụ.",
+      "Stable: Bubble, Insertion, Merge. Không stable: Selection, Quick, Heap.",
+      "Trong các thuật toán đã học, chỉ Merge Sort cần mảng phụ O(n)."
+    ]
+  },
+  {
+    "topic": "Insertion Sort",
+    "points": [
+      "Phần đầu mảng luôn có thứ tự. Mỗi vòng lấy phần tử kế tiếp, dịch các số lớn hơn sang phải rồi chèn vào.",
+      "Tốt nhất (đã sắp xếp): n-1 phép so sánh, O(n). Xấu nhất (ngược): n(n-1)/2, O(n^2).",
+      "Số lần dịch bằng số cặp nghịch thế (số lớn đứng trước số nhỏ).",
+      "Stable, in-place. Hợp với mảng nhỏ hoặc gần có thứ tự."
+    ]
+  },
+  {
+    "topic": "Selection Sort",
+    "points": [
+      "Mỗi vòng tìm phần tử nhỏ nhất của phần chưa sắp xếp rồi đổi lên đầu phần đó.",
+      "Luôn n(n-1)/2 phép so sánh và n-1 lần đổi chỗ, nên luôn O(n^2), kể cả khi đã có thứ tự.",
+      "Không stable, in-place.",
+      "Hợp khi di chuyển dữ liệu tốn kém hơn so sánh."
+    ]
+  },
+  {
+    "topic": "Bubble Sort",
+    "points": [
+      "So sánh từng cặp kề nhau, sai thứ tự thì đổi. Sau mỗi vòng, số lớn nhất còn lại về cuối.",
+      "Có cờ dừng sớm: một vòng không đổi chỗ nào thì kết thúc. Tốt nhất O(n), xấu nhất O(n^2).",
+      "Đổi khi `a[j] > a[j+1]` cho thứ tự tăng, đổi khi `a[j] < a[j+1]` cho thứ tự giảm.",
+      "Stable, in-place."
+    ]
+  },
+  {
+    "topic": "Merge Sort",
+    "points": [
+      "Chia đôi, sắp từng nửa bằng đệ quy, rồi trộn hai nửa đã có thứ tự.",
+      "T(n) = 2T(n/2) + O(n) = O(n log n) trong mọi trường hợp.",
+      "Cần mảng phụ O(n), nên không in-place.",
+      "Stable nhờ dấu ≤ khi trộn: bằng nhau thì lấy bên trái trước.",
+      "Với n phần tử, MERGE được gọi n - 1 lần."
+    ]
+  },
+  {
+    "topic": "Quick Sort",
+    "points": [
+      "Chọn pivot, phân hoạch để số nhỏ ở trái, số lớn ở phải, rồi đệ quy hai bên.",
+      "Sau Partition, pivot ở đúng vị trí cuối cùng của nó. Hai bên chưa chắc đã có thứ tự.",
+      "Trung bình O(n log n). Xấu nhất O(n^2) khi pivot luôn là nhỏ nhất hoặc lớn nhất, ví dụ mảng đã sắp xếp mà chọn phần tử đầu.",
+      "Không stable, không cần mảng phụ (chỉ cần call stack).",
+      "Giảm rủi ro: chọn pivot ngẫu nhiên hoặc trung vị của ba phần tử."
+    ]
+  },
+  {
+    "topic": "Heap",
+    "points": [
+      "Max-heap: mỗi nút không nhỏ hơn các con, gốc là lớn nhất. Lưu bằng mảng.",
+      "Chỉ số từ 1: con 2i và 2i + 1, cha ⌊i/2⌋, lá từ ⌊n/2⌋ + 1 đến n.",
+      "MAX-HEAPIFY: đổi nút với con lớn hơn, đi xuống đến khi đúng chỗ, O(log n).",
+      "Dựng heap: gọi MAX-HEAPIFY từ ⌊n/2⌋ về 1, tổng cộng chỉ O(n).",
+      "Lấy phần tử lớn nhất: đưa phần tử cuối lên gốc rồi heapify, O(log n)."
+    ]
+  },
+  {
+    "topic": "Heap Sort",
+    "points": [
+      "Dựng max-heap, đổi gốc với phần tử cuối, giảm kích thước heap đi 1 rồi heapify lại gốc. Lặp n - 1 lần.",
+      "Luôn O(n log n), in-place, không stable.",
+      "Sắp tăng dần dùng max-heap, giảm dần dùng min-heap.",
+      "Truy vết: sau mỗi vòng, phần đuôi mảng đã đúng vị trí, chỉ heapify phần còn lại."
+    ]
+  },
+  {
+    "topic": "Sắp xếp",
+    "points": [
+      "O(n^2): Bubble, Insertion, Selection. O(n log n): Merge, Heap, và Quick ở mức trung bình.",
+      "Mảng đã có thứ tự: Insertion Sort (và Bubble có cờ) chỉ O(n).",
+      "Cần chắc chắn O(n log n) và in-place: Heap Sort. Cần stable: Merge Sort.",
+      "Mọi thuật toán dựa trên so sánh cần ít nhất Ω(n log n) phép so sánh ở trường hợp xấu nhất."
+    ]
+  },
+  {
+    "topic": "So sánh thuật toán",
+    "points": [
+      "Merge: luôn O(n log n), stable, tốn thêm O(n) bộ nhớ.",
+      "Heap: luôn O(n log n), in-place, không stable.",
+      "Quick: trung bình O(n log n), xấu nhất O(n^2), không stable.",
+      "Insertion: O(n) khi gần có thứ tự, stable, in-place.",
+      "Selection: luôn O(n^2) nhưng ít lần đổi chỗ nhất."
+    ]
+  },
+  {
+    "topic": "Tìm kiếm tuần tự",
+    "points": [
+      "Xét từng phần tử từ đầu đến khi gặp hoặc hết.",
+      "Không cần sắp xếp trước. Tốt nhất O(1), xấu nhất O(n).",
+      "Dùng được cho cả mảng và danh sách liên kết."
+    ]
+  },
+  {
+    "topic": "Tìm kiếm nhị phân",
+    "points": [
+      "Mảng phải có thứ tự. So với phần tử giữa rồi bỏ đi một nửa.",
+      "`mid = (low + high) / 2`. Nhỏ hơn thì tìm từ low đến mid-1, lớn hơn thì từ mid+1 đến high.",
+      "Dừng khi tìm thấy hoặc `low > high`.",
+      "T(n) = T(n/2) + C, nên O(log n).",
+      "Viết nhầm mid thay cho mid+1 sẽ lặp vô hạn khi đoạn còn 2 phần tử."
+    ]
+  },
+  {
+    "topic": "Cây tìm kiếm nhị phân",
+    "points": [
+      "Mọi khóa bên trái nhỏ hơn nút, mọi khóa bên phải lớn hơn nút. In-order cho dãy tăng.",
+      "Tìm, chèn, xóa đều O(h). h tốt nhất khoảng log₂ n, xấu nhất là n khi cây lệch.",
+      "Successor: có con phải thì lấy nút nhỏ nhất của cây con phải. Không có thì đi lên đến khi rẽ từ nhánh trái.",
+      "Xóa nút: lá thì bỏ, một con thì nối con lên, hai con thì thay bằng successor rồi xóa successor.",
+      "Kiểm tra BST phải xét khoảng (min, max) của cả nhánh, không chỉ so với cha."
+    ]
+  },
+  {
+    "topic": "Sắp xếp bằng BST",
+    "points": [
+      "Chèn lần lượt các phần tử vào BST rồi duyệt in-order.",
+      "Trung bình O(n log n).",
+      "Dãy đã có thứ tự làm cây lệch: tổng n(n-1)/2 phép so sánh, O(n^2)."
+    ]
+  },
+  {
+    "topic": "Cây AVL",
+    "points": [
+      "Là BST có chênh lệch chiều cao hai cây con tại mọi nút không quá 1.",
+      "Hệ số cân bằng BF = cao trái - cao phải, phải thuộc {-1, 0, 1}.",
+      "Lệch thẳng (LL, RR): xoay một lần. Lệch gấp khúc (LR, RL): xoay hai lần.",
+      "Mỗi phép xoay O(1). Tìm, chèn, xóa đều O(log n)."
+    ]
+  },
+  {
+    "topic": "Cây đỏ đen",
+    "points": [
+      "Gốc và NULL màu đen. Nút đỏ thì con phải đen. Mọi đường từ gốc tới NULL có cùng số nút đen.",
+      "Nút mới tô đỏ để không làm thay đổi số nút đen.",
+      "Cha đỏ, chú đỏ: đổi màu cha, chú và ông.",
+      "Cha đỏ, chú đen: thẳng hàng xoay một lần, gấp khúc xoay hai lần, rồi đổi màu.",
+      "Chiều cao không quá 2·log₂(n + 1), nên tìm, chèn, xóa đều O(log n).",
+      "Phép xoay giữ nguyên thứ tự in-order."
+    ]
+  },
+  {
+    "topic": "Bảng băm",
+    "points": [
+      "Hàm băm đưa khóa về ô 0 đến m-1, thường là k mod m. Hai khóa cùng ô là va chạm.",
+      "Nối chuỗi: mỗi ô là một danh sách. Hệ số nạp α = n/m, tìm trung bình O(1 + α), xấu nhất O(n).",
+      "Dò tuyến tính: thử ô kế tiếp +1, dễ bị dồn cụm (primary clustering).",
+      "Dò bậc hai: thử +1, +4, +9. Chắc tìm được ô trống khi m nguyên tố và α < 1/2.",
+      "Băm kép: bước nhảy là h2(k), giảm dồn cụm.",
+      "Dò địa chỉ mở: xóa phải đánh dấu “đã xóa”, không để trống, nếu không sẽ tìm sót khóa."
+    ]
+  },
+  {
+    "topic": "Đồ thị",
+    "points": [
+      "Danh sách kề: O(V + E) bộ nhớ, hợp đồ thị thưa. Ma trận kề: O(V^2), hợp đồ thị dày và kiểm tra cạnh trong O(1).",
+      "BFS dùng queue, đi theo từng lớp, tìm được đường ít cạnh nhất.",
+      "DFS dùng stack hoặc đệ quy, đi sâu trước.",
+      "Với danh sách kề, cả hai đều O(V + E)."
+    ]
+  }
+]

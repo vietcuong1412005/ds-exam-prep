@@ -3,6 +3,7 @@ import type { QuizQuestion } from '../../types/dsa';
 import { LEVEL_LABELS } from '../../utils/practiceData';
 import { CodeBlock } from '../layout/CodeBlock';
 import { RichBlocks, RichText } from '../layout/RichText';
+import { SaveKnowledgeButton } from '../study/StudyListContext';
 
 interface QuizCardProps {
   question: QuizQuestion;
@@ -12,8 +13,9 @@ interface QuizCardProps {
   onRetry?: () => void;
   wrongCountBadge?: number;
   extraAction?: React.ReactNode;
-  /** practice: chấm ngay. exam: chỉ ghi nhận lựa chọn, đổi được. review: xem lại bài đã nộp. */
-  mode?: 'practice' | 'exam' | 'review';
+  /** practice: chấm ngay. exam: chỉ ghi nhận lựa chọn, đổi được. review: xem lại bài đã nộp.
+   *  study: chỉ hiện đáp án và giải thích để ôn. */
+  mode?: 'practice' | 'exam' | 'review' | 'study';
 }
 
 export function QuizCard({
@@ -26,8 +28,8 @@ export function QuizCard({
   extraAction,
   mode = 'practice',
 }: QuizCardProps) {
-  const isAnswered = mode === 'review' || (mode === 'practice' && Boolean(selectedKey));
-  const isCorrect = selectedKey === question.correctKey;
+  const isAnswered = mode === 'review' || mode === 'study' || (mode === 'practice' && Boolean(selectedKey));
+  const isCorrect = mode === 'study' || selectedKey === question.correctKey;
 
   return (
     <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-7">
@@ -152,7 +154,7 @@ export function QuizCard({
                 <>
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <span className="text-emerald-800 dark:text-emerald-300">
-                    Chính xác! Đáp án đúng là {question.correctKey}.
+                    {mode === 'study' ? '' : 'Chính xác! '}Đáp án đúng là {question.correctKey}.
                   </span>
                 </>
               ) : (
@@ -187,6 +189,12 @@ export function QuizCard({
           {question.reference && (
             <p className="mt-4 break-words text-sm text-slate-600 dark:text-slate-400">Xem slide: {question.reference}</p>
           )}
+        </div>
+      )}
+
+      {mode !== 'study' && (
+        <div className="mt-5">
+          <SaveKnowledgeButton questionId={question.id} />
         </div>
       )}
     </div>

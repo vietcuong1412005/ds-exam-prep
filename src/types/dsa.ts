@@ -149,6 +149,9 @@ export interface CodingGroup {
   label: string;
 }
 
+/** Câu đã lưu vào tab Cần học, theo id câu hỏi. */
+export type StudyListState = Record<string, { addedAt: string; learned: boolean }>;
+
 export type CodingStatus = 'done' | 'review';
 
 export interface MockExamState {
