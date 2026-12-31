@@ -11,7 +11,7 @@ Cổng web ôn thi & tự học thống nhất gồm **3 phần tích hợp chun
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
 - **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/` hoặc `src/data/coding/`.
-- **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/ds-exam-prep/`).
+- **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
 1. **Tách biệt hoàn toàn dữ liệu khỏi UI (phần DSA)**:
