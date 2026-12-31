@@ -2,7 +2,7 @@
 
 Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
 
-1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (Cheat Sheet Big-O, Quiz 130 câu có ôn lại câu sai, Visualizer BST & Graph BFS/DFS).
+1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề 130 câu có ôn lại câu sai, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 
 ## Tech Stack & Commands
@@ -30,7 +30,8 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
 ## Cấu trúc mã nguồn chính
 - `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**, nút Dark/Light Mode.
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
-- `src/components/cheatsheet/`: Bảng tổng hợp Big-O (`CheatSheetTab.tsx`, `ComplexityBadge.tsx`).
+- `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
+- `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
 - `src/components/quiz/`: Luyện đề (`QuizTab.tsx`, `QuizCard.tsx`) & sub-tab **Ôn lại các câu làm sai** (`WrongAnswersTab.tsx`).
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
 - `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.

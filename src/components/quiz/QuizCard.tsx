@@ -1,4 +1,4 @@
-import { CheckCircle2, Code2, FileText, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import type { QuizQuestion } from '../../types/dsa';
 import { CodeBlock } from '../layout/CodeBlock';
 
@@ -25,37 +25,17 @@ export function QuizCard({
   const isCorrect = selectedKey === question.correctKey;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-6">
-      {/* Meta badges */}
+    <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+      {/* Vị trí & nguồn câu hỏi */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {indexLabel && (
-            <span className="rounded-lg bg-slate-900 px-2.5 py-0.5 font-mono font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
-              {indexLabel}
-            </span>
-          )}
-          <span className="rounded-lg bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-            {question.source}
-          </span>
-          <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-            {question.topic}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-0.5 text-slate-500 dark:border-slate-700 dark:text-slate-400">
-            {question.type === 'code' ? (
-              <>
-                <Code2 className="h-3 w-3" /> Đọc code
-              </>
-            ) : (
-              <>
-                <FileText className="h-3 w-3" /> Lý thuyết
-              </>
-            )}
-          </span>
-        </div>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          {indexLabel && <strong className="mr-2 font-semibold text-slate-900 dark:text-white">{indexLabel}</strong>}
+          {question.source}, {question.topic}
+        </p>
 
         <div className="flex items-center gap-2">
           {wrongCountBadge !== undefined && wrongCountBadge > 0 && (
-            <span className="rounded-lg bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-600 dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="text-sm font-medium text-rose-700 dark:text-rose-400">
               Đã sai {wrongCountBadge} lần
             </span>
           )}
@@ -63,16 +43,16 @@ export function QuizCard({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex items-center min-h-9 gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
             >
-              <RotateCcw className="h-3 w-3" /> Làm lại
+              <RotateCcw className="h-4 w-4" /> Làm lại
             </button>
           )}
         </div>
       </div>
 
       {/* Question text */}
-      <h3 className="text-[15px] font-semibold leading-relaxed text-slate-900 dark:text-slate-100 sm:text-base">
+      <h3 className="max-w-prose text-lg font-semibold leading-relaxed text-slate-900 dark:text-slate-100">
         {question.question}
       </h3>
 
@@ -84,7 +64,7 @@ export function QuizCard({
       )}
 
       {/* Options */}
-      <div className="mt-4 space-y-2.5">
+      <div className="mt-5 space-y-2.5">
         {question.options.map((opt) => {
           const isChosen = selectedKey === opt.key;
           const isRightOption = opt.key === question.correctKey;
@@ -115,7 +95,7 @@ export function QuizCard({
               type="button"
               disabled={isAnswered}
               onClick={() => onSelect(opt.key)}
-              className={`flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition ${optionStyle} ${
+              className={`flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left transition ${optionStyle} ${
                 isAnswered ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
@@ -141,7 +121,7 @@ export function QuizCard({
       {/* Instant Feedback & Explanation */}
       {isAnswered && (
         <div
-          className={`mt-4 rounded-xl border p-4 text-sm ${
+          className={`mt-5 rounded-xl border p-4 ${
             isCorrect
               ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-500/30 dark:bg-emerald-500/10'
               : 'border-rose-200 bg-rose-50/70 dark:border-rose-500/30 dark:bg-rose-500/10'
@@ -168,10 +148,9 @@ export function QuizCard({
             {extraAction}
           </div>
 
-          <div className="mt-2.5 flex items-start gap-2 border-t border-slate-200/70 pt-2.5 text-slate-700 dark:border-slate-700/60 dark:text-slate-300">
-            <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
-            <p className="whitespace-pre-line leading-relaxed">{question.explanation}</p>
-          </div>
+          <p className="mt-2 max-w-prose whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300">
+            {question.explanation}
+          </p>
         </div>
       )}
     </div>

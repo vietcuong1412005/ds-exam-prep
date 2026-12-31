@@ -10,14 +10,12 @@ interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
   wrongCount: number;
-  answeredCount: number;
-  totalQuestions: number;
 }
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
-  { id: 'cheatsheet', label: 'Cheat Sheet', icon: BookOpen },
-  { id: 'quiz', label: 'Quiz & Ôn tập', icon: BrainCircuit },
-  { id: 'visualizer', label: 'Visualizer', icon: GitFork },
+  { id: 'cheatsheet', label: 'Lý thuyết', icon: BookOpen },
+  { id: 'quiz', label: 'Luyện đề', icon: BrainCircuit },
+  { id: 'visualizer', label: 'Mô phỏng', icon: GitFork },
 ];
 
 export function Header({
@@ -28,8 +26,6 @@ export function Header({
   theme,
   onToggleTheme,
   wrongCount,
-  answeredCount,
-  totalQuestions,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
@@ -82,13 +78,13 @@ export function Header({
                   key={id}
                   type="button"
                   onClick={() => onTabChange(id)}
-                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition lg:flex-initial sm:text-sm ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:flex-initial ${
                     isActive
                       ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
                   <span>{label}</span>
                   {id === 'quiz' && wrongCount > 0 && (
                     <span className="ml-0.5 rounded-full bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
@@ -109,14 +105,7 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center gap-2 lg:order-3">
-          {activeCourse === 'dsa' ? (
-            <div className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 sm:flex">
-              <span>Quiz DSA:</span>
-              <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">
-                {answeredCount}/{totalQuestions}
-              </span>
-            </div>
-          ) : (
+          {activeCourse === 'ml' && (
             <a
               href="./ml-study/index.html"
               target="_blank"

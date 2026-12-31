@@ -138,7 +138,6 @@ export function App() {
   };
 
   const wrongCount = Object.keys(quizStorage.wrongAnswers).length;
-  const answeredCount = Object.keys(quizStorage.answers).length;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
@@ -146,12 +145,13 @@ export function App() {
         activeCourse={activeCourse}
         onCourseChange={setActiveCourse}
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }}
         theme={theme}
         onToggleTheme={toggleTheme}
         wrongCount={wrongCount}
-        answeredCount={answeredCount}
-        totalQuestions={mergedQuizData.questions.length}
       />
 
       {activeCourse === 'ml' ? (
@@ -185,12 +185,8 @@ export function App() {
             {activeTab === 'visualizer' && <VisualizerTab />}
           </main>
 
-          <footer className="mt-12 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-            <div className="mx-auto max-w-6xl px-4">
-              Study Hub · DSA Exam Prep (<code className="font-mono">src/data/*.json</code>) &amp; ML Milk Research (
-              <code className="font-mono">public/ml-study/</code>) · Tiến độ lưu cục bộ trên{' '}
-              <code className="font-mono">localStorage</code>
-            </div>
+          <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
+            Tiến độ được lưu trên trình duyệt này.
           </footer>
         </>
       )}

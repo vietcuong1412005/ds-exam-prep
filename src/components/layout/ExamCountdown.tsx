@@ -31,36 +31,26 @@ export function ExamCountdown() {
   return (
     <section
       aria-label={`Đếm ngược đến ${exam.title}`}
-      className="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+      className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-slate-200 pb-4 dark:border-slate-800"
     >
-      <div className="flex items-center gap-3">
-        <CalendarClock className="h-6 w-6 shrink-0 text-indigo-600 dark:text-indigo-400" />
-        <div>
-          <h2 className="font-semibold">{exam.title}</h2>
-          <time dateTime={exam.startsAt} className="text-sm text-slate-600 dark:text-slate-400">
-            {exam.displayTime}
-          </time>
-        </div>
-      </div>
+      <p className="flex items-center gap-2 text-sm">
+        <CalendarClock className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+        <span className="font-semibold">{exam.title}</span>
+        <time dateTime={exam.startsAt} className="text-slate-600 dark:text-slate-400">
+          {exam.displayTime}
+        </time>
+      </p>
 
       {isOver ? (
         <p className="font-semibold text-indigo-600 dark:text-indigo-400">Đã đến giờ thi. Chúc bạn làm bài tốt!</p>
       ) : (
-        <div role="timer" className="grid grid-cols-4 gap-2">
+        <p role="timer" className={`flex items-baseline gap-2.5 text-sm ${isLastDay ? 'text-rose-700 dark:text-rose-400' : ''}`}>
           {units.map(({ label, value }) => (
-            <div
-              key={label}
-              className={`rounded-xl px-2 py-1.5 text-center sm:min-w-16 ${
-                isLastDay
-                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300'
-                  : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
-              }`}
-            >
-              <div className="text-2xl font-bold leading-tight tabular-nums">{String(value).padStart(2, '0')}</div>
-              <div className="text-xs">{label}</div>
-            </div>
+            <span key={label}>
+              <strong className="text-lg font-bold tabular-nums">{String(value).padStart(2, '0')}</strong> {label}
+            </span>
           ))}
-        </div>
+        </p>
       )}
     </section>
   );

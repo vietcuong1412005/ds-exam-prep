@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { MinusCircle, PlayCircle, PlusCircle, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import {
   BST_PRESETS,
   buildTreeFromArray,
@@ -11,6 +11,7 @@ import {
   type BstStep,
 } from '../../utils/bstEngine';
 import { StepControls } from './StepControls';
+import { BUTTON, BUTTON_PRIMARY, CARD, FIELD } from '../layout/ui';
 
 export function BstVisualizer() {
   const [presetId, setPresetId] = useState(BST_PRESETS[0].id);
@@ -24,7 +25,7 @@ export function BstVisualizer() {
       activeNode: null,
       visitedNodes: [],
       pathNodes: [],
-      message: 'Chọn thao tác Chèn, Xóa hoặc Duyệt (Pre-order / In-order / Post-order) để bắt đầu mô phỏng từng bước.',
+      message: 'Nhập số rồi bấm Chèn hoặc Xóa, hay chọn một kiểu duyệt để xem từng bước.',
     },
   ]);
   const [stepIdx, setStepIdx] = useState(0);
@@ -108,14 +109,13 @@ export function BstVisualizer() {
 
   return (
     <div className="space-y-4">
-      {/* Operation Control Bar */}
-      <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:grid-cols-[auto_1fr_auto]">
-        {/* Preset Selector */}
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <select
+            aria-label="Cây mẫu"
             value={presetId}
             onChange={(e) => loadPreset(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className={`${FIELD} min-w-0 flex-1`}
           >
             {BST_PRESETS.map((p) => (
               <option key={p.id} value={p.id}>
@@ -126,41 +126,29 @@ export function BstVisualizer() {
           <button
             type="button"
             onClick={() => loadPreset(presetId)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-            title="Khôi phục cây gốc ban đầu"
+            className={BUTTON}
+            aria-label="Khôi phục cây gốc"
+            title="Khôi phục cây gốc"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Reset cây</span>
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Insert / Delete Input */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <input
             type="number"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Nhập số..."
-            className="w-24 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            onKeyDown={(e) => e.key === 'Enter' && handleInsert()}
+            aria-label="Giá trị cần chèn hoặc xóa"
+            className={`${FIELD} w-20`}
           />
-          <button
-            type="button"
-            onClick={handleInsert}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
-          >
-            <PlusCircle className="h-3.5 w-3.5" /> Chèn (Insert)
-          </button>
-          <button
-            type="button"
-            onClick={handleDelete}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-rose-700"
-          >
-            <MinusCircle className="h-3.5 w-3.5" /> Xóa (Delete)
-          </button>
+          <button type="button" onClick={handleInsert} className={BUTTON_PRIMARY}>Chèn</button>
+          <button type="button" onClick={handleDelete} className={BUTTON}>Xóa</button>
         </div>
 
-        {/* Traversals */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
+          <span className="w-full text-sm text-slate-600 dark:text-slate-400 sm:w-auto">Duyệt cây</span>
           {(
             [
               ['preorder', 'Pre-order'],
@@ -168,61 +156,26 @@ export function BstVisualizer() {
               ['postorder', 'Post-order'],
             ] as const
           ).map(([ord, label]) => (
-            <button
-              key={ord}
-              type="button"
-              onClick={() => handleTraverse(ord)}
-              className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25"
-            >
-              <PlayCircle className="h-3.5 w-3.5" />
+            <button key={ord} type="button" onClick={() => handleTraverse(ord)} className={BUTTON}>
               {label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Step Controls */}
-      <StepControls
-        currentStep={stepIdx}
-        totalSteps={steps.length}
-        isPlaying={isPlaying}
-        onPrev={() => {
-          setIsPlaying(false);
-          setStepIdx((i) => Math.max(0, i - 1));
-        }}
-        onNext={() => {
-          setIsPlaying(false);
-          setStepIdx((i) => Math.min(steps.length - 1, i + 1));
-        }}
-        onTogglePlay={() => {
-          if (stepIdx >= steps.length - 1) setStepIdx(0);
-          setIsPlaying((p) => !p);
-        }}
-        onReset={handleReset}
-        onSeek={(idx) => {
-          setIsPlaying(false);
-          setStepIdx(idx);
-        }}
-        speedMs={speedMs}
-        onSpeedChange={setSpeedMs}
-      />
-
-      {/* Visualization Canvas & Narration */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className={`${CARD} overflow-hidden`}>
         {/* Status Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            <span>{activeOperationLabel}</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800 sm:px-6">
+          <h2 className="font-semibold">{activeOperationLabel}</h2>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-full bg-indigo-500" /> Đang xét
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Successor / Con thay thế
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Nút thay thế
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Đích / Đã thăm
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Đích, đã thăm
             </span>
           </div>
         </div>
@@ -231,12 +184,12 @@ export function BstVisualizer() {
         <div className="overflow-x-auto p-4">
           {layout.nodes.length === 0 ? (
             <div className="flex h-64 items-center justify-center text-sm text-slate-400">
-              Cây rỗng (NULL). Hãy nhập giá trị và nhấn &ldquo;Chèn (Insert)&rdquo;.
+              Cây rỗng (NULL). Hãy nhập giá trị và bấm Chèn.
             </div>
           ) : (
             <svg
               viewBox={`0 0 ${layout.width} ${layout.height}`}
-              className="mx-auto h-auto max-h-[380px] w-full"
+              className="mx-auto h-auto max-h-[340px] w-full"
             >
               {/* Edges */}
               {layout.nodes.map((node) => {
@@ -314,14 +267,14 @@ export function BstVisualizer() {
         </div>
 
         {/* Live Explanation & Traversal Output */}
-        <div className="space-y-3 border-t border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+        <div className="min-h-20 space-y-3 px-4 pb-4 sm:px-6">
+          <p className="font-medium text-slate-800 dark:text-slate-200">
             {currentSnapshot.message}
           </p>
 
           {currentSnapshot.output && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-sm text-slate-600 dark:text-slate-400">
                 Thứ tự duyệt:
               </span>
               {currentSnapshot.output.length === 0 ? (
@@ -331,7 +284,7 @@ export function BstVisualizer() {
                   {currentSnapshot.output.map((val, idx) => (
                     <span
                       key={`${val}-${idx}`}
-                      className="rounded-lg bg-emerald-100 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                      className="rounded-lg bg-emerald-100 px-2.5 py-0.5 font-mono text-sm font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
                     >
                       {val}
                     </span>
@@ -341,6 +294,32 @@ export function BstVisualizer() {
             </div>
           )}
         </div>
+
+        {/* Step Controls */}
+        <StepControls
+          currentStep={stepIdx}
+          totalSteps={steps.length}
+          isPlaying={isPlaying}
+          onPrev={() => {
+            setIsPlaying(false);
+            setStepIdx((i) => Math.max(0, i - 1));
+          }}
+          onNext={() => {
+            setIsPlaying(false);
+            setStepIdx((i) => Math.min(steps.length - 1, i + 1));
+          }}
+          onTogglePlay={() => {
+            if (stepIdx >= steps.length - 1) setStepIdx(0);
+            setIsPlaying((p) => !p);
+          }}
+          onReset={handleReset}
+          onSeek={(idx) => {
+            setIsPlaying(false);
+            setStepIdx(idx);
+          }}
+          speedMs={speedMs}
+          onSpeedChange={setSpeedMs}
+        />
       </div>
     </div>
   );

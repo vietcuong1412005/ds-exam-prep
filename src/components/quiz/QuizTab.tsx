@@ -1,18 +1,16 @@
 import { useMemo, useRef, useState } from 'react';
 import {
-  AlertCircle,
-  BookCheck,
   ChevronLeft,
   ChevronRight,
-  LayoutGrid,
-  List,
   RotateCcw,
   Shuffle,
+  SlidersHorizontal,
   Upload,
 } from 'lucide-react';
 import type { QuizData, QuizQuestion, QuizStorageState } from '../../types/dsa';
 import { QuizCard } from './QuizCard';
 import { WrongAnswersTab } from './WrongAnswersTab';
+import { BUTTON, BUTTON_PRIMARY, CARD, FIELD, Segmented } from '../layout/ui';
 
 interface QuizTabProps {
   quizData: QuizData;
@@ -46,7 +44,9 @@ export function QuizTab({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [importMessage, setImportMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [showOptions, setShowOptions] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const questionRef = useRef<HTMLDivElement>(null);
 
   const topics = useMemo(() => {
     const set = new Set(quizData.questions.map((q) => q.topic));
@@ -97,6 +97,15 @@ export function QuizTab({
   }, [filteredQuestions, storage.answers]);
 
   const wrongCount = Object.keys(storage.wrongAnswers).length;
+  const activeOptions =
+    Number(selectedTopic !== 'all') + Number(selectedType !== 'all') + Number(shuffleSeed > 0) + Number(viewMode === 'list');
+
+  const goTo = (index: number) => {
+    setCurrentIndex(index);
+    // Đang ở cuối câu dài thì đưa câu mới về đầu màn hình
+    const top = questionRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0 || top > window.innerHeight) questionRef.current?.scrollIntoView({ block: 'start' });
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -123,77 +132,133 @@ export function QuizTab({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Sub-tab Switcher & Quick Import */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
-          <button
-            type="button"
-            onClick={() => setSubTab('practice')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
-              subTab === 'practice'
-                ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-            }`}
-          >
-            <BookCheck className="h-4 w-4" />
-            <span>Luyện đề ({quizData.questions.length})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('wrong')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
-              subTab === 'wrong'
-                ? 'bg-rose-600 text-white shadow-xs dark:bg-rose-500'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-            }`}
-          >
-            <AlertCircle className="h-4 w-4" />
-            <span>Ôn lại các câu làm sai</span>
-            <span
-              className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                subTab === 'wrong'
-                  ? 'bg-white/20 text-white'
-                  : 'bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300'
-              }`}
-            >
-              {wrongCount}
-            </span>
-          </button>
-        </div>
+    <div className="space-y-5">
+      {/* Một hàng điều khiển: chế độ, bộ đề, tùy chọn */}
+      <div className="flex flex-wrap items-center gap-3">
+        <Segmented
+          label="Chế độ luyện tập"
+          value={subTab}
+          onChange={setSubTab}
+          className="w-full sm:w-auto"
+          options={[
+            { value: 'practice', label: 'Làm đề' },
+            { value: 'wrong', label: 'Câu làm sai', count: wrongCount },
+          ]}
+        />
 
-        <div className="flex items-center gap-2">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            onChange={handleFileUpload}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-            title="Nạp thêm bộ đề JSON theo cấu trúc src/data/quiz.json"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            <span>Import JSON đề mới</span>
-          </button>
-        </div>
+        {subTab === 'practice' && (
+          <>
+            <select
+              aria-label="Bộ đề"
+              value={selectedDeck}
+              onChange={(e) => {
+                setSelectedDeck(e.target.value);
+                setCurrentIndex(0);
+              }}
+              className={`${FIELD} min-w-0 flex-1 sm:max-w-md`}
+            >
+              <option value="all">Tất cả bộ đề ({quizData.questions.length} câu)</option>
+              {quizData.decks.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.title} ({quizData.questions.filter((q) => q.deckId === d.id).length} câu)
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => setShowOptions((v) => !v)}
+              aria-expanded={showOptions}
+              aria-controls="quiz-options"
+              className={`${BUTTON} sm:ml-auto`}
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              Tùy chọn{activeOptions > 0 && ` (${activeOptions})`}
+            </button>
+          </>
+        )}
       </div>
 
-      {importMessage && (
-        <div
-          className={`flex items-center justify-between rounded-xl border px-4 py-2.5 text-xs font-medium ${
-            importMessage.type === 'ok'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
-              : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
-          }`}
-        >
-          <span>{importMessage.text}</span>
-          <button type="button" onClick={() => setImportMessage(null)} className="underline">
-            Đóng
-          </button>
+      {subTab === 'practice' && showOptions && (
+        <div id="quiz-options" className={`${CARD} space-y-4 p-4 sm:p-5`}>
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="w-full text-sm font-medium sm:w-60">
+              Chủ đề
+              <select
+                value={selectedTopic}
+                onChange={(e) => {
+                  setSelectedTopic(e.target.value);
+                  setCurrentIndex(0);
+                }}
+                className={`${FIELD} mt-1.5 block w-full font-normal`}
+              >
+                <option value="all">Mọi chủ đề</option>
+                {topics.map((t) => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <Segmented
+              label="Dạng câu hỏi"
+              value={selectedType}
+              onChange={(value) => {
+                setSelectedType(value);
+                setCurrentIndex(0);
+              }}
+              options={[
+                { value: 'all', label: 'Tất cả' },
+                { value: 'theory', label: 'Lý thuyết' },
+                { value: 'code', label: 'Đọc code' },
+              ]}
+            />
+            <Segmented
+              label="Cách hiển thị"
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { value: 'focus', label: 'Từng câu' },
+                { value: 'list', label: 'Danh sách' },
+              ]}
+            />
+          </div>
+          <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <button
+              type="button"
+              aria-pressed={shuffleSeed > 0}
+              onClick={() => {
+                setShuffleSeed((s) => (s === 0 ? (Date.now() % 100000) + 1 : 0));
+                setCurrentIndex(0);
+              }}
+              className={BUTTON}
+            >
+              <Shuffle className="h-4 w-4" />
+              {shuffleSeed > 0 ? 'Bỏ xáo trộn' : 'Xáo trộn'}
+            </button>
+            <button type="button" onClick={() => onResetAnswers(filteredQuestions.map((q) => q.id))} className={BUTTON}>
+              <RotateCcw className="h-4 w-4" />
+              Làm lại bộ này
+            </button>
+            <input ref={fileInputRef} type="file" accept=".json,application/json" onChange={handleFileUpload} className="hidden" />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Nạp thêm bộ đề JSON theo cấu trúc src/data/quiz.json"
+              className={BUTTON}
+            >
+              <Upload className="h-4 w-4" />
+              Nhập đề (.json)
+            </button>
+          </div>
+          {importMessage && (
+            <p
+              role="status"
+              className={`flex justify-between gap-3 text-sm ${
+                importMessage.type === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
+              }`}
+            >
+              {importMessage.text}
+              <button type="button" onClick={() => setImportMessage(null)} className="underline">Đóng</button>
+            </p>
+          )}
         </div>
       )}
 
@@ -205,169 +270,25 @@ export function QuizTab({
           onRemoveWrong={onRemoveWrong}
           onClearAllWrong={onClearAllWrong}
         />
+      ) : filteredQuestions.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-600 dark:border-slate-700 dark:text-slate-400">
+          Không có câu hỏi nào khớp. Thử đổi bộ đề hoặc chủ đề.
+        </p>
       ) : (
         <>
-          {/* Filter & Score Bar */}
-          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="grid gap-3 md:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Bộ đề (từ @docs & mở rộng)
-                </label>
-                <select
-                  value={selectedDeck}
-                  onChange={(e) => {
-                    setSelectedDeck(e.target.value);
-                    setCurrentIndex(0);
-                  }}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                >
-                  <option value="all">Tất cả bộ đề ({quizData.questions.length} câu)</option>
-                  {quizData.decks.map((d) => {
-                    const count = quizData.questions.filter((q) => q.deckId === d.id).length;
-                    return (
-                      <option key={d.id} value={d.id}>
-                        {d.title} ({count} câu)
-                      </option>
-                    );
-                  })}
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Chủ đề
-                </label>
-                <select
-                  value={selectedTopic}
-                  onChange={(e) => {
-                    setSelectedTopic(e.target.value);
-                    setCurrentIndex(0);
-                  }}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                >
-                  <option value="all">Mọi chủ đề</option>
-                  {topics.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Dạng câu hỏi
-                </label>
-                <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
-                  {(
-                    [
-                      ['all', 'Tất cả'],
-                      ['theory', 'Lý thuyết'],
-                      ['code', 'Đọc code'],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      onClick={() => {
-                        setSelectedType(val);
-                        setCurrentIndex(0);
-                      }}
-                      className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition ${
-                        selectedType === val
-                          ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-700 dark:text-indigo-300'
-                          : 'text-slate-600 dark:text-slate-400'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <div className="flex items-center gap-4 text-sm">
+            <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+              <div className="h-full rounded-full bg-indigo-600" style={{ width: `${(stats.answered / stats.total) * 100}%` }} />
             </div>
-
-            {/* Score & Controls Row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-              <div className="flex flex-wrap items-center gap-3 text-xs">
-                <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                  Đã làm:{' '}
-                  <strong className="font-mono">
-                    {stats.answered}/{stats.total}
-                  </strong>
-                </span>
-                <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  Đúng:{' '}
-                  <strong className="font-mono">
-                    {stats.correct} ({stats.accuracy}%)
-                  </strong>
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShuffleSeed((s) => (s === 0 ? Date.now() % 100000 : 0));
-                    setCurrentIndex(0);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
-                    shuffleSeed > 0
-                      ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  }`}
-                >
-                  <Shuffle className="h-3.5 w-3.5" />
-                  {shuffleSeed > 0 ? 'Đang xáo trộn' : 'Xáo trộn'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onResetAnswers(filteredQuestions.map((q) => q.id))}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Làm lại bộ này
-                </button>
-
-                <div className="inline-flex rounded-lg border border-slate-200 p-0.5 dark:border-slate-700">
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('focus')}
-                    className={`rounded-md p-1.5 transition ${
-                      viewMode === 'focus'
-                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                        : 'text-slate-500'
-                    }`}
-                    title="Chế độ từng câu"
-                  >
-                    <LayoutGrid className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('list')}
-                    className={`rounded-md p-1.5 transition ${
-                      viewMode === 'list'
-                        ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-                        : 'text-slate-500'
-                    }`}
-                    title="Chế độ danh sách"
-                  >
-                    <List className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
+            <p className="tabular-nums">
+              Đã làm {stats.answered}/{stats.total}
+              {stats.answered > 0 && `, đúng ${stats.accuracy}%`}
+            </p>
           </div>
 
-          {filteredQuestions.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              Không có câu hỏi nào khớp bộ lọc hiện tại.
-            </div>
-          ) : viewMode === 'focus' && currentQuestion ? (
-            <div className="grid gap-6 lg:grid-cols-[1fr_250px]">
-              {/* Main Question Area */}
-              <div className="space-y-4">
+          {viewMode === 'focus' && currentQuestion ? (
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
+              <div ref={questionRef} className="min-w-0 scroll-mt-28 space-y-4 lg:scroll-mt-20">
                 <QuizCard
                   question={currentQuestion}
                   indexLabel={`Câu ${safeIndex + 1}/${filteredQuestions.length}`}
@@ -376,34 +297,24 @@ export function QuizTab({
                   onSelect={(key) => onAnswer(currentQuestion, key)}
                   onRetry={() => onClearAnswer(currentQuestion.id)}
                 />
-
-                <div className="flex items-center justify-between">
-                  <button
-                    type="button"
-                    disabled={safeIndex === 0}
-                    onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-                  >
+                <div className="flex justify-between gap-3">
+                  <button type="button" disabled={safeIndex === 0} onClick={() => goTo(safeIndex - 1)} className={BUTTON}>
                     <ChevronLeft className="h-4 w-4" /> Câu trước
                   </button>
                   <button
                     type="button"
                     disabled={safeIndex >= filteredQuestions.length - 1}
-                    onClick={() => setCurrentIndex((i) => Math.min(filteredQuestions.length - 1, i + 1))}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-40 dark:bg-indigo-500 dark:hover:bg-indigo-600"
+                    onClick={() => goTo(safeIndex + 1)}
+                    className={BUTTON_PRIMARY}
                   >
                     Câu tiếp <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Question Palette Navigator */}
-              <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="mb-3 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  <span>Danh sách câu</span>
-                  <span className="font-mono">{filteredQuestions.length} câu</span>
-                </div>
-                <div className="grid max-h-[360px] grid-cols-5 gap-1.5 overflow-y-auto pr-1">
+              <aside className="lg:sticky lg:top-20">
+                <h3 className="mb-2 text-sm font-semibold">Chọn câu</h3>
+                <div className="grid max-h-80 grid-cols-[repeat(auto-fill,minmax(2.5rem,1fr))] gap-1.5 overflow-y-auto p-1 lg:max-h-[calc(100vh-12rem)]">
                   {filteredQuestions.map((q, idx) => {
                     const ans = storage.answers[q.id];
                     const isCurrent = idx === safeIndex;
@@ -419,8 +330,10 @@ export function QuizTab({
                       <button
                         key={q.id}
                         type="button"
-                        onClick={() => setCurrentIndex(idx)}
-                        className={`h-8 rounded-lg border font-mono text-xs font-semibold transition ${cls} ${
+                        onClick={() => goTo(idx)}
+                        aria-label={`Câu ${idx + 1}${ans ? (ans === q.correctKey ? ', đúng' : ', sai') : ''}`}
+                        aria-current={isCurrent ? 'true' : undefined}
+                        className={`h-9 rounded-lg border text-sm font-medium tabular-nums transition ${cls} ${
                           isCurrent ? 'ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900' : ''
                         }`}
                       >

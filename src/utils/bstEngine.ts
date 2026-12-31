@@ -459,11 +459,12 @@ export function computeTreeLayout(root: BstNode | null): {
   assignSlots(root, 0);
 
   const count = Math.max(slot, 1);
-  const paddingX = 48;
-  const paddingY = 44;
-  const width = Math.max(640, count * 68 + paddingX * 2);
+  const paddingX = 28;
+  const paddingY = 32;
+  // Khung vừa khít cây để nút vẫn đọc được trên điện thoại
+  const width = Math.max(420, count * 50 + paddingX * 2);
   const levelGap = 68;
-  const height = Math.max(280, (maxDepth + 1) * levelGap + paddingY * 2);
+  const height = Math.max(200, maxDepth * levelGap + paddingY * 2);
   const usableW = width - paddingX * 2;
 
   const getX = (val: number) => {
