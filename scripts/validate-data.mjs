@@ -1,0 +1,76 @@
+// Kiểm tra dữ liệu Luyện đề: npm run check:data
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const errors = [];
+const check = (ok, message) => ok || errors.push(message);
+const LEVELS = ['basic', 'medium', 'advanced'];
+
+function checkText(where, value) {
+  if (typeof value === 'string') {
+    check(value.trim() !== '', `${where}: chuỗi rỗng`);
+    check(value === value.normalize('NFC'), `${where}: tiếng Việt chưa ở dạng NFC`);
+    // Ký tự lỗi font, ký tự ẩn, ký tự điều khiển (trừ xuống dòng và tab)
+    check(!/[\uFFFD\uE000-\uF8FF\u200B-\u200F\uFEFF\u0000-\u0008\u000B-\u001F]/.test(value), `${where}: có ký tự lạ`);
+    check((value.match(/```/g) ?? []).length % 2 === 0, `${where}: khối \`\`\` chưa đóng`);
+    // Không đưa dữ liệu cá nhân của sinh viên vào web
+    check(!/\b20[12]\d{5}\b/.test(value), `${where}: có chuỗi giống mã số sinh viên`);
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) checkText(`${where}.${key}`, child);
+  }
+}
+
+// Trắc nghiệm
+const quizDir = join(root, 'src/data/quiz');
+const deckIds = new Set();
+const questionIds = new Set();
+for (const file of readdirSync(quizDir).filter((name) => name.endsWith('.json'))) {
+  const { deck, questions } = JSON.parse(readFileSync(join(quizDir, file), 'utf8'));
+  check(deck?.id && deck.title, `${file}: thiếu deck.id hoặc deck.title`);
+  check(!deckIds.has(deck.id), `${file}: trùng deck.id ${deck.id}`);
+  check(['quiz', 'slide', 'other'].includes(deck.group), `${file}: deck.group không hợp lệ`);
+  deckIds.add(deck.id);
+  checkText(file, deck);
+  for (const q of questions) {
+    const where = `${file} > ${q.id}`;
+    check(!questionIds.has(q.id), `${where}: trùng id`);
+    questionIds.add(q.id);
+    check(q.deckId === deck.id, `${where}: deckId không khớp`);
+    for (const field of ['source', 'topic', 'question', 'explanation']) check(q[field], `${where}: thiếu ${field}`);
+    check(['theory', 'code'].includes(q.type), `${where}: type không hợp lệ`);
+    check(q.chapter === undefined || (Number.isInteger(q.chapter) && q.chapter >= 1 && q.chapter <= 6), `${where}: chapter phải từ 1 đến 6`);
+    check(LEVELS.includes(q.level), `${where}: level không hợp lệ`);
+    const keys = q.options.map((o) => o.key);
+    check(keys.length >= 2 && new Set(keys).size === keys.length, `${where}: phương án thiếu hoặc trùng key`);
+    check(keys.includes(q.correctKey), `${where}: correctKey không có trong options`);
+    checkText(where, q);
+  }
+}
+
+// Lập trình
+const codingDir = join(root, 'src/data/coding');
+const { groups, problems } = JSON.parse(readFileSync(join(codingDir, 'problems.json'), 'utf8'));
+const groupIds = new Set(groups.map((g) => g.id));
+const problemIds = new Set();
+for (const p of problems) {
+  check(!problemIds.has(p.id), `Bài ${p.id}: trùng id`);
+  problemIds.add(p.id);
+  check(groupIds.has(p.group), `Bài ${p.id}: group không hợp lệ`);
+  check(LEVELS.includes(p.level), `Bài ${p.id}: level không hợp lệ`);
+  check(p.samples.length > 0, `Bài ${p.id}: chưa có test mẫu`);
+  check(existsSync(join(codingDir, 'solutions', `${p.id}.cpp`)), `Bài ${p.id}: thiếu solutions/${p.id}.cpp`);
+  checkText(`Bài ${p.id}`, p);
+}
+
+// Các file có danh sách sinh viên không được nằm trong repo
+const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
+for (const name of tracked.split('\n')) check(!/175919|(^|\/)Quiz_1\.pdf$/.test(name), `File cấm trong repo: ${name}`);
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size} câu hỏi, ${problems.length} bài lập trình.`);

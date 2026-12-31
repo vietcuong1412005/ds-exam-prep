@@ -39,7 +39,7 @@ export function WrongAnswersTab({
           Chưa có câu nào làm sai!
         </h3>
         <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
-          Câu nào trả lời sai ở phần <strong>Làm đề</strong> sẽ tự động vào đây để bạn ôn lại.
+          Câu nào trả lời sai ở phần luyện từng câu hoặc thi thử sẽ tự động vào đây để bạn ôn lại.
         </p>
       </div>
     );
@@ -48,7 +48,7 @@ export function WrongAnswersTab({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-bold">{wrongQuestions.length} câu cần ôn lại</h2>
+        <h2 className="text-lg font-bold">Ôn lại {wrongQuestions.length} câu làm sai</h2>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setRetryChoices({})} className={BUTTON}>
             <RotateCcw className="h-4 w-4" /> Làm lại tất cả
@@ -94,7 +94,7 @@ export function WrongAnswersTab({
                   }`}
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
-                  {fixedNow ? 'Đã khắc phục — Bỏ khỏi danh sách' : 'Xóa khỏi danh sách sai'}
+                  {fixedNow ? 'Đã hiểu, bỏ khỏi danh sách' : 'Xóa khỏi danh sách sai'}
                 </button>
               }
             />

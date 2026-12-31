@@ -1,0 +1,223 @@
+{
+  "deck": {
+    "id": "slide-ch3",
+    "title": "Ôn tập Slide: Ch.3 Danh sách, Stack, Queue",
+    "group": "slide",
+    "order": 23,
+    "sourceFile": "Eng_Chap3- Basic Data structure_2026.pdf"
+  },
+  "questions": [
+    {
+      "id": "s3-1",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "A stack is implemented with an array S whose bottom is at S[0]. If the stack currently holds numItems elements, where does push store the new element and which element does pop remove?",
+      "options": [
+        {
+          "key": "A",
+          "text": "push writes S[numItems-1]; pop removes S[0]"
+        },
+        {
+          "key": "B",
+          "text": "push writes S[numItems]; pop removes S[numItems-1]"
+        },
+        {
+          "key": "C",
+          "text": "push writes S[0]; pop removes S[numItems]"
+        },
+        {
+          "key": "D",
+          "text": "push writes S[numItems+1]; pop removes S[numItems]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đáy ở S[0], đỉnh ở S[numItems-1]. Ô trống kế tiếp là S[numItems]. Làm vậy push và pop đều O(1), không phải dịch phần tử nào.",
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 111"
+    },
+    {
+      "id": "s3-2",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Stack",
+      "type": "code",
+      "question": "The two-stack algorithm evaluates 2 * ( 5 * ( 3 + 6 ) ) / 15 - 2. S1 stores operands, S2 stores operators and opening brackets. What is the content of S1 (from bottom to top) right after the FIRST closing bracket has been processed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2, 5, 3, 6"
+        },
+        {
+          "key": "B",
+          "text": "2, 45"
+        },
+        {
+          "key": "C",
+          "text": "2, 5, 9"
+        },
+        {
+          "key": "D",
+          "text": "9, 5, 2"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Dấu ngoặc đóng đầu tiên kết thúc cụm (3 + 6), nên 3 và 6 được thay bằng 9.",
+      "steps": [
+        "Đọc 2, *, (, 5, *, (, 3, +, 6: S1 = 2, 5, 3, 6 và S2 = *, (, *, (, +.",
+        "Gặp \")\": lấy 6 và 3 khỏi S1, lấy + khỏi S2, tính 3 + 6 = 9.",
+        "Đẩy 9 vào S1: S1 = 2, 5, 9.",
+        "Lấy \"(\" khỏi S2. Lúc này S2 = *, (, *.",
+        "(Chạy tiếp đến hết, giá trị biểu thức là 90/15 - 2 = 4.)"
+      ],
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 131-135"
+    },
+    {
+      "id": "s3-3",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Queue",
+      "type": "code",
+      "question": "Starting from an empty queue Q, the following operations are executed in order. What is the content of Q from front to rear at the end?\n```\nenqueue(Q,5); enqueue(Q,3); dequeue(Q);\nenqueue(Q,7); dequeue(Q); dequeue(Q);\nenqueue(Q,9); enqueue(Q,7); enqueue(Q,3);\nenqueue(Q,5); dequeue(Q);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "(7, 3, 5)"
+        },
+        {
+          "key": "B",
+          "text": "(9, 7, 3)"
+        },
+        {
+          "key": "C",
+          "text": "(3, 5)"
+        },
+        {
+          "key": "D",
+          "text": "(5, 3, 7)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Queue lấy ra ở đầu, thêm vào ở cuối (FIFO).",
+      "steps": [
+        "Thêm 5, 3: (5, 3). Lấy ra 5: (3).",
+        "Thêm 7: (3, 7). Lấy ra 3 rồi 7: ().",
+        "Thêm 9, 7, 3, 5: (9, 7, 3, 5).",
+        "Lấy ra 9: (7, 3, 5)."
+      ],
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 150"
+    },
+    {
+      "id": "s3-4",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Stack",
+      "type": "code",
+      "question": "Two large numbers are added using stacks: the digits of each number are pushed from left to right, then popped and added together with a carry. When computing 8732 + 5629 = 14361, in how many of the four digit additions does the carry become 1?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Có 3 lần tổng vượt quá 9.",
+      "steps": [
+        "Đỉnh hai stack là chữ số hàng đơn vị: 2 + 9 = 11, ghi 1, nhớ 1.",
+        "3 + 2 + 1 = 6, ghi 6, nhớ 0.",
+        "7 + 6 + 0 = 13, ghi 3, nhớ 1.",
+        "8 + 5 + 1 = 14, ghi 4, nhớ 1.",
+        "Còn nhớ 1 nên đẩy thêm 1. Kết quả 14361."
+      ],
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 138-140"
+    },
+    {
+      "id": "s3-5",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "Which statement correctly compares the array and linked-list implementations of a stack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The array version has O(n) push and pop"
+        },
+        {
+          "key": "B",
+          "text": "The linked-list version needs its maximum size declared in advance"
+        },
+        {
+          "key": "C",
+          "text": "The array version has a fixed size, while the linked-list version can grow as needed; both have O(1) push and pop"
+        },
+        {
+          "key": "D",
+          "text": "Only the linked-list version follows the LIFO rule"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Mảng dễ cài đặt nhưng phải biết trước kích thước. Danh sách liên kết thêm, xóa ở đầu danh sách nên cũng O(1) và không giới hạn kích thước.",
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 113, 124"
+    },
+    {
+      "id": "s3-6",
+      "deckId": "slide-ch3",
+      "source": "Ôn tập Slide",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Danh sách liên kết đôi",
+      "type": "code",
+      "question": "The function below deletes the node pointed to by p from a doubly linked list. What must replace the blank so that the list stays consistent when p is the LAST node?\n```cpp\nvoid Delete_Node(dllist *p){\n    if (p == head) head = head->next;\n    else p->prev->next = p->next;\n    if (p->next != NULL) p->next->prev = p->prev;\n    else ________;\n    free(p);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "tail = p->prev"
+        },
+        {
+          "key": "B",
+          "text": "tail = p->next"
+        },
+        {
+          "key": "C",
+          "text": "head = p->prev"
+        },
+        {
+          "key": "D",
+          "text": "p->prev->next = tail"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Khi p là nút cuối, p->next bằng NULL và nút đứng trước p trở thành nút cuối mới, nên tail phải trỏ về p->prev.",
+      "steps": [
+        "Ví dụ 8 ⇄ 5 ⇄ 12, p là nút 12.",
+        "p khác head: p->prev->next = p->next, tức nút 5 trỏ tới NULL.",
+        "p->next bằng NULL nên chạy nhánh else: tail = nút 5.",
+        "free(p). Danh sách còn 8 ⇄ 5, tail đúng."
+      ],
+      "reference": "Eng_Chap3- Basic Data structure_2026.pdf, trang 69"
+    }
+  ]
+}

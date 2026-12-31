@@ -1,0 +1,608 @@
+{
+  "deck": {
+    "id": "extra-core",
+    "title": "Câu hỏi mở rộng: AVL, Heap, Hash, Graph",
+    "group": "other",
+    "order": 51,
+    "sourceFile": "Câu hỏi ôn tập bổ sung"
+  },
+  "questions": [
+    {
+      "id": "sup-1",
+      "deckId": "extra-core",
+      "source": "Mở rộng, BST",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "When deleting a node X that has TWO children in a Binary Search Tree (BST), which node is commonly used to replace X’s key before recursively deleting the replacement node?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The root of the entire BST."
+        },
+        {
+          "key": "B",
+          "text": "The minimum node in X’s right subtree (In-order Successor) or maximum node in X’s left subtree."
+        },
+        {
+          "key": "C",
+          "text": "The left child of X directly, discarding the right subtree."
+        },
+        {
+          "key": "D",
+          "text": "Any arbitrary leaf node in the BST."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Để bảo toàn tính chất BST (trái < nút < phải), ta thay khóa của X bằng In-order Successor (nút nhỏ nhất cây con phải — chắc chắn không có con trái) hoặc In-order Predecessor (nút lớn nhất cây con trái), sau đó xóa nút thay thế đó (quy về TH dễ 0 hoặc 1 con)."
+    },
+    {
+      "id": "sup-2",
+      "deckId": "extra-core",
+      "source": "Mở rộng, BST",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây tìm kiếm nhị phân",
+      "type": "theory",
+      "question": "If keys {10, 20, 30, 40, 50, 60} are inserted sequentially into an initially empty standard (unbalanced) BST, what is the worst-case time complexity of searching for key 60?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "O(n log n)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chèn dãy đã sắp xếp tăng dần vào BST thường làm cây bị suy biến lệch hoàn toàn sang phải (như một danh sách liên kết có chiều cao h = n), khiến thao tác tìm kiếm xấu nhất mất O(n)."
+    },
+    {
+      "id": "sup-3",
+      "deckId": "extra-core",
+      "source": "Mở rộng, AVL",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây AVL",
+      "type": "theory",
+      "question": "In an AVL Tree, what is the valid range for the Balance Factor BF(u) = height(u->left) - height(u->right) of every node u?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{0}"
+        },
+        {
+          "key": "B",
+          "text": "{-1, 0, +1}"
+        },
+        {
+          "key": "C",
+          "text": "{-2, -1, 0, +1, +2}"
+        },
+        {
+          "key": "D",
+          "text": "[0, log₂ n]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Định nghĩa cây AVL: hiệu chiều cao giữa cây con trái và cây con phải tại MỌI nút chỉ được phép thuộc {-1, 0, +1}. Ngay khi |BF| = 2, cây thực hiện phép xoay để cân bằng lại."
+    },
+    {
+      "id": "sup-4",
+      "deckId": "extra-core",
+      "source": "Mở rộng, AVL",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Cây AVL",
+      "type": "theory",
+      "question": "We insert keys 30, 10, 20 in that exact order into an initially empty AVL Tree. Which rotation is required to rebalance the tree, and what becomes the new root?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single Right Rotation (LL); new root is 10."
+        },
+        {
+          "key": "B",
+          "text": "Single Left Rotation (RR); new root is 20."
+        },
+        {
+          "key": "C",
+          "text": "Left-Right (LR) Double Rotation; new root is 20."
+        },
+        {
+          "key": "D",
+          "text": "Right-Left (RL) Double Rotation; new root is 30."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chèn 30 (gốc) → chèn 10 (con trái của 30) → chèn 20 (con phải của 10). Lúc này gốc 30 có BF = +2 (lệch trái) nhưng con trái 10 lại có BF = -1 (lệch phải) → trường hợp Left-Right (LR). Ta xoay trái tại 10 rồi xoay phải tại 30 → gốc mới là 20 (trái 10, phải 30)."
+    },
+    {
+      "id": "sup-5",
+      "deckId": "extra-core",
+      "source": "Mở rộng, AVL",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Cây AVL",
+      "type": "theory",
+      "question": "What is the time complexity of a single Left or Right rotation in an AVL Tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "O(n log n)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Mỗi phép xoay đơn chỉ thay đổi cố định một vài con trỏ (3 liên kết) và cập nhật chiều cao của 2 nút liên quan → thời gian hằng số O(1)."
+    },
+    {
+      "id": "sup-6",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Heap",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Heap",
+      "type": "theory",
+      "question": "What is the tightest worst-case time complexity of building a Max-Heap from an unsorted array of n elements using Floyd’s bottom-up Build-Heap algorithm (calling heapifyDown from n/2 - 1 down to 0)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(log n)"
+        },
+        {
+          "key": "B",
+          "text": "O(n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n log n)"
+        },
+        {
+          "key": "D",
+          "text": "O(n²)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đa số nút nằm gần tầng lá (n/2 lá không cần sift-down, n/4 nút chỉ sift-down tối đa 1 bước...). Tổng công việc ∑ (n / 2^(h+1)) · O(h) hội tụ về O(n)."
+    },
+    {
+      "id": "sup-7",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Heap",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Heap",
+      "type": "theory",
+      "question": "Which of the following 0-indexed arrays represents a valid Max-Heap?",
+      "options": [
+        {
+          "key": "A",
+          "text": "[90, 80, 70, 85, 60, 50]"
+        },
+        {
+          "key": "B",
+          "text": "[90, 80, 70, 60, 75, 50]"
+        },
+        {
+          "key": "C",
+          "text": "[50, 60, 70, 80, 90]"
+        },
+        {
+          "key": "D",
+          "text": "[90, 70, 80, 60, 75, 85]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Kiểm tra tính chất cha ≥ 2 con (con của i là 2i+1, 2i+2):\n- A sai: a[1]=80 < a[3]=85.\n- B đúng: 90 ≥ (80, 70); 80 ≥ (60, 75); 70 ≥ (50).\n- C là Min-Heap.\n- D sai: a[2]=80 < a[5]=85.\nDo đó B đúng."
+    },
+    {
+      "id": "sup-8",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Heap",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Heap",
+      "type": "code",
+      "question": "Given a Max-Heap stored in array a = [50, 30, 40, 10, 20, 15]. After executing extractMax() (removing 50), what is the resulting array?\n```cpp\n// extractMax():\n// 1. Replace root a[0] with last element a[n-1], decrease n\n// 2. Call heapifyDown(a, n, 0)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[40, 30, 15, 10, 20]"
+        },
+        {
+          "key": "B",
+          "text": "[30, 40, 15, 10, 20]"
+        },
+        {
+          "key": "C",
+          "text": "[40, 30, 20, 10, 15]"
+        },
+        {
+          "key": "D",
+          "text": "[40, 20, 30, 10, 15]"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Bước 1: đưa phần tử cuối `15` lên gốc → `[15, 30, 40, 10, 20]`. Bước 2: `heapifyDown(0)` so sánh 15 với 2 con là 30 (chỉ số 1) và 40 (chỉ số 2) → đổi 15 với con lớn hơn là 40 → `[40, 30, 15, 10, 20]`. Tại chỉ số 2, nút 15 không còn con nên dừng."
+    },
+    {
+      "id": "sup-9",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Hash Table",
+      "chapter": 6,
+      "level": "medium",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "In a Hash Table of size M = 7 using Linear Probing with hash function h(k) = k mod 7, keys 10, 17, 24 are inserted in that order into an empty table. At which index is key 24 placed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Index 3"
+        },
+        {
+          "key": "B",
+          "text": "Index 4"
+        },
+        {
+          "key": "C",
+          "text": "Index 5"
+        },
+        {
+          "key": "D",
+          "text": "Index 6"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "10 mod 7 = 3 → đặt 10 ở ô 3. 17 mod 7 = 3 (đụng độ!) → dò tuyến tính sang (3+1) mod 7 = 4 → đặt 17 ở ô 4. 24 mod 7 = 3 (ô 3, 4 đều đầy) → dò tiếp sang ô 5 → đặt 24 ở ô 5."
+    },
+    {
+      "id": "sup-10",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Hash Table",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "What is the worst-case time complexity of searching for a key in a Hash Table with n elements using Separate Chaining?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "O(n log n)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Trung bình tìm kiếm trong Hash Table là O(1), nhưng ở TRƯỜNG HỢP XẤU NHẤT (khi hàm băm kém hoặc tấn công đụng độ khiến cả n khóa rơi vào cùng 1 bucket), danh sách liên kết ở bucket đó dài n → mất O(n)."
+    },
+    {
+      "id": "sup-11",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Hash Table",
+      "chapter": 6,
+      "level": "basic",
+      "topic": "Bảng băm",
+      "type": "theory",
+      "question": "Which collision resolution technique suffers most directly from \"Primary Clustering\" (long contiguous runs of occupied slots)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Separate Chaining"
+        },
+        {
+          "key": "B",
+          "text": "Linear Probing"
+        },
+        {
+          "key": "C",
+          "text": "Double Hashing"
+        },
+        {
+          "key": "D",
+          "text": "Cuckoo Hashing"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Linear Probing (`(h(k) + i) % M`) luôn dò ô kế tiếp +1, làm các ô đầy dính lại thành từng mảng dài ngày càng phình to gọi là tụ cụm sơ cấp (Primary Clustering)."
+    },
+    {
+      "id": "sup-12",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Graph",
+      "level": "basic",
+      "topic": "Đồ thị",
+      "type": "theory",
+      "question": "What is the time complexity of Breadth-First Search (BFS) and Depth-First Search (DFS) on a graph with V vertices and E edges represented using an Adjacency List?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(V · E)"
+        },
+        {
+          "key": "B",
+          "text": "O(V²)"
+        },
+        {
+          "key": "C",
+          "text": "O(V + E)"
+        },
+        {
+          "key": "D",
+          "text": "O(E log V)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Với Danh sách kề (Adjacency List), mỗi đỉnh được thăm đúng 1 lần (O(V)) và mỗi cạnh được xét tối đa 2 lần với đồ thị vô hướng hoặc 1 lần với đồ thị có hướng (O(E)) → tổng thời gian O(V + E). (Nếu dùng Ma trận kề thì là O(V²))."
+    },
+    {
+      "id": "sup-13",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Graph",
+      "level": "basic",
+      "topic": "Đồ thị",
+      "type": "theory",
+      "question": "Which graph traversal algorithm is guaranteed to find the shortest path (minimum number of edges) from a source vertex s to all reachable vertices in an UNWEIGHTED graph?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Depth-First Search (DFS)"
+        },
+        {
+          "key": "B",
+          "text": "Breadth-First Search (BFS)"
+        },
+        {
+          "key": "C",
+          "text": "Topological Sort"
+        },
+        {
+          "key": "D",
+          "text": "Kruskal’s Algorithm"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "BFS sử dụng Queue duyệt loang đều theo từng lớp khoảng cách (0 cạnh → 1 cạnh → 2 cạnh...), nên lần đầu tiên chạm tới đỉnh v luôn đảm bảo đi theo đường ít cạnh nhất."
+    },
+    {
+      "id": "sup-14",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Graph",
+      "level": "basic",
+      "topic": "Đồ thị",
+      "type": "theory",
+      "question": "When is an Adjacency Matrix preferred over an Adjacency List for representing a graph G = (V, E)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the graph is very sparse (E << V²) and memory is tight."
+        },
+        {
+          "key": "B",
+          "text": "When the graph is dense (E ≈ V²) or we frequently need O(1) edge-existence queries."
+        },
+        {
+          "key": "C",
+          "text": "When V = 10⁶ and E = 2·10⁶."
+        },
+        {
+          "key": "D",
+          "text": "When performing BFS in O(V + E) time."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ma trận kề tốn O(V²) bộ nhớ (không phù hợp khi V lớn và đồ thị thưa), nhưng lại rất tốt cho đồ thị dày (dense graph) và kiểm tra cạnh (u, v) tồn tại trong O(1) bằng `adj[u][v]`."
+    },
+    {
+      "id": "sup-15",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Sắp xếp",
+      "type": "theory",
+      "question": "Which sorting algorithm has a Best-Case time complexity of O(n) on an already-sorted array, is Stable, and is In-Place?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Selection Sort"
+        },
+        {
+          "key": "B",
+          "text": "Insertion Sort"
+        },
+        {
+          "key": "C",
+          "text": "Heap Sort"
+        },
+        {
+          "key": "D",
+          "text": "Quick Sort"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Insertion Sort trên mảng đã sắp xếp chỉ thực hiện đúng 1 phép so sánh mỗi phần tử (không vào vòng `while`) → Best Case O(n), lại Stable và In-place O(1). Selection Sort luôn O(n²) và không ổn định; Heap Sort & Quick Sort không ổn định và Best Case O(n log n)."
+    },
+    {
+      "id": "sup-16",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Sắp xếp",
+      "type": "theory",
+      "question": "Which comparison-based sorting algorithm guarantees O(n log n) time complexity in the WORST case AND uses O(1) auxiliary space (In-Place)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Merge Sort"
+        },
+        {
+          "key": "B",
+          "text": "Quick Sort"
+        },
+        {
+          "key": "C",
+          "text": "Heap Sort"
+        },
+        {
+          "key": "D",
+          "text": "Bubble Sort"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Heap Sort vừa đảm bảo Worst Case O(n log n) vừa In-place O(1). Merge Sort cần O(n) bộ nhớ phụ trên mảng; Quick Sort có Worst Case O(n²) và cần O(log n) Call Stack."
+    },
+    {
+      "id": "sup-17",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Sắp xếp",
+      "type": "theory",
+      "question": "When does Quick Sort degrade to its worst-case O(n²) time complexity (assuming last-element pivot selection)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the input array is randomly shuffled."
+        },
+        {
+          "key": "B",
+          "text": "When the pivot consistently splits the array into two equal halves."
+        },
+        {
+          "key": "C",
+          "text": "When the input array is already sorted (ascending or descending), causing maximally unbalanced partitions."
+        },
+        {
+          "key": "D",
+          "text": "When the array length n is a power of 2."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Nếu luôn chọn phần tử cuối làm pivot trên mảng đã sắp xếp, mỗi lần phân hoạch chỉ tách thành 1 mảng cỡ n - 1 và 1 mảng rỗng: T(n) = T(n-1) + Θ(n) = Θ(n²)."
+    },
+    {
+      "id": "sup-18",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Sắp xếp",
+      "type": "theory",
+      "question": "Which of the following pairs consists of ONLY Stable sorting algorithms?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Merge Sort and Insertion Sort"
+        },
+        {
+          "key": "B",
+          "text": "Quick Sort and Heap Sort"
+        },
+        {
+          "key": "C",
+          "text": "Selection Sort and Bubble Sort"
+        },
+        {
+          "key": "D",
+          "text": "Merge Sort and Selection Sort"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Các thuật toán sắp xếp ổn định (Stable — giữ nguyên thứ tự tương đối của các phần tử bằng nhau): Bubble Sort, Insertion Sort, Merge Sort. Các thuật toán KHÔNG ổn định: Selection Sort, Quick Sort, Heap Sort."
+    },
+    {
+      "id": "sup-19",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Sắp xếp",
+      "type": "code",
+      "question": "Given array a = [64, 25, 12, 22, 11]. After completing the FIRST 2 outer-loop passes (i = 0 and i = 1) of Selection Sort (ascending), what is the state of the array?\n```cpp\nfor (int i = 0; i < 2; ++i) {\n    int minIdx = i;\n    for (int j = i + 1; j < 5; ++j)\n        if (a[j] < a[minIdx]) minIdx = j;\n    swap(a[i], a[minIdx]);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[11, 12, 25, 22, 64]"
+        },
+        {
+          "key": "B",
+          "text": "[11, 12, 64, 22, 25]"
+        },
+        {
+          "key": "C",
+          "text": "[12, 25, 64, 22, 11]"
+        },
+        {
+          "key": "D",
+          "text": "[11, 22, 12, 25, 64]"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Ban đầu: [64, 25, 12, 22, 11].\n- Lượt i = 0: min là 11 (chỉ số 4), đổi a[0] và a[4] → `[11, 25, 12, 22, 64]`.\n- Lượt i = 1: min trong [25, 12, 22, 64] là 12 (chỉ số 2), đổi a[1] và a[2] → `[11, 12, 25, 22, 64]`."
+    },
+    {
+      "id": "sup-20",
+      "deckId": "extra-core",
+      "source": "Mở rộng, Sorting",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Sắp xếp",
+      "type": "theory",
+      "question": "What is the theoretical lower bound for the worst-case number of comparisons required by ANY comparison-based sorting algorithm on n distinct elements?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ω(n)"
+        },
+        {
+          "key": "B",
+          "text": "Ω(n log n)"
+        },
+        {
+          "key": "C",
+          "text": "Ω(n²)"
+        },
+        {
+          "key": "D",
+          "text": "Ω(log n)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Cây quyết định (Decision Tree) cho mọi thuật toán sắp xếp dựa trên so sánh phải có ít nhất n! lá (tương ứng n! hoán vị). Chiều cao tối thiểu của cây nhị phân có n! lá là log₂(n!) = Ω(n log n) theo công thức Stirling."
+    }
+  ]
+}

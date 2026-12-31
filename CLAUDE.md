@@ -2,19 +2,22 @@
 
 Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
 
-1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề 130 câu có ôn lại câu sai, Mô phỏng BST & Graph BFS/DFS).
+1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 
 ## Tech Stack & Commands
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/` hoặc `src/data/coding/`.
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/ds-exam-prep/`).
 
 ## Quy tắc kiến trúc quan trọng
 1. **Tách biệt hoàn toàn dữ liệu khỏi UI (phần DSA)**:
    - Lý thuyết Big-O, nguyên lý, công thức & code mẫu C/C++: `src/data/cheatsheet.json`.
-   - Bộ đề & 130 câu hỏi trắc nghiệm (110 câu trích từ `docs/` + 20 câu mở rộng): `src/data/quiz.json`.
+   - Trắc nghiệm: mỗi bộ đề một file trong `src/data/quiz/`, tự nạp qua `src/utils/practiceData.ts`. Giữ nguyên `id` câu hỏi cũ vì tiến độ lưu theo id. Câu chữ tiếng Anh của Quiz 1, 2, 3, 4, 6 lấy nguyên văn từ PDF trong `docs/`.
+   - Bài lập trình: `src/data/coding/problems.json` và `src/data/coding/solutions/<id>.cpp`.
+   - Không đưa dữ liệu cá nhân của sinh viên (họ tên, ngày sinh, MSSV, điểm) vào repo.
    - Schema chi tiết xem tại `src/data/SCHEMA.md` và interfaces tại `src/types/dsa.ts`.
    - Không hardcode nội dung lý thuyết hay câu hỏi vào trong component React.
 2. **Tích hợp ML Milk Research không xung đột**:
@@ -24,7 +27,7 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
    - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
-   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`.
+   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
@@ -32,7 +35,11 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
-- `src/components/quiz/`: Luyện đề (`QuizTab.tsx`, `QuizCard.tsx`) & sub-tab **Ôn lại các câu làm sai** (`WrongAnswersTab.tsx`).
+- `src/components/practice/PracticeTab.tsx`: Khung tab Luyện đề, chuyển giữa ba phần dưới đây.
+  - `src/components/quiz/`: Trắc nghiệm. `QuizTab.tsx`, `QuizCard.tsx` (chế độ `practice`, `exam`, `review`), `QuestionPalette.tsx`, `WrongAnswersTab.tsx`.
+  - `src/components/coding/`: 12 bài HUSTack. `CodingTab.tsx` (danh sách), `CodingProblemDetail.tsx`.
+  - `src/components/mock/`: Thi thử. `MockExamTab.tsx` (trạng thái), `MockExamSetup.tsx`, `MockExamRunner.tsx`, `MockExamResult.tsx`; bốc câu tại `src/utils/mockExam.ts`.
+- `src/components/layout/RichText.tsx`: Hiển thị `code`, số mũ, chỉ số dưới và khối code trong câu hỏi.
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
 - `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.
 - `docs/`: Tài liệu DSA gốc (5 PDF Quiz + 6 ảnh đề 50 câu).

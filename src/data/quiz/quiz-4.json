@@ -1,0 +1,329 @@
+{
+  "deck": {
+    "id": "quiz-4",
+    "title": "Quiz 4: Danh sách liên kết",
+    "group": "quiz",
+    "order": 4,
+    "sourceFile": "Data_Structures_Quiz_4_EN_MSForms.pdf"
+  },
+  "questions": [
+    {
+      "id": "q4-1",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 1",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "Let L be a singly linked list containing n elements, each having an integer key. List L is pointed to by a head pointer named head. Given two integers u and v. Is the statement \"There exists an algorithm to insert a new element with key u before the element with key v in L with a worst-case computational complexity of O(1)\" true or false?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Sai. Đề chỉ cho giá trị khóa v, không cho con trỏ tới nút đó. Phải duyệt từ head để tìm v, xấu nhất là O(n)."
+    },
+    {
+      "id": "q4-2",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 2",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Danh sách liên kết",
+      "type": "code",
+      "question": "The data structure for each Node of a singly linked list consists of the following fields:\n```\nNode {\n    key; // key of the node, an integer\n    next; // pointer to the next node\n}\n```\nGiven that the function CreateNode(k) takes an integer value k, creates a node with key k, and returns a pointer to this newly created element. What does the following function F(h, k) (where h is a pointer to the first node of a linked list and k is an integer value) do?\n```\nF(h, k){\n    if h = NULL then {\n        nod = CreateNode(k);\n        return nod;\n    }\n    h.next = F(h.next, k);\n    return h;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Function F(h, k) creates a new node with key k, inserts it before the first element of the linked list pointed to by h, and returns a pointer to the head of the resulting list"
+        },
+        {
+          "key": "B",
+          "text": "Function F(h, k) creates a new node with key k, inserts it after the first element of the linked list pointed to by h, and returns a pointer to the head of the resulting list"
+        },
+        {
+          "key": "C",
+          "text": "Other answer"
+        },
+        {
+          "key": "D",
+          "text": "Function F(h, k) creates a new node with key k, inserts it at the end of the linked list pointed to by h, and returns a pointer to the head of the resulting list"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Hàm đi đến cuối danh sách, tạo nút mới ở đó và trả về đầu danh sách.",
+      "steps": [
+        "Ví dụ danh sách 1 → 2, gọi F(h, 9).",
+        "F(nút 1) gọi F(nút 2), F(nút 2) gọi F(NULL).",
+        "F(NULL): tạo nút 9 và trả về nó.",
+        "Quay về nút 2: h.next = nút 9. Quay về nút 1: h.next = nút 2.",
+        "Kết quả 1 → 2 → 9."
+      ]
+    },
+    {
+      "id": "q4-3",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 3",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Danh sách liên kết",
+      "type": "code",
+      "question": "The data structure for each Node of a singly linked list consists of the following fields:\n```\nNode {\n    value; // value of the node, an integer\n    next; // pointer to the next node\n}\n```\nConsider the following function F(h, v) (described in pseudocode):\n```\nF(h, v){\n    if h = NULL then return NULL;\n    if h.value = v then {\n        return h.next;\n    }\n    h.next = F(h.next, v);\n    return h;\n}\n```\nWhat does function F(h, v) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Function F(h, v) removes all elements with value v in the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        },
+        {
+          "key": "B",
+          "text": "Function F(h, v) appends an element with value v to the end of the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        },
+        {
+          "key": "C",
+          "text": "Function F(h, v) removes the first element with value v (from head to tail) in the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Khi gặp nút đầu tiên có giá trị v, hàm trả về h.next ngay và không đệ quy tiếp, nên chỉ xóa đúng một nút.",
+      "steps": [
+        "Ví dụ danh sách 5 → 1 → 5, v = 5.",
+        "F(nút 5 đầu): value = v, trả về nút 1.",
+        "Không có lời gọi nào đi tiếp, nên nút 5 cuối vẫn còn.",
+        "Kết quả 1 → 5."
+      ]
+    },
+    {
+      "id": "q4-4",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 4",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "A singly linked list containing n elements is managed by a single pointer pointing to the first element. What is the worst-case computational complexity of inserting an element at the end of the list?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "O(n)"
+        },
+        {
+          "key": "C",
+          "text": "O(n^2)"
+        },
+        {
+          "key": "D",
+          "text": "O(nlogn)"
+        },
+        {
+          "key": "E",
+          "text": "O(1)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Chỉ có con trỏ đầu nên phải đi qua cả n nút để tới nút cuối rồi mới chèn: O(n)."
+    },
+    {
+      "id": "q4-5",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 5",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Danh sách liên kết",
+      "type": "code",
+      "question": "The data structure for each Node of a singly linked list consists of the following fields:\n```\nNode {\n    value; // value of the node, an integer\n    next; // pointer to the next node\n}\n```\nConsider the following function F(h) (described in pseudocode):\n```\nF(h) {\n    p = h; p1 = NULL; p2 = NULL;\n    while p != NULL do {\n        p2 = p.next;\n        p.next = p1;\n        p1 = p;\n        p = p2;\n    }\n    return p1;\n}\n```\nLet h be a pointer to the first element of a linked list with n elements. What is the worst-case time complexity of function F(h)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n)"
+        },
+        {
+          "key": "B",
+          "text": "O(1)"
+        },
+        {
+          "key": "C",
+          "text": "O(n^2)"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        },
+        {
+          "key": "E",
+          "text": "O(logn)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Hàm đảo ngược danh sách. Vòng while đi qua mỗi nút đúng một lần nên tốn O(n).",
+      "steps": [
+        "Ví dụ 1 → 2 → 3.",
+        "p = 1: next của 1 trỏ về NULL, p1 = 1.",
+        "p = 2: next của 2 trỏ về 1, p1 = 2.",
+        "p = 3: next của 3 trỏ về 2, p1 = 3.",
+        "p = NULL, dừng. Trả về 3 → 2 → 1 sau đúng 3 lần lặp."
+      ]
+    },
+    {
+      "id": "q4-6",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 6",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "Let L be a singly linked list containing n elements, each having an integer key. List L is pointed to by a head pointer named head. Given two integers u and v. Is the statement \"There exists an algorithm to insert a new element with key u after the element with key v in L with a worst-case computational complexity of O(1)\" true or false?",
+      "options": [
+        {
+          "key": "A",
+          "text": "True"
+        },
+        {
+          "key": "B",
+          "text": "False"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Sai. Bước nối nút chỉ tốn O(1), nhưng phải tìm nút có khóa v trước, xấu nhất là O(n)."
+    },
+    {
+      "id": "q4-7",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 7",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "Let L be a singly linked list containing n elements, each having an integer key. List L is pointed to by a head pointer named head. Given two integers u and v. What is the worst-case computational complexity of inserting a new element with key u after the element with key v in L? (Note: Original prompt text repeated Q6 statement: Is the statement \"There exists an algorithm to insert a new element with key u after the element with key v in L with a worst- case computational complexity of O(1)\" true or false?)",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n)"
+        },
+        {
+          "key": "B",
+          "text": "O(1)"
+        },
+        {
+          "key": "C",
+          "text": "Other answer"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Tìm nút có khóa v tốn O(n), chèn sau nút đó tốn O(1). Tổng cộng O(n).\n(Bản PDF có thêm ghi chú rằng đề ban đầu bị lặp lại nội dung câu 6.)"
+    },
+    {
+      "id": "q4-8",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 8",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "A singly linked list containing n elements is managed by a head pointer pointing to the first element and a tail pointer pointing to the last element. What is the worst-case computational complexity of inserting an element at the end of the list?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(1)"
+        },
+        {
+          "key": "B",
+          "text": "O(nlogn)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "Other answer"
+        },
+        {
+          "key": "E",
+          "text": "O(logn)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Có con trỏ tail nên chỉ cần `tail.next = nút mới; tail = nút mới;`, tốn O(1)."
+    },
+    {
+      "id": "q4-9",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 9",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết đôi",
+      "type": "theory",
+      "question": "Let L be a doubly linked list containing n elements, pointed to by a head pointer head and a tail pointer tail. Let p be a pointer to some element in L. What is the worst-case computational complexity of removing the element pointed to by p from L?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Other answer"
+        },
+        {
+          "key": "B",
+          "text": "O(1)"
+        },
+        {
+          "key": "C",
+          "text": "O(n)"
+        },
+        {
+          "key": "D",
+          "text": "O(logn)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Từ p lấy được ngay nút trước (p.prev) và nút sau (p.next), nối hai nút này lại là xong: O(1)."
+    },
+    {
+      "id": "q4-10",
+      "deckId": "quiz-4",
+      "source": "Quiz 4, câu 10",
+      "chapter": 3,
+      "level": "advanced",
+      "topic": "Danh sách liên kết",
+      "type": "code",
+      "question": "The data structure for each Node of a singly linked list consists of the following fields:\n```\nNode {\n    value; // value of the node, an integer\n    next; // pointer to the next node\n}\n```\nConsider the following function F(h, v) (described in pseudocode):\n```\nF(h, v){\n    if h = NULL then return NULL;\n    if h.value = v then {\n        h = h.next;\n        if h = NULL then return h;\n    }\n    h.next = F(h.next, v);\n    return h;\n}\n```\nWhat does function F(h, v) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Function F(h, v) removes all elements with value v in the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        },
+        {
+          "key": "B",
+          "text": "Other answer"
+        },
+        {
+          "key": "C",
+          "text": "Function F(h, v) removes the first element with value v (from head to tail) in the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        },
+        {
+          "key": "D",
+          "text": "Function F(h, v) appends an element with value v to the end of the linked list with head pointer h and returns a pointer to the first element of the resulting list."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hàm xóa nút có giá trị v rồi nhảy qua nút kế tiếp mà không kiểm tra nút đó. Vì vậy nó không xóa hết, cũng không chỉ xóa nút đầu tiên.",
+      "steps": [
+        "Danh sách 5 → 5 → 3, v = 5: nút 5 đầu bị bỏ, h chuyển sang nút 5 thứ hai và được giữ lại. Kết quả 5 → 3, nên A sai.",
+        "Danh sách 5 → 1 → 5, v = 5: nút đầu bị bỏ, giữ 1, rồi nút 5 cuối cũng bị bỏ. Kết quả chỉ còn 1, nên C sai.",
+        "Không có nút nào được thêm, nên D sai.",
+        "Đáp án là \"Other answer\"."
+      ]
+    }
+  ]
+}

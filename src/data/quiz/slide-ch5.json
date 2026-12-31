@@ -1,0 +1,837 @@
+{
+  "deck": {
+    "id": "slide-ch5",
+    "title": "Ôn tập Slide: Ch.5 Sắp xếp",
+    "group": "slide",
+    "order": 25,
+    "sourceFile": "chap5_Sorting_2026.pdf"
+  },
+  "questions": [
+    {
+      "id": "s5-1",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Tính chất sắp xếp",
+      "type": "theory",
+      "question": "What does it mean for a sorting algorithm to be stable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It always runs in O(n log n)"
+        },
+        {
+          "key": "B",
+          "text": "It uses no extra memory"
+        },
+        {
+          "key": "C",
+          "text": "Its running time does not depend on the input order"
+        },
+        {
+          "key": "D",
+          "text": "Objects with equal keys appear in the output in the same order as in the input"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Stable nói về thứ tự các phần tử có khóa bằng nhau. Không dùng thêm mảng ngoài là tính chất khác, gọi là in-place.",
+      "reference": "chap5_Sorting_2026.pdf, trang 4"
+    },
+    {
+      "id": "s5-2",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Insertion Sort",
+      "type": "code",
+      "question": "Insertion sort (ascending) is applied to a = [42, 13, 28, 20, 14]. What is the array after the iteration k = 3?\n```cpp\nfor (int k = 1; k < size; k++) {\n    int temp = a[k];\n    int pos = k;\n    while (pos > 0 && a[pos-1] > temp) {\n        a[pos] = a[pos-1];\n        pos--;\n    }\n    a[pos] = temp;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[13, 14, 20, 28, 42]"
+        },
+        {
+          "key": "B",
+          "text": "[13, 20, 28, 42, 14]"
+        },
+        {
+          "key": "C",
+          "text": "[13, 28, 42, 20, 14]"
+        },
+        {
+          "key": "D",
+          "text": "[13, 14, 28, 20, 42]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Sau vòng k, các phần tử a[0..k] đã có thứ tự, phần còn lại chưa bị đụng tới.",
+      "steps": [
+        "k = 1, temp = 13: dịch 42. [13, 42, 28, 20, 14].",
+        "k = 2, temp = 28: dịch 42. [13, 28, 42, 20, 14].",
+        "k = 3, temp = 20: dịch 42, 28. [13, 20, 28, 42, 14]."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 10-13"
+    },
+    {
+      "id": "s5-3",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Insertion Sort",
+      "type": "theory",
+      "question": "In the best case (the input array of n elements is already sorted), how many key comparisons and swaps does insertion sort perform?",
+      "options": [
+        {
+          "key": "A",
+          "text": "n - 1 comparisons and 0 swaps"
+        },
+        {
+          "key": "B",
+          "text": "n(n-1)/2 comparisons and 0 swaps"
+        },
+        {
+          "key": "C",
+          "text": "0 comparisons and 0 swaps"
+        },
+        {
+          "key": "D",
+          "text": "n - 1 comparisons and n - 1 swaps"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Mỗi vòng chỉ so a[k] với a[k-1] một lần rồi dừng. Có n-1 vòng nên cần n-1 phép so sánh, không đổi chỗ, tổng thời gian O(n).",
+      "reference": "chap5_Sorting_2026.pdf, trang 43"
+    },
+    {
+      "id": "s5-4",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Insertion Sort",
+      "type": "code",
+      "question": "How many times is the assignment inside the while loop executed when insertion sort (ascending) sorts [5, 3, 4, 1, 2]?\n```cpp\nwhile (pos > 0 && a[pos-1] > temp) {\n    a[pos] = a[pos-1];\n    pos--;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "4"
+        },
+        {
+          "key": "B",
+          "text": "7"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Số lần dịch bằng số cặp nghịch thế (số lớn đứng trước số nhỏ). Ở đây có 8 cặp.",
+      "steps": [
+        "k = 1, temp = 3: dịch 5 (1 lần). [3, 5, 4, 1, 2].",
+        "k = 2, temp = 4: dịch 5 (1 lần). [3, 4, 5, 1, 2].",
+        "k = 3, temp = 1: dịch 5, 4, 3 (3 lần). [1, 3, 4, 5, 2].",
+        "k = 4, temp = 2: dịch 5, 4, 3 (3 lần). [1, 2, 3, 4, 5].",
+        "Tổng 1 + 1 + 3 + 3 = 8."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 10-13"
+    },
+    {
+      "id": "s5-5",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Insertion Sort",
+      "type": "theory",
+      "question": "For which kind of input is insertion sort a good choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Large arrays in reverse order"
+        },
+        {
+          "key": "B",
+          "text": "Large arrays in random order"
+        },
+        {
+          "key": "C",
+          "text": "Small arrays, or arrays that are already nearly sorted"
+        },
+        {
+          "key": "D",
+          "text": "Arrays that do not fit in main memory"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Khi mỗi phần tử đã ở gần đúng chỗ, vòng while chạy rất ít nên thời gian gần O(n). Với mảng lớn, ngẫu nhiên hoặc ngược thứ tự, nó tốn O(n²).",
+      "reference": "chap5_Sorting_2026.pdf, trang 44"
+    },
+    {
+      "id": "s5-6",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Selection Sort",
+      "type": "theory",
+      "question": "For an array of n = 10 elements, how many key comparisons and calls to swap does selection sort make?",
+      "options": [
+        {
+          "key": "A",
+          "text": "45 comparisons and 45 swaps"
+        },
+        {
+          "key": "B",
+          "text": "45 comparisons and 9 swaps"
+        },
+        {
+          "key": "C",
+          "text": "90 comparisons and 10 swaps"
+        },
+        {
+          "key": "D",
+          "text": "9 comparisons and 9 swaps"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Số phép so sánh là n(n-1)/2, số lần gọi swap là n-1, không phụ thuộc dữ liệu.",
+      "steps": [
+        "Số so sánh: 9 + 8 + … + 1 = 10·9/2 = 45.",
+        "Mỗi vòng ngoài gọi swap đúng một lần, có 9 vòng nên 9 lần."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 49"
+    },
+    {
+      "id": "s5-7",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Selection Sort",
+      "type": "theory",
+      "question": "When can selection sort be a good choice although it needs O(n²) comparisons?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When data moves are costly but key comparisons are cheap (short keys, long records)"
+        },
+        {
+          "key": "B",
+          "text": "When the array is already sorted, because it then takes O(n)"
+        },
+        {
+          "key": "C",
+          "text": "When stability is required"
+        },
+        {
+          "key": "D",
+          "text": "When key comparisons are costly but moves are cheap"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Selection sort chỉ cần O(n) lần di chuyển dữ liệu. Nếu bản ghi rất dài mà khóa ngắn, đây là lợi thế. Thời gian của nó luôn là O(n²), kể cả khi mảng đã sắp xếp.",
+      "reference": "chap5_Sorting_2026.pdf, trang 50"
+    },
+    {
+      "id": "s5-8",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Selection Sort",
+      "type": "code",
+      "question": "Selection sort (ascending) is applied to a = [29, 10, 14, 37, 13]. What is the array after the iterations i = 0 and i = 1?\n```cpp\nfor (i = 0; i < n-1; i++) {\n    index_min = i;\n    for (j = i+1; j < n; j++)\n        if (a[j] < a[index_min]) index_min = j;\n    swap(&a[i], &a[index_min]);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[10, 13, 29, 14, 37]"
+        },
+        {
+          "key": "B",
+          "text": "[10, 14, 29, 37, 13]"
+        },
+        {
+          "key": "C",
+          "text": "[10, 13, 14, 37, 29]"
+        },
+        {
+          "key": "D",
+          "text": "[10, 13, 14, 29, 37]"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Mỗi vòng tìm phần tử nhỏ nhất của phần chưa sắp xếp rồi đổi chỗ với phần tử đầu phần đó.",
+      "steps": [
+        "i = 0: nhỏ nhất là 10, đổi với 29. [10, 29, 14, 37, 13].",
+        "i = 1: nhỏ nhất trong [29, 14, 37, 13] là 13, đổi với 29. [10, 13, 14, 37, 29]."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 46-48"
+    },
+    {
+      "id": "s5-9",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Bubble Sort",
+      "type": "code",
+      "question": "Bubble sort (ascending) is applied to [77, 42, 35, 12, 101, 5]. What is the array after the 2nd iteration of the outer loop?",
+      "options": [
+        {
+          "key": "A",
+          "text": "[42, 35, 12, 77, 5, 101]"
+        },
+        {
+          "key": "B",
+          "text": "[12, 35, 5, 42, 77, 101]"
+        },
+        {
+          "key": "C",
+          "text": "[5, 12, 35, 42, 77, 101]"
+        },
+        {
+          "key": "D",
+          "text": "[35, 12, 42, 5, 77, 101]"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Sau mỗi vòng, phần tử lớn nhất của phần chưa sắp xếp được đẩy về cuối.",
+      "steps": [
+        "Vòng 1: 77 đẩy qua 42, 35, 12 rồi dừng trước 101; 101 đổi với 5. [42, 35, 12, 77, 5, 101].",
+        "Vòng 2: 42 đẩy qua 35, 12, dừng trước 77; 77 đổi với 5. [35, 12, 42, 5, 77, 101].",
+        "Hai số lớn nhất 77 và 101 đã đúng chỗ."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 61"
+    },
+    {
+      "id": "s5-10",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Bubble Sort",
+      "type": "code",
+      "question": "The function below stops early using the flag sorted. How many times is the inner for loop started for the array [2, 1, 3, 4, 5]?\n```cpp\nvoid bubbleSort(int a[], int n) {\n    bool sorted = false;\n    for (int i = 1; i <= n-1; i++)\n        if (sorted == false) {\n            sorted = true;\n            for (int j = 0; j <= n-i-1; j++)\n                if (a[j] > a[j+1]) {\n                    swap(&a[j], &a[j+1]);\n                    sorted = false;\n                }\n        }\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "5"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Thuật toán chỉ biết mảng đã có thứ tự khi có một vòng không đổi chỗ lần nào.",
+      "steps": [
+        "i = 1: đổi 2 và 1, được [1, 2, 3, 4, 5], sorted = false.",
+        "i = 2: không có lần đổi chỗ nào, sorted vẫn là true.",
+        "i = 3, 4: điều kiện sorted == false sai, không chạy vòng trong.",
+        "Vòng for bên trong được chạy 2 lần."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 75-77"
+    },
+    {
+      "id": "s5-11",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Bubble Sort",
+      "type": "code",
+      "question": "In bubble sort, suppose the comparison is written as follows. In which order will the array be sorted?\n```cpp\nfor (int j = 0; j <= n-i-1; j++)\n    if (a[j] < a[j+1]) {\n        swap(&a[j], &a[j+1]);\n        sorted = false;\n    }\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ascending order"
+        },
+        {
+          "key": "B",
+          "text": "It is not sorted in general"
+        },
+        {
+          "key": "C",
+          "text": "Descending order"
+        },
+        {
+          "key": "D",
+          "text": "The original order is kept"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Đổi chỗ khi phần tử trước nhỏ hơn phần tử sau thì số nhỏ bị đẩy dần về cuối, mảng thành giảm dần. Muốn tăng dần phải dùng a[j] > a[j+1].\n(Slide trang 76 viết dấu < trong khi phần mô tả là đẩy số lớn nhất về cuối, nên khi học cần chú ý chiều so sánh này.)",
+      "steps": [
+        "Thử [3, 1, 2]: 3 < 1 sai, giữ nguyên.",
+        "1 < 2 đúng, đổi chỗ: [3, 2, 1].",
+        "Vòng sau không đổi gì. Kết quả [3, 2, 1] là giảm dần."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 76"
+    },
+    {
+      "id": "s5-12",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Merge Sort",
+      "type": "code",
+      "question": "Merge sort is called as MS(A, 0, 7) on A = [8, 2, 9, 4, 5, 3, 1, 6]. What does A contain just before the final call MERGE(A, 0, 3, 7)?\n```\nMS(A, p, r)\n    if p < r then\n        q = (p + r)/2;\n        MS(A, p, q);\n        MS(A, q+1, r);\n        MERGE(A, p, q, r);\n    endif\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[2, 8, 4, 9, 3, 5, 1, 6]"
+        },
+        {
+          "key": "B",
+          "text": "[2, 4, 8, 9, 1, 3, 5, 6]"
+        },
+        {
+          "key": "C",
+          "text": "[1, 2, 3, 4, 5, 6, 8, 9]"
+        },
+        {
+          "key": "D",
+          "text": "[8, 2, 9, 4, 5, 3, 1, 6]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Trước lần trộn cuối, nửa trái và nửa phải đã được sắp xếp riêng.",
+      "steps": [
+        "Nửa trái [8, 2, 9, 4]: trộn thành [2, 8] và [4, 9], rồi thành [2, 4, 8, 9].",
+        "Nửa phải [5, 3, 1, 6]: trộn thành [3, 5] và [1, 6], rồi thành [1, 3, 5, 6].",
+        "Khi đó A = [2, 4, 8, 9, 1, 3, 5, 6]. MERGE cuối cho [1, 2, 3, 4, 5, 6, 8, 9]."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 82-83"
+    },
+    {
+      "id": "s5-13",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Merge Sort",
+      "type": "theory",
+      "question": "Which recurrence describes the running time of merge sort, and what is its solution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T(n) = T(n-1) + O(n), so T(n) = O(n²)"
+        },
+        {
+          "key": "B",
+          "text": "T(n) = T(n/2) + O(1), so T(n) = O(log n)"
+        },
+        {
+          "key": "C",
+          "text": "T(n) = 2T(n/2) + O(1), so T(n) = O(n)"
+        },
+        {
+          "key": "D",
+          "text": "T(n) = 2T(n/2) + O(n), so T(n) = O(n log n)"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Chia đôi tốn O(1), giải hai nửa tốn 2T(n/2), trộn tốn O(n). Kết quả là O(n log n) trong mọi trường hợp.",
+      "reference": "chap5_Sorting_2026.pdf, trang 89"
+    },
+    {
+      "id": "s5-14",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Merge Sort",
+      "type": "theory",
+      "question": "How many times is MERGE called in total when merge sort is applied to an array of n = 8 elements?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "8"
+        },
+        {
+          "key": "C",
+          "text": "7"
+        },
+        {
+          "key": "D",
+          "text": "15"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Mỗi lần MERGE gộp hai đoạn thành một. Từ 8 đoạn một phần tử còn lại 1 đoạn cần 7 lần gộp. Tổng quát là n - 1 lần.",
+      "steps": [
+        "Mức dưới cùng: 4 lần, ra 4 đoạn dài 2.",
+        "Mức giữa: 2 lần, ra 2 đoạn dài 4.",
+        "Mức trên: 1 lần, ra 1 đoạn dài 8.",
+        "Tổng 4 + 2 + 1 = 7."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 81-83"
+    },
+    {
+      "id": "s5-15",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "advanced",
+      "topic": "Merge Sort",
+      "type": "code",
+      "question": "In the main loop of MERGE, the test \"L[i] ≤ R[j]\" is changed to \"L[i] < R[j]\". What is the effect?\n```\nfor k = p to r do\n    if L[i] ≤ R[j] then\n        A[k] = L[i]; i = i + 1;\n    else\n        A[k] = R[j]; j = j + 1;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "The output is still sorted, but the algorithm is no longer stable"
+        },
+        {
+          "key": "B",
+          "text": "The output is no longer sorted"
+        },
+        {
+          "key": "C",
+          "text": "The running time becomes O(n²)"
+        },
+        {
+          "key": "D",
+          "text": "Nothing changes, including stability"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Khi hai khóa bằng nhau, bản gốc lấy phần tử bên trái trước nên giữ đúng thứ tự ban đầu. Dùng dấu < thì phần tử bên phải được lấy trước.",
+      "steps": [
+        "Ví dụ L = [2a], R = [2b], hai khóa đều bằng 2.",
+        "Với ≤: 2 ≤ 2 đúng, lấy 2a trước, được 2a, 2b.",
+        "Với <: 2 < 2 sai, lấy 2b trước, được 2b, 2a. Mảng vẫn có thứ tự nhưng đã đảo hai phần tử bằng nhau."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 86-88"
+    },
+    {
+      "id": "s5-16",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "advanced",
+      "topic": "Quick Sort",
+      "type": "code",
+      "question": "What are the array and the returned value after Partition(A, 0, 8) with the first element as the pivot, for A = [40, 20, 10, 80, 60, 50, 7, 30, 100]?\n```\nPartition(A, left, right) {\n    i = left; j = right + 1;\n    pivot = A[left];\n    while (true) do {\n        i = i + 1;\n        while i <= right and A[i] < pivot do i = i + 1;\n        j = j - 1;\n        while j >= left and pivot < A[j] do j = j - 1;\n        if (i >= j) break;\n        swap(A[i], A[j]);\n    }\n    swap(A[j], A[left]);\n    return j;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[40, 20, 10, 30, 7, 50, 60, 80, 100], returns 4"
+        },
+        {
+          "key": "B",
+          "text": "[7, 10, 20, 30, 40, 50, 60, 80, 100], returns 4"
+        },
+        {
+          "key": "C",
+          "text": "[7, 20, 10, 30, 40, 50, 60, 80, 100], returns 4"
+        },
+        {
+          "key": "D",
+          "text": "[7, 20, 10, 30, 40, 60, 50, 80, 100], returns 5"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Sau Partition, 40 về đúng vị trí cuối cùng của nó (chỉ số 4). Hai bên chưa chắc đã có thứ tự.",
+      "steps": [
+        "i dừng ở 80 (chỉ số 3), j dừng ở 30 (chỉ số 7). Đổi chỗ: [40, 20, 10, 30, 60, 50, 7, 80, 100].",
+        "i dừng ở 60 (chỉ số 4), j dừng ở 7 (chỉ số 6). Đổi chỗ: [40, 20, 10, 30, 7, 50, 60, 80, 100].",
+        "i dừng ở 50 (chỉ số 5), j dừng ở 7 (chỉ số 4). i ≥ j nên thoát.",
+        "Đổi A[4] với pivot A[0]: [7, 20, 10, 30, 40, 50, 60, 80, 100]. Trả về 4."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 114-116"
+    },
+    {
+      "id": "s5-17",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Quick Sort",
+      "type": "code",
+      "question": "Using the partition scheme with the first element as the pivot (i scans from the left for an element ≥ pivot, j scans from the right for an element ≤ pivot), what index is returned for A = [50, 20, 70, 10, 90, 30], indexed from 0?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "0"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Chỉ số trả về là vị trí cuối cùng của pivot. Có 3 phần tử nhỏ hơn 50 nên 50 đứng ở chỉ số 3.",
+      "steps": [
+        "i dừng ở 70 (chỉ số 2), j dừng ở 30 (chỉ số 5), đổi chỗ: [50, 20, 30, 10, 90, 70].",
+        "i dừng ở 90 (chỉ số 4), j dừng ở 10 (chỉ số 3), i ≥ j nên thoát.",
+        "Đổi A[3] với A[0]: [10, 20, 30, 50, 90, 70]. Trả về 3."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 110-114"
+    },
+    {
+      "id": "s5-18",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Quick Sort",
+      "type": "theory",
+      "question": "Quick sort always picks the first element as the pivot and is applied to an array that is already sorted (n distinct elements). Which recurrence describes its running time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T(n) = 2T(n/2) + O(n), so O(n log n)"
+        },
+        {
+          "key": "B",
+          "text": "T(n) = T(n/2) + O(n), so O(n)"
+        },
+        {
+          "key": "C",
+          "text": "T(n) = 2T(n-1) + O(1), so O(2ⁿ)"
+        },
+        {
+          "key": "D",
+          "text": "T(n) = T(n-1) + O(n), so O(n²)"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Pivot luôn là phần tử nhỏ nhất nên một bên rỗng, bên kia còn n-1 phần tử. Đây là trường hợp xấu nhất.",
+      "steps": [
+        "Lần 1: 0 phần tử bên trái, n-1 phần tử bên phải, tốn O(n).",
+        "Lần 2: còn n-1 phần tử, tốn O(n-1), cứ thế tiếp.",
+        "Tổng n + (n-1) + … + 1 = O(n²)."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 121"
+    },
+    {
+      "id": "s5-19",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Quick Sort",
+      "type": "theory",
+      "question": "Which description of quick sort is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In place, not stable, average O(n log n), worst case O(n²)"
+        },
+        {
+          "key": "B",
+          "text": "Stable, not in place, always O(n log n)"
+        },
+        {
+          "key": "C",
+          "text": "In place and stable, worst case O(n log n)"
+        },
+        {
+          "key": "D",
+          "text": "Not in place, not stable, average O(n²)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Quick sort đổi chỗ ngay trong mảng nên là in-place, nhưng việc đổi chỗ xa làm đảo các phần tử bằng nhau nên không stable.",
+      "reference": "chap5_Sorting_2026.pdf, trang 122"
+    },
+    {
+      "id": "s5-20",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Heap",
+      "type": "theory",
+      "question": "A heap with n = 10 elements is stored in A[1..10]. Which elements are the leaves?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A[1..5]"
+        },
+        {
+          "key": "B",
+          "text": "A[5..10]"
+        },
+        {
+          "key": "C",
+          "text": "A[6..10]"
+        },
+        {
+          "key": "D",
+          "text": "A[8..10]"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Lá là các phần tử A[⌊n/2⌋+1 .. n]. Với n = 10 đó là A[6..10]. Nút 5 vẫn có con trái là A[10].",
+      "reference": "chap5_Sorting_2026.pdf, trang 127"
+    },
+    {
+      "id": "s5-21",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Heap",
+      "type": "code",
+      "question": "BUILD-MAX-HEAP is applied to A = [4, 1, 3, 2, 16, 9, 10, 14, 8, 7] (indexed from 1). What is the resulting array?\n```\nBUILD-MAX-HEAP(A)\n    n = length[A];\n    for i = n/2 downto 1 do\n        MAX-HEAPIFY(A, i, n);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[16, 14, 10, 9, 8, 7, 4, 3, 2, 1]"
+        },
+        {
+          "key": "B",
+          "text": "[16, 14, 10, 8, 7, 9, 3, 2, 4, 1]"
+        },
+        {
+          "key": "C",
+          "text": "[16, 14, 9, 10, 8, 7, 4, 3, 2, 1]"
+        },
+        {
+          "key": "D",
+          "text": "[16, 10, 14, 8, 7, 9, 3, 2, 4, 1]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Gọi MAX-HEAPIFY cho các nút trong từ dưới lên. Mỗi lần, phần tử nhỏ được đổi với con lớn hơn cho đến khi đúng chỗ.",
+      "steps": [
+        "i = 5: A[5] = 16 lớn hơn con A[10] = 7, giữ nguyên.",
+        "i = 4: A[4] = 2 đổi với A[8] = 14.",
+        "i = 3: A[3] = 3 đổi với A[7] = 10.",
+        "i = 2: A[2] = 1 đổi với A[5] = 16, rồi đổi với A[10] = 7.",
+        "i = 1: A[1] = 4 đổi với 16, rồi với 14, rồi với 8.",
+        "Kết quả [16, 14, 10, 8, 7, 9, 3, 2, 4, 1]."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 135-138"
+    },
+    {
+      "id": "s5-22",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "Heap Sort",
+      "type": "code",
+      "question": "Heap sort works on the max-heap A = [19, 12, 16, 1, 4, 7] (indexed from 1). What is A after the first iteration (i = 6) of the loop?\n```\nfor i = n downto 2 {\n    exchange A[1] and A[i];\n    MAX-HEAPIFY(A, 1, i-1);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[7, 12, 16, 1, 4, 19]"
+        },
+        {
+          "key": "B",
+          "text": "[16, 12, 7, 4, 1, 19]"
+        },
+        {
+          "key": "C",
+          "text": "[12, 7, 16, 1, 4, 19]"
+        },
+        {
+          "key": "D",
+          "text": "[16, 12, 7, 1, 4, 19]"
+        }
+      ],
+      "correctKey": "D",
+      "explanation": "Phần tử lớn nhất 19 về cuối, 5 phần tử còn lại được vun lại thành max-heap.",
+      "steps": [
+        "Đổi A[1] và A[6]: [7, 12, 16, 1, 4, 19].",
+        "MAX-HEAPIFY(A, 1, 5): 7 nhỏ hơn con lớn nhất là 16, đổi A[1] với A[3].",
+        "A[3] = 7 không còn con trong phạm vi 5 phần tử, dừng.",
+        "Kết quả [16, 12, 7, 1, 4, 19]."
+      ],
+      "reference": "chap5_Sorting_2026.pdf, trang 143-150"
+    },
+    {
+      "id": "s5-23",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "basic",
+      "topic": "Heap Sort",
+      "type": "theory",
+      "question": "Which heap is used by heap sort to sort an array in ascending order, and what is the total running time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Max-heap, O(n log n)"
+        },
+        {
+          "key": "B",
+          "text": "Min-heap, O(n log n)"
+        },
+        {
+          "key": "C",
+          "text": "Max-heap, O(n)"
+        },
+        {
+          "key": "D",
+          "text": "Min-heap, O(n²)"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Max-heap có phần tử lớn nhất ở gốc, đổi nó xuống cuối mảng là đúng chỗ. Dựng heap tốn O(n), sau đó n-1 lần MAX-HEAPIFY, mỗi lần O(log n).",
+      "reference": "chap5_Sorting_2026.pdf, trang 128, 142-143"
+    },
+    {
+      "id": "s5-24",
+      "deckId": "slide-ch5",
+      "source": "Ôn tập Slide",
+      "chapter": 5,
+      "level": "medium",
+      "topic": "So sánh thuật toán",
+      "type": "theory",
+      "question": "You need a sorting algorithm that is stable and guarantees O(n log n) in the worst case. Extra memory is available. Which one fits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quick sort"
+        },
+        {
+          "key": "B",
+          "text": "Heap sort"
+        },
+        {
+          "key": "C",
+          "text": "Merge sort"
+        },
+        {
+          "key": "D",
+          "text": "Insertion sort"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Quick sort xấu nhất O(n²) và không stable. Heap sort đạt O(n log n) nhưng không stable. Insertion sort stable nhưng O(n²). Merge sort thỏa cả hai, đổi lại cần thêm mảng phụ.",
+      "reference": "chap5_Sorting_2026.pdf, trang 43, 89, 122, 143"
+    }
+  ]
+}

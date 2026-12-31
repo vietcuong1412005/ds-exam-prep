@@ -1,0 +1,1511 @@
+{
+  "deck": {
+    "id": "exam-50",
+    "title": "Đề tổng hợp 50 câu",
+    "group": "other",
+    "order": 50,
+    "sourceFile": "6 ảnh chụp đề trong thư mục docs/"
+  },
+  "questions": [
+    {
+      "id": "ex-1",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 1",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "theory",
+      "question": "What are the most important criteria for evaluating a good algorithm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Concise code and using as few local variables as possible."
+        },
+        {
+          "key": "B",
+          "text": "Correctness and Efficiency (execution time and storage space)."
+        },
+        {
+          "key": "C",
+          "text": "Running fast on small-sized datasets and avoiding recursion."
+        },
+        {
+          "key": "D",
+          "text": "Using only built-in primitive data types of the programming language."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hai tiêu chí quan trọng nhất để đánh giá một thuật toán tốt là Tính đúng đắn (Correctness) và Hiệu quả (Efficiency — gồm thời gian thực thi và bộ nhớ lưu trữ)."
+    },
+    {
+      "id": "ex-2",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 2",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "theory",
+      "question": "How is a basic (primitive) operation defined in algorithm analysis?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An operation that takes exactly 1 second to execute on a standard computer."
+        },
+        {
+          "key": "B",
+          "text": "An operation performed exclusively on positive integers."
+        },
+        {
+          "key": "C",
+          "text": "An operation that can be executed within a time bounded above by a constant independent of the input size."
+        },
+        {
+          "key": "D",
+          "text": "An operation located inside the innermost loop of a program."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Phép toán cơ bản (primitive/basic operation) là phép toán thực thi trong thời gian bị chặn trên bởi một hằng số độc lập với kích thước đầu vào (O(1)) như phép cộng, so sánh, gán biến, truy cập phần tử mảng."
+    },
+    {
+      "id": "ex-3",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 3",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "theory",
+      "question": "What is the main limitation of experimental evaluation of an algorithm's running time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time cannot be measured accurately using functions like clock()."
+        },
+        {
+          "key": "B",
+          "text": "The algorithm must be implemented, and results depend on the test datasets as well as hardware/software environments."
+        },
+        {
+          "key": "C",
+          "text": "It can only be applied to sorting and searching algorithms."
+        },
+        {
+          "key": "D",
+          "text": "It always yields a running time larger than theoretical analysis."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đánh giá thực nghiệm (experimental evaluation) bắt buộc phải cài đặt xong chương trình, chỉ đo được trên một tập test hữu hạn và kết quả phụ thuộc mạnh vào phần cứng, hệ điều hành, trình biên dịch."
+    },
+    {
+      "id": "ex-4",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 4",
+      "chapter": 1,
+      "level": "medium",
+      "topic": "Dãy con lớn nhất",
+      "type": "theory",
+      "question": "In the Maximum Subarray Problem on a sequence of n elements, how many additions does the direct brute-force algorithm using 3 nested loops perform?",
+      "options": [
+        {
+          "key": "A",
+          "text": "n²/2 + n/2"
+        },
+        {
+          "key": "B",
+          "text": "n³/6 + n²/2 + n/3"
+        },
+        {
+          "key": "C",
+          "text": "n log₂ n"
+        },
+        {
+          "key": "D",
+          "text": "n² - n + 1"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Với 3 vòng lặp lồng nhau (i từ 1..n, j từ i..n, k từ i..j), tổng số phép cộng là ∑_{i=1..n} ∑_{j=i..n} (j - i + 1) = n(n+1)(n+2)/6 = n³/6 + n²/2 + n/3."
+    },
+    {
+      "id": "ex-5",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 5",
+      "chapter": 1,
+      "level": "medium",
+      "topic": "Dãy con lớn nhất",
+      "type": "theory",
+      "question": "What is the recurrence relation for the number of additions T(n) of the Divide-and-Conquer algorithm solving the Maximum Subarray Problem (for n > 1)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T(n) = T(n/2) + n"
+        },
+        {
+          "key": "B",
+          "text": "T(n) = 2T(n/2) + 1"
+        },
+        {
+          "key": "C",
+          "text": "T(n) = 2T(n/2) + n"
+        },
+        {
+          "key": "D",
+          "text": "T(n) = 4T(n/2) + n"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thuật toán Chia để trị cho Maximum Subarray chia mảng thành 2 nửa (2T(n/2)) và duyệt tuyến tính tìm đoạn con lớn nhất đi qua điểm giữa tốn n phép cộng → T(n) = 2T(n/2) + n (giải ra O(n log n))."
+    },
+    {
+      "id": "ex-6",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 6",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Ký hiệu tiệm cận",
+      "type": "theory",
+      "question": "What is the intuitive meaning of the asymptotic notation f(n) = Θ(g(n))?",
+      "options": [
+        {
+          "key": "A",
+          "text": "f(n) grows slower than g(n) as n approaches infinity."
+        },
+        {
+          "key": "B",
+          "text": "f(n) has the same asymptotic growth rate as g(n) (sandwiched between c₁·g(n) and c₂·g(n) for all n ≥ n₀)."
+        },
+        {
+          "key": "C",
+          "text": "f(n) is always less than or equal to g(n) for all n ≥ 0."
+        },
+        {
+          "key": "D",
+          "text": "g(n) is a non-tight lower bound of f(n)."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ký hiệu Big-Theta f(n) = Θ(g(n)) biểu thị cận chặt (tight bound): tồn tại hằng số dương c₁, c₂ và n₀ sao cho c₁·g(n) ≤ f(n) ≤ c₂·g(n) với mọi n ≥ n₀."
+    },
+    {
+      "id": "ex-7",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 7",
+      "chapter": 1,
+      "level": "medium",
+      "topic": "Ký hiệu tiệm cận",
+      "type": "theory",
+      "question": "Given the function f(n) = 10n² - 3n. Which tuple of constants (c₁, c₂, n₀) satisfies the definition f(n) = Θ(n²)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "c₁ = 1, c₂ = 11, n₀ = 1"
+        },
+        {
+          "key": "B",
+          "text": "c₁ = 10, c₂ = 11, n₀ = 1"
+        },
+        {
+          "key": "C",
+          "text": "c₁ = 1, c₂ = 9, n₀ = 1"
+        },
+        {
+          "key": "D",
+          "text": "c₁ = 11, c₂ = 12, n₀ = 5"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Cần c₁·n² ≤ 10n² - 3n ≤ c₂·n² với mọi n ≥ n₀. Kiểm tra A (c₁=1, c₂=11, n₀=1): với mọi n ≥ 1, 1·n² ≤ 10n² - 3n ⇔ 3n ≤ 9n² (đúng) và 10n² - 3n ≤ 11n² (đúng). Các phương án B, D vi phạm cận dưới (c₁ ≥ 10), phương án C vi phạm cận trên khi n > 3."
+    },
+    {
+      "id": "ex-8",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 8",
+      "chapter": 1,
+      "level": "medium",
+      "topic": "Ký hiệu tiệm cận",
+      "type": "theory",
+      "question": "Which of the following statements about asymptotic notation is FALSE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "If f(n) = O(g(n)), then g(n) = Ω(f(n))."
+        },
+        {
+          "key": "B",
+          "text": "f(n) = Θ(g(n)) if and only if f(n) = O(g(n)) and f(n) = Ω(g(n))."
+        },
+        {
+          "key": "C",
+          "text": "The base of a logarithm changes the asymptotic order of growth of the function (e.g., log₂ n and log₁₀ n do not belong to the same Big-O class)."
+        },
+        {
+          "key": "D",
+          "text": "If p(n) is a polynomial of degree d, then p(n) = O(n^d)."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Mệnh đề SAI là C. Theo công thức đổi cơ số logarit: log₂(n) = log₁₀(n) / log₁₀(2) = c · log₁₀(n). Vì chỉ khác nhau hằng số nhân c nên logarit với mọi cơ số > 1 đều thuộc CÙNG lớp độ phức tạp tiệm cận Θ(log n)."
+    },
+    {
+      "id": "ex-9",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 9",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Ký hiệu tiệm cận",
+      "type": "theory",
+      "question": "Arrange the following basic functions in ascending order of growth rate (from slowest to fastest):",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 < log₂ n < n < n log₂ n < n² < n³ < 2ⁿ"
+        },
+        {
+          "key": "B",
+          "text": "1 < n < log₂ n < n² < n log₂ n < n³ < 2ⁿ"
+        },
+        {
+          "key": "C",
+          "text": "log₂ n < 1 < n < n log₂ n < n² < 2ⁿ < n³"
+        },
+        {
+          "key": "D",
+          "text": "1 < log₂ n < n log₂ n < n < n² < n³ < 2ⁿ"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Thứ tự tăng trưởng chuẩn từ chậm nhất đến nhanh nhất: Hằng số (1) < Logarit (log₂ n) < Tuyến tính (n) < Tuyến tính-log (n log₂ n) < Bậc hai (n²) < Bậc ba (n³) < Hàm mũ (2ⁿ)."
+    },
+    {
+      "id": "ex-10",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 10",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "code",
+      "question": "What is the Big-O time complexity of the following code snippet?\n```cpp\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        // Basic O(1) operations\n    }\n}\nfor (int k = 0; k < n; k++) {\n    // Basic O(1) operations\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n)"
+        },
+        {
+          "key": "B",
+          "text": "O(n²)"
+        },
+        {
+          "key": "C",
+          "text": "O(n³)"
+        },
+        {
+          "key": "D",
+          "text": "O(2n² + n)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Khối vòng lặp lồng nhau đầu tiên chạy O(n²), khối vòng lặp kế tiếp chạy O(n). Theo quy tắc cộng: O(n²) + O(n) = O(n²) (giữ hạng tử bậc cao nhất và bỏ hằng số)."
+    },
+    {
+      "id": "ex-11",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 11",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "theory",
+      "question": "Suppose Algorithm A has a running time of 30000n and Algorithm B has a running time of 3n². For what input sizes n does Algorithm B run faster than Algorithm A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "n > 10000"
+        },
+        {
+          "key": "B",
+          "text": "n < 10000"
+        },
+        {
+          "key": "C",
+          "text": "n = 10000"
+        },
+        {
+          "key": "D",
+          "text": "For all n > 0"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Algorithm B nhanh hơn A khi 3n² < 30000n. Với n > 0, chia hai vế cho 3n ta được n < 10000."
+    },
+    {
+      "id": "ex-12",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 12",
+      "chapter": 1,
+      "level": "basic",
+      "topic": "Độ phức tạp",
+      "type": "code",
+      "question": "What is the time complexity of the code snippet below?\n```cpp\nint i = 1;\nwhile (i < n) {\n    i = i * 2;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n)"
+        },
+        {
+          "key": "B",
+          "text": "O(n/2)"
+        },
+        {
+          "key": "C",
+          "text": "O(log₂ n)"
+        },
+        {
+          "key": "D",
+          "text": "O(2ⁿ)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Biến `i` nhân đôi sau mỗi bước: 1, 2, 4, 8, ..., 2^k. Vòng lặp dừng khi 2^k ≥ n ⇔ k ≥ log₂(n) → O(log₂ n)."
+    },
+    {
+      "id": "ex-13",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 13",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Vét cạn",
+      "type": "theory",
+      "question": "In the \"Stock Span\" problem, given a 6-day sequence of stock prices {100, 60, 70, 65, 80, 85}, what is the resulting span array (using 0-based count of consecutive preceding days with lower/equal price)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{0, 0, 1, 0, 3, 4}"
+        },
+        {
+          "key": "B",
+          "text": "{1, 1, 2, 1, 4, 5}"
+        },
+        {
+          "key": "C",
+          "text": "{0, 1, 1, 2, 3, 4}"
+        },
+        {
+          "key": "D",
+          "text": "{0, 0, 1, 1, 2, 4}"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Đếm số ngày LIỀN TRƯỚC liên tiếp có giá ≤ giá hiện tại (0-based, không tính ngày hiện tại):\n- 100: 0 ngày\n- 60: 0 ngày (100 > 60)\n- 70: 1 ngày (60)\n- 65: 0 ngày (70 > 65)\n- 80: 3 ngày (65, 70, 60)\n- 85: 4 ngày (80, 65, 70, 60)\nKết quả: `{0, 0, 1, 0, 3, 4}`. (Lưu ý B `{1,1,2,1,4,5}` là theo quy ước 1-based có tính cả ngày hiện tại)."
+    },
+    {
+      "id": "ex-14",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 14",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy",
+      "type": "theory",
+      "question": "What happens if a recursive function lacks a base case (stopping condition)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The function will automatically terminate after 100 calls."
+        },
+        {
+          "key": "B",
+          "text": "The compiler will report a Syntax Error before execution."
+        },
+        {
+          "key": "C",
+          "text": "The function will recurse infinitely until it causes a Stack Overflow error."
+        },
+        {
+          "key": "D",
+          "text": "The function will return a default value of 0 or NULL."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Thiếu điều kiện dừng (base case) không gây lỗi cú pháp lúc biên dịch, nhưng khi chạy sẽ đệ quy vô hạn làm tràn Call Stack (Stack Overflow)."
+    },
+    {
+      "id": "ex-15",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 15",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy",
+      "type": "theory",
+      "question": "Which data structure is implicitly used by the runtime system to manage recursive function calls and store local variable states for each invocation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Queue"
+        },
+        {
+          "key": "B",
+          "text": "Stack"
+        },
+        {
+          "key": "C",
+          "text": "Binary Tree"
+        },
+        {
+          "key": "D",
+          "text": "Doubly Linked List"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hệ thống runtime dùng Ngăn xếp (Call Stack, nguyên lý LIFO) để lưu stack frame (tham số, biến cục bộ, địa chỉ trả về) của mỗi lần gọi hàm đệ quy."
+    },
+    {
+      "id": "ex-16",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 16",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Định lý thợ",
+      "type": "theory",
+      "question": "The recurrence relation for Recursive Binary Search on an array of n elements is T(n) = T(n/2) + K with T(1) = c. When applying the Master Theorem, what are the parameters (a, b, d)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "a = 2, b = 2, d = 0"
+        },
+        {
+          "key": "B",
+          "text": "a = 1, b = 2, d = 1"
+        },
+        {
+          "key": "C",
+          "text": "a = 1, b = 2, d = 0"
+        },
+        {
+          "key": "D",
+          "text": "a = 1, b = 2, d = 2"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "So khớp T(n) = a·T(n/b) + Θ(n^d) với T(n) = 1·T(n/2) + K·n⁰ → a = 1, b = 2, d = 0. Vì a = b^d (1 = 2⁰) nên T(n) = Θ(n⁰ log n) = Θ(log n)."
+    },
+    {
+      "id": "ex-17",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 17",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Định lý thợ",
+      "type": "theory",
+      "question": "Which of the following recurrences CANNOT be solved directly using the standard form of the Master Theorem covered in the lectures?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T(n) = 4T(n/2) + n"
+        },
+        {
+          "key": "B",
+          "text": "T(n) = 3T(n/2) + cn"
+        },
+        {
+          "key": "C",
+          "text": "T(n) = 2T(n/2) + 2ⁿ"
+        },
+        {
+          "key": "D",
+          "text": "T(n) = T(n/2) + K"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Dạng chuẩn Định lý Thợ yêu cầu T(n) = aT(n/b) + Θ(n^d) với hạng tử cộng là hàm đa thức n^d. Ở C, hạng tử cộng `2ⁿ` là hàm mũ (không phải đa thức n^d) nên không áp dụng trực tiếp dạng chuẩn."
+    },
+    {
+      "id": "ex-18",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 18",
+      "chapter": 2,
+      "level": "medium",
+      "topic": "Đệ quy",
+      "type": "code",
+      "question": "Consider the following recursive function taking two positive integers a and b. What value does the call mystery(2, 25) return?\n```cpp\nint mystery(int a, int b) {\n    if (b == 0) return 0;\n    if (b % 2 == 0) return mystery(a + a, b / 2);\n    return mystery(a + a, b / 2) + a;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "27"
+        },
+        {
+          "key": "B",
+          "text": "50"
+        },
+        {
+          "key": "C",
+          "text": "625"
+        },
+        {
+          "key": "D",
+          "text": "33554432"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hàm `mystery(a, b)` thực hiện phép NHÂN Ấn Độ (Russian Peasant Multiplication), tính đúng `a * b`! Trace: mystery(2, 25) = mystery(4, 12) + 2 = mystery(8, 6) + 2 = mystery(16, 3) + 2 = mystery(32, 1) + 16 + 2 = (mystery(64, 0) + 32) + 18 = 50. (Lưu ý: nếu thay `+` bằng `*` và base case là 1 thì mới là lũy thừa a^b). Kết quả: 50."
+    },
+    {
+      "id": "ex-19",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 19",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy có nhớ",
+      "type": "theory",
+      "question": "When using Recursion with Memoization to compute the binomial coefficient C(n, k) via a 2D array Mem[MAX][MAX], to what does the time complexity reduce?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O(n + k)"
+        },
+        {
+          "key": "B",
+          "text": "O(n · k)"
+        },
+        {
+          "key": "C",
+          "text": "O(2ⁿ)"
+        },
+        {
+          "key": "D",
+          "text": "O(log(n · k))"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Mỗi trạng thái `(i, j)` với `0 ≤ i ≤ n` và `0 ≤ j ≤ k` chỉ được tính đúng MỘT lần với chi phí O(1). Tổng số trạng thái tối đa là O(n · k) → giảm từ O(2ⁿ) xuống O(n · k)."
+    },
+    {
+      "id": "ex-20",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 20",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Đệ quy có nhớ",
+      "type": "theory",
+      "question": "What is the primary drawback of Recursion with Memoization?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It fails to preserve the natural recursive structure of the algorithm."
+        },
+        {
+          "key": "B",
+          "text": "It requires additional memory space to store the table of intermediate results."
+        },
+        {
+          "key": "C",
+          "text": "Its execution time is slower than naive recursion."
+        },
+        {
+          "key": "D",
+          "text": "It can only be applied to computing the Fibonacci sequence."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đệ quy có nhớ đánh đổi không gian lấy thời gian (space-time tradeoff): nhược điểm chính là tốn thêm bộ nhớ để lưu bảng kết quả trung gian (cộng thêm không gian Call Stack)."
+    },
+    {
+      "id": "ex-21",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 21",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Quay lui",
+      "type": "theory",
+      "question": "In the Backtracking algorithm that enumerates all m-element subsets of N = {1, 2, ..., n} in the form (a₁, a₂, ..., aₘ) satisfying 1 ≤ a₁ < a₂ < ... < aₘ ≤ n, what is the candidate set Sₖ for the k-th position?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{1, 2, ..., n}"
+        },
+        {
+          "key": "B",
+          "text": "{a_{k-1} + 1, a_{k-1} + 2, ..., n - m + k}"
+        },
+        {
+          "key": "C",
+          "text": "{a_{k-1} + 1, a_{k-1} + 2, ..., n}"
+        },
+        {
+          "key": "D",
+          "text": "{k, k + 1, ..., n - m + k}"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Để đảm bảo tăng ngặt `a_{k-1} < a_k` thì `a_k ≥ a_{k-1} + 1`. Đồng thời phải chừa đủ `m - k` số lớn hơn sau `a_k` sao cho `a_m ≤ n` → `a_k ≤ n - (m - k) = n - m + k`. Do đó `S_k = {a_{k-1} + 1, ..., n - m + k}`."
+    },
+    {
+      "id": "ex-22",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 22",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Quay lui",
+      "type": "theory",
+      "question": "In the problem of finding positive integer solutions to x₁ + x₂ + ... + xₙ = M, given that the sum of the first k - 1 variables is A = x₁ + ... + x_{k-1}, what is the maximum value U that variable xₖ can take?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M - A"
+        },
+        {
+          "key": "B",
+          "text": "M - A - n"
+        },
+        {
+          "key": "C",
+          "text": "M - A - (n - k)"
+        },
+        {
+          "key": "D",
+          "text": "M - A - (n - k + 1)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Sau xₖ còn đúng `n - k` biến nguyên dương `x_{k+1}, ..., x_n`, mỗi biến ≥ 1 nên tổng của chúng ≥ n - k. Vì `A + x_k + (tổng n - k biến sau) = M`, giá trị lớn nhất của xₖ là `M - A - (n - k)`."
+    },
+    {
+      "id": "ex-23",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 23",
+      "chapter": 2,
+      "level": "advanced",
+      "topic": "Nhánh cận",
+      "type": "theory",
+      "question": "In the Branch-and-Bound algorithm solving the Traveling Salesperson Problem (TSP) across n cities starting from city 1, what is the lower bound formula g(1, x₂, ..., xₖ) for a partial tour with accumulated cost σ (where c_min is the minimum edge cost)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "g = σ + (n - k) · c_min"
+        },
+        {
+          "key": "B",
+          "text": "g = σ + (n - k + 1) · c_min"
+        },
+        {
+          "key": "C",
+          "text": "g = σ + (n - k - 1) · c_min"
+        },
+        {
+          "key": "D",
+          "text": "g = σ + n · c_min"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hành trình hoàn chỉnh có đúng n cạnh. Sau khi đã chọn k thành phố (tức đã đi k - 1 cạnh với chi phí σ), ta còn phải đi thêm `n - (k - 1) = n - k + 1` cạnh nữa (gồm n - k cạnh tới các thành phố còn lại và 1 cạnh quay về thành phố 1). Do đó cận dưới là `g = σ + (n - k + 1) · c_min`."
+    },
+    {
+      "id": "ex-24",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 24",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Quay lui",
+      "type": "theory",
+      "question": "In the Backtracking algorithm generating all permutations of {1, 2, ..., n}, what is the purpose of the boolean marker array bVisited[1..n]?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To store the sequence of elements in the current permutation."
+        },
+        {
+          "key": "B",
+          "text": "To check whether a candidate value has already been chosen in earlier steps so as to avoid duplicate elements."
+        },
+        {
+          "key": "C",
+          "text": "To count the total number of permutations found so far."
+        },
+        {
+          "key": "D",
+          "text": "To sort the generated permutations in lexicographical order."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Mảng đánh dấu `bVisited[v]` kiểm tra trong O(1) xem giá trị `v` đã được chọn ở các vị trí trước trong hoán vị hiện tại hay chưa để tránh lặp lại phần tử."
+    },
+    {
+      "id": "ex-25",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 25",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Quy hoạch động",
+      "type": "theory",
+      "question": "What two essential properties must a problem exhibit in order to be solved effectively using Dynamic Programming?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Balanced problem halving and zero auxiliary memory usage."
+        },
+        {
+          "key": "B",
+          "text": "Optimal Substructure and Overlapping Subproblems."
+        },
+        {
+          "key": "C",
+          "text": "A finite candidate set and a tight lower-bound evaluation function."
+        },
+        {
+          "key": "D",
+          "text": "Pre-sorted input data and no duplicate elements."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Hai tính chất nền tảng của Quy hoạch động là: Cấu trúc con tối ưu (Optimal Substructure) và Các bài toán con gối nhau (Overlapping Subproblems)."
+    },
+    {
+      "id": "ex-26",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 26",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Quy hoạch động",
+      "type": "theory",
+      "question": "What is the core difference between Divide and Conquer and Dynamic Programming?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Divide and Conquer solves independent subproblems top-down, whereas Dynamic Programming solves overlapping subproblems and stores their solutions bottom-up."
+        },
+        {
+          "key": "B",
+          "text": "Divide and Conquer always has a better asymptotic time complexity than Dynamic Programming."
+        },
+        {
+          "key": "C",
+          "text": "Dynamic Programming does not rely on recurrence relations."
+        },
+        {
+          "key": "D",
+          "text": "Divide and Conquer caches subproblem solutions in a lookup table for reuse."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Chia để trị tách bài toán thành các bài toán con ĐỘC LẬP (không lặp lại) và giải top-down; Quy hoạch động giải quyết các bài toán con GỐI NHAU (overlapping) và lưu bảng kết quả (thường theo hướng bottom-up) để tránh tính lại."
+    },
+    {
+      "id": "ex-27",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 27",
+      "chapter": 2,
+      "level": "basic",
+      "topic": "Quy hoạch động",
+      "type": "theory",
+      "question": "In the Dynamic Programming algorithm for finding the length of the Longest Common Subsequence (LCS) of two sequences A and B, if aᵢ ≠ bⱼ, what is the recurrence formula for lcs(i, j)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "lcs(i, j) = lcs(i - 1, j - 1) + 1"
+        },
+        {
+          "key": "B",
+          "text": "lcs(i, j) = max{lcs(i, j - 1), lcs(i - 1, j)}"
+        },
+        {
+          "key": "C",
+          "text": "lcs(i, j) = min{lcs(i, j - 1), lcs(i - 1, j)}"
+        },
+        {
+          "key": "D",
+          "text": "lcs(i, j) = lcs(i - 1, j) + lcs(i, j - 1)"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Khi aᵢ ≠ bⱼ, dãy con chung dài nhất không thể chứa đồng thời cả aᵢ và bⱼ, nên ta chọn phương án tốt hơn giữa bỏ aᵢ hoặc bỏ bⱼ: `lcs(i, j) = max{lcs(i, j - 1), lcs(i - 1, j)}`."
+    },
+    {
+      "id": "ex-28",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 28",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "Which of the following characteristics is NOT true of a dynamic data structure such as a Linked List?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It can shrink or expand in size during program execution."
+        },
+        {
+          "key": "B",
+          "text": "Data nodes can be stored at non-contiguous locations in memory."
+        },
+        {
+          "key": "C",
+          "text": "Its maximum capacity must be known in advance at compile time."
+        },
+        {
+          "key": "D",
+          "text": "Insertion and deletion operations are efficient without shifting other elements."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "C là phát biểu SAI về Linked List (đó là đặc điểm của mảng tĩnh — Static Array). Linked List cấp phát động từng nút lúc chạy (runtime) nên không cần biết trước kích thước tối đa lúc biên dịch."
+    },
+    {
+      "id": "ex-29",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 29",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "code",
+      "question": "To insert a new node new_node after the node pointed to by cur in a non-empty singly linked list, which pointer assignment order is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "cur->next = new_node; new_node->next = cur->next;"
+        },
+        {
+          "key": "B",
+          "text": "new_node->next = cur->next; cur->next = new_node;"
+        },
+        {
+          "key": "C",
+          "text": "new_node->next = cur; cur->next = new_node;"
+        },
+        {
+          "key": "D",
+          "text": "cur->next = new_node; new_node->next = NULL;"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Phải nối `new_node->next` tới phần sau (`cur->next`) TRƯỚC, sau đó mới đổi `cur->next = new_node`. Nếu làm như A, `cur->next` bị ghi đè thành `new_node` khiến `new_node->next` tự trỏ vào chính nó (vòng lặp vô hạn và mất đuôi danh sách!)."
+    },
+    {
+      "id": "ex-30",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 30",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết",
+      "type": "theory",
+      "question": "Comparing time complexities between a 1D-Array and a Singly Linked List, which of the following operations does a singly linked list perform faster than a 1D-array?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accessing an element at an arbitrary index k (random indexing)."
+        },
+        {
+          "key": "B",
+          "text": "Performing Binary Search."
+        },
+        {
+          "key": "C",
+          "text": "Inserting a new element at the beginning of the list."
+        },
+        {
+          "key": "D",
+          "text": "Deleting the last element (when no tail pointer is maintained)."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Chèn vào đầu danh sách trên Singly Linked List chỉ mất O(1) (tạo nút trỏ tới head rồi cập nhật head), trong khi trên mảng 1D phải dịch toàn bộ n phần tử sang phải mất O(n)."
+    },
+    {
+      "id": "ex-31",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 31",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Danh sách liên kết đôi",
+      "type": "theory",
+      "question": "In a Doubly Linked List maintaining both head and tail pointers (when non-empty), which condition always holds true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "head->prev == tail and tail->next == head"
+        },
+        {
+          "key": "B",
+          "text": "head->prev == NULL and tail->next == NULL"
+        },
+        {
+          "key": "C",
+          "text": "head->next == NULL and tail->prev == NULL"
+        },
+        {
+          "key": "D",
+          "text": "head == tail always holds."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Trong danh sách liên kết đôi thông thường (không vòng) khác rỗng: nút đầu `head` không có nút đứng trước (`head->prev == NULL`) và nút cuối `tail` không có nút đứng sau (`tail->next == NULL`). (A chỉ đúng với Circular Doubly Linked List)."
+    },
+    {
+      "id": "ex-32",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 32",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "According to which principle does a Stack operate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FIFO (First In, First Out)"
+        },
+        {
+          "key": "B",
+          "text": "LIFO (Last In, First Out)"
+        },
+        {
+          "key": "C",
+          "text": "LILO (Last In, Last Out)"
+        },
+        {
+          "key": "D",
+          "text": "Random Access"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Ngăn xếp (Stack) hoạt động theo nguyên lý LIFO — Last In, First Out (vào sau ra trước)."
+    },
+    {
+      "id": "ex-33",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 33",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "When does \"Stack underflow\" occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When performing a push operation on a stack that is already full."
+        },
+        {
+          "key": "B",
+          "text": "When performing a pop operation on an empty stack."
+        },
+        {
+          "key": "C",
+          "text": "When the array allocated to implement the stack is too large."
+        },
+        {
+          "key": "D",
+          "text": "When the top pointer references the last node of a linked list."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Stack Underflow xảy ra khi cố gắng lấy phần tử ra (`pop` / `top`) từ một ngăn xếp đang rỗng. (Push vào ngăn xếp đầy là Stack Overflow)."
+    },
+    {
+      "id": "ex-34",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 34",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Stack",
+      "type": "code",
+      "question": "Given an initially empty stack S, execute the following code snippet with n = 13. What is printed to the screen?\n```cpp\nwhile (n > 0) {\n    S.push(n % 2);\n    n = n / 2;\n}\nwhile (!S.empty()) {\n    cout << S.top();\n    S.pop();\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1011"
+        },
+        {
+          "key": "B",
+          "text": "1101"
+        },
+        {
+          "key": "C",
+          "text": "13"
+        },
+        {
+          "key": "D",
+          "text": "0101"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Đoạn code đổi số thập phân sang nhị phân bằng Stack: 13/2=6 dư 1, 6/2=3 dư 0, 3/2=1 dư 1, 1/2=0 dư 1. Thứ tự push vào Stack: 1, 0, 1, 1 (đáy → đỉnh). Khi pop ra theo LIFO in ra `1101` (vì 8 + 4 + 0 + 1 = 13)."
+    },
+    {
+      "id": "ex-35",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 35",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "In the stack-based algorithm for evaluating Postfix expressions, when scanning the expression \"6 2 3 + - 3 8 2 / + *\" from left to right, what is the content of the stack (from bottom to top) immediately after processing the subtraction operator (-)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "[6, 5]"
+        },
+        {
+          "key": "B",
+          "text": "[1]"
+        },
+        {
+          "key": "C",
+          "text": "[-1]"
+        },
+        {
+          "key": "D",
+          "text": "[6, 2, 3]"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Trace từ trái sang phải: push 6 → [6]; push 2 → [6, 2]; push 3 → [6, 2, 3]; gặp `+`: pop 3 và 2, tính 2 + 3 = 5, push 5 → [6, 5]; gặp `-`: pop 5 (vế phải) và 6 (vế trái), tính 6 - 5 = 1, push 1 → Stack ngay sau dấu `-` là `[1]`. (Cẩn thận bẫy C `[-1]` nếu trừ ngược 5 - 6!)."
+    },
+    {
+      "id": "ex-36",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 36",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Stack",
+      "type": "code",
+      "question": "Consider the following function checking balanced parentheses/brackets using a stack S. Which expression should replace the blank in the final return statement so the function works properly for all inputs (including \"((()\")?\n```cpp\nfor (char c : expr) {\n    if (c == '(' || c == '[' || c == '{') S.push(c);\n    else if (c == ')' || c == ']' || c == '}') {\n        if (S.empty()) return false;\n        char top = S.top(); S.pop();\n        if ((c == ')' && top != '(') ||\n            (c == ']' && top != '[') ||\n            (c == '}' && top != '{')) return false;\n    }\n}\nreturn /* FILL IN HERE */;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "true"
+        },
+        {
+          "key": "B",
+          "text": "!S.empty()"
+        },
+        {
+          "key": "C",
+          "text": "S.empty()"
+        },
+        {
+          "key": "D",
+          "text": "S.size() == 1"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Sau khi duyệt hết chuỗi, biểu thức chỉ hợp lệ nếu KHÔNG còn ngoặc mở nào chưa được đóng trong ngăn xếp, tức `S.empty()`. Với chuỗi `\"((()\"`, sau vòng lặp Stack vẫn còn 2 dấu `(` nên trả về `S.empty()` cho `false` chính xác."
+    },
+    {
+      "id": "ex-37",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 37",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Queue",
+      "type": "code",
+      "question": "Suppose a queue Q contains elements ordered from front to rear as [10, 20, 30, 40] and S is an empty stack. After executing the code snippet below, what is the order of elements in Q from front to rear?\n```cpp\nwhile (!Q.empty()) {\n    S.push(Q.front());\n    Q.pop();\n}\nwhile (!S.empty()) {\n    Q.push(S.top());\n    S.pop();\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[10, 20, 30, 40]"
+        },
+        {
+          "key": "B",
+          "text": "[40, 30, 20, 10]"
+        },
+        {
+          "key": "C",
+          "text": "[10, 40, 20, 30]"
+        },
+        {
+          "key": "D",
+          "text": "The queue Q is empty."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Vòng 1 lấy lần lượt 10, 20, 30, 40 từ đầu Q đẩy vào Stack S → đỉnh S là 40, đáy là 10. Vòng 2 pop từ S (40, 30, 20, 10) đẩy ngược vào Q → Q bị đảo ngược thành `[40, 30, 20, 10]`."
+    },
+    {
+      "id": "ex-38",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 38",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Queue",
+      "type": "theory",
+      "question": "Given an initially empty queue Q, execute the following sequence of 12 operations in order: enqueue(Q, 12), enqueue(Q, 5), dequeue(Q), enqueue(Q, 8), enqueue(Q, 20), dequeue(Q), enqueue(Q, front(Q)), dequeue(Q), enqueue(Q, 15), enqueue(Q, 3), dequeue(Q), front(Q). What value does the final front(Q) operation return?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "20"
+        },
+        {
+          "key": "C",
+          "text": "15"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Trace đủ 12 thao tác (front → rear):\n1. enqueue(12) → [12]\n2. enqueue(5) → [12, 5]\n3. dequeue() → [5]\n4. enqueue(8) → [5, 8]\n5. enqueue(20) → [5, 8, 20]\n6. dequeue() → [8, 20]\n7. enqueue(front(Q)) → front là 8 → [8, 20, 8]\n8. dequeue() → [20, 8]\n9. enqueue(15) → [20, 8, 15]\n10. enqueue(3) → [20, 8, 15, 3]\n11. dequeue() → [8, 15, 3]\n12. front() → trả về 8."
+    },
+    {
+      "id": "ex-39",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 39",
+      "chapter": 3,
+      "level": "basic",
+      "topic": "Queue",
+      "type": "theory",
+      "question": "Why is implementing a queue using a standard linear array (without wrap-around/circular indexing) less efficient than implementing a stack with an array?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because queues do not support storing integer data."
+        },
+        {
+          "key": "B",
+          "text": "Because a queue inserts at one end and deletes at the other, requiring either O(n) shifting of all elements or wasting vacated memory slots at the front."
+        },
+        {
+          "key": "C",
+          "text": "Because the front() operation always takes O(n) time."
+        },
+        {
+          "key": "D",
+          "text": "Because a queue cannot check whether it is full (isFull)."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Stack chỉ thêm/xóa tại 1 đầu (cuối mảng) nên luôn O(1) và không bỏ trống ô nhớ. Queue thêm ở rear và xóa ở front nên nếu dùng mảng thẳng sẽ bị trôi dần về cuối (lãng phí các ô phía trước) hoặc phải dịch mảng O(n) mỗi lần dequeue. Vì vậy thực tế dùng Circular Queue."
+    },
+    {
+      "id": "ex-40",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 40",
+      "chapter": 3,
+      "level": "medium",
+      "topic": "Stack",
+      "type": "theory",
+      "question": "In the palindrome-checking application where each character of a string is pushed into both a Stack and a Queue, how do we conclude that the string is a palindrome?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The size of the Stack equals the size of the Queue."
+        },
+        {
+          "key": "B",
+          "text": "The front element of the Queue equals the bottom element of the Stack."
+        },
+        {
+          "key": "C",
+          "text": "Repeatedly executing dequeue from the Queue and pop from the Stack until both are empty produces identical character pairs at every step."
+        },
+        {
+          "key": "D",
+          "text": "Reversing the Queue and comparing its memory address with the original string."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Queue nhả ký tự theo thứ tự xuôi (đầu → cuối), còn Stack nhả ký tự theo thứ tự ngược (cuối → đầu). Chuỗi là đối xứng (Palindrome) khi và chỉ khi mọi cặp ký tự lấy ra song song từ Queue và Stack đều giống hệt nhau."
+    },
+    {
+      "id": "ex-41",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 41",
+      "chapter": 4,
+      "level": "medium",
+      "topic": "Cây tổng quát",
+      "type": "theory",
+      "question": "A general tree T is represented by the parent array P[1..7] = [0, 1, 1, 2, 2, 2, 3] (using 1-based indexing, where P[i] = 0 denotes the root). Which statement about tree T is TRUE?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tree T has 3 leaf nodes and the degree of the tree is 2."
+        },
+        {
+          "key": "B",
+          "text": "Tree T has 4 leaf nodes (nodes 4, 5, 6, and 7) and the degree of the tree is 3."
+        },
+        {
+          "key": "C",
+          "text": "Node 2 has depth 1 and height 3."
+        },
+        {
+          "key": "D",
+          "text": "Node 3 is a leaf node and is a child of node 2."
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Từ mảng cha P = [0, 1, 1, 2, 2, 2, 3]:\n- Nút 1 là gốc (P[1]=0), có 2 con là {2, 3} → bậc 2.\n- Nút 2 có 3 con là {4, 5, 6} → bậc 3.\n- Nút 3 có 1 con là {7} → bậc 1.\n- Các nút 4, 5, 6, 7 không xuất hiện trong mảng P nên không có con → có 4 nút lá! Bậc của cây = max bậc các nút = 3."
+    },
+    {
+      "id": "ex-42",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 42",
+      "chapter": 4,
+      "level": "medium",
+      "topic": "Cây tổng quát",
+      "type": "theory",
+      "question": "Consider a general tree T with root A; A has 3 children from left to right: B, C, D; B has 2 children: E, F; D has 1 child: G. When converting T into a binary tree using the Leftmost-Child, Right-Sibling representation, which node is the right child of B in the resulting binary tree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Node F"
+        },
+        {
+          "key": "B",
+          "text": "Node C"
+        },
+        {
+          "key": "C",
+          "text": "Node E"
+        },
+        {
+          "key": "D",
+          "text": "NULL"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Trong biểu diễn Leftmost-Child Right-Sibling (LCRS): con trái trong cây nhị phân là con cả (leftmost child) → con trái của B là E; con phải trong cây nhị phân là anh em kề phải (right sibling) → anh em kề phải của B là C! Do đó con phải của B là Node C."
+    },
+    {
+      "id": "ex-43",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 43",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "code",
+      "question": "Examine the following recursive function operating on the root of a binary tree. What does treeFunc(root) return?\n```cpp\nint treeFunc(Node* root) {\n    if (root == NULL) return 0;\n    if (root->left == NULL && root->right == NULL) return 1;\n    return treeFunc(root->left) + treeFunc(root->right);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "The height of the binary tree."
+        },
+        {
+          "key": "B",
+          "text": "The total number of nodes in the binary tree."
+        },
+        {
+          "key": "C",
+          "text": "The number of leaf nodes (external nodes) in the binary tree."
+        },
+        {
+          "key": "D",
+          "text": "The number of internal nodes having exactly two children."
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Hàm chỉ trả về `1` khi gặp nút lá (`root->left == NULL && root->right == NULL`), còn các nút trong cộng tổng kết quả hai cây con mà không cộng thêm 1 cho bản thân nó → đếm tổng số NÚT LÁ (leaf nodes)."
+    },
+    {
+      "id": "ex-44",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 44",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "code",
+      "question": "Consider the recursive function below computing a property of a binary tree (returning 0 for an empty tree). What property does calc(root) compute?\n```cpp\nint calc(Node* root) {\n    if (root == NULL) return 0;\n    int l = calc(root->left);\n    int r = calc(root->right);\n    return 1 + (l > r ? l : r);\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of nodes along the longest path from the root to a leaf (height of the tree measured in nodes)."
+        },
+        {
+          "key": "B",
+          "text": "The maximum key sum along any path in the tree."
+        },
+        {
+          "key": "C",
+          "text": "The number of nodes at the deepest level of the tree."
+        },
+        {
+          "key": "D",
+          "text": "The total number of edges in the binary tree."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "`1 + max(calc(left), calc(right))` tính số nút trên đường đi dài nhất từ gốc tới lá, chính là chiều cao cây (tính theo số nút)."
+    },
+    {
+      "id": "ex-45",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 45",
+      "chapter": 4,
+      "level": "medium",
+      "topic": "Duyệt cây",
+      "type": "code",
+      "question": "Consider the non-recursive binary tree traversal function below using a queue Q. If traverse(root) is called on a full binary tree of height 3 with root 1, level 2 nodes 2, 3, and level 3 nodes 4, 5, 6, 7 (from left to right), what is the output?\n```cpp\nvoid traverse(Node* root) {\n    if (root == NULL) return;\n    queue<Node*> Q;\n    Q.push(root);\n    while (!Q.empty()) {\n        Node* curr = Q.front(); Q.pop();\n        cout << curr->data << \" \";\n        if (curr->left != NULL) Q.push(curr->left);\n        if (curr->right != NULL) Q.push(curr->right);\n    }\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 2 4 5 3 6 7"
+        },
+        {
+          "key": "B",
+          "text": "4 2 5 1 6 3 7"
+        },
+        {
+          "key": "C",
+          "text": "1 2 3 4 5 6 7"
+        },
+        {
+          "key": "D",
+          "text": "4 5 2 6 7 3 1"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Dùng Hàng đợi (Queue) đẩy con trái rồi con phải thực hiện duyệt theo chiều rộng / duyệt theo từng mức (Level-order / BFS): mức 1 (1) → mức 2 (2, 3) → mức 3 (4, 5, 6, 7) → `1 2 3 4 5 6 7`."
+    },
+    {
+      "id": "ex-46",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 46",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "theory",
+      "question": "What is the maximum number of nodes in a binary tree of height (depth) h (assuming the root is at level 1)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2^h"
+        },
+        {
+          "key": "B",
+          "text": "2^h - 1"
+        },
+        {
+          "key": "C",
+          "text": "2^(h-1)"
+        },
+        {
+          "key": "D",
+          "text": "2^(h+1) - 1"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Mức 1 (gốc) có tối đa 2⁰ = 1 nút, mức 2 có 2¹, ..., mức h có 2^(h-1) nút. Tổng số nút tối đa là 1 + 2 + ... + 2^(h-1) = 2^h - 1. (Lưu ý: công thức 2^(h+1) - 1 chỉ đúng khi quy ước gốc ở mức 0)."
+    },
+    {
+      "id": "ex-47",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 47",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "theory",
+      "question": "What is the distinction between a Full Binary Tree and a Complete Binary Tree (as defined in the course)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In a Full Binary Tree, every internal node has 2 children and all leaves lie at the same depth; in a Complete Binary Tree, all levels are completely filled except possibly the deepest level, where nodes are filled from left to right."
+        },
+        {
+          "key": "B",
+          "text": "A Complete Binary Tree always has an odd number of nodes, whereas a Full Binary Tree does not."
+        },
+        {
+          "key": "C",
+          "text": "Every Complete Binary Tree is also a Full Binary Tree."
+        },
+        {
+          "key": "D",
+          "text": "A Full Binary Tree is not height-balanced."
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Theo giáo trình môn học: Full Binary Tree (cây nhị phân đầy đủ / hoàn hảo) có mọi nút trong đều đủ 2 con và mọi lá cùng độ sâu (đủ 2^h - 1 nút); Complete Binary Tree (cây nhị phân hoàn chỉnh, dùng trong Binary Heap) đầy tất cả các mức trên, còn mức sâu nhất được điền liên tiếp từ trái sang phải."
+    },
+    {
+      "id": "ex-48",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 48",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Cây nhị phân",
+      "type": "theory",
+      "question": "When storing a binary tree in a 0-indexed 1D array A (with the root at A[0]), for any node at index i > 0, what are the indices of its parent, left child, and right child respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Parent: i/2; Left child: 2i; Right child: 2i + 1"
+        },
+        {
+          "key": "B",
+          "text": "Parent: (i - 1)/2; Left child: 2i + 1; Right child: 2i + 2"
+        },
+        {
+          "key": "C",
+          "text": "Parent: (i + 1)/2; Left child: 2i - 1; Right child: 2i"
+        },
+        {
+          "key": "D",
+          "text": "Parent: i - 1; Left child: 2i + 1; Right child: 2i + 2"
+        }
+      ],
+      "correctKey": "B",
+      "explanation": "Với mảng 0-indexed (gốc ở A[0]): con trái của 0 là 1 (= 2·0 + 1), con phải là 2 (= 2·0 + 2); cha của 1 và 2 là 0 (= (1-1)/2 = (2-1)/2). Tổng quát: Parent = (i - 1)/2, Left = 2i + 1, Right = 2i + 2. (A là công thức cho mảng 1-indexed!)."
+    },
+    {
+      "id": "ex-49",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 49",
+      "chapter": 4,
+      "level": "advanced",
+      "topic": "Duyệt cây",
+      "type": "theory",
+      "question": "Given a binary tree whose Preorder traversal (NLR) is \"A B D E F G H C L J M\" and Inorder traversal (LNR) is \"E D G F B H A L C M J\", what is its Postorder traversal (LRN)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "E G F D H B L M J C A"
+        },
+        {
+          "key": "B",
+          "text": "E D G F B H L M J C A"
+        },
+        {
+          "key": "C",
+          "text": "A B D E F G H C L J M"
+        },
+        {
+          "key": "D",
+          "text": "E G F H D B M J L C A"
+        }
+      ],
+      "correctKey": "A",
+      "explanation": "Dựng lại cây từng bước:\n1. Gốc là A (đầu Preorder). Chia Inorder tại A → Trái: `E D G F B H`, Phải: `L C M J`.\n2. Nhánh trái (Pre: `B D E F G H`, In: `E D G F B H`): gốc B, trái là `E D G F` (gốc D, trái E, phải `G F` với gốc F & con trái G → Post: `E G F D`), phải là `H` → Post nhánh trái: `E G F D H B`.\n3. Nhánh phải (Pre: `C L J M`, In: `L C M J`): gốc C, trái L, phải `M J` (gốc J & con trái M → Post: `M J`) → Post nhánh phải: `L M J C`.\n4. Ghép L-R-N: `E G F D H B L M J C A`."
+    },
+    {
+      "id": "ex-50",
+      "deckId": "exam-50",
+      "source": "Đề 50 câu, câu 50",
+      "chapter": 4,
+      "level": "basic",
+      "topic": "Duyệt cây",
+      "type": "theory",
+      "question": "When using a binary tree to represent an arithmetic expression (internal nodes as operators, leaf nodes as operands), which tree traversal produces the expression in Postfix notation (Reverse Polish Notation)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Preorder traversal (NLR)"
+        },
+        {
+          "key": "B",
+          "text": "Inorder traversal (LNR)"
+        },
+        {
+          "key": "C",
+          "text": "Postorder traversal (LRN)"
+        },
+        {
+          "key": "D",
+          "text": "Level-order traversal (Breadth-First)"
+        }
+      ],
+      "correctKey": "C",
+      "explanation": "Trên cây biểu thức (Expression Tree): Preorder (NLR) ra ký pháp Tiền tố (Prefix), Inorder (LNR) ra Trung tố (Infix), và Postorder (LRN — duyệt 2 toán hạng trước rồi mới tới toán tử ở nút cha) ra Hậu tố (Postfix / RPN)."
+    }
+  ]
+}
