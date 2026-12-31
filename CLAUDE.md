@@ -1,29 +1,35 @@
-# CLAUDE.md — DSA Exam Prep
+# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research)
 
-Web app ôn thi môn **Cấu trúc dữ liệu & Giải thuật (Data Structures & Algorithms)** chạy hoàn toàn phía client (không cần backend, lưu tiến độ và lịch sử câu làm sai bằng `localStorage`).
+Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
+
+1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (Cheat Sheet Big-O, Quiz 130 câu có ôn lại câu sai, Visualizer BST & Graph BFS/DFS).
+2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 
 ## Tech Stack & Commands
-- **Framework**: React 19 + Vite 6 + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
+- **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
 
 ## Quy tắc kiến trúc quan trọng
-1. **Tách biệt hoàn toàn dữ liệu khỏi UI**:
-   - Toàn bộ lý thuyết Big-O, nguyên lý, công thức và code mẫu C/C++ nằm ở `src/data/cheatsheet.json`.
-   - Toàn bộ bộ đề & 130 câu hỏi trắc nghiệm (110 câu trích từ thư mục `docs/` + 20 câu mở rộng) nằm ở `src/data/quiz.json`.
-   - Schema chi tiết xem tại `src/data/SCHEMA.md` và TypeScript interfaces tại `src/types/dsa.ts`.
+1. **Tách biệt hoàn toàn dữ liệu khỏi UI (phần DSA)**:
+   - Lý thuyết Big-O, nguyên lý, công thức & code mẫu C/C++: `src/data/cheatsheet.json`.
+   - Bộ đề & 130 câu hỏi trắc nghiệm (110 câu trích từ `docs/` + 20 câu mở rộng): `src/data/quiz.json`.
+   - Schema chi tiết xem tại `src/data/SCHEMA.md` và interfaces tại `src/types/dsa.ts`.
    - Không hardcode nội dung lý thuyết hay câu hỏi vào trong component React.
-2. **Dark/Light Mode**:
-   - Dùng Tailwind v4 class-based dark mode (`@custom-variant dark (&:where(.dark, .dark *));` trong `src/index.css`) quản lý bởi `src/hooks/useTheme.ts`. Khi thêm UI mới, luôn bổ sung class `dark:*` tương ứng.
-3. **Lưu trạng thái `localStorage`**:
-   - Dùng hook `src/hooks/useLocalStorage.ts`. Các key hiện dùng: `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`.
+2. **Tích hợp ML Milk Research không xung đột**:
+   - Toàn bộ ứng dụng ML nằm ở `public/ml-study/index.html` và được nhúng same-origin trong `src/components/ml/MlStudyView.tsx` (tránh xung đột CSS với Tailwind v4 và giữ nguyên 100% tính năng gốc).
+   - Khi muốn sửa nội dung/giao diện ML Milk Research, sửa trực tiếp `public/ml-study/index.html`.
+3. **Đồng bộ Dark/Light Mode 2 chiều**:
+   - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
+   - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
+4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
+   - Hub & DSA: `study-hub-active-course`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`.
+   - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
-- `src/App.tsx`: Gộp dữ liệu JSON mặc định với custom JSON import, quản lý 3 tab chính (`cheatsheet`, `quiz`, `visualizer`).
-- `src/components/cheatsheet/`: Bảng tổng hợp Big-O (`CheatSheetTab.tsx`, `ComplexityBadge.tsx`) và thẻ chi tiết kèm nút đánh dấu đã thuộc.
-- `src/components/quiz/`: Luyện đề (`QuizTab.tsx`, `QuizCard.tsx`) và sub-tab **Ôn lại các câu làm sai** (`WrongAnswersTab.tsx`).
-- `src/components/visualizer/`:
-  - `BstVisualizer.tsx` + `src/utils/bstEngine.ts`: Mô phỏng từng bước Insert, Delete (đủ 3 trường hợp gồm In-order Successor), duyệt Pre-order / In-order / Post-order bằng snapshot timeline.
-  - `GraphVisualizer.tsx` + `src/utils/graphEngine.ts`: Mô phỏng BFS (Queue) & DFS (Stack) theo từng bước.
-  - `StepControls.tsx`: Điều khiển Prev Step / Next Step / Play-Pause / Reset / thanh tua bước.
-- `docs/`: Tài liệu gốc (5 file PDF Quiz + 6 ảnh chụp đề 50 câu) — giữ nguyên để đối chiếu.
+- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**, nút Dark/Light Mode.
+- `src/components/cheatsheet/`: Bảng tổng hợp Big-O (`CheatSheetTab.tsx`, `ComplexityBadge.tsx`).
+- `src/components/quiz/`: Luyện đề (`QuizTab.tsx`, `QuizCard.tsx`) & sub-tab **Ôn lại các câu làm sai** (`WrongAnswersTab.tsx`).
+- `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
+- `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.
+- `docs/`: Tài liệu DSA gốc (5 PDF Quiz + 6 ảnh đề 50 câu).

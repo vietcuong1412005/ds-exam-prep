@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import cheatsheetRaw from './data/cheatsheet.json';
 import quizRaw from './data/quiz.json';
 import type {
+  ActiveCourse,
   ActiveTab,
   CheatSheetData,
   QuizData,
@@ -14,6 +15,7 @@ import { Header } from './components/layout/Header';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
 import { QuizTab } from './components/quiz/QuizTab';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
+import { MlStudyView } from './components/ml/MlStudyView';
 
 const baseCheatSheet = cheatsheetRaw as CheatSheetData;
 const baseQuiz = quizRaw as QuizData;
@@ -24,7 +26,11 @@ const INITIAL_QUIZ_STORAGE: QuizStorageState = {
 };
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme, toggleTheme } = useTheme();
+  const [activeCourse, setActiveCourse] = useLocalStorage<ActiveCourse>(
+    'study-hub-active-course',
+    'dsa'
+  );
   const [activeTab, setActiveTab] = useState<ActiveTab>('cheatsheet');
 
   const [masteredIds, setMasteredIds] = useLocalStorage<string[]>('dsa-prep-mastered-topics', []);
@@ -136,6 +142,8 @@ export function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <Header
+        activeCourse={activeCourse}
+        onCourseChange={setActiveCourse}
         activeTab={activeTab}
         onTabChange={setActiveTab}
         theme={theme}
@@ -145,38 +153,44 @@ export function App() {
         totalQuestions={mergedQuizData.questions.length}
       />
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        {activeTab === 'cheatsheet' && (
-          <CheatSheetTab
-            data={baseCheatSheet}
-            masteredIds={masteredIds}
-            onToggleMastered={handleToggleMastered}
-          />
-        )}
+      {activeCourse === 'ml' ? (
+        <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
+      ) : (
+        <>
+          <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+            {activeTab === 'cheatsheet' && (
+              <CheatSheetTab
+                data={baseCheatSheet}
+                masteredIds={masteredIds}
+                onToggleMastered={handleToggleMastered}
+              />
+            )}
 
-        {activeTab === 'quiz' && (
-          <QuizTab
-            quizData={mergedQuizData}
-            storage={quizStorage}
-            onAnswer={handleAnswer}
-            onClearAnswer={handleClearAnswer}
-            onResetAnswers={handleResetAnswers}
-            onRemoveWrong={handleRemoveWrong}
-            onClearAllWrong={handleClearAllWrong}
-            onImportCustomQuiz={handleImportCustomQuiz}
-          />
-        )}
+            {activeTab === 'quiz' && (
+              <QuizTab
+                quizData={mergedQuizData}
+                storage={quizStorage}
+                onAnswer={handleAnswer}
+                onClearAnswer={handleClearAnswer}
+                onResetAnswers={handleResetAnswers}
+                onRemoveWrong={handleRemoveWrong}
+                onClearAllWrong={handleClearAllWrong}
+                onImportCustomQuiz={handleImportCustomQuiz}
+              />
+            )}
 
-        {activeTab === 'visualizer' && <VisualizerTab />}
-      </main>
+            {activeTab === 'visualizer' && <VisualizerTab />}
+          </main>
 
-      <footer className="mt-12 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-        <div className="mx-auto max-w-6xl px-4">
-          DSA Exam Prep · Dữ liệu tách biệt tại <code className="font-mono">src/data/cheatsheet.json</code> &amp;{' '}
-          <code className="font-mono">src/data/quiz.json</code> · Tiến độ lưu cục bộ trên{' '}
-          <code className="font-mono">localStorage</code>
-        </div>
-      </footer>
+          <footer className="mt-12 border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
+            <div className="mx-auto max-w-6xl px-4">
+              Study Hub · DSA Exam Prep (<code className="font-mono">src/data/*.json</code>) &amp; ML Milk Research (
+              <code className="font-mono">public/ml-study/</code>) · Tiến độ lưu cục bộ trên{' '}
+              <code className="font-mono">localStorage</code>
+            </div>
+          </footer>
+        </>
+      )}
     </div>
   );
 }

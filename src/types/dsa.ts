@@ -105,3 +105,4 @@ export interface QuizStorageState {
 }
 
 export type ActiveTab = 'cheatsheet' | 'quiz' | 'visualizer';
+export type ActiveCourse = 'dsa' | 'ml';
