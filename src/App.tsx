@@ -12,6 +12,7 @@ import type {
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
+import { ExamCountdown } from './components/layout/ExamCountdown';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
 import { QuizTab } from './components/quiz/QuizTab';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
@@ -158,6 +159,8 @@ export function App() {
       ) : (
         <>
           <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+            <ExamCountdown />
+
             {activeTab === 'cheatsheet' && (
               <CheatSheetTab
                 data={baseCheatSheet}

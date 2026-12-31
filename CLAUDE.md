@@ -29,6 +29,7 @@ Cổng web ôn thi & tự học thống nhất gồm **2 ứng dụng tích hợ
 
 ## Cấu trúc mã nguồn chính
 - `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**, nút Dark/Light Mode.
+- `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Bảng tổng hợp Big-O (`CheatSheetTab.tsx`, `ComplexityBadge.tsx`).
 - `src/components/quiz/`: Luyện đề (`QuizTab.tsx`, `QuizCard.tsx`) & sub-tab **Ôn lại các câu làm sai** (`WrongAnswersTab.tsx`).
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
