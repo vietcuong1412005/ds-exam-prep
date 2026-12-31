@@ -1,4 +1,4 @@
-import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, Languages, Moon, Sun } from 'lucide-react';
+import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, GraduationCap, Languages, Moon, Sun } from 'lucide-react';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
 import type { Theme } from '../../hooks/useTheme';
@@ -14,6 +14,15 @@ interface HeaderProps {
   onToggleTheme: () => void;
   wrongCount: number;
 }
+
+const INDIGO = 'bg-indigo-600 dark:bg-indigo-500';
+
+const COURSES: { id: ActiveCourse; label: string; extra?: string; icon: typeof BookOpen; active: string }[] = [
+  { id: 'dsa', label: 'DSA', extra: 'Exam', icon: GitFork, active: INDIGO },
+  { id: 'ml', label: 'ML', extra: 'Research', icon: FlaskConical, active: 'bg-teal-600 dark:bg-teal-500' },
+  { id: 'ielts', label: 'IELTS', icon: Languages, active: INDIGO },
+  { id: 'viva', label: 'Viva', icon: GraduationCap, active: INDIGO },
+];
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
   { id: 'cheatsheet', label: 'Lý thuyết', icon: BookOpen },
@@ -49,48 +58,26 @@ export function Header({
             role="tablist"
             aria-label="Chọn môn học"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCourse === 'dsa'}
-              onClick={() => onCourseChange('dsa')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
-                activeCourse === 'dsa'
-                  ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-              }`}
-            >
-              <GitFork className="h-4 w-4 shrink-0" />
-              <span>DSA<span className="hidden sm:inline"> Exam</span></span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCourse === 'ml'}
-              onClick={() => onCourseChange('ml')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
-                activeCourse === 'ml'
-                  ? 'bg-teal-600 text-white shadow-xs dark:bg-teal-500'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-              }`}
-            >
-              <FlaskConical className="h-4 w-4 shrink-0" />
-              <span>ML<span className="hidden sm:inline"> Research</span></span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCourse === 'ielts'}
-              onClick={() => onCourseChange('ielts')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition sm:text-sm ${
-                activeCourse === 'ielts'
-                  ? 'bg-indigo-600 text-white shadow-xs dark:bg-indigo-500'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-              }`}
-            >
-              <Languages className="h-4 w-4 shrink-0" />
-              <span>IELTS</span>
-            </button>
+            {COURSES.map(({ id, label, extra, icon: Icon, active }) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={activeCourse === id}
+                onClick={() => onCourseChange(id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:px-3 sm:text-sm ${
+                  activeCourse === id
+                    ? `${active} text-white shadow-xs`
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                }`}
+              >
+                <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
+                <span>
+                  {label}
+                  {extra && <span className="hidden sm:inline"> {extra}</span>}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -142,13 +129,13 @@ export function Header({
               </button>
             ))}
           </nav>
-        ) : (
+        ) : activeCourse === 'ml' ? (
           <div className="order-3 hidden items-center gap-2 text-xs text-slate-500 dark:text-slate-400 md:flex lg:order-2">
             <span className="font-semibold text-teal-700 dark:text-teal-300">ML Milk Research</span>
             <span>·</span>
             <span>Lộ trình, Quiz song ngữ, Radar Rubric &amp; Nhật ký lỗi sai</span>
           </div>
-        )}
+        ) : null}
 
         {/* Right Controls */}
         <div className="order-2 flex items-center gap-2 lg:order-3">

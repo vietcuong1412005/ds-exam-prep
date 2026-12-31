@@ -20,6 +20,7 @@ import { StudyListProvider } from './components/study/StudyListContext';
 import { VisualizerTab } from './components/visualizer/VisualizerTab';
 import { IeltsView } from './components/ielts/IeltsView';
 import { MlStudyView } from './components/ml/MlStudyView';
+import { VivaView } from './components/viva/VivaView';
 
 const baseCheatSheet = cheatsheetRaw as CheatSheetData;
 
@@ -183,6 +184,10 @@ export function App() {
       ) : activeCourse === 'ielts' ? (
         <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
           <IeltsView key={ieltsSkill} skill={ieltsSkill} />
+        </main>
+      ) : activeCourse === 'viva' ? (
+        <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
+          <VivaView />
         </main>
       ) : (
         <StudyListProvider>

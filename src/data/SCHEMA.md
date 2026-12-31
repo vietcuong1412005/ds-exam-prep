@@ -85,3 +85,9 @@ Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng
 1. `dataStructures`: `id`, `name`, `englishTerm`, `category: "data-structure"`, `tagline`, `complexity`, `summary`, `keyPoints[]`, `examTips[]`, `codeTitle`, `codeCpp`.
 2. `sortingAlgorithms`: như trên với `category: "sorting"`, `stable`, `inPlace`, `complexity: { best, average, worst, space }`.
 3. `quickFormulas`: `id`, `title`, `englishTerm`, `items: [{ label, detail }]`.
+
+## Viva (`viva.json`)
+
+`topics[].questions[]`: `id` (giữ nguyên, tiến độ lưu theo id), `ask`, `points[]`, `answer`, `follow` (câu hỏi xoáy, không bắt buộc).
+Mỗi `point` có `text` và `keys`: khớp một cụm là đủ, `a&b` là phải có cả hai; so khớp không phân biệt dấu và chữ hoa.
+`answer` phải khớp mọi `points`, `npm run check:data` sẽ kiểm tra. `facts` là bảng số liệu cần thuộc.

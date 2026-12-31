@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mentions } from '../src/utils/vivaMatch.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const errors = [];
@@ -99,6 +100,21 @@ for (const p of problems) {
   checkText(`Bài ${p.id}`, p);
 }
 
+// Viva: câu trả lời mẫu phải chứa đủ các ý, nếu không từ khóa đang sai
+const viva = JSON.parse(readFileSync(join(root, 'src/data/viva.json'), 'utf8'));
+checkText('viva.json', viva);
+const vivaIds = new Set();
+for (const q of viva.topics.flatMap((t) => t.questions)) {
+  check(!vivaIds.has(q.id), `viva.json > ${q.id}: trùng id`);
+  vivaIds.add(q.id);
+  for (const prompt of q.follow ? [q, q.follow] : [q]) {
+    check(prompt.ask && prompt.points.length > 0, `viva.json > ${q.id}: thiếu ask hoặc points`);
+    for (const point of prompt.points) {
+      check(mentions(prompt.answer, point.keys), `viva.json > ${q.id}: câu trả lời mẫu không khớp ý "${point.text}"`);
+    }
+  }
+}
+
 // Các file có danh sách sinh viên không được nằm trong repo
 const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
 for (const name of tracked.split('\n')) check(!/175919|(^|\/)Quiz_1\.pdf$/.test(name), `File cấm trong repo: ${name}`);
@@ -107,4 +123,4 @@ if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size - theoryCount} câu hỏi, ${theoryCount} câu quiz lý thuyết, ${problems.length} bài lập trình.`);
+console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size - theoryCount} câu hỏi, ${theoryCount} câu quiz lý thuyết, ${problems.length} bài lập trình, ${vivaIds.size} câu bảo vệ đồ án.`);
