@@ -86,3 +86,42 @@ export interface VivaData {
 
 /** Kết quả gần nhất của từng câu, lưu ở `viva-progress` */
 export type VivaProgress = Record<string, 'ok' | 'weak'>;
+
+/** Hình tương tác trong `src/components/viva/sims/` */
+export type VivaSim =
+  | 'rack'
+  | 'lever'
+  | 'updown'
+  | 'power'
+  | 'train'
+  | 'module'
+  | 'force'
+  | 'shaft'
+  | 'key'
+  | 'bearing'
+  | 'oil'
+  | 'fit';
+
+export interface VivaLesson {
+  /** Giữ nguyên, các bài đã học lưu theo id ở `viva-lessons` */
+  id: string;
+  title: string;
+  /** Câu hỏi dẫn vào bài */
+  question: string;
+  sim?: VivaSim;
+  figure?: VivaCrop;
+  /** Việc cần làm với hình */
+  tryIt: string;
+  /** Điều rút ra từ hình */
+  takeaways: string[];
+  calc: { say: string; math: string; result: string }[];
+  /** Mục trong thuyết minh */
+  source: string;
+  /** Id câu hỏi trong `viva.json` để tự kiểm tra cuối bài */
+  checks: string[];
+}
+
+export interface VivaChapter {
+  title: string;
+  lessons: VivaLesson[];
+}
