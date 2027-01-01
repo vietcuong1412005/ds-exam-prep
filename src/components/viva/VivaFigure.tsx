@@ -21,7 +21,24 @@ const SHEETS: Record<VivaSheet, { src: string; w: number; h: number; name: strin
   shaft3: { src: shaft3, w: 1385, h: 2078, name: 'Biểu đồ mô-men trục III' },
 };
 
-function Drawing({ crop, view, showMarks }: { crop: VivaCrop; view: number[]; showMarks: boolean }) {
+/** Chữ A, B, C nối khung trên hình với con số bên dưới */
+export function MarkBadge({ index }: { index: number }) {
+  return (
+    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-700 text-sm font-bold text-white">
+      {String.fromCharCode(65 + index)}
+    </span>
+  );
+}
+
+interface DrawingProps {
+  crop: VivaCrop;
+  view: number[];
+  showMarks: boolean;
+  badges: boolean;
+  covered: boolean;
+}
+
+function Drawing({ crop, view, showMarks, badges, covered }: DrawingProps) {
   const sheet = SHEETS[crop.sheet];
   const [x, y, w, h] = view;
   return (
@@ -59,12 +76,48 @@ function Drawing({ crop, view, showMarks }: { crop: VivaCrop; view: number[]; sh
           ))}
         </svg>
       )}
+      {covered &&
+        crop.covers?.map(([cx, cy, cw, ch]) => (
+          <span
+            key={`${cx}-${cy}`}
+            className="absolute rounded-sm bg-slate-400 dark:bg-slate-500"
+            style={{
+              left: `${((cx - x) / w) * 100}%`,
+              top: `${((cy - y) / h) * 100}%`,
+              width: `${(cw / w) * 100}%`,
+              height: `${(ch / h) * 100}%`,
+            }}
+          />
+        ))}
+      {badges &&
+        crop.marks.length > 1 &&
+        crop.marks.map(([mx, my], i) => (
+          <span
+            key={`${mx}-${my}`}
+            className="absolute -translate-x-full"
+            style={{
+              left: `max(1.75rem, calc(${((mx - x) / w) * 100}% - 0.25rem))`,
+              top: `max(0.25rem, ${((my - y) / h) * 100}%)`,
+            }}
+          >
+            <MarkBadge index={i} />
+          </span>
+        ))}
     </div>
   );
 }
 
+interface VivaFigureProps {
+  crop: VivaCrop;
+  showMarks?: boolean;
+  /** Ghi chữ A, B, C ở từng khung */
+  badges?: boolean;
+  /** Che các con số in trên bản vẽ */
+  covered?: boolean;
+}
+
 /** Hình cắt từ bản vẽ hoặc thuyết minh, bấm để xem cả tờ. */
-export function VivaFigure({ crop, showMarks = true }: { crop: VivaCrop; showMarks?: boolean }) {
+export function VivaFigure({ crop, showMarks = true, badges = false, covered = false }: VivaFigureProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const sheet = SHEETS[crop.sheet];
@@ -88,7 +141,7 @@ export function VivaFigure({ crop, showMarks = true }: { crop: VivaCrop; showMar
         className="relative mx-auto block w-full overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-black"
         style={{ maxWidth: `${(24 * w) / h}rem` }}
       >
-        <Drawing crop={crop} view={crop.view} showMarks={showMarks} />
+        <Drawing crop={crop} view={crop.view} showMarks={showMarks} badges={badges} covered={covered} />
         <span className="absolute bottom-2 right-2 rounded-lg bg-white/90 p-1.5 text-slate-700 shadow-sm dark:bg-slate-900/90 dark:text-slate-200">
           <Maximize2 className="h-4 w-4" aria-hidden />
         </span>
@@ -108,7 +161,7 @@ export function VivaFigure({ crop, showMarks = true }: { crop: VivaCrop; showMar
           </div>
           <div ref={scrollRef} className="flex-1 overflow-auto">
             <div className="mx-auto" style={{ width: sheet.w > 1500 ? 'max(100%, 1300px)' : 'min(100%, 900px)' }}>
-              <Drawing crop={crop} view={[0, 0, sheet.w, sheet.h]} showMarks={showMarks} />
+              <Drawing crop={crop} view={[0, 0, sheet.w, sheet.h]} showMarks={showMarks} badges={badges} covered={covered} />
             </div>
           </div>
         </div>

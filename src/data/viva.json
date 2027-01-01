@@ -71,7 +71,13 @@
        "kind": "chain",
        "values": true
       }
-     }
+     },
+     "choices": [
+      "Hệ dẫn động cụm xe nâng: động cơ, khớp nối, hộp giảm tốc hai cấp, rồi bánh răng – thanh răng",
+      "Hệ dẫn động băng tải con lăn: động cơ, bộ truyền đai, hộp giảm tốc hai cấp, rồi xích và tang cuốn",
+      "Hệ dẫn động cụm xe nâng: động cơ, bộ truyền xích, hộp trục vít, rồi tời kéo cáp",
+      "Hệ dẫn động thang máy: động cơ, khớp nối, hộp giảm tốc ba cấp, rồi puly kéo cáp"
+     ]
     },
     {
      "id": "so-lieu-dau-vao",
@@ -150,7 +156,13 @@
         "12000 giờ"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Xe nâng 300 kg, hàng và xe di chuyển 400 kg, nâng 6 m/phút, thời hạn 12000 giờ",
+      "Xe nâng 400 kg, hàng và xe di chuyển 300 kg, nâng 12 m/phút, thời hạn 6000 giờ",
+      "Công suất 1,1 kW, tốc độ trục ra 715 vg/ph, tỉ số truyền 60, thời hạn 12000 giờ",
+      "Xe nâng 700 kg, hàng và xe di chuyển 400 kg, nâng 6 m/giây, thời hạn 20000 giờ"
+     ]
     },
     {
      "id": "luc-can",
@@ -232,7 +244,13 @@
         "21582 N"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Trọng lực 6867 N cộng ma sát con lăn 432 N, khoảng 7299 N",
+      "Chỉ có trọng lực của hàng và xe nâng, khoảng 6867 N",
+      "Trọng lực 6867 N trừ ma sát con lăn 432 N, khoảng 6435 N",
+      "Trọng lực 6867 N cộng phản lực con lăn 21582 N, khoảng 28449 N"
+     ]
     },
     {
      "id": "chon-dong-co",
@@ -305,7 +323,13 @@
         "unit": "N.m"
        }
       ]
-     }
+     },
+     "choices": [
+      "3K112Ma8: công suất, tốc độ và mô-men khởi động đều đáp ứng yêu cầu",
+      "3K112Ma8: loại nhẹ nhất trong bảng, công suất bằng đúng mức yêu cầu",
+      "Loại 1450 vg/ph: công suất đủ và giá rẻ hơn loại chạy chậm",
+      "Loại 0,75 kW: nhỏ hơn mức yêu cầu một chút nhưng quá tải được"
+     ]
     },
     {
      "id": "dong-co-8-cuc",
@@ -348,7 +372,13 @@
         "u = 1450 / 11,94 ≈ 121"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Dùng loại 1450 thì tỉ số truyền khoảng 120, hộp hai cấp không đủ",
+      "Loại 1450 vg/ph không có công suất 1,1 kW để chọn",
+      "Động cơ 8 cực rẻ hơn và nhẹ hơn loại 1450 vg/ph",
+      "Động cơ 8 cực có sẵn phanh thường đóng nên an toàn hơn khi nâng hàng"
+     ]
     },
     {
      "id": "hieu-suat",
@@ -471,7 +501,13 @@
         "0,872"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Nhân hiệu suất các bộ phận nối tiếp với nhau, được khoảng 0,872",
+      "Cộng hiệu suất các bộ phận rồi lấy trung bình, được khoảng 0,976",
+      "Lấy hiệu suất của bộ phận kém nhất, tức là 0,95",
+      "Nhân hiệu suất hai cặp bánh răng với nhau, được khoảng 0,941"
+     ]
     },
     {
      "id": "phan-ti-so",
@@ -541,7 +577,13 @@
         "9 × 6,68 = 60,12"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Chung 60,12: cấp nhanh 9, cấp chậm 6,68",
+      "Chung 60,12: cấp nhanh 6,68, cấp chậm 9",
+      "Chung 15,68: cấp nhanh 9 cộng cấp chậm 6,68",
+      "Chung 60,12: hai cấp bằng nhau, mỗi cấp khoảng 7,75"
+     ]
     },
     {
      "id": "momen-tang",
@@ -602,7 +644,13 @@
        "kind": "chain",
        "values": true
       }
-     }
+     },
+     "choices": [
+      "Tốc độ giảm, mô-men tăng, công suất giảm nhẹ do tổn hao",
+      "Tốc độ giảm, mô-men giảm, công suất giữ nguyên",
+      "Tốc độ giảm, mô-men tăng, công suất tăng theo mô-men",
+      "Tốc độ tăng, mô-men giảm, công suất giảm nhẹ do tổn hao"
+     ]
     },
     {
      "id": "van-toc-thuc",
@@ -651,7 +699,13 @@
         "6 m/phút"
        ]
       ]
-     }
+     },
+     "choices": [
+      "5,978 m/phút, lệch khoảng 0,37% vì số răng phải nguyên",
+      "Đúng 6 m/phút, vì tỉ số truyền đã chọn vừa khớp",
+      "5,978 m/phút, lệch khoảng 3,7% vì động cơ bị trượt",
+      "6,22 m/phút, lệch khoảng 3,7% vì làm tròn số răng"
+     ]
     },
     {
      "id": "khop-noi",
@@ -748,7 +802,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Nối trục vòng đàn hồi: giảm va đập và bù lệch tâm nhỏ",
+      "Nối trục cứng dạng đĩa: giữ hai trục đồng tâm tuyệt đối",
+      "Khớp các đăng: truyền được khi hai trục lệch góc lớn",
+      "Ly hợp ma sát: tự trượt khi xe nâng bị quá tải"
+     ]
     }
    ]
   },
@@ -872,7 +932,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Vật liệu, khoảng cách trục theo tiếp xúc, mô đun và số răng, rồi kiểm nghiệm",
+      "Mô đun và số răng, kiểm nghiệm, khoảng cách trục, rồi chọn vật liệu",
+      "Khoảng cách trục theo uốn, chọn vật liệu, kiểm nghiệm, rồi chọn số răng",
+      "Đường kính trục, bề rộng răng, chọn vật liệu, rồi chọn mô đun và số răng"
+     ]
     },
     {
      "id": "dang-hong-br",
@@ -921,7 +987,13 @@
         174
        ]
       ]
-     }
+     },
+     "choices": [
+      "Gãy răng và tróc rỗ; hộp kín đủ dầu thì tróc rỗ là chính",
+      "Gãy răng và mòn răng; hộp kín đủ dầu thì mòn là chính",
+      "Xoắn gãy thân bánh răng và cong vênh đĩa là chính",
+      "Rỉ sét mặt răng và nứt mayơ do then là chính"
+     ]
     },
     {
      "id": "do-ran",
@@ -977,7 +1049,13 @@
         "79,44 vg/ph, HB 230"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Răng bánh nhỏ vào khớp nhiều lần hơn nên cần bền hơn",
+      "Răng bánh nhỏ chịu lực ăn khớp lớn hơn răng bánh lớn",
+      "Bánh nhỏ làm bằng gang nên phải tôi cứng hơn",
+      "Bánh nhỏ cứng hơn để mài mòn dần răng bánh lớn"
+     ]
     },
     {
      "id": "be-rong",
@@ -1061,7 +1139,13 @@
         "bánh 3 rộng 72, bánh 4 rộng 67 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Để khi lắp lệch dọc trục vẫn ăn khớp đủ bề rộng",
+      "Để bánh nhỏ nặng bằng bánh lớn, quay cân bằng hơn",
+      "Để bánh nhỏ tản nhiệt tốt hơn khi quay nhanh",
+      "Để có chỗ làm rãnh then dài hơn trên bánh nhỏ"
+     ]
     },
     {
      "id": "rang-thang",
@@ -1166,7 +1250,13 @@
         "0 N"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Hộp chạy chậm nên ít ồn, lại không sinh lực dọc trục",
+      "Răng thẳng chịu tải cao hơn răng nghiêng cùng kích thước",
+      "Răng thẳng chạy êm hơn răng nghiêng ở tốc độ cao",
+      "Răng thẳng sinh lực dọc trục giúp giữ bánh răng tại chỗ"
+     ]
     },
     {
      "id": "modun",
@@ -1254,7 +1344,13 @@
         "(0,01–0,02) × 240 = 2,4–4,8, chọn 2,5"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Bước răng chia cho pi; lấy 0,01–0,02 khoảng cách trục rồi chọn theo dãy tiêu chuẩn",
+      "Bước răng nhân với pi; lấy 0,1–0,2 khoảng cách trục rồi làm tròn lên số nguyên gần nhất",
+      "Số răng chia cho đường kính; lấy theo tỉ số truyền của từng cấp",
+      "Chiều cao răng chia cho bề rộng; lấy theo độ rắn của vật liệu"
+     ]
     },
     {
      "id": "khoang-cach-truc",
@@ -1320,7 +1416,13 @@
         "2,5 × (25 + 167) / 2 = 240"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Tính theo bền tiếp xúc được 146,8 và 238,6, rồi làm tròn lên",
+      "Tính theo bền uốn được 146,8 và 238,6, rồi làm tròn lên",
+      "Lấy theo kích thước ổ lăn và nắp ổ cho vừa vỏ hộp",
+      "Đề bài cho sẵn hai khoảng cách trục này"
+     ]
     },
     {
      "id": "cat-chan-rang",
@@ -1374,7 +1476,13 @@
         "25 răng"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Không, vì 20 răng lớn hơn giới hạn 17 răng",
+      "Có, vì bánh dưới 25 răng đều bị cắt chân răng",
+      "Không, vì mô đun nhỏ hơn 2 thì không bị cắt chân",
+      "Có, nhưng đã dịch chỉnh nên không ảnh hưởng"
+     ]
     },
     {
      "id": "khong-du-ben",
@@ -1456,7 +1564,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Tăng khoảng cách trục, hoặc tăng bề rộng răng, tăng độ rắn",
+      "Giảm khoảng cách trục để lực ăn khớp nhỏ đi",
+      "Giữ nguyên khoảng cách trục, chỉ tăng mô đun cho răng to ra",
+      "Giảm độ rắn để hai mặt răng mềm và ôm nhau hơn"
+     ]
     },
     {
      "id": "br-lien-truc",
@@ -1539,7 +1653,13 @@
         "6,25 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Bánh 1 quá nhỏ, khoét rãnh then thì phần còn lại quá mỏng",
+      "Bánh 1 quay nhanh nên lắp rời sẽ bị văng ra",
+      "Bánh 1 chịu mô-men lớn nhất trong hộp nên then không đủ bền",
+      "Bánh 1 và trục I làm bằng hai vật liệu khác nhau"
+     ]
     },
     {
      "id": "lo-banh-rang",
@@ -1599,7 +1719,13 @@
         32
        ]
       ]
-     }
+     },
+     "choices": [
+      "Giảm khối lượng, có chỗ gá kẹp và móc cẩu",
+      "Để dầu chảy qua, làm mát bánh răng khi quay",
+      "Để bắt bu lông ghép bánh răng với trục",
+      "Để quan sát vết ăn khớp của cặp bánh còn lại"
+     ]
     },
     {
      "id": "lam-viec-hai-chieu",
@@ -1646,7 +1772,13 @@
         115
        ]
       ]
-     }
+     },
+     "choices": [
+      "Trọng lực luôn kéo xuống nên lực vẫn đặt lên cùng một phía răng",
+      "Khi hạ thì động cơ ngắt nên răng không chịu lực",
+      "Răng thẳng đối xứng nên hai phía răng chịu lực và mòn như nhau",
+      "Xe hạ rất chậm nên bỏ qua tải ở chiều hạ"
+     ]
     }
    ]
   },
@@ -1710,7 +1842,13 @@
        480
       ],
       "marks": []
-     }
+     },
+     "choices": [
+      "Sơ bộ theo xoắn, vẽ biểu đồ mô-men, tính đường kính, kiểm nghiệm mỏi",
+      "Kiểm nghiệm mỏi, vẽ biểu đồ mô-men, tính sơ bộ theo xoắn, chọn then",
+      "Sơ bộ theo uốn, chọn then, chọn ổ, rồi vẽ biểu đồ mô-men",
+      "Chọn ổ lăn, lấy đường kính theo ổ, rồi kiểm nghiệm dập"
+     ]
     },
     {
      "id": "ung-suat-truc",
@@ -1773,7 +1911,13 @@
        "kind": "cycle",
        "title": "Ứng suất uốn tại một điểm khi trục quay"
       }
-     }
+     },
+     "choices": [
+      "Uốn và xoắn; không có kéo nén vì răng thẳng",
+      "Chỉ có xoắn, vì trục dùng để truyền mô-men",
+      "Uốn, xoắn và kéo nén do lực dọc của bánh răng",
+      "Chỉ có uốn, vì lực ăn khớp vuông góc với trục"
+     ]
     },
     {
      "id": "tiet-dien-nguy-hiem",
@@ -1838,7 +1982,13 @@
         ]
        ]
       }
-     }
+     },
+     "choices": [
+      "Chỗ lắp bánh răng 4: mô-men lớn nhất, lại có rãnh then",
+      "Hai đầu trục lắp khớp: đường kính nhỏ nhất, Ø50",
+      "Ngõng trục lắp ổ lăn: nơi chịu phản lực của gối đỡ",
+      "Vai trục ở giữa: đường kính lớn nhất trên trục"
+     ]
     },
     {
      "id": "duong-kinh-lon",
@@ -1905,7 +2055,13 @@
         "cần 42, chọn 60"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Theo kết cấu: đầu trục 50, ngõng ổ 55, nên chỗ này lên 60",
+      "Theo bền: tính lại có rãnh then thì cần đúng 60",
+      "Theo then: 18×11 là cỡ duy nhất có trong bảng, cần trục 60",
+      "Theo bánh răng: lỗ mayơ tiêu chuẩn nhỏ nhất là 60"
+     ]
     },
     {
      "id": "vai-truc",
@@ -1950,7 +2106,13 @@
         92
        ]
       ]
-     }
+     },
+     "choices": [
+      "Định vị và chặn chi tiết theo chiều dọc trục",
+      "Truyền mô-men xoắn từ trục sang bánh răng",
+      "Giảm tập trung ứng suất ở chỗ đổi đường kính",
+      "Giữ dầu không chảy dọc theo trục ra ngoài"
+     ]
     },
     {
      "id": "mayo-dai-hon",
@@ -1992,7 +2154,13 @@
         40
        ]
       ]
-     }
+     },
+     "choices": [
+      "Để bạc hoặc vòng chắn dầu tì chắc vào mặt mayơ",
+      "Để bánh răng có thể trượt dọc trục khi nóng lên",
+      "Để dầu lọt vào giữa trục và mayơ mà bôi trơn",
+      "Để giảm khối lượng trục và dễ tiện hơn"
+     ]
     },
     {
      "id": "truc-ii-36-38",
@@ -2050,7 +2218,13 @@
        ],
        "marks": []
       }
-     }
+     },
+     "choices": [
+      "Bánh 3 nhỏ, lấy 36 để giữ đủ chiều dày trên rãnh then",
+      "Bánh 3 quay chậm hơn bánh 2 nên trục nhỏ hơn vẫn đủ bền",
+      "Lấy 36 vì ổ 306 không lắp được lên trục 38",
+      "Ghi nhầm trên bản vẽ, chỗ bánh 3 phải là 38"
+     ]
     },
     {
      "id": "chon-then",
@@ -2108,7 +2282,13 @@
       "sketch": {
        "kind": "key"
       }
-     }
+     },
+     "choices": [
+      "Tiết diện tra theo đường kính trục, dài 0,8–0,9 mayơ",
+      "Tiết diện tra theo mô-men xoắn, dài bằng đúng mayơ",
+      "Tiết diện tra theo mô đun bánh răng, dài 1,2–1,5 mayơ",
+      "Tiết diện tra theo bề rộng răng, dài bằng nửa mayơ"
+     ]
     },
     {
      "id": "kiem-then",
@@ -2195,7 +2375,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Bền dập và bền cắt, trong đó dập quyết định",
+      "Bền dập và bền cắt, trong đó cắt quyết định",
+      "Bền uốn và bền xoắn, trong đó uốn quyết định",
+      "Bền tiếp xúc và bền mỏi, trong đó mỏi quyết định"
+     ]
     },
     {
      "id": "hai-ranh-then",
@@ -2243,7 +2429,13 @@
         154
        ]
       ]
-     }
+     },
+     "choices": [
+      "Cùng một phía, để phay trong một lần gá",
+      "Lệch nhau 180°, để trục cân bằng hơn",
+      "Lệch nhau 90°, để tránh tập trung ứng suất",
+      "Đặt tùy ý, vì không ảnh hưởng đến gia công"
+     ]
     }
    ]
   },
@@ -2310,7 +2502,13 @@
         74
        ]
       ]
-     }
+     },
+     "choices": [
+      "Không có lực dọc trục, ổ bi đỡ đơn giản, rẻ mà đủ tải",
+      "Lực dọc trục lớn, ổ bi đỡ là loại chịu lực này tốt nhất",
+      "Ổ bi đỡ tải cao hơn ổ đũa cùng kích thước",
+      "Ổ bi đỡ tự lựa được khi trục bị cong nhiều"
+     ]
     },
     {
      "id": "ky-hieu-o",
@@ -2380,7 +2578,13 @@
         "55 × 120 × 29 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Đường kính trong 25 mm, cỡ trung, ổ bi đỡ một dãy",
+      "Đường kính trong 30 mm, cỡ nhẹ, ổ bi đỡ một dãy",
+      "Đường kính ngoài 305 mm, cỡ trung, ổ đũa trụ",
+      "Đường kính trong 5 mm, cỡ nặng, ổ bi đỡ chặn"
+     ]
     },
     {
      "id": "tinh-o",
@@ -2494,7 +2698,13 @@
         "unit": "kN"
        }
       ]
-     }
+     },
+     "choices": [
+      "Khả năng tải động, để chống tróc rỗ do mỏi",
+      "Khả năng tải tĩnh, vì hộp quay rất chậm",
+      "Độ bền uốn của vòng trong khi lắp chặt",
+      "Áp suất trên bề mặt giữa vòng ngoài và vỏ"
+     ]
     },
     {
      "id": "o-du-tai",
@@ -2563,7 +2773,13 @@
         "unit": "kN"
        }
       ]
-     }
+     },
+     "choices": [
+      "Đường kính trong 55 do trục quyết định, không giảm được",
+      "Ổ phải dư ít nhất chín lần theo tiêu chuẩn",
+      "Ổ 311 là ổ nhỏ nhất có đường kính trong 55",
+      "Chọn dư để sau này nâng được hàng nặng gấp chín lần"
+     ]
     },
     {
      "id": "hong-o",
@@ -2615,7 +2831,13 @@
         1
        ]
       ]
-     }
+     },
+     "choices": [
+      "Tróc rỗ do mỏi, mòn do bụi, vỡ vòng cách, biến dạng dư",
+      "Gãy răng do uốn, dính răng, mòn răng, biến dạng mặt răng",
+      "Gãy do xoắn, cong do uốn, nứt ở rãnh then",
+      "Dập mặt bên, cắt đứt, lỏng ren, tuột đai ốc"
+     ]
     },
     {
      "id": "o-khong-du",
@@ -2692,7 +2914,13 @@
         "unit": "kN"
        }
       ]
-     }
+     },
+     "choices": [
+      "Giữ đường kính trong, đổi sang cỡ nặng hơn trước",
+      "Giảm đường kính ngõng trục để chọn được ổ nhỏ hơn",
+      "Giữ nguyên ổ, lắp chặt hơn vào vỏ hộp",
+      "Chuyển sang cỡ nhẹ hơn để giảm ma sát"
+     ]
     },
     {
      "id": "dem-dieu-chinh",
@@ -2760,7 +2988,13 @@
         20
        ]
       ]
-     }
+     },
+     "choices": [
+      "Chỉnh khe hở dọc trục của ổ và vị trí trục",
+      "Chống lỏng bu lông nắp ổ khi hộp rung",
+      "Giảm tiếng ồn từ ổ lăn truyền ra vỏ hộp",
+      "Cách nhiệt giữa nắp ổ và thân hộp"
+     ]
     },
     {
      "id": "chieu-luc-khop",
@@ -2807,7 +3041,13 @@
         250
        ]
       ]
-     }
+     },
+     "choices": [
+      "Không, lực này đổi chiều được nên mỗi phép tính lấy trường hợp xấu nhất",
+      "Có, phải sửa cả hai về cùng chiều thì mới đúng",
+      "Không, vì lực khớp nối rất nhỏ nên lấy chiều nào thì kết quả cũng như nhau",
+      "Có, nhưng hai sai số tự bù cho nhau nên bỏ qua"
+     ]
     }
    ]
   },
@@ -2872,7 +3112,13 @@
        1240
       ],
       "marks": []
-     }
+     },
+     "choices": [
+      "Giữ vị trí các trục, chịu tải từ ổ, chứa dầu; gang xám GX15-32",
+      "Giữ vị trí các trục, chịu tải từ ổ, chứa dầu; thép 45 tôi cải thiện",
+      "Chỉ che bụi và chứa dầu, không chịu lực; gang xám GX15-32",
+      "Làm đối trọng cho cụm xe nâng; thép tấm hàn lại"
+     ]
     },
     {
      "id": "chieu-day-vo",
@@ -2951,7 +3197,13 @@
         "15 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "0,03a + 3 = 10,2 với a = 240, chọn 11 mm",
+      "0,03a + 3 = 7,5 với a = 150, chọn 8 mm",
+      "0,3a + 3 = 75 với a = 240, chọn 75 mm",
+      "0,03a + 1 = 8,2 với a = 240, chọn 9 mm"
+     ]
     },
     {
      "id": "mat-ghep",
@@ -3010,7 +3262,13 @@
        ]
       ],
       "hideMarks": true
-     }
+     },
+     "choices": [
+      "Qua đường tâm ba trục, để đặt cả cụm trục đã lắp vào thân",
+      "Ngang mức dầu MAX, để dễ kiểm tra dầu khi mở nắp",
+      "Phía trên các bánh răng, để nắp hộp nhẹ và dễ đúc",
+      "Sát đáy hộp, để tháo nắp ra là thấy toàn bộ các bánh răng"
+     ]
     },
     {
      "id": "gia-cong-lo-o",
@@ -3064,7 +3322,13 @@
        ]
       ],
       "hideMarks": true
-     }
+     },
+     "choices": [
+      "Lỗ lắp ổ lăn: ghép nắp với thân, đóng chốt rồi mới doa",
+      "Lỗ lắp ổ lăn: doa riêng nắp và thân rồi mới ghép lại",
+      "Lỗ bu lông nền: khoan chính xác theo bản vẽ lắp",
+      "Mặt đáy hộp: mài bóng rồi mới phay mặt ghép"
+     ]
     },
     {
      "id": "chot-dinh-vi",
@@ -3125,7 +3389,13 @@
         1
        ]
       ]
-     }
+     },
+     "choices": [
+      "Giữ đúng vị trí nắp và thân khi doa lỗ ổ và khi lắp lại",
+      "Ép chặt nắp vào thân hộp, thay cho các bu lông ghép bích",
+      "Làm chốt an toàn, tự gãy khi hộp bị quá tải",
+      "Giúp tách nắp khỏi thân khi bị dính keo"
+     ]
     },
     {
      "id": "chot-con-tru",
@@ -3165,7 +3435,13 @@
         1
        ]
       ]
-     }
+     },
+     "choices": [
+      "Chốt côn hết khe hở, tháo lắp nhiều lần vẫn chính xác",
+      "Chốt côn rẻ hơn và không cần doa lỗ",
+      "Chốt côn chịu lực cắt thay bu lông nên bớt được bu lông",
+      "Chốt côn tự tháo ra được khi mở nắp hộp"
+     ]
     },
     {
      "id": "bu-long-canh-o",
@@ -3264,7 +3540,13 @@
         "M6, M8, M10"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Nền M20 lớn nhất, rồi cạnh ổ M16, bích M14",
+      "Cạnh ổ M20 lớn nhất, rồi nền M16, bích M14",
+      "Bích M20 lớn nhất, rồi cạnh ổ M16, nền M14",
+      "Nền M27 lớn nhất, rồi cạnh ổ M20, bích M16"
+     ]
     },
     {
      "id": "dem-venh",
@@ -3305,7 +3587,13 @@
         20
        ]
       ]
-     }
+     },
+     "choices": [
+      "Chống lỏng ren khi hộp rung động",
+      "Chống rò dầu qua lỗ bu lông",
+      "Tăng diện tích tì, tránh xước mặt bích",
+      "Bù khe hở khi bu lông bị ngắn"
+     ]
     },
     {
      "id": "gan",
@@ -3366,7 +3654,13 @@
         370
        ]
       ]
-     }
+     },
+     "choices": [
+      "Tăng độ cứng cho vỏ ngay chỗ nhận lực từ ổ",
+      "Trang trí và làm chỗ móc cẩu khi vận chuyển",
+      "Dẫn dầu từ đáy hộp lên bôi trơn ổ lăn",
+      "Giữ chặt nắp ổ không bị xoay theo trục"
+     ]
     },
     {
      "id": "cua-tham",
@@ -3428,7 +3722,13 @@
         112
        ]
       ]
-     }
+     },
+     "choices": [
+      "Cửa thăm để xem ăn khớp, đổ dầu; nút thông hơi cân bằng áp suất",
+      "Cửa thăm để tháo bánh răng ra ngoài; nút thông hơi để đổ dầu vào",
+      "Cửa thăm để xả dầu cũ; nút thông hơi để đo nhiệt độ",
+      "Cửa thăm để lắp ổ lăn; nút thông hơi để hút bụi ra"
+     ]
     },
     {
      "id": "nut-thao-dau",
@@ -3484,7 +3784,13 @@
         72
        ]
       ]
-     }
+     },
+     "choices": [
+      "Chỗ thấp nhất của thân hộp, để xả hết dầu và cặn",
+      "Ngang vạch MIN, để dầu không bao giờ cạn quá mức",
+      "Trên nắp hộp, để tháo ra không bị chảy dầu",
+      "Ngay dưới ổ lăn, để xả phần mỡ bị chảy ra"
+     ]
     },
     {
      "id": "so-bu-long-nen",
@@ -3548,7 +3854,13 @@
         "3,8–5,8, chọn 6"
        ]
       ]
-     }
+     },
+     "choices": [
+      "(L + B) chia 200–300 ra 3,8–5,8, chọn 6 cho đối xứng",
+      "Mỗi trục cần hai bu lông ở hai đầu, ba trục thì cần 6",
+      "(L × B) chia 200–300 rồi làm tròn xuống 6",
+      "Lấy bằng số bu lông ghép bích cho đồng bộ"
+     ]
     }
    ]
   },
@@ -3615,7 +3927,13 @@
         196
        ]
       ]
-     }
+     },
+     "choices": [
+      "Cấp chậm ngâm dầu, cấp nhanh phun dầu bằng bơm",
+      "Cấp nhanh ngâm dầu, cấp chậm phun dầu bằng bơm",
+      "Cả hai cấp cùng ngâm trong dầu ở đáy hộp",
+      "Cả hai cấp bôi mỡ một lần khi lắp ráp"
+     ]
     },
     {
      "id": "dang-dau-cao",
@@ -3681,7 +3999,13 @@
         "70 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Bánh 4 ngập quá 1/3 bán kính: tổn hao, nóng dầu, dễ rò",
+      "Dầu sẽ chạm bánh 1 làm bánh 1 bị trượt răng",
+      "Hộp quá nặng, bu lông nền không chịu được",
+      "Dầu nhiều làm răng nguội quá nhanh, dễ bị giòn và gãy"
+     ]
     },
     {
      "id": "muc-dau",
@@ -3764,7 +4088,13 @@
         "211 mm"
        ]
       ]
-     }
+     },
+     "choices": [
+      "MIN ngập hết chiều cao răng, MAX khoảng 1/4 bán kính bánh 4",
+      "MIN vừa chạm đỉnh răng bánh 4, MAX ngập tới tâm bánh răng 4",
+      "MIN ngập bánh răng 2, MAX ngập cả ba trục",
+      "MIN bằng nửa chiều cao hộp, MAX ngang mặt ghép"
+     ]
     },
     {
      "id": "tham-dau",
@@ -3804,7 +4134,13 @@
         242
        ]
       ]
-     }
+     },
+     "choices": [
+      "Dừng máy, lau que, cắm lại rồi xem vết dầu giữa hai vạch",
+      "Để máy chạy, rút que ra và đọc ngay vết dầu",
+      "Dừng máy, mở nút tháo dầu rồi xem dầu có chảy ra không",
+      "Dừng máy, rút que ra đọc luôn, không cần lau"
+     ]
     },
     {
      "id": "boi-tron-o",
@@ -3868,7 +4204,13 @@
         92
        ]
       ]
-     }
+     },
+     "choices": [
+      "Mỡ, vì hộp quay chậm nên dầu không bắn tóe tới ổ",
+      "Dầu bắn tóe, vì bánh răng quay nhanh hất dầu lên",
+      "Dầu ngâm, vì ba ổ đều nằm dưới mức dầu MAX",
+      "Không cần bôi trơn, vì ổ bi có ma sát lăn rất nhỏ"
+     ]
     },
     {
      "id": "vong-chan-dau",
@@ -3929,7 +4271,13 @@
         50
        ]
       ]
-     }
+     },
+     "choices": [
+      "Ngăn dầu trong hộp vào ổ làm trôi mỡ",
+      "Ngăn bụi từ ngoài theo trục vào trong hộp",
+      "Hất dầu lên bôi trơn bánh răng cấp nhanh",
+      "Chặn vòng ngoài ổ lăn không bị xoay"
+     ]
     },
     {
      "id": "phot",
@@ -3988,7 +4336,13 @@
         32
        ]
       ]
-     }
+     },
+     "choices": [
+      "Trong ba nắp ổ hở, ngăn bụi vào và giữ chất bôi trơn",
+      "Trong cả sáu nắp ổ, ngăn dầu vào làm trôi mỡ",
+      "Giữa nắp hộp và thân hộp, ngăn dầu rò qua mặt ghép",
+      "Giữa ổ lăn và bánh răng, giữ khoảng cách dọc trục"
+     ]
     },
     {
      "id": "bac-lot",
@@ -4027,7 +4381,13 @@
         110
        ]
       ]
-     }
+     },
+     "choices": [
+      "Cho phớt cọ vào, mòn thì thay bạc chứ không hỏng trục",
+      "Làm ổ trượt đỡ đầu trục thay cho ổ lăn",
+      "Truyền mô-men từ khớp nối vào trục",
+      "Tăng đường kính để đầu trục chịu mô-men xoắn tốt hơn"
+     ]
     }
    ]
   },
@@ -4109,7 +4469,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "H7/k6, lắp trung gian: đồng tâm tốt mà vẫn tháo được",
+      "H7/k6, lắp chặt: tự truyền mô-men, không cần then",
+      "H7/d11, lắp lỏng: dễ tháo lắp bánh răng",
+      "D8/k6, lắp lỏng: bánh răng trượt được trên trục"
+     ]
     },
     {
      "id": "lap-o-lan",
@@ -4200,7 +4566,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "Vòng trong với trục k6, vòng ngoài với lỗ H7",
+      "Vòng trong với trục d11, vòng ngoài với lỗ H7",
+      "Vòng trong với trục k6, vòng ngoài với lỗ P9",
+      "Vòng trong với trục h9, vòng ngoài với lỗ D8"
+     ]
     },
     {
      "id": "vong-ngoai-long",
@@ -4270,7 +4642,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "Xê dịch được khi trục giãn nở, rãnh lăn mòn đều",
+      "Giúp vòng ngoài quay cùng trục nên giảm ma sát",
+      "Để mỡ chảy vào giữa vòng ngoài và vỏ hộp",
+      "Giảm tiếng ồn vì vòng ngoài không chạm vỏ"
+     ]
     },
     {
      "id": "nap-o-d11",
@@ -4328,7 +4706,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "Nắp chỉ chặn và che kín, không cần đồng tâm chính xác",
+      "Nắp phải xoay được theo trục khi hộp làm việc",
+      "Nắp ổ nóng lên nhiều, cần khe hở rộng để giãn nở nhiệt",
+      "Khe hở rộng để dầu chảy qua bôi trơn ổ"
+     ]
     },
     {
      "id": "bac-d8",
@@ -4385,7 +4769,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "Trục giữ k6 chung với ngõng ổ, làm lỏng bằng lỗ bạc D8",
+      "Bạc cần lắp chặt nên phải dùng trục k6",
+      "Lỗ D8 dễ gia công hơn H7, còn trục thì chọn k6 cho rẻ",
+      "Trục k6 giúp bạc quay tự do quanh trục"
+     ]
     },
     {
      "id": "then-p9",
@@ -4443,7 +4833,13 @@
         }
        ]
       }
-     }
+     },
+     "choices": [
+      "Rãnh P9, then h9: lắp sít để không rơ khi đổi chiều",
+      "Rãnh H7, then k6: lắp trung gian để dễ căn giữa",
+      "Rãnh D8, then h9: lắp lỏng để then trượt dọc được",
+      "Rãnh H7, then d11: lắp lỏng để tháo nhanh bằng tay"
+     ]
     },
     {
      "id": "dung-sai-aw",
@@ -4482,7 +4878,13 @@
         34
        ]
       ]
-     }
+     },
+     "choices": [
+      "Gần quá thì kẹt răng, xa quá thì va đập và ăn khớp ít",
+      "Để hai bánh răng đổi chỗ cho nhau được khi lắp",
+      "Để ổ lăn có khe hở dọc trục khi giãn nở nhiệt",
+      "Để tỉ số truyền không đổi khi khoảng cách thay đổi"
+     ]
     }
    ]
   },
@@ -4542,7 +4944,13 @@
        1240
       ],
       "marks": []
-     }
+     },
+     "choices": [
+      "Kích thước bao, lắp ghép, lắp đặt và khoảng cách trục",
+      "Kích thước chi tiết của mọi bề mặt để đem gia công",
+      "Chỉ kích thước bao, còn lại xem ở bản vẽ chi tiết",
+      "Kích thước răng, góc lượn và độ nhám từng bề mặt"
+     ]
     },
     {
      "id": "dau-truc-ra",
@@ -4589,7 +4997,13 @@
        ]
       ],
       "hideMarks": true
-     }
+     },
+     "choices": [
+      "Trục vào bên phải, Ø22; trục ra bên trái, Ø50, hai đầu",
+      "Trục vào bên trái, Ø50, hai đầu; trục ra bên phải, Ø22",
+      "Trục vào ở giữa, Ø36; trục ra bên trái, Ø50, hai đầu",
+      "Trục vào bên phải, Ø22; trục ra ở giữa, Ø38"
+     ]
     },
     {
      "id": "so-17-22",
@@ -4648,7 +5062,13 @@
         45
        ]
       ]
-     }
+     },
+     "choices": [
+      "17 là bánh răng 4 cấp chậm, 22 là bánh răng 2 cấp nhanh",
+      "17 là bánh răng 2 cấp nhanh, 22 là bánh răng 4 cấp chậm",
+      "17 là bánh răng 3 cấp chậm, 22 là bánh răng 1 cấp nhanh",
+      "17 là nắp ổ trục III, 22 là nắp ổ trục II"
+     ]
     },
     {
      "id": "so-6-27",
@@ -4690,7 +5110,13 @@
         45
        ]
       ]
-     }
+     },
+     "choices": [
+      "6 là đệm điều chỉnh, 27 là vòng chắn dầu trục II",
+      "6 là vòng chắn dầu trục II, 27 là đệm điều chỉnh",
+      "6 là đệm vênh, 27 là phớt dạ trục II",
+      "6 là nắp ổ kín, 27 là bạc lót trục II"
+     ]
     },
     {
      "id": "so-19-7",
@@ -4752,7 +5178,13 @@
         45
        ]
       ]
-     }
+     },
+     "choices": [
+      "19 là nắp hở có phớt cho trục III, 7 là nắp kín trục II",
+      "19 là nắp kín của trục III, 7 là nắp hở có phớt trục II",
+      "19 là nắp bằng thép cho trục III, 7 là nắp gang trục II",
+      "19 là nắp hở của trục I, 7 là nắp kín của trục III"
+     ]
     },
     {
      "id": "so-40-45-48",
@@ -4806,7 +5238,13 @@
         40
        ]
       ]
-     }
+     },
+     "choices": [
+      "40 nút thông hơi, 45 que thăm dầu, 48 nút tháo dầu",
+      "40 nút tháo dầu, 45 que thăm dầu, 48 nút thông hơi",
+      "40 que thăm dầu, 45 nút tháo dầu, 48 nút thông hơi",
+      "40 nút thông hơi, 45 chốt định vị, 48 bu lông nền"
+     ]
     },
     {
      "id": "trinh-tu-lap",
@@ -4869,7 +5307,13 @@
         724
        ]
       ]
-     }
+     },
+     "choices": [
+      "Lắp thành cụm trục, đặt vào thân, đậy nắp, đóng chốt, siết bu lông",
+      "Đậy nắp, siết bu lông, rồi luồn từng trục qua lỗ ổ vào hộp",
+      "Đặt trục trần vào thân, đậy nắp, rồi lắp bánh răng qua cửa thăm",
+      "Đổ dầu, đặt cụm trục vào thân, siết bu lông, rồi đóng chốt"
+     ]
     },
     {
      "id": "kiem-tra-an-khop",
@@ -4913,7 +5357,13 @@
         114
        ]
       ]
-     }
+     },
+     "choices": [
+      "Bôi sơn lên răng, quay nhẹ rồi xem vết tiếp xúc",
+      "Cho chạy đủ tải rồi nghe tiếng ồn của hộp",
+      "Đo lại khoảng cách trục bằng thước cặp",
+      "Chạy thử một giờ rồi xem mức dầu có giảm không"
+     ]
     }
    ]
   },
@@ -4984,7 +5434,13 @@
        "kind": "chain",
        "values": true
       }
-     }
+     },
+     "choices": [
+      "Chấp nhận để khỏi thêm cấp ba; đã kiểm bền và khoảng hở",
+      "Khoảng 8 đến 40 chỉ áp dụng cho hộp giảm tốc một cấp",
+      "Tỉ số càng lớn thì bánh răng càng nhỏ gọn",
+      "Em tính nhầm, tỉ số thật của hộp chỉ là 40"
+     ]
     },
     {
      "id": "then-sat",
@@ -5056,7 +5512,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Vẫn đạt vì tải êm; muốn chắc hơn thì dùng then dài 80 mm",
+      "Không đạt, phải bỏ then và hàn bánh răng vào trục",
+      "Vẫn đạt; muốn chắc hơn thì giảm chiều dài then",
+      "Không sao, vì then chỉ định vị chứ không truyền mô-men"
+     ]
     },
     {
      "id": "thanh-rang-sat",
@@ -5134,7 +5596,13 @@
         "unit": "MPa"
        }
       ]
-     }
+     },
+     "choices": [
+      "Vẫn đạt nếu mặt răng đủ nhẵn; muốn dư thì tăng bề rộng lên 25 mm",
+      "Không đạt, vì phải dư ít nhất 10% mới được dùng",
+      "Vẫn đạt; muốn dư hơn thì giảm bề rộng xuống 15 mm",
+      "Không đáng lo, vì thanh răng đứng yên trên cột nên không bị mỏi"
+     ]
     },
     {
      "id": "mat-dien",
@@ -5213,7 +5681,13 @@
         "620 N.m"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Có thể tụt, nên cơ cấu nâng bắt buộc có phanh thường đóng",
+      "Không, vì hộp giảm tốc bánh răng trụ hai cấp tự hãm được",
+      "Không, vì tỉ số truyền 60 đủ lớn để giữ xe",
+      "Có thể tụt, nhưng ma sát con lăn sẽ giữ xe lại"
+     ]
     },
     {
      "id": "dau-truc-22",
@@ -5261,7 +5735,13 @@
         114
        ]
       ]
-     }
+     },
+     "choices": [
+      "Công thức chỉ để sơ bộ; 22 hợp lỗ khớp nối và vẫn dư bền",
+      "Công thức đó chỉ dùng cho trục ra, không dùng cho trục vào",
+      "Lấy 22 vì ổ 305 có đường kính trong là 22",
+      "Lấy 22 vì tính bền ra đúng 22, không thể lớn hơn"
+     ]
     },
     {
      "id": "xoan-doi-xung",
@@ -5301,7 +5781,13 @@
        "title": "Mô-men xoắn: thực tế và khi tính",
        "pulsating": true
       }
-     }
+     },
+     "choices": [
+      "Thực tế chỉ mạch động; lấy đối xứng là nặng hơn, thiên về an toàn",
+      "Mô-men xoắn đổi dấu thật sự mỗi khi xe chuyển từ nâng sang hạ hàng",
+      "Trục quay nên ứng suất xoắn luôn đổi dấu sau mỗi vòng",
+      "Lấy đối xứng nhẹ hơn mạch động nên trục dễ đạt hơn"
+     ]
     },
     {
      "id": "bom-dau",
@@ -5373,7 +5859,13 @@
         196
        ]
       ]
-     }
+     },
+     "choices": [
+      "Bơm là cụm riêng ngoài hộp; bản vẽ nên bổ sung lỗ dẫn và vòi phun",
+      "Bơm nằm trong hộp, ngay dưới bánh răng 4 nên bị che mất trên hình",
+      "Không có bơm, cấp nhanh thật ra ngâm trong dầu",
+      "Bơm được vẽ ở vị trí số 45, cạnh mức dầu"
+     ]
     },
     {
      "id": "he-so-ks",
@@ -5435,7 +5927,13 @@
         "2,5"
        ]
       ]
-     }
+     },
+     "choices": [
+      "Trục III lấy giá trị cao hơn, thiên về an toàn; hệ số vẫn đạt 5,0",
+      "Trục III quay nhanh hơn trục II nên ứng suất tập trung nhiều hơn",
+      "Trục II không có rãnh then nên hệ số nhỏ hơn",
+      "Trục III ghi nhầm, hệ số đúng phải nhỏ hơn 1"
+     ]
     },
     {
      "id": "tu-danh-gia",
@@ -5476,7 +5974,13 @@
        1488
       ],
       "marks": []
-     }
+     },
+     "choices": [
+      "Dùng then dài hơn, bánh răng công tác rộng 25 mm, tính thêm phanh",
+      "Giảm đường kính trục III xuống 42 mm, bỏ bớt ổ lăn",
+      "Đổi sang động cơ 1450 vg/ph cho rẻ, giữ nguyên hộp giảm tốc hai cấp",
+      "Không sửa gì, vì mọi kiểm nghiệm đều dư rất nhiều"
+     ]
     }
    ]
   }
@@ -5484,106 +5988,828 @@
  "facts": [
   {
    "title": "Truyền động",
-   "rows": [
-    [
-     "Động cơ",
-     "3K112Ma8: 1,1 kW, 715 vg/ph"
-    ],
-    [
-     "Tỉ số truyền",
-     "9 × 6,68 = 60,12"
-    ],
-    [
-     "Tốc độ trục I, II, III",
-     "715; 79,44; 11,89 vg/ph"
-    ],
-    [
-     "Mô-men trục I, II, III",
-     "11; 96; 620 N.m"
-    ],
-    [
-     "Vận tốc nâng",
-     "5,978 m/phút, lệch 0,37%"
-    ]
+   "cards": [
+    {
+     "title": "Động cơ",
+     "figure": {
+      "sheet": "iso",
+      "view": [
+       120,
+       270,
+       180,
+       140
+      ],
+      "marks": [
+       [
+        184,
+        347,
+        38,
+        52
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Mã động cơ",
+       "value": "3K112Ma8"
+      },
+      {
+       "label": "Công suất",
+       "value": "1,1",
+       "unit": "kW"
+      },
+      {
+       "label": "Tốc độ",
+       "value": "715",
+       "unit": "vg/ph"
+      }
+     ],
+     "tip": "Số 8 ở cuối mã là 8 cực, nên động cơ này quay chậm. Máy cần 0,837 kW nên chọn loại 1,1 kW."
+    },
+    {
+     "title": "Tỉ số truyền",
+     "figure": {
+      "sketch": {
+       "kind": "chain"
+      }
+     },
+     "numbers": [
+      {
+       "label": "Cấp nhanh, bánh 1 và 2",
+       "value": "9"
+      },
+      {
+       "label": "Cấp chậm, bánh 3 và 4",
+       "value": "6,68"
+      },
+      {
+       "label": "Cả hộp",
+       "value": "60,12"
+      }
+     ],
+     "tip": "Lấy số răng bánh lớn chia bánh nhỏ: 180 / 20 = 9 và 167 / 25 = 6,68. Nhân lại ra 60,12."
+    },
+    {
+     "title": "Ba trục: càng về sau càng chậm và càng khỏe",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       440,
+       60,
+       1320,
+       1330
+      ],
+      "marks": [
+       [
+        1611,
+        240,
+        84,
+        724
+       ],
+       [
+        1250,
+        474,
+        108,
+        494
+       ],
+       [
+        668,
+        98,
+        162,
+        1244
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Tốc độ trục I",
+       "value": "715",
+       "unit": "vg/ph",
+       "at": 0
+      },
+      {
+       "label": "Mô‑men trục I",
+       "value": "11",
+       "unit": "N.m",
+       "at": 0
+      },
+      {
+       "label": "Tốc độ trục II",
+       "value": "79,44",
+       "unit": "vg/ph",
+       "at": 1
+      },
+      {
+       "label": "Mô‑men trục II",
+       "value": "96",
+       "unit": "N.m",
+       "at": 1
+      },
+      {
+       "label": "Tốc độ trục III",
+       "value": "11,89",
+       "unit": "vg/ph",
+       "at": 2
+      },
+      {
+       "label": "Mô‑men trục III",
+       "value": "620",
+       "unit": "N.m",
+       "at": 2
+      }
+     ],
+     "tip": "Qua cấp nhanh, tốc độ giảm 9 lần thì mô-men tăng gần 9 lần: từ 11 lên 96. Hụt một chút vì ma sát."
+    },
+    {
+     "title": "Vận tốc nâng",
+     "figure": {
+      "sheet": "iso",
+      "view": [
+       40,
+       110,
+       350,
+       330
+      ],
+      "marks": []
+     },
+     "numbers": [
+      {
+       "label": "Vận tốc thật",
+       "value": "5,978",
+       "unit": "m/phút"
+      },
+      {
+       "label": "Sai lệch",
+       "value": "0,37",
+       "unit": "%"
+      }
+     ],
+     "tip": "Đề cho 6 m/phút. Số răng phải nguyên nên vận tốc thật lệch đi một chút, vẫn dưới mức cho phép 3%."
+    }
    ]
   },
   {
    "title": "Bánh răng",
-   "rows": [
-    [
-     "Cấp nhanh",
-     "m 1,5; z 20/180; aw 150; rộng 46/38"
-    ],
-    [
-     "Cấp chậm",
-     "m 2,5; z 25/167; aw 240; rộng 72/67"
-    ],
-    [
-     "Thanh răng",
-     "m 8; z 20; d 160; rộng 20"
-    ],
-    [
-     "Độ rắn",
-     "HB 245 bánh nhỏ, 230 bánh lớn"
-    ],
-    [
-     "Tiếp xúc cấp nhanh",
-     "408 < 433,6 MPa"
-    ],
-    [
-     "Tiếp xúc cấp chậm",
-     "425,8 < 433,6 MPa"
-    ],
-    [
-     "Tiếp xúc thanh răng",
-     "479 < 481,8 MPa"
-    ]
+   "cards": [
+    {
+     "title": "Cấp nhanh",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       960,
+       460,
+       760,
+       400
+      ],
+      "marks": [
+       [
+        1610,
+        570,
+        84,
+        114
+       ],
+       [
+        986,
+        570,
+        632,
+        112
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Số răng bánh 1",
+       "value": "20",
+       "at": 0
+      },
+      {
+       "label": "Số răng bánh 2",
+       "value": "180",
+       "at": 1
+      },
+      {
+       "label": "Bề rộng bánh 1",
+       "value": "46",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Bề rộng bánh 2",
+       "value": "38",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Mô-đun",
+       "value": "1,5"
+      },
+      {
+       "label": "Khoảng cách trục",
+       "value": "150",
+       "unit": "mm"
+      }
+     ],
+     "tip": "Kiểm lại khoảng cách trục: 1,5 × (20 + 180) / 2 = 150. Bánh nhỏ luôn rộng hơn để ăn khớp đủ."
+    },
+    {
+     "title": "Cấp chậm",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       230,
+       480,
+       1190,
+       580
+      ],
+      "marks": [
+       [
+        1224,
+        698,
+        162,
+        174
+       ],
+       [
+        256,
+        678,
+        974,
+        192
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Số răng bánh 3",
+       "value": "25",
+       "at": 0
+      },
+      {
+       "label": "Số răng bánh 4",
+       "value": "167",
+       "at": 1
+      },
+      {
+       "label": "Bề rộng bánh 3",
+       "value": "72",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Bề rộng bánh 4",
+       "value": "67",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Mô-đun",
+       "value": "2,5"
+      },
+      {
+       "label": "Khoảng cách trục",
+       "value": "240",
+       "unit": "mm"
+      }
+     ],
+     "tip": "Kiểm lại khoảng cách trục: 2,5 × (25 + 167) / 2 = 240. Mô-men lớn hơn nên răng to hơn và bánh rộng hơn cấp nhanh."
+    },
+    {
+     "title": "Bánh răng và thanh răng nâng",
+     "figure": {
+      "sheet": "iso",
+      "view": [
+       115,
+       255,
+       150,
+       130
+      ],
+      "marks": [
+       [
+        140,
+        312,
+        38,
+        42
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Mô-đun",
+       "value": "8"
+      },
+      {
+       "label": "Số răng",
+       "value": "20"
+      },
+      {
+       "label": "Đường kính",
+       "value": "160",
+       "unit": "mm"
+      },
+      {
+       "label": "Bề rộng",
+       "value": "20",
+       "unit": "mm"
+      }
+     ],
+     "tip": "Chỉ cần nhớ 8 và 20: đường kính là 8 × 20 = 160 mm. Bề rộng cũng là 20."
+    },
+    {
+     "title": "Độ bền tiếp xúc",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       1120,
+       530,
+       640,
+       380
+      ],
+      "marks": [
+       [
+        1586,
+        580,
+        30,
+        94
+       ],
+       [
+        1190,
+        690,
+        50,
+        188
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Cấp nhanh",
+       "value": "408",
+       "unit": "MPa",
+       "at": 0,
+       "limit": 433.6
+      },
+      {
+       "label": "Cấp chậm",
+       "value": "425,8",
+       "unit": "MPa",
+       "at": 1,
+       "limit": 433.6
+      },
+      {
+       "label": "Thanh răng",
+       "value": "479",
+       "unit": "MPa",
+       "limit": 481.8
+      },
+      {
+       "label": "Độ cứng bánh nhỏ",
+       "value": "245",
+       "unit": "HB"
+      },
+      {
+       "label": "Độ cứng bánh lớn",
+       "value": "230",
+       "unit": "HB"
+      }
+     ],
+     "tip": "Cả ba đều đạt, thanh răng sát giới hạn nhất. Bánh nhỏ quay nhiều vòng hơn nên làm cứng hơn."
+    }
    ]
   },
   {
    "title": "Trục, then, ổ",
-   "rows": [
-    [
-     "Trục I",
-     "đầu 22, ngõng 25, ổ 305"
-    ],
-    [
-     "Trục II",
-     "ngõng 30, bánh răng 38 và 36, ổ 306"
-    ],
-    [
-     "Trục III",
-     "đầu 50, ngõng 55, bánh răng 60, ổ 311"
-    ],
-    [
-     "An toàn mỏi trục I, II, III",
-     "3,89; 3,33; 5,01 (cần 2,5)"
-    ],
-    [
-     "Then bánh răng 4",
-     "18×11×70, dập 99,4 < 100 MPa"
-    ]
+   "cards": [
+    {
+     "title": "Trục I, trục vào",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       1390,
+       232,
+       524,
+       352
+      ],
+      "marks": [
+       [
+        1626,
+        245,
+        54,
+        112
+       ],
+       [
+        1621,
+        532,
+        64,
+        42
+       ],
+       [
+        1579,
+        484,
+        148,
+        46
+       ]
+      ],
+      "covers": [
+       [
+        1624,
+        292,
+        58,
+        22
+       ],
+       [
+        1622,
+        438,
+        60,
+        22
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Đầu trục",
+       "value": "Ø22",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Chỗ lắp ổ",
+       "value": "Ø25",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Ổ lăn",
+       "value": "305",
+       "at": 2
+      },
+      {
+       "label": "An toàn mỏi, cần 2,5",
+       "value": "3,89"
+      }
+     ],
+     "tip": "Lấy hai số cuối của mã ổ nhân 5 ra đường kính trục: 05 × 5 = 25."
+    },
+    {
+     "title": "Trục II, trục giữa",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       980,
+       460,
+       650,
+       520
+      ],
+      "marks": [
+       [
+        1268,
+        868,
+        74,
+        96
+       ],
+       [
+        1259,
+        576,
+        92,
+        104
+       ],
+       [
+        1262,
+        702,
+        86,
+        164
+       ],
+       [
+        1219,
+        481,
+        172,
+        50
+       ]
+      ],
+      "covers": [
+       [
+        1266,
+        496,
+        78,
+        22
+       ],
+       [
+        1264,
+        536,
+        82,
+        22
+       ],
+       [
+        1260,
+        638,
+        90,
+        22
+       ],
+       [
+        1260,
+        760,
+        90,
+        22
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Chỗ lắp ổ",
+       "value": "Ø30",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Chỗ bánh 2",
+       "value": "Ø38",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Chỗ bánh 3",
+       "value": "Ø36",
+       "unit": "mm",
+       "at": 2
+      },
+      {
+       "label": "Ổ lăn",
+       "value": "306",
+       "at": 3
+      },
+      {
+       "label": "An toàn mỏi, cần 2,5",
+       "value": "3,33"
+      }
+     ],
+     "tip": "Mã ổ 306: 06 × 5 = 30. Trục này có hệ số an toàn thấp nhất trong ba trục nhưng vẫn đạt."
+    },
+    {
+     "title": "Trục III, trục ra",
+     "figure": {
+      "sheet": "plan",
+      "view": [
+       400,
+       95,
+       700,
+       800
+      ],
+      "marks": [
+       [
+        690,
+        106,
+        118,
+        256
+       ],
+       [
+        684,
+        534,
+        132,
+        62
+       ],
+       [
+        679,
+        680,
+        140,
+        182
+       ],
+       [
+        608,
+        458,
+        282,
+        74
+       ]
+      ],
+      "covers": [
+       [
+        702,
+        429,
+        94,
+        22
+       ],
+       [
+        702,
+        758,
+        94,
+        22
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Đầu trục",
+       "value": "Ø50",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Chỗ lắp ổ",
+       "value": "Ø55",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Chỗ bánh 4",
+       "value": "Ø60",
+       "unit": "mm",
+       "at": 2
+      },
+      {
+       "label": "Ổ lăn",
+       "value": "311",
+       "at": 3
+      },
+      {
+       "label": "An toàn mỏi, cần 2,5",
+       "value": "5,01"
+      }
+     ],
+     "tip": "Mã ổ 311: 11 × 5 = 55. Từ ngoài vào trong to dần: 50, 55, 60."
+    },
+    {
+     "title": "Then của bánh 4",
+     "figure": {
+      "sketch": {
+       "kind": "key"
+      }
+     },
+     "numbers": [
+      {
+       "label": "Rộng",
+       "value": "18",
+       "unit": "mm"
+      },
+      {
+       "label": "Cao",
+       "value": "11",
+       "unit": "mm"
+      },
+      {
+       "label": "Dài",
+       "value": "70",
+       "unit": "mm"
+      },
+      {
+       "label": "Ứng suất dập",
+       "value": "99,4",
+       "unit": "MPa",
+       "limit": 100
+      }
+     ],
+     "tip": "Ứng suất dập gần chạm giới hạn 100 MPa, nên thầy dễ hỏi chỗ này. Muốn dư hơn thì làm then dài hơn."
+    }
    ]
   },
   {
    "title": "Vỏ và dầu",
-   "rows": [
-    [
-     "Vỏ",
-     "GX15-32, dày 11, nắp 10 mm"
-    ],
-    [
-     "Bu lông",
-     "nền M20, cạnh ổ M16, bích M14"
-    ],
-    [
-     "Bánh 4 ngập dầu",
-     "16 mm (MIN), 53 mm (MAX)"
-    ],
-    [
-     "Kích thước bao",
-     "810 × 531 × 510 mm"
-    ]
+   "cards": [
+    {
+     "title": "Vỏ hộp",
+     "figure": {
+      "sheet": "front",
+      "view": [
+       170,
+       140,
+       1680,
+       1030
+      ],
+      "marks": [
+       [
+        1676,
+        830,
+        40,
+        170
+       ],
+       [
+        965,
+        205,
+        100,
+        62
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Vật liệu",
+       "value": "GX15-32"
+      },
+      {
+       "label": "Thân dày",
+       "value": "11",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Nắp dày",
+       "value": "10",
+       "unit": "mm",
+       "at": 1
+      },
+      {
+       "label": "Dài",
+       "value": "810",
+       "unit": "mm"
+      },
+      {
+       "label": "Rộng",
+       "value": "531",
+       "unit": "mm"
+      },
+      {
+       "label": "Cao",
+       "value": "510",
+       "unit": "mm"
+      }
+     ],
+     "tip": "GX là gang xám. Thân chứa dầu và đỡ ổ nên dày hơn nắp 1 mm."
+    },
+    {
+     "title": "Bu lông",
+     "figure": {
+      "sheet": "front",
+      "view": [
+       180,
+       470,
+       1120,
+       700
+      ],
+      "marks": [
+       [
+        992,
+        1092,
+        70,
+        64
+       ],
+       [
+        1068,
+        510,
+        66,
+        244
+       ],
+       [
+        252,
+        552,
+        66,
+        160
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Bắt xuống nền",
+       "value": "M20",
+       "at": 0
+      },
+      {
+       "label": "Cạnh ổ",
+       "value": "M16",
+       "at": 1
+      },
+      {
+       "label": "Ghép bích",
+       "value": "M14",
+       "at": 2
+      }
+     ],
+     "tip": "Nền giữ cả hộp nên to nhất. Cạnh ổ chịu lực từ trục nên to hơn bích: 20, 16, 14."
+    },
+    {
+     "title": "Bánh 4 ngập dầu bao nhiêu",
+     "figure": {
+      "sheet": "front",
+      "view": [
+       500,
+       820,
+       900,
+       300
+      ],
+      "marks": [
+       [
+        600,
+        998,
+        70,
+        30
+       ],
+       [
+        740,
+        926,
+        70,
+        102
+       ]
+      ]
+     },
+     "numbers": [
+      {
+       "label": "Ngập ở mức MIN",
+       "value": "16",
+       "unit": "mm",
+       "at": 0
+      },
+      {
+       "label": "Ngập ở mức MAX",
+       "value": "53",
+       "unit": "mm",
+       "at": 1
+      }
+     ],
+     "tip": "Mức MIN đủ ngập hết răng, vì răng cao 5,6 mm. Mức MAX chưa tới 70 mm, tức 1/3 bán kính bánh 4."
+    }
    ]
   }
  ]

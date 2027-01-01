@@ -24,7 +24,7 @@ function Table({ columns, rows, onOpen }: {
               <th
                 key={column}
                 scope="col"
-                className={`whitespace-nowrap px-4 py-3 font-medium ${idx === 0 ? 'sticky left-0 bg-white dark:bg-slate-900' : ''}`}
+                className={`whitespace-nowrap px-3 py-3 font-medium ${idx === 0 ? 'sticky left-0 bg-white dark:bg-slate-900' : ''}`}
               >
                 {column}
               </th>
@@ -34,7 +34,7 @@ function Table({ columns, rows, onOpen }: {
         <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
           {rows.map((row) => (
             <tr key={row.id}>
-              <th scope="row" className="sticky left-0 min-w-36 bg-white px-4 py-1 font-normal dark:bg-slate-900">
+              <th scope="row" className="sticky left-0 min-w-36 bg-white px-3 py-1 font-normal dark:bg-slate-900">
                 <button
                   type="button"
                   onClick={() => onOpen(row.id)}
@@ -44,12 +44,12 @@ function Table({ columns, rows, onOpen }: {
                 </button>
               </th>
               {row.values.map((value, idx) => (
-                <td key={idx} className="px-4 py-1">
+                <td key={idx} className="px-3 py-1">
                   <ComplexityValue value={value} />
                 </td>
               ))}
               {row.note !== undefined && (
-                <td className="whitespace-nowrap px-4 py-1 text-slate-600 dark:text-slate-400">{row.note}</td>
+                <td className="whitespace-nowrap px-3 py-1 text-slate-600 dark:text-slate-400">{row.note}</td>
               )}
             </tr>
           ))}
