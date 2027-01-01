@@ -11,6 +11,7 @@ import type {
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IeltsSkill } from './types/ielts';
 import { baseQuiz } from './utils/practiceData';
+import { useStudyTimer } from './hooks/useStudyTimer';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
 import { ExamCountdown } from './components/layout/ExamCountdown';
@@ -35,6 +36,7 @@ export function App() {
     'study-hub-active-course',
     'dsa'
   );
+  useStudyTimer(activeCourse);
   const [activeTab, setActiveTab] = useState<ActiveTab>('cheatsheet');
   const [ieltsSkill, setIeltsSkill] = useState<IeltsSkill>('listening');
 

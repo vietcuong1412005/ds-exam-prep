@@ -1,7 +1,20 @@
-import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, GraduationCap, Languages, Moon, Sun } from 'lucide-react';
+import {
+  BookOpen,
+  BrainCircuit,
+  Clock,
+  ExternalLink,
+  FlaskConical,
+  GitFork,
+  GraduationCap,
+  Languages,
+  Moon,
+  Settings,
+} from 'lucide-react';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
 import type { Theme } from '../../hooks/useTheme';
+import { HeaderMenu } from './HeaderMenu';
+import { StudyTimePanel } from './StudyTimePanel';
 
 interface HeaderProps {
   activeCourse: ActiveCourse;
@@ -138,29 +151,41 @@ export function Header({
         ) : null}
 
         {/* Right Controls */}
-        <div className="order-2 flex items-center gap-2 lg:order-3">
-          {activeCourse === 'ml' && (
-            <a
-              href="./ml-study/index.html"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-              title="Mở ML Milk Research trong tab trình duyệt riêng"
+        <div className="relative order-2 flex items-center gap-2 lg:order-3">
+          <HeaderMenu label="Thời gian học" icon={Clock}>
+            <StudyTimePanel courses={COURSES} />
+          </HeaderMenu>
+          <HeaderMenu label="Cài đặt" icon={Settings}>
+            <h2 className="mb-2 font-bold">Cài đặt</h2>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={theme === 'dark'}
+              onClick={onToggleTheme}
+              className="flex min-h-11 w-full items-center gap-3 text-left font-medium"
             >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Tab riêng</span>
-            </a>
-          )}
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-            aria-label="Chuyển chế độ Sáng/Tối"
-            title={theme === 'dark' ? 'Chuyển sang Light Mode' : 'Chuyển sang Dark Mode'}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
-          </button>
+              <Moon className="h-4.5 w-4.5 shrink-0" aria-hidden />
+              <span className="flex-1">Chế độ tối</span>
+              <span
+                className={`flex h-6 w-11 items-center rounded-full p-0.5 transition ${
+                  theme === 'dark' ? 'justify-end bg-indigo-500' : 'justify-start bg-slate-300'
+                }`}
+              >
+                <span className="h-5 w-5 rounded-full bg-white shadow-sm" />
+              </span>
+            </button>
+            {activeCourse === 'ml' && (
+              <a
+                href="./ml-study/index.html"
+                target="_blank"
+                rel="noreferrer"
+                className="flex min-h-11 items-center gap-3 font-medium"
+              >
+                <ExternalLink className="h-4.5 w-4.5 shrink-0" aria-hidden />
+                Mở ML trong tab riêng
+              </a>
+            )}
+          </HeaderMenu>
         </div>
       </div>
     </header>
