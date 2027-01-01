@@ -1,4 +1,4 @@
-import { ExternalLink, Moon } from 'lucide-react';
+import { Moon } from 'lucide-react';
 import type { Theme } from '../../hooks/useTheme';
 import { HubPageLayout } from './HubPageLayout';
 
@@ -11,7 +11,7 @@ interface SettingsPageProps {
 export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps) {
   return (
     <HubPageLayout title="Cài đặt" onBack={onBack}>
-      <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white px-5 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           role="switch"
@@ -29,15 +29,6 @@ export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps
             <span className="h-6 w-6 rounded-full bg-white shadow-sm" />
           </span>
         </button>
-        <a
-          href="./ml-study/index.html"
-          target="_blank"
-          rel="noreferrer"
-          className="flex min-h-16 items-center gap-3 font-medium"
-        >
-          <ExternalLink className="h-5 w-5 shrink-0" aria-hidden />
-          Mở ML trong tab riêng
-        </a>
       </div>
     </HubPageLayout>
   );
