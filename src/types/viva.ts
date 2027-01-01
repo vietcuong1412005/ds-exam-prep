@@ -15,6 +15,8 @@ export interface VivaCrop {
   marks: number[][];
   /** Khung làm lộ đáp án nên chỉ hiện sau khi trả lời */
   hideMarks?: boolean;
+  /** Chỗ bản vẽ in sẵn con số, bị che khi đang tự nhớ */
+  covers?: number[][];
 }
 
 export type VivaSketch =
@@ -42,6 +44,8 @@ export interface VivaPrompt {
 
 export interface VivaQuestion extends VivaPrompt {
   id: string;
+  /** Bốn lựa chọn khi luyện trắc nghiệm, câu đầu tiên là đáp án đúng (thứ tự được xáo khi hiện) */
+  choices: [string, string, string, string];
   /** Câu thầy hỏi xoáy thêm */
   follow?: VivaPrompt;
 }
@@ -52,9 +56,32 @@ export interface VivaTopic {
   questions: VivaQuestion[];
 }
 
+export interface VivaFactNumber {
+  label: string;
+  value: string;
+  unit?: string;
+  /** Thứ tự khung trong `figure.marks` mà con số này nói tới */
+  at?: number;
+  /** Giới hạn cho phép, hiện thành thanh so sánh */
+  limit?: number;
+}
+
+/** Một hình và vài con số cần thuộc, `tip` là mẹo nhớ hoặc lý do */
+export interface VivaFactCard {
+  title: string;
+  figure: VivaCrop | { sketch: VivaSketch };
+  numbers: VivaFactNumber[];
+  tip: string;
+}
+
+export interface VivaFactGroup {
+  title: string;
+  cards: VivaFactCard[];
+}
+
 export interface VivaData {
   topics: VivaTopic[];
-  facts: { title: string; rows: [string, string][] }[];
+  facts: VivaFactGroup[];
 }
 
 /** Kết quả gần nhất của từng câu, lưu ở `viva-progress` */

@@ -107,6 +107,7 @@ const vivaIds = new Set();
 for (const q of viva.topics.flatMap((t) => t.questions)) {
   check(!vivaIds.has(q.id), `viva.json > ${q.id}: trùng id`);
   vivaIds.add(q.id);
+  check(q.choices?.length === 4 && new Set(q.choices).size === 4, `viva.json > ${q.id}: cần 4 lựa chọn khác nhau`);
   check(q.figure, `viva.json > ${q.id}: thiếu hình minh họa`);
   for (const crop of [q.figure, q.data?.figure].filter((f) => f?.sheet)) {
     check(existsSync(join(root, 'src/assets/viva', `${crop.sheet}.webp`)), `viva.json > ${q.id}: thiếu ảnh ${crop.sheet}`);
@@ -120,6 +121,23 @@ for (const q of viva.topics.flatMap((t) => t.questions)) {
     for (const point of prompt.points) {
       check(mentions(prompt.answer, point.keys), `viva.json > ${q.id}: câu trả lời mẫu không khớp ý "${point.text}"`);
     }
+  }
+}
+
+for (const card of viva.facts.flatMap((group) => group.cards)) {
+  const where = `viva.json > số liệu "${card.title}"`;
+  check(card.numbers.length > 0 && card.tip, `${where}: thiếu numbers hoặc tip`);
+  check(card.figure.sheet || card.figure.sketch, `${where}: thiếu hình`);
+  const marks = card.figure.marks ?? [];
+  if (card.figure.sheet) {
+    check(existsSync(join(root, 'src/assets/viva', `${card.figure.sheet}.webp`)), `${where}: thiếu ảnh`);
+    const [x, y, w, h] = card.figure.view;
+    const inside = (m) => m[0] < x + w && m[0] + m[2] > x && m[1] < y + h && m[1] + m[3] > y;
+    check([...marks, ...(card.figure.covers ?? [])].every(inside), `${where}: khung nằm ngoài vùng cắt`);
+  }
+  for (const number of card.numbers) {
+    check(number.at === undefined || marks[number.at], `${where}: "${number.label}" trỏ tới khung không có`);
+    check(!number.limit || Number(number.value.replace(',', '.')) <= number.limit, `${where}: "${number.label}" vượt giới hạn`);
   }
 }
 

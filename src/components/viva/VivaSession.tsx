@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import type { VivaQuestion } from '../../types/viva';
 import { BUTTON, BUTTON_PRIMARY, CARD } from '../layout/ui';
+import { VivaChoice } from './VivaChoice';
 import { VivaTurn } from './VivaTurn';
 
+/** choice: trắc nghiệm. talk: trả lời thành câu như lúc bảo vệ. */
+export type VivaMode = 'choice' | 'talk';
+
 interface VivaSessionProps {
+  mode: VivaMode;
   questions: VivaQuestion[];
   onRate: (id: string, result: 'ok' | 'weak') => void;
   onExit: () => void;
   onRetry: (questions: VivaQuestion[]) => void;
 }
 
-export function VivaSession({ questions, onRate, onExit, onRetry }: VivaSessionProps) {
+export function VivaSession({ mode, questions, onRate, onExit, onRetry }: VivaSessionProps) {
   const [index, setIndex] = useState(0);
   const [mainOk, setMainOk] = useState<boolean | null>(null);
   const [following, setFollowing] = useState(false);
@@ -24,7 +29,7 @@ export function VivaSession({ questions, onRate, onExit, onRetry }: VivaSessionP
     return (
       <section className={`${CARD} space-y-5 p-5 sm:p-8`}>
         <h2 className="text-xl font-bold">
-          Em trả lời đủ ý {questions.length - weak.length}/{questions.length} câu
+          Em trả lời {mode === 'choice' ? 'đúng' : 'đủ ý'} {questions.length - weak.length}/{questions.length} câu
         </h2>
         {weak.length > 0 ? (
           <div>
@@ -66,7 +71,7 @@ export function VivaSession({ questions, onRate, onExit, onRetry }: VivaSessionP
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const canFollow = question.follow && !following;
+  const canFollow = mode === 'talk' && question.follow && !following;
   const answered = following ? followOk !== null : mainOk !== null;
 
   return (
@@ -80,14 +85,25 @@ export function VivaSession({ questions, onRate, onExit, onRetry }: VivaSessionP
         </button>
       </div>
 
-      <VivaTurn
-        key={question.id}
-        prompt={question}
-        onResult={(ok) => {
-          setMainOk(ok);
-          rate(ok, followOk);
-        }}
-      />
+      {mode === 'choice' ? (
+        <VivaChoice
+          key={question.id}
+          question={question}
+          onResult={(ok) => {
+            setMainOk(ok);
+            rate(ok, null);
+          }}
+        />
+      ) : (
+        <VivaTurn
+          key={question.id}
+          prompt={question}
+          onResult={(ok) => {
+            setMainOk(ok);
+            rate(ok, followOk);
+          }}
+        />
+      )}
 
       {following && question.follow && (
         <div className="border-t border-slate-200 pt-6 dark:border-slate-800">

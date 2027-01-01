@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, GraduationCap } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { VivaPrompt } from '../../types/viva';
 import { mentions } from '../../utils/vivaMatch';
 import { BUTTON, BUTTON_PRIMARY, FIELD } from '../layout/ui';
-import { VivaEvidence } from './VivaEvidence';
-import { VivaFigure } from './VivaFigure';
-import { VivaSketch } from './VivaSketch';
+import { VivaAnswer, VivaAsk } from './VivaAsk';
 
 interface VivaTurnProps {
   prompt: VivaPrompt;
@@ -26,13 +24,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
   const [draft, setDraft] = useState('');
   const [said, setSaid] = useState<string | null>(null);
   const [got, setGot] = useState<boolean[]>([]);
-  const askRef = useRef<HTMLParagraphElement>(null);
   const replyRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    askRef.current?.focus({ preventScroll: true });
-    askRef.current?.scrollIntoView({ block: 'center' });
-  }, []);
 
   useEffect(() => {
     if (said !== null) replyRef.current?.focus({ preventScroll: true });
@@ -50,25 +42,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
 
   return (
     <div className="space-y-5">
-      <div className="flex gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
-          <GraduationCap className="h-5 w-5" aria-hidden />
-        </span>
-        <p ref={askRef} tabIndex={-1} className="pt-1.5 text-lg font-semibold leading-relaxed outline-none">
-          <span className="sr-only">Thầy hỏi: </span>
-          {prompt.ask}
-        </p>
-      </div>
-
-      {prompt.figure && (
-        <div className="sm:pl-13">
-          {'sketch' in prompt.figure ? (
-            <VivaSketch sketch={prompt.figure.sketch} />
-          ) : (
-            <VivaFigure crop={prompt.figure} showMarks={!prompt.figure.hideMarks || said !== null} />
-          )}
-        </div>
-      )}
+      <VivaAsk prompt={prompt} answered={said !== null} />
 
       {said === null ? (
         <form
@@ -129,11 +103,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
               </li>
             ))}
           </ul>
-          <div className="rounded-xl bg-slate-100 p-4 dark:bg-slate-800/70">
-            <h3 className="mb-1 font-semibold">Nên trả lời</h3>
-            <p className="leading-relaxed">{prompt.answer}</p>
-          </div>
-          {prompt.data && <VivaEvidence data={prompt.data} />}
+          <VivaAnswer prompt={prompt} />
         </div>
       )}
     </div>

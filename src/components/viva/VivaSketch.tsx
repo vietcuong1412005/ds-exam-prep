@@ -50,21 +50,21 @@ function Chain({ values }: { values?: boolean }) {
 }
 
 /** Mặt cắt then 18×11 trên trục Ø60, 1 mm = 2,6 đơn vị */
-function Key() {
+function Key({ blank }: { blank?: boolean }) {
   const k = 2.6;
   const top = 100 - 30 * k; // đỉnh trục
   return (
-    <svg viewBox="0 0 320 200" className={FRAME} role="img" aria-label="Mặt cắt then 18 nhân 11 trên trục 60">
+    <svg viewBox="0 0 320 200" className={FRAME} role="img" aria-label={blank ? 'Mặt cắt then của bánh răng 4' : 'Mặt cắt then 18 nhân 11 trên trục 60'}>
       <circle cx={110} cy={100} r={30 * k} className={`fill-slate-200 dark:fill-slate-800 ${LINE}`} strokeWidth={2} />
       <rect x={110 - 9 * k} y={top - 4 * k} width={18 * k} height={11 * k} className="fill-orange-500/30 stroke-orange-600 dark:stroke-orange-400" strokeWidth={2} />
       <path d={`M${110 + 9 * k} ${top - 2 * k}H200M${110 + 9 * k} ${top + 4 * k}H200`} className={LINE} strokeWidth={1} />
       <g className={INK} fontSize={12}>
         <text x={110} y={106} textAnchor="middle">Trục Ø60</text>
-        <text x={110} y={top + 3 * k} textAnchor="middle">18 × 11</text>
-        <text x={204} y={top - 2 * k + 4}>4 mm trong mayơ</text>
-        <text x={204} y={top + 4 * k + 4}>7 mm trong trục</text>
-        <text x={204} y={88}>Then dài 70</text>
-        <text x={204} y={105}>Chịu tải 52</text>
+        <text x={110} y={top + 3 * k} textAnchor="middle">{blank ? '? × ?' : '18 × 11'}</text>
+        <text x={204} y={top - 2 * k + 4}>{blank ? 'Phần trong mayơ' : '4 mm trong mayơ'}</text>
+        <text x={204} y={top + 4 * k + 4}>{blank ? 'Phần trong trục' : '7 mm trong trục'}</text>
+        {!blank && <text x={204} y={88}>Then dài 70</text>}
+        {!blank && <text x={204} y={105}>Chịu tải 52</text>}
       </g>
     </svg>
   );
@@ -123,12 +123,13 @@ function Fit({ title, zones }: { title: string; zones: { label: string; low: num
   );
 }
 
-export function VivaSketch({ sketch }: { sketch: Sketch }) {
+/** `blank`: giấu các con số cần nhớ trên hình */
+export function VivaSketch({ sketch, blank }: { sketch: Sketch; blank?: boolean }) {
   switch (sketch.kind) {
     case 'chain':
       return <Chain values={sketch.values} />;
     case 'key':
-      return <Key />;
+      return <Key blank={blank} />;
     case 'cycle':
       return <Cycle title={sketch.title} pulsating={sketch.pulsating} />;
     case 'fit':
