@@ -21,7 +21,7 @@ const COURSES: { id: ActiveCourse; label: string; extra?: string; icon: typeof B
   { id: 'dsa', label: 'DSA', extra: 'Exam', icon: GitFork, active: INDIGO },
   { id: 'ml', label: 'ML', extra: 'Research', icon: FlaskConical, active: 'bg-teal-600 dark:bg-teal-500' },
   { id: 'ielts', label: 'IELTS', icon: Languages, active: INDIGO },
-  { id: 'viva', label: 'Viva', icon: GraduationCap, active: INDIGO },
+  { id: 'viva', label: 'Q&A', icon: GraduationCap, active: INDIGO },
 ];
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
