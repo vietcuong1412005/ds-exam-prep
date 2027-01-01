@@ -107,6 +107,14 @@ const vivaIds = new Set();
 for (const q of viva.topics.flatMap((t) => t.questions)) {
   check(!vivaIds.has(q.id), `viva.json > ${q.id}: trùng id`);
   vivaIds.add(q.id);
+  check(q.figure, `viva.json > ${q.id}: thiếu hình minh họa`);
+  for (const crop of [q.figure, q.data?.figure].filter((f) => f?.sheet)) {
+    check(existsSync(join(root, 'src/assets/viva', `${crop.sheet}.webp`)), `viva.json > ${q.id}: thiếu ảnh ${crop.sheet}`);
+    const [x, y, w, h] = crop.view;
+    const inside = (m) => m[0] < x + w && m[0] + m[2] > x && m[1] < y + h && m[1] + m[3] > y;
+    check(crop.marks.every(inside), `viva.json > ${q.id}: khung nằm ngoài vùng cắt`);
+  }
+  for (const bar of q.data?.bars ?? []) check(bar.value <= bar.limit, `viva.json > ${q.id}: ${bar.label} vượt giới hạn`);
   for (const prompt of q.follow ? [q, q.follow] : [q]) {
     check(prompt.ask && prompt.points.length > 0, `viva.json > ${q.id}: thiếu ask hoặc points`);
     for (const point of prompt.points) {

@@ -3,6 +3,9 @@ import { Check, GraduationCap } from 'lucide-react';
 import type { VivaPrompt } from '../../types/viva';
 import { mentions } from '../../utils/vivaMatch';
 import { BUTTON, BUTTON_PRIMARY, FIELD } from '../layout/ui';
+import { VivaEvidence } from './VivaEvidence';
+import { VivaFigure } from './VivaFigure';
+import { VivaSketch } from './VivaSketch';
 
 interface VivaTurnProps {
   prompt: VivaPrompt;
@@ -56,6 +59,16 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
           {prompt.ask}
         </p>
       </div>
+
+      {prompt.figure && (
+        <div className="sm:pl-13">
+          {'sketch' in prompt.figure ? (
+            <VivaSketch sketch={prompt.figure.sketch} />
+          ) : (
+            <VivaFigure crop={prompt.figure} showMarks={!prompt.figure.hideMarks || said !== null} />
+          )}
+        </div>
+      )}
 
       {said === null ? (
         <form
@@ -120,6 +133,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
             <h3 className="mb-1 font-semibold">Nên trả lời</h3>
             <p className="leading-relaxed">{prompt.answer}</p>
           </div>
+          {prompt.data && <VivaEvidence data={prompt.data} />}
         </div>
       )}
     </div>
