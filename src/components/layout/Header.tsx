@@ -2,19 +2,15 @@ import {
   BookOpen,
   BrainCircuit,
   Clock,
-  ExternalLink,
   FlaskConical,
   GitFork,
   GraduationCap,
   Languages,
-  Moon,
   Settings,
 } from 'lucide-react';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
-import type { Theme } from '../../hooks/useTheme';
-import { HeaderMenu } from './HeaderMenu';
-import { StudyTimePanel } from './StudyTimePanel';
+import type { HubPage } from '../../hooks/useHubPage';
 
 interface HeaderProps {
   activeCourse: ActiveCourse;
@@ -23,8 +19,9 @@ interface HeaderProps {
   onTabChange: (tab: ActiveTab) => void;
   ieltsSkill: IeltsSkill;
   onIeltsSkillChange: (skill: IeltsSkill) => void;
-  theme: Theme;
-  onToggleTheme: () => void;
+  /** Trang chung đang mở; null là đang ở trong môn học */
+  page: HubPage | null;
+  onOpenPage: (page: HubPage) => void;
   wrongCount: number;
 }
 
@@ -35,6 +32,11 @@ const COURSES: { id: ActiveCourse; label: string; extra?: string; icon: typeof B
   { id: 'ml', label: 'ML', extra: 'Research', icon: FlaskConical, active: 'bg-teal-600 dark:bg-teal-500' },
   { id: 'ielts', label: 'IELTS', icon: Languages, active: INDIGO },
   { id: 'viva', label: 'Q&A', icon: GraduationCap, active: INDIGO },
+];
+
+const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
+  { id: 'time', label: 'Thời gian học', icon: Clock },
+  { id: 'settings', label: 'Cài đặt', icon: Settings },
 ];
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
@@ -57,8 +59,8 @@ export function Header({
   onTabChange,
   ieltsSkill,
   onIeltsSkillChange,
-  theme,
-  onToggleTheme,
+  page,
+  onOpenPage,
   wrongCount,
 }: HeaderProps) {
   return (
@@ -76,10 +78,10 @@ export function Header({
                 key={id}
                 type="button"
                 role="tab"
-                aria-selected={activeCourse === id}
+                aria-selected={!page && activeCourse === id}
                 onClick={() => onCourseChange(id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:px-3 sm:text-sm ${
-                  activeCourse === id
+                  !page && activeCourse === id
                     ? `${active} text-white shadow-xs`
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
@@ -95,7 +97,7 @@ export function Header({
         </div>
 
         {/* Center Navigation (DSA sub-tabs or ML info strip) */}
-        {activeCourse === 'dsa' ? (
+        {page ? null : activeCourse === 'dsa' ? (
           <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900 lg:order-2 lg:w-auto">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const isActive = activeTab === id;
@@ -151,41 +153,24 @@ export function Header({
         ) : null}
 
         {/* Right Controls */}
-        <div className="relative order-2 flex items-center gap-2 lg:order-3">
-          <HeaderMenu label="Thời gian học" icon={Clock}>
-            <StudyTimePanel courses={COURSES} />
-          </HeaderMenu>
-          <HeaderMenu label="Cài đặt" icon={Settings}>
-            <h2 className="mb-2 font-bold">Cài đặt</h2>
+        <div className="order-2 flex items-center gap-2 lg:order-3">
+          {PAGES.map(({ id, label, icon: Icon }) => (
             <button
+              key={id}
               type="button"
-              role="switch"
-              aria-checked={theme === 'dark'}
-              onClick={onToggleTheme}
-              className="flex min-h-11 w-full items-center gap-3 text-left font-medium"
+              aria-label={label}
+              title={label}
+              aria-current={page === id ? 'page' : undefined}
+              onClick={() => onOpenPage(id)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+                page === id
+                  ? 'border-transparent bg-indigo-600 text-white dark:bg-indigo-500'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
             >
-              <Moon className="h-4.5 w-4.5 shrink-0" aria-hidden />
-              <span className="flex-1">Chế độ tối</span>
-              <span
-                className={`flex h-6 w-11 items-center rounded-full p-0.5 transition ${
-                  theme === 'dark' ? 'justify-end bg-indigo-500' : 'justify-start bg-slate-300'
-                }`}
-              >
-                <span className="h-5 w-5 rounded-full bg-white shadow-sm" />
-              </span>
+              <Icon className="h-4.5 w-4.5" aria-hidden />
             </button>
-            {activeCourse === 'ml' && (
-              <a
-                href="./ml-study/index.html"
-                target="_blank"
-                rel="noreferrer"
-                className="flex min-h-11 items-center gap-3 font-medium"
-              >
-                <ExternalLink className="h-4.5 w-4.5 shrink-0" aria-hidden />
-                Mở ML trong tab riêng
-              </a>
-            )}
-          </HeaderMenu>
+          ))}
         </div>
       </div>
     </header>

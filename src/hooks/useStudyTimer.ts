@@ -8,8 +8,9 @@ const IDLE_MS = 5 * 60_000;
 const ACTIVITY = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart', 'wheel'] as const;
 
 /** Cộng thời gian học cho môn đang mở, chỉ khi trang đang hiện và người học còn thao tác. */
-export function useStudyTimer(course: ActiveCourse) {
+export function useStudyTimer(course: ActiveCourse | null) {
   useEffect(() => {
+    if (!course) return;
     let last = Date.now();
     let lastActive = last;
     const markActive = () => {

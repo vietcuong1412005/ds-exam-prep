@@ -35,7 +35,7 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
-- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**; nút đồng hồ (thời gian học từng môn, `StudyTimePanel.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa (Cài đặt: chế độ tối).
+- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Hai trang này mở bằng hash (`src/hooks/useHubPage.ts`), môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".
