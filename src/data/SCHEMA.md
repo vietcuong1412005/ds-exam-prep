@@ -91,3 +91,5 @@ Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng
 `topics[].questions[]`: `id` (giữ nguyên, tiến độ lưu theo id), `ask`, `points[]`, `answer`, `follow` (câu hỏi xoáy, không bắt buộc).
 Mỗi `point` có `text` và `keys`: khớp một cụm là đủ, `a&b` là phải có cả hai; so khớp không phân biệt dấu và chữ hoa.
 `answer` phải khớp mọi `points`, `npm run check:data` sẽ kiểm tra. `facts` là bảng số liệu cần thuộc.
+`figure` (bắt buộc): `{sheet, view, marks, hideMarks?}` là vùng cắt và khung chỉ chi tiết, tọa độ theo `SHEETS` trong `VivaFigure.tsx`; hoặc `{sketch}`. Dùng `hideMarks` khi khung làm lộ đáp án.
+`data` hiện sau khi trả lời: `figure`, `sketch` (`chain`, `key`, `cycle`, `fit`), `bars` (giá trị so với giới hạn), `rows`.
