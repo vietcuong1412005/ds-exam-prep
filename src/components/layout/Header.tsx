@@ -1,7 +1,16 @@
-import { BookOpen, BrainCircuit, ExternalLink, FlaskConical, GitFork, GraduationCap, Languages, Moon, Sun } from 'lucide-react';
+import {
+  BookOpen,
+  BrainCircuit,
+  Clock,
+  FlaskConical,
+  GitFork,
+  GraduationCap,
+  Languages,
+  Settings,
+} from 'lucide-react';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
-import type { Theme } from '../../hooks/useTheme';
+import type { HubPage } from '../../hooks/useHubPage';
 
 interface HeaderProps {
   activeCourse: ActiveCourse;
@@ -10,8 +19,9 @@ interface HeaderProps {
   onTabChange: (tab: ActiveTab) => void;
   ieltsSkill: IeltsSkill;
   onIeltsSkillChange: (skill: IeltsSkill) => void;
-  theme: Theme;
-  onToggleTheme: () => void;
+  /** Trang chung đang mở; null là đang ở trong môn học */
+  page: HubPage | null;
+  onOpenPage: (page: HubPage) => void;
   wrongCount: number;
 }
 
@@ -22,6 +32,11 @@ const COURSES: { id: ActiveCourse; label: string; extra?: string; icon: typeof B
   { id: 'ml', label: 'ML', extra: 'Research', icon: FlaskConical, active: 'bg-teal-600 dark:bg-teal-500' },
   { id: 'ielts', label: 'IELTS', icon: Languages, active: INDIGO },
   { id: 'viva', label: 'Q&A', icon: GraduationCap, active: INDIGO },
+];
+
+const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
+  { id: 'time', label: 'Thời gian học', icon: Clock },
+  { id: 'settings', label: 'Cài đặt', icon: Settings },
 ];
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof BookOpen }[] = [
@@ -44,8 +59,8 @@ export function Header({
   onTabChange,
   ieltsSkill,
   onIeltsSkillChange,
-  theme,
-  onToggleTheme,
+  page,
+  onOpenPage,
   wrongCount,
 }: HeaderProps) {
   return (
@@ -63,10 +78,10 @@ export function Header({
                 key={id}
                 type="button"
                 role="tab"
-                aria-selected={activeCourse === id}
+                aria-selected={!page && activeCourse === id}
                 onClick={() => onCourseChange(id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:px-3 sm:text-sm ${
-                  activeCourse === id
+                  !page && activeCourse === id
                     ? `${active} text-white shadow-xs`
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
@@ -82,7 +97,7 @@ export function Header({
         </div>
 
         {/* Center Navigation (DSA sub-tabs or ML info strip) */}
-        {activeCourse === 'dsa' ? (
+        {page ? null : activeCourse === 'dsa' ? (
           <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-900 lg:order-2 lg:w-auto">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
               const isActive = activeTab === id;
@@ -139,28 +154,23 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center gap-2 lg:order-3">
-          {activeCourse === 'ml' && (
-            <a
-              href="./ml-study/index.html"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-              title="Mở ML Milk Research trong tab trình duyệt riêng"
+          {PAGES.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-label={label}
+              title={label}
+              aria-current={page === id ? 'page' : undefined}
+              onClick={() => onOpenPage(id)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+                page === id
+                  ? 'border-transparent bg-indigo-600 text-white dark:bg-indigo-500'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+              }`}
             >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Tab riêng</span>
-            </a>
-          )}
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-            aria-label="Chuyển chế độ Sáng/Tối"
-            title={theme === 'dark' ? 'Chuyển sang Light Mode' : 'Chuyển sang Dark Mode'}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
-          </button>
+              <Icon className="h-4.5 w-4.5" aria-hidden />
+            </button>
+          ))}
         </div>
       </div>
     </header>

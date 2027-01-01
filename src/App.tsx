@@ -11,8 +11,12 @@ import type {
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IeltsSkill } from './types/ielts';
 import { baseQuiz } from './utils/practiceData';
+import { useHubPage } from './hooks/useHubPage';
+import { useStudyTimer } from './hooks/useStudyTimer';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
+import { SettingsPage } from './components/layout/SettingsPage';
+import { StudyTimePage } from './components/layout/StudyTimePage';
 import { ExamCountdown } from './components/layout/ExamCountdown';
 import { CheatSheetTab } from './components/cheatsheet/CheatSheetTab';
 import { PracticeTab } from './components/practice/PracticeTab';
@@ -35,6 +39,9 @@ export function App() {
     'study-hub-active-course',
     'dsa'
   );
+  const { page, openPage, closePage } = useHubPage();
+  // Xem giờ học hay cài đặt thì không tính là đang học
+  useStudyTimer(page ? null : activeCourse);
   const [activeTab, setActiveTab] = useState<ActiveTab>('cheatsheet');
   const [ieltsSkill, setIeltsSkill] = useState<IeltsSkill>('listening');
 
@@ -163,7 +170,10 @@ export function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       <Header
         activeCourse={activeCourse}
-        onCourseChange={setActiveCourse}
+        onCourseChange={(course) => {
+          setActiveCourse(course);
+          closePage();
+        }}
         activeTab={activeTab}
         onTabChange={(tab) => {
           setActiveTab(tab);
@@ -174,56 +184,64 @@ export function App() {
           setIeltsSkill(skill);
           window.scrollTo({ top: 0, behavior: 'instant' });
         }}
-        theme={theme}
-        onToggleTheme={toggleTheme}
+        page={page}
+        onOpenPage={openPage}
         wrongCount={wrongCount}
       />
 
-      {activeCourse === 'ml' ? (
-        <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
-      ) : activeCourse === 'ielts' ? (
-        <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-          <IeltsView key={ieltsSkill} skill={ieltsSkill} />
-        </main>
-      ) : activeCourse === 'viva' ? (
-        <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-          <VivaView />
-        </main>
-      ) : (
-        <StudyListProvider>
-          <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-            <ExamCountdown />
-
-            {activeTab === 'cheatsheet' && (
-              <CheatSheetTab
-                data={baseCheatSheet}
-                masteredIds={masteredIds}
-                onToggleMastered={handleToggleMastered}
-              />
-            )}
-
-            {activeTab === 'quiz' && (
-              <PracticeTab
-                quizData={mergedQuizData}
-                storage={quizStorage}
-                onAnswer={handleAnswer}
-                onRecordWrong={handleRecordWrong}
-                onClearAnswer={handleClearAnswer}
-                onResetAnswers={handleResetAnswers}
-                onRemoveWrong={handleRemoveWrong}
-                onClearAllWrong={handleClearAllWrong}
-                onImportCustomQuiz={handleImportCustomQuiz}
-              />
-            )}
-
-            {activeTab === 'visualizer' && <VisualizerTab />}
-          </main>
-
-          <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
-            Tiến độ được lưu trên trình duyệt này.
-          </footer>
-        </StudyListProvider>
+      {page === 'time' && <StudyTimePage onBack={closePage} />}
+      {page === 'settings' && (
+        <SettingsPage theme={theme} onToggleTheme={toggleTheme} onBack={closePage} />
       )}
+
+      {/* Chỉ ẩn môn học chứ không gỡ ra, để bài đang làm dở còn nguyên khi quay lại */}
+      <div hidden={page !== null}>
+        {activeCourse === 'ml' ? (
+          <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
+        ) : activeCourse === 'ielts' ? (
+          <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+            <IeltsView key={ieltsSkill} skill={ieltsSkill} />
+          </main>
+        ) : activeCourse === 'viva' ? (
+          <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
+            <VivaView />
+          </main>
+        ) : (
+          <StudyListProvider>
+            <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+              <ExamCountdown />
+
+              {activeTab === 'cheatsheet' && (
+                <CheatSheetTab
+                  data={baseCheatSheet}
+                  masteredIds={masteredIds}
+                  onToggleMastered={handleToggleMastered}
+                />
+              )}
+
+              {activeTab === 'quiz' && (
+                <PracticeTab
+                  quizData={mergedQuizData}
+                  storage={quizStorage}
+                  onAnswer={handleAnswer}
+                  onRecordWrong={handleRecordWrong}
+                  onClearAnswer={handleClearAnswer}
+                  onResetAnswers={handleResetAnswers}
+                  onRemoveWrong={handleRemoveWrong}
+                  onClearAllWrong={handleClearAllWrong}
+                  onImportCustomQuiz={handleImportCustomQuiz}
+                />
+              )}
+
+              {activeTab === 'visualizer' && <VisualizerTab />}
+            </main>
+
+            <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
+              Tiến độ được lưu trên trình duyệt này.
+            </footer>
+          </StudyListProvider>
+        )}
+      </div>
     </div>
   );
 }
