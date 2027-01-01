@@ -1,13 +1,19 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
-import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { theoryQuizByTopic } from '../../utils/practiceData';
 import { BUTTON, BUTTON_PRIMARY, CARD } from '../layout/ui';
 import { QuizCard } from '../quiz/QuizCard';
 
+export type TheoryAnswers = Record<string, string>;
+
+interface TheoryQuizProps {
+  topicId: string;
+  answers: TheoryAnswers;
+  setAnswers: Dispatch<SetStateAction<TheoryAnswers>>;
+}
+
 /** Quiz ngắn cuối mỗi mục lý thuyết. Tiến độ riêng, không tính vào phần Luyện đề. */
-export function TheoryQuiz({ topicId }: { topicId: string }) {
-  const [answers, setAnswers] = useLocalStorage<Record<string, string>>('dsa-prep-theory-quiz', {});
+export function TheoryQuiz({ topicId, answers, setAnswers }: TheoryQuizProps) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const topRef = useRef<HTMLElement>(null);

@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Search, Table2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import type { CheatSheetData } from '../../types/dsa';
+import { useLocalStorage } from '../../hooks/useLocalStorage';
+import { theoryQuizByTopic } from '../../utils/practiceData';
 import { QuickSortLesson } from '../lesson/QuickSortLesson';
 import { BUTTON, CARD, FIELD } from '../layout/ui';
 import { BigOTables } from './BigOTables';
-import { TheoryQuiz } from './TheoryQuiz';
+import { ProgressRing } from './ProgressRing';
+import { TheoryQuiz, type TheoryAnswers } from './TheoryQuiz';
 import { TopicDetail } from './TopicDetail';
 
 interface CheatSheetTabProps {
@@ -14,13 +17,15 @@ interface CheatSheetTabProps {
 }
 
 const OVERVIEW_ID = 'overview';
+const OVERVIEW_NAME = 'Bảng so sánh Big-O';
 
 // Các mục đã có bài học tương tác, theo id trong cheatsheet.json
 const LESSONS: Partial<Record<string, typeof QuickSortLesson>> = { 'quick-sort': QuickSortLesson };
 
 export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatSheetTabProps) {
   const [search, setSearch] = useState('');
-  // null: chưa chọn gì. Màn hình rộng hiện bảng tổng hợp, điện thoại hiện danh mục.
+  const [answers, setAnswers] = useLocalStorage<TheoryAnswers>('dsa-prep-theory-quiz', {});
+  // null: chưa chọn gì. Màn hình rộng hiện mục đầu tiên, điện thoại hiện danh mục.
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const topics = [...data.dataStructures, ...data.sortingAlgorithms];
@@ -42,12 +47,20 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
       title: 'Công thức',
       items: data.quickFormulas
         .filter((f) => matches(f.title, f.englishTerm, ...f.items.flatMap((i) => [i.label, i.detail])))
-        .map((f) => ({ ...f, name: f.title })),
+        .map((f) => ({ id: f.id, name: f.title })),
+    },
+    {
+      title: 'Tra cứu',
+      items: matches(OVERVIEW_NAME) ? [{ id: OVERVIEW_ID, name: OVERVIEW_NAME }] : [],
     },
   ].filter((group) => group.items.length > 0);
 
-  const order = [...topics.map((t) => ({ id: t.id, name: t.name })), ...data.quickFormulas.map((f) => ({ id: f.id, name: f.title }))];
-  const currentId = selectedId ?? OVERVIEW_ID;
+  const order = [
+    ...topics.map((t) => ({ id: t.id, name: t.name })),
+    ...data.quickFormulas.map((f) => ({ id: f.id, name: f.title })),
+    { id: OVERVIEW_ID, name: OVERVIEW_NAME },
+  ];
+  const currentId = selectedId ?? order[0].id;
   const position = order.findIndex((entry) => entry.id === currentId);
   const previous = position > 0 ? order[position - 1] : undefined;
   const next = position >= 0 ? order[position + 1] : undefined;
@@ -60,23 +73,33 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const renderLink = (id: string, content: React.ReactNode) => (
-    <button
-      type="button"
-      onClick={() => open(id)}
-      aria-current={currentId === id ? 'true' : undefined}
-      className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
-        currentId === id
-          ? 'lg:bg-indigo-50 lg:font-semibold lg:text-indigo-700 dark:lg:bg-indigo-500/15 dark:lg:text-indigo-300'
-          : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-      }`}
-    >
-      {content}
-    </button>
-  );
+  const renderLink = (id: string, name: string) => {
+    const questions = theoryQuizByTopic.get(id) ?? [];
+    return (
+      <button
+        type="button"
+        onClick={() => open(id)}
+        aria-current={currentId === id ? 'true' : undefined}
+        className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition ${
+          currentId === id
+            ? 'lg:bg-indigo-50 lg:font-semibold lg:text-indigo-700 dark:lg:bg-indigo-500/15 dark:lg:text-indigo-300'
+            : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`}
+      >
+        <span className="min-w-0 flex-1">{name}</span>
+        {questions.length > 0 && (
+          <ProgressRing
+            done={questions.filter((q) => answers[q.id] === q.correctKey).length}
+            total={questions.length}
+            mastered={masteredIds.includes(id)}
+          />
+        )}
+      </button>
+    );
+  };
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[264px_minmax(0,1fr)]">
+    <div className="grid items-start gap-8 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[320px_minmax(0,1fr)]">
       {/* Danh mục */}
       <nav
         aria-label="Danh mục lý thuyết"
@@ -104,24 +127,13 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
           </div>
         </div>
 
-        {!query && renderLink(OVERVIEW_ID, <><Table2 className="h-4 w-4 shrink-0" /> Bảng so sánh Big-O</>)}
-
         {groups.map((group) => (
-          <section key={group.title} className="mt-4">
+          <section key={group.title} className="mt-6">
             <h2 className="px-3 pb-1 text-sm font-semibold text-slate-600 dark:text-slate-400">{group.title}</h2>
             <ul>
               {group.items.map((item) => (
                 <li key={item.id}>
-                  {renderLink(
-                    item.id,
-                    <>
-                      <span className="min-w-0 flex-1">{item.name}</span>
-                      {masteredIds.includes(item.id) && (
-                        <CheckCircle2 aria-label="Đã thuộc" className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      )}
-                      <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 lg:hidden" />
-                    </>
-                  )}
+                  {renderLink(item.id, item.name)}
                 </li>
               ))}
             </ul>
@@ -182,7 +194,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
         )}
 
         {/* key: đổi mục thì quiz tự đóng lại */}
-        <TheoryQuiz key={currentId} topicId={currentId} />
+        <TheoryQuiz key={currentId} topicId={currentId} answers={answers} setAnswers={setAnswers} />
 
         {position >= 0 && (
           <div className="mt-4 flex justify-between gap-3">
