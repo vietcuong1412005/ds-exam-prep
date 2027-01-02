@@ -1,0 +1,6 @@
+@import "../src/index.css";
+
+/* Giữ nguyên vị trí cuộn do piano/lib/route.ts đặt, không trượt từ từ khi đổi trang */
+html {
+  scroll-behavior: auto;
+}

@@ -25,6 +25,9 @@ interface HeaderProps {
   wrongCount: number;
 }
 
+/** Phân hệ Piano là trang riêng, mã nguồn ở thư mục piano/ */
+const PIANO_URL = './piano/';
+
 const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
   { id: 'time', label: 'Thời gian học', icon: Clock },
   { id: 'settings', label: 'Cài đặt', icon: Settings },
@@ -58,7 +61,11 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5">
         <div className="flex min-h-10 items-center gap-2 lg:flex-1">
-          <CourseMenu activeCourse={activeCourse} onHubPage={page !== null} onCourseChange={onCourseChange} />
+          <CourseMenu
+            activeCourse={activeCourse}
+            onHubPage={page !== null}
+            onCourseChange={(course) => (course === 'piano' ? window.location.assign(PIANO_URL) : onCourseChange(course))}
+          />
         </div>
 
         {/* Center Navigation (DSA sub-tabs or ML info strip) */}
@@ -117,6 +124,13 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
+          <a
+            href={PIANO_URL}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <span aria-hidden>🎹</span>
+            Piano
+          </a>
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
