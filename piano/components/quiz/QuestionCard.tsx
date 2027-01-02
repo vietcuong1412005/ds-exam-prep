@@ -1,0 +1,86 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { ArrowRight, Check, X } from 'lucide-react';
+import { BUTTON_PRIMARY } from '../../../src/components/layout/ui';
+import { isTyping } from '../../lib/input';
+import { quizStore } from '../../lib/storage';
+import type { QuizQuestion } from '../../types';
+import { ExampleScore } from '../staff/ExampleScore';
+
+interface QuestionCardProps {
+  question: QuizQuestion;
+  picked: number | undefined;
+  onPick: (option: number) => void;
+  /** Nút sang câu sau; không có thì chỉ hiện lời giải */
+  next?: { label: ReactNode; onClick: () => void };
+}
+
+/** Một câu hỏi: chọn là chấm ngay, kèm lời giải */
+export function QuestionCard({ question, picked, onPick, next }: QuestionCardProps) {
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const pick = (option: number) => {
+    if (picked !== undefined) return;
+    quizStore.set((all) => ({ ...all, [question.id]: option === question.answer }));
+    onPick(option);
+  };
+  useEffect(() => {
+    if (picked !== undefined) nextButton.current?.focus({ preventScroll: true });
+  }, [picked]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (isTyping(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
+      const option = Number(event.key) - 1;
+      if (option >= 0 && option < 4) pick(option);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  return (
+    <>
+      <h2 className="text-lg font-semibold">{question.question}</h2>
+      {question.example && (
+        <div className="mt-4">
+          {/* Chưa trả lời thì không cho nghe, vì nghe có thể lộ đáp án */}
+          <ExampleScore example={question.example} silent={picked === undefined} />
+        </div>
+      )}
+      <ol className="mt-5 space-y-2.5">
+        {question.options.map((option, i) => {
+          const answer = i === question.answer;
+          const tone =
+            picked === undefined
+              ? 'border-slate-200 hover:border-brand-line hover:bg-brand-soft dark:border-slate-700'
+              : answer
+                ? 'border-brand-line bg-brand-soft'
+                : picked === i
+                  ? 'border-rose-500 bg-rose-50 dark:bg-rose-500/10'
+                  : 'border-slate-200 opacity-60 dark:border-slate-700';
+          return (
+            <li key={option}>
+              <button type="button" disabled={picked !== undefined} onClick={() => pick(i)} className={`flex min-h-12 w-full items-center gap-3 rounded-xl border px-4 py-2.5 text-left transition ${tone}`}>
+                <span className="w-4 shrink-0 text-sm font-semibold text-slate-500 dark:text-slate-400">{i + 1}</span>
+                <span className="flex-1">{option}</span>
+                {picked !== undefined && answer && <Check className="h-5 w-5 shrink-0 text-brand-line" aria-label="Đáp án đúng" />}
+                {picked === i && !answer && <X className="h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" aria-label="Bạn chọn sai" />}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {picked !== undefined && (
+        <div className="mt-5" aria-live="polite">
+          <p>
+            <strong className="font-semibold">{picked === question.answer ? 'Đúng.' : `Chưa đúng, đáp án là câu ${question.answer + 1}.`}</strong> {question.explain}
+          </p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Nguồn: {question.source}</p>
+          {next && (
+            <button ref={nextButton} type="button" className={`${BUTTON_PRIMARY} mt-4`} onClick={next.onClick}>
+              {next.label}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

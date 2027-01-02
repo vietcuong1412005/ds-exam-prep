@@ -5,7 +5,7 @@ import { RichBlocks, RichText } from '../layout/RichText';
 import { BUTTON, CARD } from '../layout/ui';
 
 const SUMMARY = 'flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden';
-const LINK = 'inline-flex min-h-10 items-center text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300';
+const LINK = 'inline-flex min-h-10 items-center text-sm font-medium text-brand-ink hover:underline ';
 const VIDEO_URL = `https://www.youtube.com/watch?v=${review.videoId}`;
 
 function Exercise({ exercise }: { exercise: ReviewExercise }) {
@@ -33,7 +33,7 @@ function Exercise({ exercise }: { exercise: ReviewExercise }) {
               </ol>
             )}
             {exercise.note && (
-              <p className="max-w-prose rounded-xl bg-amber-50 px-4 py-3 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+              <p className="max-w-prose rounded-xl bg-brand-soft px-4 py-3">
                 <strong className="font-semibold">Lưu ý: </strong>
                 <RichText text={exercise.note} />
               </p>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Shuffle } from 'lucide-react';
 import { BUTTON_PRIMARY, Segmented } from '../../layout/ui';
-import { BLUE, INK, LINE, ORANGE, Readings, Stage, Verdict, vi } from './parts';
+import { BRAND, INK, LINE, MONO, Readings, Stage, Verdict, vi } from './parts';
 
 /** Miền dung sai theo ISO 286, µm */
 const FITS = {
@@ -28,8 +28,8 @@ export function FitSim() {
   const gap = pair[0] - pair[1];
 
   const zones = [
-    { x: 84, zone: hole, label: holeName, at: pair[0], tone: BLUE, dot: 'fill-indigo-600 dark:fill-indigo-400' },
-    { x: 216, zone: shaft, label: shaftName, at: pair[1], tone: ORANGE, dot: 'fill-orange-600 dark:fill-orange-400' },
+    { x: 84, zone: hole, label: holeName, at: pair[0], tone: BRAND, dot: 'fill-brand-line' },
+    { x: 216, zone: shaft, label: shaftName, at: pair[1], tone: MONO, dot: 'fill-ink' },
   ];
 
   return (

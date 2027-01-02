@@ -28,9 +28,9 @@ export function UpDownSim() {
       <Stage viewBox="0 0 360 272" label={`Ba lực lên xe khi ${rising ? 'nâng' : 'hạ'}`}>
         <rect x={130} y={118} width={100} height={44} rx={6} className={METAL} strokeWidth={2} />
         <text x={180} y={145} textAnchor="middle" fontSize={14} className={INK}>Xe và hàng</text>
-        <Arrow x={180} y={116} dx={0} dy={-pull * FORCE} tone="blue" />
+        <Arrow x={180} y={116} dx={0} dy={-pull * FORCE} tone="brand" />
         <Arrow x={180} y={164} dx={0} dy={weight * FORCE} tone="ink" />
-        <Arrow x={236} y={140} dx={0} dy={(rising ? 1 : -1) * Math.max(10, drag * FORCE)} tone="orange" />
+        <Arrow x={236} y={140} dx={0} dy={(rising ? 1 : -1) * Math.max(10, drag * FORCE)} tone="ink" />
         <g fontSize={13} className={INK}>
           <text x={192} y={36}>Lực kéo của máy</text>
           <text x={192} y={242}>Trọng lượng</text>

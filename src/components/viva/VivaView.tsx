@@ -164,7 +164,7 @@ export function VivaView() {
                         >
                           <span className="flex-1">{lesson.title}</span>
                           {learned.includes(lesson.id) && (
-                            <CheckCircle2 aria-label="Đã học" className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            <CheckCircle2 aria-label="Đã học" className="h-5 w-5 shrink-0 text-brand-line" />
                           )}
                         </button>
                       </li>

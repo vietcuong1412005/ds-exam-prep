@@ -37,7 +37,7 @@ export function StepControls({
           max={maxIdx}
           value={currentStep}
           onChange={(e) => onSeek(Number(e.target.value))}
-          className="h-6 min-w-0 flex-1 cursor-pointer accent-indigo-600 dark:accent-indigo-400"
+          className="h-6 min-w-0 flex-1 cursor-pointer accent-brand-line"
           aria-label="Thanh tiến trình bước mô phỏng"
         />
         <span className="whitespace-nowrap text-sm tabular-nums">

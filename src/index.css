@@ -3,8 +3,49 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* Xám trung tính, hai đầu là trắng và đen thuần */
+  --color-slate-50: #f6f6f6;
+  --color-slate-100: #efefef;
+  --color-slate-200: #dedede;
+  --color-slate-300: #c9c9c9;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #757575;
+  --color-slate-600: #4d4d4d;
+  --color-slate-700: #3b3b3b;
+  --color-slate-800: #242424;
+  --color-slate-900: #000;
+  --color-slate-950: #000;
+
+  /* Màu chủ đạo. Chữ đặt trên nền này luôn là màu đen. */
+  --color-brand: #9edba2;
+  --color-brand-hover: #86cd8b;
+  /* Đậm hơn một bậc, chữ trên nền này cũng là màu đen: nốt đã đánh đúng, phím đang bấm */
+  --color-brand-mid: #57b560;
+
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Ba màu đổi theo nền sáng hoặc tối: #9edba2 quá nhạt để làm chữ và nét mảnh trên nền trắng */
+@theme inline {
+  --color-brand-line: var(--brand-line);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink);
+}
+
+:root {
+  --brand-line: #2b7a36;
+  --brand-ink: #000;
+  --brand-soft: #e4f5e5;
+  --ink: #000;
+}
+
+.dark {
+  --brand-line: #9edba2;
+  --brand-ink: #9edba2;
+  --brand-soft: #16291a;
+  --ink: #fff;
 }
 
 @layer base {
@@ -32,12 +73,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.35);
+  background-color: rgba(128, 128, 128, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(148, 163, 184, 0.55);
+  background-color: rgba(128, 128, 128, 0.55);
 }
 
 /* Mở bảng chọn môn thì trang phía sau đứng yên, chừa chỗ thanh cuộn để không bị giật ngang */

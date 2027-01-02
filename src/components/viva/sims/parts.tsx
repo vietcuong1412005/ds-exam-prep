@@ -3,8 +3,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export const INK = 'fill-slate-800 dark:fill-slate-100';
 export const LINE = 'stroke-slate-500 dark:stroke-slate-400';
 export const METAL = 'fill-slate-200 stroke-slate-500 dark:fill-slate-800 dark:stroke-slate-400';
-export const BLUE = 'fill-indigo-500/15 stroke-indigo-600 dark:stroke-indigo-400';
-export const ORANGE = 'fill-orange-500/15 stroke-orange-600 dark:stroke-orange-400';
+export const BRAND = 'fill-brand-soft stroke-brand-line';
+export const MONO = 'fill-ink/10 stroke-ink';
 
 /** Số kiểu Việt: 7.299 và 0,37 */
 export const vi = (n: number, digits = 0) => n.toLocaleString('vi-VN', { maximumFractionDigits: digits });
@@ -31,8 +31,7 @@ export function Stage({ viewBox, label, children }: StageProps) {
 }
 
 const TONE = {
-  blue: 'fill-indigo-600 stroke-indigo-600 dark:fill-indigo-400 dark:stroke-indigo-400',
-  orange: 'fill-orange-600 stroke-orange-600 dark:fill-orange-400 dark:stroke-orange-400',
+  brand: 'fill-brand-line stroke-brand-line',
   ink: 'fill-slate-700 stroke-slate-700 dark:fill-slate-200 dark:stroke-slate-200',
 };
 export type Tone = keyof typeof TONE;
@@ -75,7 +74,7 @@ export function Slider({ label, value, text, min, max, step, onChange }: SliderP
         value={value}
         aria-valuetext={text}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-1 h-9 w-full cursor-pointer touch-pan-y accent-indigo-600 dark:accent-indigo-400"
+        className="mt-1 h-9 w-full cursor-pointer touch-pan-y accent-brand-line"
       />
     </label>
   );
@@ -94,7 +93,7 @@ export function Readings({ items }: { items: Reading[] }) {
       {items.map((item) => (
         <div key={item.label} className="flex flex-col justify-between gap-1 rounded-xl bg-slate-100 p-2.5 dark:bg-slate-800/70">
           <dt className="text-sm leading-snug text-slate-600 dark:text-slate-400">{item.label}</dt>
-          <dd className={`font-bold tabular-nums leading-tight sm:text-lg ${item.warn ? 'text-orange-700 dark:text-orange-400' : ''}`}>
+          <dd className={`font-bold tabular-nums leading-tight sm:text-lg ${item.warn ? 'text-rose-700 dark:text-rose-400' : ''}`}>
             {item.value}
           </dd>
         </div>
@@ -110,8 +109,8 @@ export function Verdict({ ok, children }: { ok: boolean; children: ReactNode }) 
       aria-live="polite"
       className={`rounded-xl p-3 leading-relaxed ${
         ok
-          ? 'bg-emerald-50 text-emerald-950 dark:bg-emerald-500/10 dark:text-emerald-100'
-          : 'bg-orange-50 text-orange-950 dark:bg-orange-500/10 dark:text-orange-100'
+          ? 'bg-brand-soft'
+          : 'bg-rose-50 text-rose-950 dark:bg-rose-500/15 dark:text-rose-100'
       }`}
     >
       {children}

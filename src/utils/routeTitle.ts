@@ -36,6 +36,16 @@ const named = new Map<string, string>([
   ...vivaLessons.chapters.flatMap((c) => c.lessons).map((l) => [`q-a/bai/${l.id}`, `${l.title} · Q&A`] as const),
 ]);
 
+/** Địa chỉ trỏ tới một bài cụ thể thì trả về bài đó, bỏ phần đang mở bên trong bài; danh sách thì null */
+export function routeLesson(path: string) {
+  for (const length of [4, 3]) {
+    const key = path.split('/').slice(0, length).join('/');
+    const title = named.get(key);
+    if (title) return { path: key, title: title.replace(/ · [^·]+$/, '') };
+  }
+  return null;
+}
+
 /** Tên hiện trên tab trình duyệt của từng mục */
 export function routeTitle(path: string) {
   const [course, skill] = path.split('/');

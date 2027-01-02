@@ -1,0 +1,1515 @@
+[
+  {
+    "id": "m1-01",
+    "stage": "m1",
+    "question": "Phím Đô nằm ở đâu?",
+    "options": [
+      "Ngay bên phải nhóm hai phím đen",
+      "Ngay bên trái nhóm ba phím đen",
+      "Ngay bên trái nhóm hai phím đen",
+      "Ở giữa hai phím đen của nhóm hai"
+    ],
+    "answer": 2,
+    "explain": "Giữa nhóm hai phím đen là Rê, bên phải nhóm đó là Mi, bên trái nhóm ba phím đen là Fa.",
+    "source": "Open Music Theory, The Keyboard"
+  },
+  {
+    "id": "m1-02",
+    "stage": "m1",
+    "question": "Hai cặp phím trắng nào không có phím đen ở giữa?",
+    "options": [
+      "Mi Fa và La Si",
+      "Đô Rê và Fa Sol",
+      "Mi Fa và Si Đô",
+      "Rê Mi và Si Đô"
+    ],
+    "answer": 2,
+    "explain": "Mi sang Fa và Si sang Đô chỉ cách nhau nửa cung nên không có phím đen xen giữa.",
+    "source": "Open Music Theory, Half Steps and Whole Steps"
+  },
+  {
+    "id": "m1-03",
+    "stage": "m1",
+    "question": "Nốt ngay bên trái C4 tên là gì?",
+    "options": [
+      "A4",
+      "B4",
+      "B3",
+      "D3"
+    ],
+    "answer": 2,
+    "explain": "Số quãng tám đổi ở nốt Đô. Si ngay dưới C4 thuộc quãng tám 3.",
+    "source": "Open Music Theory, American Standard Pitch Notation"
+  },
+  {
+    "id": "m1-04",
+    "stage": "m1",
+    "question": "Nốt trên khuông là nốt gì?",
+    "options": [
+      "Mi (E4)",
+      "Si (B4)",
+      "Sol (G4)",
+      "Fa (F4)"
+    ],
+    "answer": 2,
+    "explain": "Khóa Sol cuộn quanh dòng 2, nên nốt trên dòng 2 là Sol 4.",
+    "source": "Open Music Theory, Reading Clefs",
+    "example": {
+      "rh": "G4w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m1-05",
+    "stage": "m1",
+    "question": "Nốt trên khuông là nốt gì?",
+    "options": [
+      "Đô (C5)",
+      "Đô giữa (C4)",
+      "La (A4)",
+      "Mi (E5)"
+    ],
+    "answer": 0,
+    "explain": "Bốn khe khóa Sol từ dưới lên là F A C E. Khe 3 là Đô 5.",
+    "source": "Open Music Theory, Reading Clefs",
+    "example": {
+      "rh": "C5w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m1-06",
+    "stage": "m1",
+    "question": "Năm dòng khóa Sol từ dưới lên là những nốt nào?",
+    "options": [
+      "E G B D F",
+      "G B D F A",
+      "F A C E G",
+      "D F A C E"
+    ],
+    "answer": 0,
+    "explain": "G B D F A là năm dòng của khóa Fa.",
+    "source": "Open Music Theory, Reading Clefs"
+  },
+  {
+    "id": "m1-07",
+    "stage": "m1",
+    "question": "Dòng kẻ ngắn thêm vào dưới khuông để viết Đô giữa gọi là gì?",
+    "options": [
+      "Dấu nối",
+      "Dòng kẻ phụ",
+      "Vạch nhịp",
+      "Hóa biểu"
+    ],
+    "answer": 1,
+    "explain": "Nốt vượt ra ngoài 5 dòng cần dòng kẻ phụ. Đô giữa ở khóa Sol nằm trên dòng kẻ phụ thứ nhất phía dưới.",
+    "source": "Open Music Theory, Reading Clefs"
+  },
+  {
+    "id": "m1-08",
+    "stage": "m1",
+    "question": "Một nốt tròn dài bằng bao nhiêu nốt đen?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "8"
+    ],
+    "answer": 0,
+    "explain": "Tròn bằng 2 trắng, mỗi trắng bằng 2 đen.",
+    "source": "Beyer Op. 101, trang PDF 4"
+  },
+  {
+    "id": "m1-09",
+    "stage": "m1",
+    "question": "Ô nhịp 4/4 đã có một nốt trắng và một nốt đen. Cần thêm gì để đủ phách?",
+    "options": [
+      "Một dấu lặng đen",
+      "Một dấu lặng trắng",
+      "Một nốt trắng",
+      "Một dấu lặng tròn"
+    ],
+    "answer": 0,
+    "explain": "Đã có 2 + 1 = 3 phách, còn thiếu 1 phách.",
+    "source": "Open Music Theory, Simple Meter"
+  },
+  {
+    "id": "m1-10",
+    "stage": "m1",
+    "question": "Dấu lặng nào nằm trên dòng 3 như chiếc mũ?",
+    "options": [
+      "Lặng trắng",
+      "Lặng tròn",
+      "Lặng đen",
+      "Lặng đơn"
+    ],
+    "answer": 0,
+    "explain": "Lặng trắng nằm trên dòng 3, lặng tròn treo dưới dòng 4.",
+    "source": "Open Music Theory, Rhythmic and Rest Values"
+  },
+  {
+    "id": "m1-11",
+    "stage": "m1",
+    "question": "Trong số chỉ nhịp 3/4, số 4 cho biết điều gì?",
+    "options": [
+      "Mỗi ô có 4 phách",
+      "Nốt đen bằng một phách",
+      "Mỗi ô có 4 nốt",
+      "Bài có 4 câu"
+    ],
+    "answer": 1,
+    "explain": "Số trên là số phách mỗi ô, số dưới là hình nốt ứng với một phách: 4 là nốt đen.",
+    "source": "Open Music Theory, Simple Meter and Time Signatures"
+  },
+  {
+    "id": "m1-12",
+    "stage": "m1",
+    "question": "Ngón áp út tay trái là số mấy?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explain": "Hai tay đánh số giống nhau từ ngón cái: 1 2 3 4 5.",
+    "source": "Beyer Op. 101, trang PDF 8"
+  },
+  {
+    "id": "m1-13",
+    "stage": "m1",
+    "question": "Theo Beyer, khuỷu tay nên đặt thế nào?",
+    "options": [
+      "Chống lên mép đàn",
+      "Giơ cao hơn phím một gang tay",
+      "Gần thân người và ngang với mặt phím",
+      "Đưa xa thân để tay thoải mái"
+    ],
+    "answer": 2,
+    "explain": "Beyer còn dặn bàn tay thẳng hàng với cẳng tay và đầu ngón cong.",
+    "source": "Beyer Op. 101, trang PDF 8"
+  },
+  {
+    "id": "m2-01",
+    "stage": "m2",
+    "question": "Ở thế tay Đô, ngón 4 tay phải bấm phím nào?",
+    "options": [
+      "La",
+      "Sol",
+      "Fa",
+      "Mi"
+    ],
+    "answer": 2,
+    "explain": "Ngón 1 Đô, 2 Rê, 3 Mi, 4 Fa, 5 Sol.",
+    "source": "Beyer Op. 101, trang PDF 8"
+  },
+  {
+    "id": "m2-02",
+    "stage": "m2",
+    "question": "Từ Đô lên Sol là quãng mấy?",
+    "options": [
+      "Quãng 6",
+      "Quãng 3",
+      "Quãng 5",
+      "Quãng 4"
+    ],
+    "answer": 2,
+    "explain": "Đếm cả nốt đầu: Đô 1, Rê 2, Mi 3, Fa 4, Sol 5.",
+    "source": "Open Music Theory, Intervals"
+  },
+  {
+    "id": "m2-03",
+    "stage": "m2",
+    "question": "Hai nốt này cách nhau quãng mấy?",
+    "options": [
+      "Quãng 3",
+      "Quãng 4",
+      "Quãng 5",
+      "Quãng 2"
+    ],
+    "answer": 0,
+    "explain": "Từ dòng 1 lên dòng 2: Mi, Fa, Sol là 3 bậc.",
+    "source": "Open Music Theory, Intervals",
+    "example": {
+      "rh": "E4h G4h",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m2-04",
+    "stage": "m2",
+    "question": "Nốt đi từ một dòng lên khe ngay trên nó thì tay làm gì?",
+    "options": [
+      "Bấm lại phím cũ",
+      "Bấm phím trắng kế bên bằng ngón kế",
+      "Dời cả bàn tay",
+      "Bỏ qua một phím trắng"
+    ],
+    "answer": 1,
+    "explain": "Dòng sang khe kề là bước liền, tức quãng 2.",
+    "source": "Beyer Op. 101, trang PDF 3"
+  },
+  {
+    "id": "m2-05",
+    "stage": "m2",
+    "question": "Đánh legato theo Beyer nghĩa là gì?",
+    "options": [
+      "Giữ tất cả các phím tới cuối ô nhịp",
+      "Chưa bấm nốt sau thì chưa nhấc ngón trước",
+      "Đánh thật nhanh",
+      "Nhấc tay khỏi đàn sau mỗi nốt"
+    ],
+    "answer": 1,
+    "explain": "Tiếng nối liền, không hở và cũng không chồng lên nhau.",
+    "source": "Beyer Op. 101, trang PDF 12"
+  },
+  {
+    "id": "m2-06",
+    "stage": "m2",
+    "question": "Hai nốt Sol liền nhau, không có dấu nối. Cần làm gì?",
+    "options": [
+      "Nhấc tay cho phím lên rồi bấm lại",
+      "Chỉ bấm nốt đầu",
+      "Đổi sang phím La",
+      "Giữ phím và chỉ đếm"
+    ],
+    "answer": 0,
+    "explain": "Nốt lặp phải bấm lại, nên phím cần lên hết trước khi bấm.",
+    "source": "Beyer Op. 101, trang PDF 12"
+  },
+  {
+    "id": "m2-07",
+    "stage": "m2",
+    "question": "Nốt trên khuông là nốt gì, ngón mấy trong thế tay Đô?",
+    "options": [
+      "Fa, ngón 4",
+      "Rê, ngón 2",
+      "Mi, ngón 3",
+      "Đô, ngón 1"
+    ],
+    "answer": 1,
+    "explain": "Nốt nằm ngay dưới dòng 1, sát khuông và không có dòng kẻ phụ, là Rê 4.",
+    "source": "Open Music Theory, Reading Clefs",
+    "example": {
+      "rh": "D4w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m2-08",
+    "stage": "m2",
+    "question": "Beyer số 1 viết ở C5 tới G5. So với thế tay C4 tới G4 thì sao?",
+    "options": [
+      "Cao hơn hai quãng tám",
+      "Cùng tên nốt, cao hơn một quãng tám",
+      "Thấp hơn một quãng tám",
+      "Khác tên nốt"
+    ],
+    "answer": 1,
+    "explain": "Sách viết cao vì đây là bè cao của bản bốn tay, thầy đánh bè thấp.",
+    "source": "Beyer Op. 101, trang PDF 12"
+  },
+  {
+    "id": "m2-09",
+    "stage": "m2",
+    "question": "Ô nhịp nào đủ 4 phách?",
+    "options": [
+      "Trắng, đen, đen",
+      "Tròn, đen",
+      "Đen, đen, đen",
+      "Trắng, trắng, đen"
+    ],
+    "answer": 0,
+    "explain": "2 + 1 + 1 = 4. Các ô còn lại có 5, 3 và 5 phách.",
+    "source": "Open Music Theory, Simple Meter"
+  },
+  {
+    "id": "m2-10",
+    "stage": "m2",
+    "question": "Gặp dấu lặng, tay làm gì?",
+    "options": [
+      "Nhấc khỏi phím để tiếng dừng hẳn, vẫn đếm",
+      "Dừng đếm cho tới nốt sau",
+      "Bấm nhẹ hơn",
+      "Giữ phím tới nốt sau"
+    ],
+    "answer": 0,
+    "explain": "Beyer viết ở các biến tấu 7 tới 12 của số 1: gặp dấu lặng thì nhấc tay.",
+    "source": "Beyer Op. 101, trang PDF 14"
+  },
+  {
+    "id": "m2-11",
+    "stage": "m2",
+    "question": "Câu nhạc nào nghe kết thúc trọn vẹn nhất ở giọng Đô trưởng?",
+    "options": [
+      "Câu dừng ở Đô",
+      "Câu dừng ở Si",
+      "Câu dừng ở Fa",
+      "Câu dừng ở Rê"
+    ],
+    "answer": 0,
+    "explain": "Đô là nốt chủ của giọng. Các nốt khác nghe như còn muốn đi tiếp.",
+    "source": "Open Music Theory, Scale Degrees"
+  },
+  {
+    "id": "m2-12",
+    "stage": "m2",
+    "question": "Khi nào nên tăng tốc độ?",
+    "options": [
+      "Khi thấy chán bài",
+      "Mỗi ngày tăng 20 BPM",
+      "Khi đã đánh sạch ở tốc độ hiện tại",
+      "Ngay sau khi đánh hết bài một lần"
+    ],
+    "answer": 2,
+    "explain": "Mỗi lần chỉ nên tăng khoảng 5 BPM.",
+    "source": "Quy trình luyện tập trong tài liệu khóa học"
+  },
+  {
+    "id": "m2-13",
+    "stage": "m2",
+    "question": "Các nốt trong ô nhịp này di chuyển thế nào?",
+    "options": [
+      "Lặp lại một nốt",
+      "Xen kẽ bước liền và quãng 3",
+      "Hoàn toàn bước liền",
+      "Hoàn toàn quãng 3"
+    ],
+    "answer": 2,
+    "explain": "Các nốt đi dòng, khe, dòng, khe liên tiếp nên đều là bước liền.",
+    "source": "Open Music Theory, Intervals",
+    "example": {
+      "rh": "E4q F4q G4q A4q",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m3-01",
+    "stage": "m3",
+    "question": "Hai chấm của khóa Fa ôm dòng nào?",
+    "options": [
+      "Dòng 2, nốt Sol 3",
+      "Dòng 3, nốt Rê 3",
+      "Dòng 4, nốt Fa 3",
+      "Dòng 5, nốt La 3"
+    ],
+    "answer": 2,
+    "explain": "Đó là mốc đọc khóa Fa.",
+    "source": "Open Music Theory, Reading Clefs"
+  },
+  {
+    "id": "m3-02",
+    "stage": "m3",
+    "question": "Nốt trên khuông là nốt gì?",
+    "options": [
+      "Mi (E3)",
+      "Đô (C3)",
+      "La (A2)",
+      "Si (B2)"
+    ],
+    "answer": 1,
+    "explain": "Bốn khe khóa Fa từ dưới lên là A C E G. Khe 2 là Đô 3.",
+    "source": "Open Music Theory, Reading Clefs",
+    "example": {
+      "lh": "C3w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m3-03",
+    "stage": "m3",
+    "question": "Nốt trên khuông là nốt gì?",
+    "options": [
+      "Sol (G3)",
+      "Fa (F3)",
+      "Si (B3)",
+      "Mi (E3)"
+    ],
+    "answer": 0,
+    "explain": "Khe trên cùng của khóa Fa là Sol 3, ngay trên mốc Fa ở dòng 4.",
+    "source": "Open Music Theory, Reading Clefs",
+    "example": {
+      "lh": "G3w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m3-04",
+    "stage": "m3",
+    "question": "Năm dòng khóa Fa từ dưới lên là những nốt nào?",
+    "options": [
+      "G B D F A",
+      "A C E G B",
+      "E G B D F",
+      "F A C E G"
+    ],
+    "answer": 0,
+    "explain": "E G B D F là năm dòng của khóa Sol.",
+    "source": "Open Music Theory, Reading Clefs"
+  },
+  {
+    "id": "m3-05",
+    "stage": "m3",
+    "question": "Trên khuông kép, Đô giữa nằm ở đâu?",
+    "options": [
+      "Ở dòng 1 khuông trên",
+      "Trên dòng kẻ phụ giữa hai khuông",
+      "Ở dòng 5 khuông dưới",
+      "Ở khe 3 khuông trên"
+    ],
+    "answer": 1,
+    "explain": "Viết ở khuông trên hay khuông dưới thì cũng cùng một phím.",
+    "source": "Open Music Theory, The Grand Staff"
+  },
+  {
+    "id": "m3-06",
+    "stage": "m3",
+    "question": "Ở thế tay trái từ Đô 3, ngón 2 bấm phím nào?",
+    "options": [
+      "Fa",
+      "Rê",
+      "Mi",
+      "Sol"
+    ],
+    "answer": 0,
+    "explain": "Ngón 5 Đô, 4 Rê, 3 Mi, 2 Fa, 1 Sol.",
+    "source": "Beyer Op. 101, trang PDF 9"
+  },
+  {
+    "id": "m3-07",
+    "stage": "m3",
+    "question": "Tay trái đi lên từ Đô tới Sol, thứ tự ngón là gì?",
+    "options": [
+      "5 4 3 2 1",
+      "1 2 3 4 5",
+      "5 4 3 1 2",
+      "4 3 2 1 5"
+    ],
+    "answer": 0,
+    "explain": "Hai tay đối xứng, nên tay trái đi lên thì số ngón giảm.",
+    "source": "Beyer Op. 101, trang PDF 9"
+  },
+  {
+    "id": "m3-08",
+    "stage": "m3",
+    "question": "Beyer số 2 cho tay trái viết ở khóa nào?",
+    "options": [
+      "Khóa Fa",
+      "Khóa Sol",
+      "Khóa Đô",
+      "Không ghi khóa"
+    ],
+    "answer": 1,
+    "explain": "Trong Beyer, tay trái ở khóa Sol trong phần lớn nửa đầu sách. Nhìn khóa trước khi đặt tay.",
+    "source": "Beyer Op. 101, trang PDF 16"
+  },
+  {
+    "id": "m3-09",
+    "stage": "m3",
+    "question": "Trong Czerny Op. 599, khóa Fa xuất hiện từ bài số mấy?",
+    "options": [
+      "Số 11",
+      "Số 1",
+      "Số 32",
+      "Số 19"
+    ],
+    "answer": 2,
+    "explain": "Từ số 1 tới 31, cả hai tay đều viết ở khóa Sol.",
+    "source": "Czerny Op. 599, trang 17"
+  },
+  {
+    "id": "m3-10",
+    "stage": "m3",
+    "question": "Cùng nằm ở khe 2, khóa Sol là nốt La. Khóa Fa là nốt gì?",
+    "options": [
+      "La",
+      "Fa",
+      "Mi",
+      "Đô"
+    ],
+    "answer": 3,
+    "explain": "Cùng vị trí, tên nốt ở khóa Fa tiến thêm hai bậc: La, Si, Đô.",
+    "source": "Beyer Op. 101, trang PDF 41"
+  },
+  {
+    "id": "m3-11",
+    "stage": "m3",
+    "question": "Hai nốt này cách nhau quãng mấy?",
+    "options": [
+      "Quãng 3",
+      "Quãng 4",
+      "Quãng 6",
+      "Quãng 5"
+    ],
+    "answer": 3,
+    "explain": "Đô, Rê, Mi, Fa, Sol: 5 bậc. Hai nốt cùng nằm trong khe và cách nhau một khe.",
+    "source": "Open Music Theory, Intervals",
+    "example": {
+      "lh": "C3h G3h",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m3-12",
+    "stage": "m3",
+    "question": "Nốt này ở khóa Fa là phím nào trên đàn?",
+    "options": [
+      "Đô 3",
+      "La 3",
+      "Mi 4",
+      "Đô giữa"
+    ],
+    "answer": 3,
+    "explain": "Một dòng kẻ phụ phía trên khuông khóa Fa là C4, tức Đô giữa.",
+    "source": "Open Music Theory, The Grand Staff",
+    "example": {
+      "lh": "C4w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m4-01",
+    "stage": "m4",
+    "question": "Hợp âm Đô trưởng gồm những nốt nào?",
+    "options": [
+      "C E G",
+      "B D G",
+      "C F A",
+      "C D E"
+    ],
+    "answer": 0,
+    "explain": "Nốt gốc Đô, nốt ba Mi, nốt năm Sol.",
+    "source": "Open Music Theory, Triads"
+  },
+  {
+    "id": "m4-02",
+    "stage": "m4",
+    "question": "Hợp âm trưởng đếm theo nửa cung từ nốt gốc là gì?",
+    "options": [
+      "3 rồi 3",
+      "4 rồi 3",
+      "3 rồi 4",
+      "4 rồi 4"
+    ],
+    "answer": 1,
+    "explain": "3 rồi 4 là hợp âm thứ, 3 rồi 3 là giảm, 4 rồi 4 là tăng.",
+    "source": "Open Music Theory, Triads"
+  },
+  {
+    "id": "m4-03",
+    "stage": "m4",
+    "question": "Hợp âm này tên gì?",
+    "options": [
+      "F (Fa trưởng)",
+      "G7",
+      "C (Đô trưởng)",
+      "Am (La thứ)"
+    ],
+    "answer": 0,
+    "explain": "Ba nốt Đô Fa La chính là Fa La Đô xếp lại, Đô nằm dưới cùng. Đây là thế đảo của F.",
+    "source": "Open Music Theory, Inversion",
+    "example": {
+      "lh": "C3+F3+A3w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m4-04",
+    "stage": "m4",
+    "question": "G7 rút gọn B F G bỏ đi nốt nào của hợp âm đầy đủ?",
+    "options": [
+      "Rê",
+      "Sol",
+      "Si",
+      "Fa"
+    ],
+    "answer": 0,
+    "explain": "G7 đầy đủ là G B D F. Nốt năm (Rê) bỏ được mà vẫn nghe ra G7.",
+    "source": "Open Music Theory, Seventh Chords"
+  },
+  {
+    "id": "m4-05",
+    "stage": "m4",
+    "question": "Chuyển từ C (C E G) sang F (C F A) bằng tay trái, ngón nào đứng yên?",
+    "options": [
+      "Ngón 1 ở Sol",
+      "Ngón 5 ở Đô",
+      "Không ngón nào",
+      "Ngón 3 ở Mi"
+    ],
+    "answer": 1,
+    "explain": "Hai hợp âm chung nốt Đô. Mi lên Fa, Sol lên La.",
+    "source": "Open Music Theory, Inversion"
+  },
+  {
+    "id": "m4-06",
+    "stage": "m4",
+    "question": "Hai tay đi ngược chiều thì số ngón thế nào?",
+    "options": [
+      "Tay phải luôn lớn hơn một",
+      "Hai tay dùng cùng số ngón",
+      "Không có quy luật",
+      "Tổng hai số ngón luôn bằng 6"
+    ],
+    "answer": 1,
+    "explain": "Hai bàn tay soi gương nên đi ngược chiều thì cùng số ngón. Tổng bằng 6 là khi đi song song.",
+    "source": "Beyer Op. 101, trang PDF 20"
+  },
+  {
+    "id": "m4-07",
+    "stage": "m4",
+    "question": "Hai tay song song, tay phải ngón 2 ở Rê. Tay trái bấm Rê bằng ngón mấy?",
+    "options": [
+      "5",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explain": "Trong thế tay Đô, hai tay song song có tổng số ngón bằng 6.",
+    "source": "Beyer Op. 101, trang PDF 20"
+  },
+  {
+    "id": "m4-08",
+    "stage": "m4",
+    "question": "Khi ghép hai tay, phần nào thường cần nổi rõ hơn?",
+    "options": [
+      "Hợp âm đệm",
+      "Nốt thấp nhất",
+      "Giai điệu",
+      "Hai phần to bằng nhau"
+    ],
+    "answer": 2,
+    "explain": "Mặc định tay phải hát, tay trái đệm nhẹ hơn.",
+    "source": "Open Music Theory, Texture"
+  },
+  {
+    "id": "m4-09",
+    "stage": "m4",
+    "question": "Hợp âm La thứ gồm những nốt nào?",
+    "options": [
+      "A C♯ E",
+      "A C F",
+      "A C E",
+      "A D E"
+    ],
+    "answer": 2,
+    "explain": "La tới Đô là 3 nửa cung, Đô tới Mi là 4 nửa cung. A C♯ E là La trưởng.",
+    "source": "Open Music Theory, Triads"
+  },
+  {
+    "id": "m4-10",
+    "stage": "m4",
+    "question": "Thế đảo của hợp âm là gì?",
+    "options": [
+      "Chơi hợp âm bằng tay phải",
+      "Bỏ nốt ba",
+      "Nốt khác nốt gốc nằm dưới cùng",
+      "Hạ cả hợp âm nửa cung"
+    ],
+    "answer": 2,
+    "explain": "Các nốt giữ nguyên tên, chỉ đổi nốt nằm dưới cùng.",
+    "source": "Open Music Theory, Inversion"
+  },
+  {
+    "id": "m4-11",
+    "stage": "m4",
+    "question": "Nên ghép hai tay một bài mới thế nào?",
+    "options": [
+      "Chỉ tập tay phải tới khi thuộc",
+      "Đánh từ đầu tới cuối nhiều lần",
+      "Từng hai ô nhịp, đúng ba lần liền rồi mới nối",
+      "Ghép ngay ở tốc độ mục tiêu"
+    ],
+    "answer": 2,
+    "explain": "Lặp đoạn ngắn hiệu quả hơn đánh lại từ đầu khi còn vấp.",
+    "source": "Quy trình luyện tập trong tài liệu khóa học"
+  },
+  {
+    "id": "m4-12",
+    "stage": "m4",
+    "question": "Ba nốt này là hợp âm gì?",
+    "options": [
+      "G (Sol trưởng)",
+      "Em (Mi thứ)",
+      "C (Đô trưởng)",
+      "F (Fa trưởng)"
+    ],
+    "answer": 0,
+    "explain": "Sol Si Rê xếp chồng quãng 3: nốt gốc là nốt dưới cùng.",
+    "source": "Open Music Theory, Triads",
+    "example": {
+      "lh": "G3+B3+D4w",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m4-13",
+    "stage": "m4",
+    "question": "Hai khuông nhạc nối bằng dấu ngoặc ôm cho biết điều gì?",
+    "options": [
+      "Chọn một trong hai khuông",
+      "Hai khuông được chơi cùng lúc",
+      "Chơi khuông trên xong mới tới khuông dưới",
+      "Chơi lại hai lần"
+    ],
+    "answer": 1,
+    "explain": "Các nốt thẳng hàng dọc vang lên cùng lúc.",
+    "source": "Open Music Theory, The Grand Staff"
+  },
+  {
+    "id": "m5-01",
+    "stage": "m5",
+    "question": "Công thức thang âm trưởng là gì?",
+    "options": [
+      "nửa, cung, cung, cung, nửa, cung, cung",
+      "cung, cung, cung, nửa, cung, cung, nửa",
+      "cung, nửa, cung, cung, nửa, cung, cung",
+      "cung, cung, nửa, cung, cung, cung, nửa"
+    ],
+    "answer": 3,
+    "explain": "Hai chỗ nửa cung nằm giữa bậc 3 và 4, giữa bậc 7 và 8.",
+    "source": "Open Music Theory, Major Scales"
+  },
+  {
+    "id": "m5-02",
+    "stage": "m5",
+    "question": "Thang Đô trưởng tay phải đi lên, ngón cái luồn vào ở nốt nào?",
+    "options": [
+      "Mi",
+      "La",
+      "Sol",
+      "Fa"
+    ],
+    "answer": 3,
+    "explain": "1 2 3 ở Đô Rê Mi, rồi ngón 1 ở Fa.",
+    "source": "Beyer Op. 101, trang PDF 49"
+  },
+  {
+    "id": "m5-03",
+    "stage": "m5",
+    "question": "Thang Đô trưởng tay trái đi lên, sau ngón 1 ở Sol là ngón mấy?",
+    "options": [
+      "Ngón 2, ở La",
+      "Ngón 5, ở La",
+      "Ngón 4 vắt qua, ở La",
+      "Ngón 3 vắt qua, ở La"
+    ],
+    "answer": 3,
+    "explain": "Tay trái đi lên: 5 4 3 2 1 rồi 3 2 1.",
+    "source": "Beyer Op. 101, trang PDF 49"
+  },
+  {
+    "id": "m5-04",
+    "stage": "m5",
+    "question": "Giọng Sol trưởng có dấu hóa nào?",
+    "options": [
+      "Fa thăng và Đô thăng",
+      "Si giáng",
+      "Đô thăng",
+      "Fa thăng"
+    ],
+    "answer": 3,
+    "explain": "Si giáng là Fa trưởng. Hai dấu Fa thăng, Đô thăng là Rê trưởng.",
+    "source": "Open Music Theory, Key Signatures"
+  },
+  {
+    "id": "m5-05",
+    "stage": "m5",
+    "question": "Nốt Fa thứ hai trong ô nhịp này đánh thế nào?",
+    "options": [
+      "Fa trắng",
+      "Fa giáng",
+      "Tùy người chơi",
+      "Vẫn là Fa thăng"
+    ],
+    "answer": 3,
+    "explain": "Dấu hóa bất thường có hiệu lực tới hết ô nhịp cho nốt cùng vị trí.",
+    "source": "Open Music Theory, Accidentals",
+    "example": {
+      "rh": "F#4q G4q F#4q E4q",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m5-06",
+    "stage": "m5",
+    "question": "Dấu bình (♮) làm gì?",
+    "options": [
+      "Nâng nốt lên nửa cung",
+      "Hạ nốt xuống nửa cung",
+      "Ngân nốt dài thêm",
+      "Hủy dấu thăng hoặc giáng trước đó"
+    ],
+    "answer": 3,
+    "explain": "Dấu bình trả nốt về phím trắng, kể cả khi hóa biểu có dấu hóa cho nốt đó.",
+    "source": "Open Music Theory, Accidentals"
+  },
+  {
+    "id": "m5-07",
+    "stage": "m5",
+    "question": "Phím đen giữa Đô và Rê có hai tên nào?",
+    "options": [
+      "Đô thăng và Rê thăng",
+      "Đô giáng và Rê thăng",
+      "Si thăng và Đô giáng",
+      "Đô thăng và Rê giáng"
+    ],
+    "answer": 3,
+    "explain": "Cùng một phím, hai tên gọi: trùng âm.",
+    "source": "Open Music Theory, Enharmonic Equivalence"
+  },
+  {
+    "id": "m5-08",
+    "stage": "m5",
+    "question": "Khoảng cách từ Mi tới Fa là bao nhiêu?",
+    "options": [
+      "Một cung rưỡi",
+      "Một cung",
+      "Hai cung",
+      "Nửa cung"
+    ],
+    "answer": 3,
+    "explain": "Giữa Mi và Fa không có phím đen.",
+    "source": "Open Music Theory, Half Steps and Whole Steps"
+  },
+  {
+    "id": "m5-09",
+    "stage": "m5",
+    "question": "Hóa biểu có hai dấu thăng. Giọng trưởng là gì?",
+    "options": [
+      "La trưởng",
+      "Si giáng trưởng",
+      "Sol trưởng",
+      "Rê trưởng"
+    ],
+    "answer": 3,
+    "explain": "Dấu thăng cuối là Đô thăng. Lên nửa cung là Rê.",
+    "source": "Open Music Theory, Key Signatures"
+  },
+  {
+    "id": "m5-10",
+    "stage": "m5",
+    "question": "Ba dấu thăng đầu tiên trong hóa biểu theo thứ tự nào?",
+    "options": [
+      "B E A",
+      "C G D",
+      "F G A",
+      "F C G"
+    ],
+    "answer": 3,
+    "explain": "Thứ tự đầy đủ là F C G D A E B. Dấu giáng thì đọc ngược lại.",
+    "source": "Open Music Theory, Key Signatures"
+  },
+  {
+    "id": "m5-11",
+    "stage": "m5",
+    "question": "Rải hợp âm Đô trưởng một quãng tám bằng tay phải dùng ngón nào?",
+    "options": [
+      "2 3 4 5",
+      "1 2 4 5",
+      "1 3 4 5",
+      "1 2 3 5"
+    ],
+    "answer": 3,
+    "explain": "Đô 1, Mi 2, Sol 3, Đô 5.",
+    "source": "Số ngón rải hợp âm thông dụng"
+  },
+  {
+    "id": "m5-12",
+    "stage": "m5",
+    "question": "Theo Beyer, khi luồn ngón cái thì bàn tay và cánh tay phải thế nào?",
+    "options": [
+      "Đẩy khuỷu tay ra ngoài",
+      "Nhấc cả cánh tay lên",
+      "Xoay mạnh cổ tay sang phải",
+      "Giữ yên, chỉ ngón cái đi vào dưới lòng bàn tay"
+    ],
+    "answer": 3,
+    "explain": "Ngón cái cần chuẩn bị sẵn dưới lòng bàn tay trước khi tới lượt.",
+    "source": "Beyer Op. 101, trang PDF 49"
+  },
+  {
+    "id": "m5-13",
+    "stage": "m5",
+    "question": "Hóa biểu này là của giọng trưởng nào?",
+    "options": [
+      "Fa trưởng",
+      "Rê trưởng",
+      "Đô trưởng",
+      "Sol trưởng"
+    ],
+    "answer": 3,
+    "explain": "Một dấu thăng ở dòng trên cùng là Fa thăng. Lên nửa cung là Sol.",
+    "source": "Open Music Theory, Key Signatures",
+    "example": {
+      "rh": "G4w",
+      "keySig": 1,
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m6-01",
+    "stage": "m6",
+    "question": "Nốt trắng chấm dôi dài mấy phách ở nhịp 4/4?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "2 rưỡi"
+    ],
+    "answer": 0,
+    "explain": "Trắng 2 phách, chấm thêm một nửa là 1 phách.",
+    "source": "Open Music Theory, Rhythmic Values"
+  },
+  {
+    "id": "m6-02",
+    "stage": "m6",
+    "question": "Chấm nằm phía trên nốt nghĩa là gì?",
+    "options": [
+      "Nảy: đánh ngắn và nhấc ngay",
+      "Thêm nửa giá trị nốt",
+      "Đánh to hơn",
+      "Chơi lại ô nhịp"
+    ],
+    "answer": 0,
+    "explain": "Chấm dôi luôn nằm bên phải nốt.",
+    "source": "Beyer Op. 101, trang PDF 46"
+  },
+  {
+    "id": "m6-03",
+    "stage": "m6",
+    "question": "Nốt nào lấp đầy đúng một ô nhịp 3/4?",
+    "options": [
+      "Nốt tròn",
+      "Trắng chấm dôi",
+      "Đen chấm dôi",
+      "Nốt trắng"
+    ],
+    "answer": 1,
+    "explain": "3 phách bằng đúng một nốt trắng chấm dôi.",
+    "source": "Open Music Theory, Simple Meter"
+  },
+  {
+    "id": "m6-04",
+    "stage": "m6",
+    "question": "Trong kiểu đệm valse, tay trái đánh gì ở phách 1?",
+    "options": [
+      "Giai điệu",
+      "Hợp âm",
+      "Nốt trầm",
+      "Dấu lặng"
+    ],
+    "answer": 2,
+    "explain": "Nốt trầm ở phách 1, hợp âm nhẹ ở phách 2 và 3.",
+    "source": "Kiểu đệm valse thông dụng",
+    "example": {
+      "lh": "C3q E3+G3q E3+G3q",
+      "time": "3/4"
+    }
+  },
+  {
+    "id": "m6-05",
+    "stage": "m6",
+    "question": "Hai móc đơn dài bằng nốt gì?",
+    "options": [
+      "Đen chấm dôi",
+      "Nốt trắng",
+      "Nốt đen",
+      "Nốt móc đôi"
+    ],
+    "answer": 2,
+    "explain": "Mỗi móc đơn nửa phách.",
+    "source": "Beyer Op. 101, trang PDF 4"
+  },
+  {
+    "id": "m6-06",
+    "stage": "m6",
+    "question": "Đếm “1 và 2 và 3 và 4 và” thì chữ “và” rơi vào đâu?",
+    "options": [
+      "Ngay trước phách sau",
+      "Một phần ba phách",
+      "Đúng giữa hai phách",
+      "Cùng lúc với phách"
+    ],
+    "answer": 2,
+    "explain": "Móc đơn chia phách làm hai nửa bằng nhau.",
+    "source": "Open Music Theory, Simple Meter"
+  },
+  {
+    "id": "m6-07",
+    "stage": "m6",
+    "question": "Vạch ngang nối các nốt móc đơn để làm gì?",
+    "options": [
+      "Báo chơi lại",
+      "Cho mắt thấy nhóm phách",
+      "Báo đánh liền tiếng",
+      "Báo đánh to dần"
+    ],
+    "answer": 1,
+    "explain": "Vạch ngang chỉ là cách viết. Liền tiếng phải có dấu luyến.",
+    "source": "Open Music Theory, Rhythmic Values, Beaming"
+  },
+  {
+    "id": "m6-08",
+    "stage": "m6",
+    "question": "Ô nhịp này đủ phách cho số chỉ nhịp nào?",
+    "options": [
+      "4/4",
+      "6/8",
+      "3/4",
+      "2/4"
+    ],
+    "answer": 0,
+    "explain": "Trắng chấm dôi 3 phách cộng hai móc đơn 1 phách là 4 phách.",
+    "source": "Open Music Theory, Simple Meter",
+    "example": {
+      "rh": "G4h. F4e E4e",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m6-09",
+    "stage": "m6",
+    "question": "6/8 khác 3/4 ở điểm nào?",
+    "options": [
+      "Không khác gì",
+      "6/8 có hai phách lớn, mỗi phách chia ba",
+      "6/8 dài gấp đôi 3/4",
+      "6/8 có sáu phách mạnh"
+    ],
+    "answer": 1,
+    "explain": "Cùng sáu móc đơn, nhưng 6/8 nhóm 3 + 3 còn 3/4 nhóm 2 + 2 + 2.",
+    "source": "Open Music Theory, Compound Meter"
+  },
+  {
+    "id": "m6-10",
+    "stage": "m6",
+    "question": "Lỗi hay gặp với mẫu trắng chấm dôi rồi nốt đen là gì?",
+    "options": [
+      "Bỏ qua nốt trắng",
+      "Vào nốt đen quá sớm, ở phách 3",
+      "Vào nốt đen quá trễ, ở ô sau",
+      "Đánh nốt đen quá to"
+    ],
+    "answer": 1,
+    "explain": "Nốt đen phải ở phách 4. Đếm to cả phách đang giữ.",
+    "source": "Beyer Op. 101, trang PDF 20"
+  },
+  {
+    "id": "m6-11",
+    "stage": "m6",
+    "question": "Nốt đen chấm dôi dài mấy phách?",
+    "options": [
+      "3 phách",
+      "1 phách rưỡi",
+      "2 phách",
+      "1 phách"
+    ],
+    "answer": 1,
+    "explain": "Đen 1 phách, thêm một nửa là nửa phách.",
+    "source": "Open Music Theory, Rhythmic Values"
+  },
+  {
+    "id": "m6-12",
+    "stage": "m6",
+    "question": "Phách nào mạnh nhất trong nhịp 3/4?",
+    "options": [
+      "Phách 1",
+      "Phách 2",
+      "Ba phách như nhau",
+      "Phách 3"
+    ],
+    "answer": 0,
+    "explain": "Mạnh, nhẹ, nhẹ.",
+    "source": "Beyer Op. 101, trang PDF 5"
+  },
+  {
+    "id": "m7-01",
+    "stage": "m7",
+    "question": "Đường cong trong ô nhịp này là gì?",
+    "options": [
+      "Dấu luyến: bấm hai lần, liền tiếng",
+      "Chùm ba",
+      "Dấu nhắc lại",
+      "Dấu nối: bấm một lần, ngân 3 phách"
+    ],
+    "answer": 3,
+    "explain": "Hai nốt cùng cao độ và liền kề thì là dấu nối: 2 + 1 = 3 phách.",
+    "source": "Open Music Theory, Ties",
+    "example": {
+      "rh": "G4h~ G4q E4q",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m7-02",
+    "stage": "m7",
+    "question": "Đường cong trong ô nhịp này là gì?",
+    "options": [
+      "Chùm bốn",
+      "Dấu nối: chỉ bấm nốt đầu",
+      "Dấu miễn nhịp",
+      "Dấu luyến: bấm đủ bốn nốt, liền tiếng"
+    ],
+    "answer": 3,
+    "explain": "Các nốt khác cao độ nên phải bấm từng nốt.",
+    "source": "Open Music Theory, Slurs",
+    "example": {
+      "rh": "(C4q E4q G4q E4q)",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m7-03",
+    "stage": "m7",
+    "question": "Thang Fa trưởng có dấu hóa nào?",
+    "options": [
+      "Fa thăng",
+      "Mi giáng",
+      "Không có",
+      "Si giáng"
+    ],
+    "answer": 3,
+    "explain": "Từ La tới bậc 4 phải là nửa cung, nên Si thành Si giáng.",
+    "source": "Open Music Theory, Major Scales"
+  },
+  {
+    "id": "m7-04",
+    "stage": "m7",
+    "question": "Thang Fa trưởng tay phải đi lên dùng ngón nào?",
+    "options": [
+      "1 2 3, 1 2 3 4 5",
+      "1 2 3 4 5, 1 2 3",
+      "2 3 4, 1 2 3 4 5",
+      "1 2 3 4, 1 2 3 4"
+    ],
+    "answer": 3,
+    "explain": "Ngón 4 bấm Si giáng, ngón cái vào ở Đô nên không phải bấm phím đen.",
+    "source": "Beyer Op. 101, trang PDF 67"
+  },
+  {
+    "id": "m7-05",
+    "stage": "m7",
+    "question": "Mẫu đen chấm dôi rồi móc đơn: móc đơn rơi vào đâu?",
+    "options": [
+      "Chữ “và” của phách 1",
+      "Đúng phách 2",
+      "Đúng phách 3",
+      "Chữ “và” của phách 2"
+    ],
+    "answer": 3,
+    "explain": "Đen chấm dôi chiếm phách 1 và nửa đầu phách 2.",
+    "source": "Open Music Theory, Simple Meter",
+    "example": {
+      "rh": "C4q. D4e E4h",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m7-06",
+    "stage": "m7",
+    "question": "Gặp vạch nhắc lại có khung 1 và khung 2, lần thứ hai chơi thế nào?",
+    "options": [
+      "Chỉ chơi khung 1",
+      "Dừng ở vạch nhắc lại",
+      "Chơi khung 1 rồi khung 2",
+      "Bỏ khung 1, vào thẳng khung 2"
+    ],
+    "answer": 3,
+    "explain": "Khung 1 chỉ dành cho lần đầu.",
+    "source": "Open Music Theory, Repeats"
+  },
+  {
+    "id": "m7-07",
+    "stage": "m7",
+    "question": "D.C. al Fine nghĩa là gì?",
+    "options": [
+      "Nhảy sang đoạn Coda",
+      "Chơi chậm dần tới hết",
+      "Quay về dấu segno, chơi tới Fine",
+      "Quay về đầu bài, chơi tới chữ Fine"
+    ],
+    "answer": 3,
+    "explain": "Da Capo là từ đầu. Quay về dấu segno là D.S.",
+    "source": "Open Music Theory, Repeats"
+  },
+  {
+    "id": "m7-08",
+    "stage": "m7",
+    "question": "Bài 3/4 mở đầu bằng ô lấy đà 1 phách. Ô cuối cùng thường có mấy phách?",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explain": "Ô cuối bớt đúng số phách của ô lấy đà: 3 − 1 = 2.",
+    "source": "Open Music Theory, Pickup"
+  },
+  {
+    "id": "m7-09",
+    "stage": "m7",
+    "question": "Chùm ba móc đơn dài tổng cộng bao nhiêu ở nhịp 3/4?",
+    "options": [
+      "Nửa phách",
+      "1 phách rưỡi",
+      "3 phách",
+      "1 phách"
+    ],
+    "answer": 3,
+    "explain": "Ba nốt chia đều một phách vốn chia hai.",
+    "source": "Open Music Theory, Triplets"
+  },
+  {
+    "id": "m7-10",
+    "stage": "m7",
+    "question": "Mi thứ dùng chung hóa biểu với giọng nào?",
+    "options": [
+      "Fa trưởng",
+      "Đô trưởng",
+      "Mi trưởng",
+      "Sol trưởng"
+    ],
+    "answer": 3,
+    "explain": "Cả hai có một dấu thăng. Giọng thứ song song nằm dưới giọng trưởng một quãng 3 thứ.",
+    "source": "Open Music Theory, Minor Scales"
+  },
+  {
+    "id": "m7-11",
+    "stage": "m7",
+    "question": "Đảo phách là gì?",
+    "options": [
+      "Đổi số chỉ nhịp giữa bài",
+      "Bỏ bớt một phách",
+      "Chơi ngược giai điệu",
+      "Nốt bắt đầu ở phần yếu và ngân sang phần mạnh"
+    ],
+    "answer": 3,
+    "explain": "Trọng âm nghe như bị dời khỏi phách mạnh.",
+    "source": "Open Music Theory, Syncopation"
+  },
+  {
+    "id": "m7-12",
+    "stage": "m7",
+    "question": "Khi có dấu nối qua vạch nhịp, ở phách 1 của ô sau bạn làm gì?",
+    "options": [
+      "Bấm mạnh hơn vì là phách mạnh",
+      "Bấm lại thật nhẹ",
+      "Nhấc tay",
+      "Đếm nhưng không bấm lại"
+    ],
+    "answer": 3,
+    "explain": "Nốt thứ hai của dấu nối chỉ cộng thêm phách, ngón vẫn giữ phím.",
+    "source": "Beyer Op. 101, trang PDF 30"
+  },
+  {
+    "id": "m7-13",
+    "stage": "m7",
+    "question": "Hai ô nhịp này nghe thế nào?",
+    "options": [
+      "Ô 2 thiếu nửa phách",
+      "Ô 2 nhanh hơn",
+      "Ô 1 có nhiều nốt bấm hơn",
+      "Giống hệt nhau"
+    ],
+    "answer": 3,
+    "explain": "Nốt đen nối với một móc đơn cũng chính là đen chấm dôi.",
+    "source": "Open Music Theory, Dots and Ties",
+    "example": {
+      "rh": "C4q~ C4e D4e E4h|C4q. D4e E4h",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m8-01",
+    "stage": "m8",
+    "question": "Một phách có mấy nốt móc đôi?",
+    "options": [
+      "2",
+      "8",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explain": "Đếm “1 e và a”, mỗi tiếng một nốt.",
+    "source": "Beyer Op. 101, trang PDF 4"
+  },
+  {
+    "id": "m8-02",
+    "stage": "m8",
+    "question": "Móc giật gồm những nốt nào?",
+    "options": [
+      "Ba nốt chùm ba",
+      "Đen chấm dôi và móc đơn",
+      "Móc đơn chấm dôi và móc đôi",
+      "Móc đơn và dấu lặng"
+    ],
+    "answer": 2,
+    "explain": "3/4 phách cộng 1/4 phách là đủ một phách.",
+    "source": "Beyer Op. 101, trang PDF 63",
+    "example": {
+      "rh": "C4e. D4s E4e. F4s G4h",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m8-03",
+    "stage": "m8",
+    "question": "Trong móc giật, nốt móc đôi rơi vào tiếng nào khi đếm “1 e và a”?",
+    "options": [
+      "“1”",
+      "“e”",
+      "“a”",
+      "“và”"
+    ],
+    "answer": 2,
+    "explain": "Nốt dài chiếm “1 e và”, nốt ngắn ở “a”, sát phách sau.",
+    "source": "Open Music Theory, Simple Meter, Counting"
+  },
+  {
+    "id": "m8-04",
+    "stage": "m8",
+    "question": "Mẫu Alberti đi theo thứ tự nào?",
+    "options": [
+      "Thấp, thấp, cao, cao",
+      "Thấp, cao, giữa, cao",
+      "Thấp, giữa, cao, giữa",
+      "Cao, giữa, thấp, giữa"
+    ],
+    "answer": 1,
+    "explain": "Với hợp âm C: Đô, Sol, Mi, Sol.",
+    "source": "Open Music Theory, Texture",
+    "example": {
+      "lh": "C3e G3e E3e G3e C3e G3e E3e G3e",
+      "time": "4/4"
+    }
+  },
+  {
+    "id": "m8-05",
+    "stage": "m8",
+    "question": "Ký hiệu nào to nhất?",
+    "options": [
+      "f",
+      "p",
+      "mf",
+      "mp"
+    ],
+    "answer": 0,
+    "explain": "Từ nhỏ tới to: p, mp, mf, f.",
+    "source": "Open Music Theory, Dynamics"
+  },
+  {
+    "id": "m8-06",
+    "stage": "m8",
+    "question": "Crescendo nghĩa là gì?",
+    "options": [
+      "To dần",
+      "Chậm dần",
+      "Nhỏ dần",
+      "Nhanh dần"
+    ],
+    "answer": 0,
+    "explain": "Nhỏ dần là decrescendo, chậm dần là ritardando.",
+    "source": "Open Music Theory, Dynamics"
+  },
+  {
+    "id": "m8-07",
+    "stage": "m8",
+    "question": "Dấu miễn nhịp (fermata) cho phép làm gì?",
+    "options": [
+      "Tăng tốc độ",
+      "Ngân nốt lâu hơn giá trị của nó",
+      "Bỏ qua nốt đó",
+      "Đánh nốt đó hai lần"
+    ],
+    "answer": 1,
+    "explain": "Ngân bao lâu tùy người chơi.",
+    "source": "Beyer Op. 101, trang PDF 60"
+  },
+  {
+    "id": "m8-08",
+    "stage": "m8",
+    "question": "Etude là gì?",
+    "options": [
+      "Bài viết để luyện một kỹ thuật cụ thể",
+      "Bài hát có lời",
+      "Bản nhạc viết cho hai đàn",
+      "Phần kết của bản nhạc"
+    ],
+    "answer": 0,
+    "explain": "Trước khi tập, hãy tìm xem bài đó luyện gì.",
+    "source": "Kiến thức chung"
+  },
+  {
+    "id": "m8-09",
+    "stage": "m8",
+    "question": "Czerny gợi ý làm gì thêm với 18 bài đầu?",
+    "options": [
+      "Chơi cao hoặc thấp hơn nửa cung mà giữ số ngón",
+      "Chơi bằng một tay",
+      "Chơi không nhìn đàn",
+      "Chơi nhanh gấp đôi"
+    ],
+    "answer": 0,
+    "explain": "Dịch nửa cung giúp quen phím đen sớm.",
+    "source": "Czerny Op. 599, trang 3"
+  },
+  {
+    "id": "m8-10",
+    "stage": "m8",
+    "question": "Hai nốt móc đôi liền nhau dài bằng gì?",
+    "options": [
+      "Một móc đơn",
+      "Một nốt đen",
+      "Nửa móc đơn",
+      "Một móc đơn chấm dôi"
+    ],
+    "answer": 0,
+    "explain": "1/4 + 1/4 = 1/2 phách.",
+    "source": "Beyer Op. 101, trang PDF 4"
+  },
+  {
+    "id": "m8-11",
+    "stage": "m8",
+    "question": "Andante, Moderato, Allegro xếp từ chậm tới nhanh thế nào?",
+    "options": [
+      "Allegro, Moderato, Andante",
+      "Andante, Moderato, Allegro",
+      "Andante, Allegro, Moderato",
+      "Moderato, Andante, Allegro"
+    ],
+    "answer": 1,
+    "explain": "Khoan thai, vừa phải, nhanh.",
+    "source": "Open Music Theory, Tempo"
+  },
+  {
+    "id": "m8-12",
+    "stage": "m8",
+    "question": "Nhịp 2/4 có phách mạnh ở đâu?",
+    "options": [
+      "Phách 2",
+      "Không có",
+      "Phách 1",
+      "Cả hai phách"
+    ],
+    "answer": 2,
+    "explain": "Mạnh, nhẹ, như bước đều chân.",
+    "source": "Beyer Op. 101, trang PDF 5"
+  },
+  {
+    "id": "m8-13",
+    "stage": "m8",
+    "question": "Đánh móc đôi mà cổ tay cứng lại thì nên làm gì?",
+    "options": [
+      "Cố thêm vài lượt cho quen",
+      "Đánh mạnh hơn",
+      "Dừng, thả lỏng tay rồi giảm tốc độ",
+      "Nhấc ngón cao hơn"
+    ],
+    "answer": 2,
+    "explain": "Beyer nhắc cổ tay không bao giờ được cứng.",
+    "source": "Beyer Op. 101, trang PDF 50"
+  }
+]

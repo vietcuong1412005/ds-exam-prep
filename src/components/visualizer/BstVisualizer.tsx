@@ -169,13 +169,13 @@ export function BstVisualizer() {
           <h2 className="font-semibold">{activeOperationLabel}</h2>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-indigo-500" /> Đang xét
+              <span className="h-2.5 w-2.5 rounded-full bg-ink" /> Đang xét
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Nút thay thế
+              <span className="h-2.5 w-2.5 rounded-full bg-slate-400" /> Nút thay thế
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Đích, đã thăm
+              <span className="h-2.5 w-2.5 rounded-full bg-brand" /> Đích, đã thăm
             </span>
           </div>
         </div>
@@ -205,7 +205,7 @@ export function BstVisualizer() {
                     strokeWidth={onPath ? 3 : 2}
                     className={
                       onPath
-                        ? 'stroke-indigo-500 transition-all duration-300'
+                        ? 'stroke-ink transition-all duration-300'
                         : 'stroke-slate-300 dark:stroke-slate-700'
                     }
                   />
@@ -224,21 +224,21 @@ export function BstVisualizer() {
                 let textClass = 'fill-slate-800 dark:fill-slate-100';
 
                 if (isTarget) {
-                  fillClass = 'fill-emerald-500';
-                  strokeClass = 'stroke-emerald-600';
-                  textClass = 'fill-white';
+                  fillClass = 'fill-brand';
+                  strokeClass = 'stroke-brand-line';
+                  textClass = 'fill-black';
                 } else if (isSecondary) {
-                  fillClass = 'fill-amber-500';
-                  strokeClass = 'stroke-amber-600';
-                  textClass = 'fill-white';
+                  fillClass = 'fill-slate-300';
+                  strokeClass = 'stroke-slate-500';
+                  textClass = 'fill-black';
                 } else if (isActive) {
-                  fillClass = 'fill-indigo-600';
-                  strokeClass = 'stroke-indigo-700';
-                  textClass = 'fill-white';
+                  fillClass = 'fill-ink';
+                  strokeClass = 'stroke-ink';
+                  textClass = 'fill-white dark:fill-black';
                 } else if (isVisited) {
-                  fillClass = 'fill-emerald-50 dark:fill-emerald-500/20';
-                  strokeClass = 'stroke-emerald-400 dark:stroke-emerald-500';
-                  textClass = 'fill-emerald-800 dark:fill-emerald-200';
+                  fillClass = 'fill-brand-soft';
+                  strokeClass = 'stroke-brand-line';
+                  textClass = 'fill-ink';
                 }
 
                 return (
@@ -284,7 +284,7 @@ export function BstVisualizer() {
                   {currentSnapshot.output.map((val, idx) => (
                     <span
                       key={`${val}-${idx}`}
-                      className="rounded-lg bg-emerald-100 px-2.5 py-0.5 font-mono text-sm font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+                      className="rounded-lg bg-brand-soft px-2.5 py-0.5 font-mono text-sm font-semibold text-brand-line"
                     >
                       {val}
                     </span>

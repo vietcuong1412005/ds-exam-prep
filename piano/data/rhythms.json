@@ -1,0 +1,201 @@
+[
+  {
+    "id": "tron-trang-den",
+    "stage": "m1",
+    "title": "Tròn, trắng, đen",
+    "focus": "Gõ ở đầu mỗi nốt rồi đếm cho đủ phách trước khi gõ nốt sau.",
+    "time": "4/4",
+    "bpm": 70,
+    "part": "B4w|B4h B4h|B4q B4q B4q B4q|B4w"
+  },
+  {
+    "id": "trang-va-den",
+    "stage": "m1",
+    "title": "Trộn nốt trắng và nốt đen",
+    "focus": "Nốt trắng chiếm hai phách nên phách thứ hai của nó không gõ.",
+    "time": "4/4",
+    "bpm": 70,
+    "part": "B4h B4q B4q|B4q B4q B4h|B4q B4h B4q|B4w"
+  },
+  {
+    "id": "dau-lang",
+    "stage": "m1",
+    "title": "Dấu lặng đen và lặng trắng",
+    "focus": "Gặp dấu lặng thì không gõ nhưng vẫn đếm.",
+    "time": "4/4",
+    "bpm": 70,
+    "part": "B4q Rq B4q Rq|B4q B4q Rh|Rq B4q B4q B4q|B4h Rh"
+  },
+  {
+    "id": "cau-tam-phach",
+    "stage": "m2",
+    "title": "Câu nhạc hai ô nhịp",
+    "focus": "Mẫu này hay gặp trong các giai điệu nhỏ: ba nốt ngắn rồi một nốt dài.",
+    "time": "4/4",
+    "bpm": 76,
+    "part": "B4q B4q B4h|B4q B4q B4h|B4q B4q B4q B4q|B4w"
+  },
+  {
+    "id": "nhip-ode",
+    "stage": "m4",
+    "title": "Bốn nốt đen đều",
+    "focus": "Nghe chừng đơn giản, nhưng hãy để độ lệch trung bình dưới 40 ms.",
+    "time": "4/4",
+    "bpm": 84,
+    "part": "B4q B4q B4q B4q|B4q B4q B4q B4q|B4q B4q B4h|B4q B4q B4h"
+  },
+  {
+    "id": "cham-doi-44",
+    "stage": "m6",
+    "title": "Trắng chấm dôi, nhịp 4/4",
+    "focus": "Ba phách rồi mới tới nốt đen ở phách 4.",
+    "time": "4/4",
+    "bpm": 72,
+    "part": "B4h. B4q|B4h. B4q|B4q B4h.|B4w"
+  },
+  {
+    "id": "cham-doi-34",
+    "stage": "m6",
+    "title": "Trắng chấm dôi, nhịp 3/4",
+    "focus": "Một nốt trắng chấm dôi đầy đúng một ô nhịp 3/4.",
+    "time": "3/4",
+    "bpm": 84,
+    "part": "B4h.|B4q B4q B4q|B4h B4q|B4h."
+  },
+  {
+    "id": "valse",
+    "stage": "m6",
+    "title": "Nhịp valse",
+    "focus": "Phách 1 mạnh, phách 2 và 3 nhẹ. Người hơi đung đưa theo phách 1.",
+    "time": "3/4",
+    "bpm": 96,
+    "part": "B4q B4q B4q|B4h B4q|B4q B4h|B4q Rq B4q|B4h."
+  },
+  {
+    "id": "moc-don-1",
+    "stage": "m6",
+    "title": "Móc đơn vào từng phách",
+    "focus": "Hai móc đơn chia đều một phách, đếm “1 và”.",
+    "time": "4/4",
+    "bpm": 66,
+    "part": "B4q B4q B4e B4e B4q|B4q B4e B4e B4q B4q|B4e B4e B4q B4e B4e B4q|B4h B4h"
+  },
+  {
+    "id": "moc-don-2",
+    "stage": "m6",
+    "title": "Móc đơn liền nhau",
+    "focus": "Bốn móc đơn liền nhau vẫn phải đều, đừng chạy nhanh dần.",
+    "time": "4/4",
+    "bpm": 66,
+    "part": "B4e B4e B4e B4e B4q B4q|B4q B4q B4e B4e B4e B4e|B4e B4e B4e B4e B4e B4e B4e B4e|B4w"
+  },
+  {
+    "id": "moc-don-lang",
+    "stage": "m6",
+    "title": "Móc đơn và dấu lặng đơn",
+    "focus": "Gõ ở chữ “và” ngay sau dấu lặng.",
+    "time": "4/4",
+    "bpm": 60,
+    "part": "B4e B4e Re B4e B4q B4q|Re B4e Re B4e B4h|B4e B4e B4q Re B4e B4q|B4w"
+  },
+  {
+    "id": "den-cham-doi-1",
+    "stage": "m7",
+    "title": "Đen chấm dôi và móc đơn",
+    "focus": "Nốt đen chấm dôi kéo qua phách 2, móc đơn rơi vào “và” của phách 2.",
+    "time": "4/4",
+    "bpm": 66,
+    "part": "B4q. B4e B4q B4q|B4q. B4e B4h|B4q. B4e B4q. B4e|B4w"
+  },
+  {
+    "id": "den-cham-doi-2",
+    "stage": "m7",
+    "title": "Đen chấm dôi ở nửa sau ô nhịp",
+    "focus": "Cùng một mẫu nhưng bắt đầu từ phách 3.",
+    "time": "4/4",
+    "bpm": 66,
+    "part": "B4q B4q B4q. B4e|B4h B4q. B4e|B4q. B4e B4e B4e B4q|B4w"
+  },
+  {
+    "id": "dau-noi",
+    "stage": "m7",
+    "title": "Dấu nối",
+    "focus": "Nốt được nối tới không gõ lại, chỉ cộng thêm phách.",
+    "time": "4/4",
+    "bpm": 66,
+    "part": "B4h B4q B4q~|B4q B4q B4h|B4q B4q B4e B4e~ B4q|B4w"
+  },
+  {
+    "id": "dao-phach",
+    "stage": "m7",
+    "title": "Đảo phách",
+    "focus": "Nốt dài bắt đầu ở phần yếu của phách nên tai thấy trọng âm bị dời đi.",
+    "time": "4/4",
+    "bpm": 63,
+    "part": "B4e B4q B4e B4q B4q|B4q B4e B4q B4e B4q|B4e B4q B4e B4e B4q B4e|B4w"
+  },
+  {
+    "id": "lay-da",
+    "stage": "m7",
+    "title": "Phách lấy đà",
+    "focus": "Câu nhạc mở đầu ở phách 3, như “Hap-py” trong Happy Birthday. Ô cuối chỉ còn hai phách.",
+    "time": "3/4",
+    "bpm": 84,
+    "part": "B4e B4e|B4q B4q B4q|B4h B4e B4e|B4q B4q B4q|B4h",
+    "pickup": 1
+  },
+  {
+    "id": "chum-ba",
+    "stage": "m7",
+    "title": "Chùm ba móc đơn",
+    "focus": "Ba nốt chia đều một phách, như bè rải trong Romance.",
+    "time": "3/4",
+    "bpm": 60,
+    "part": "B4q B4q B4q|B4et B4et B4et B4q B4q|B4et B4et B4et B4et B4et B4et B4q|B4et B4et B4et B4et B4et B4et B4et B4et B4et|B4h."
+  },
+  {
+    "id": "moc-giat-1",
+    "stage": "m8",
+    "title": "Móc giật",
+    "focus": "Nốt dài rồi nốt rất ngắn sát phách sau. Đếm “1 e và a”, nốt ngắn rơi vào “a”.",
+    "time": "4/4",
+    "bpm": 60,
+    "part": "B4e. B4s B4q B4e. B4s B4q|B4e. B4s B4e. B4s B4q B4q|B4e. B4s B4e. B4s B4e. B4s B4q|B4w"
+  },
+  {
+    "id": "moc-giat-2",
+    "stage": "m8",
+    "title": "So móc giật với móc đơn",
+    "focus": "Hai phách cạnh nhau nhưng một phách chia đều, một phách chia 3 và 1. Đừng đánh thành giống nhau.",
+    "time": "4/4",
+    "bpm": 60,
+    "part": "B4e B4e B4e. B4s B4q B4q|B4e. B4s B4e B4e B4h|B4e B4e B4e. B4s B4e B4e B4e. B4s|B4w"
+  },
+  {
+    "id": "moc-doi-1",
+    "stage": "m8",
+    "title": "Bốn móc đôi một phách",
+    "focus": "Đếm “1 e và a” thật đều.",
+    "time": "4/4",
+    "bpm": 56,
+    "part": "B4q B4q B4s B4s B4s B4s B4q|B4s B4s B4s B4s B4q B4s B4s B4s B4s B4q|B4q B4e B4e B4s B4s B4s B4s B4q|B4w"
+  },
+  {
+    "id": "moc-doi-2",
+    "stage": "m8",
+    "title": "Móc đơn và móc đôi trộn nhau",
+    "focus": "Hai mẫu hay gặp: một móc đơn hai móc đôi và ngược lại.",
+    "time": "4/4",
+    "bpm": 56,
+    "part": "B4e B4s B4s B4e B4s B4s B4q B4q|B4s B4s B4e B4s B4s B4e B4q B4q|B4e B4s B4s B4s B4s B4e B4q B4q|B4w"
+  },
+  {
+    "id": "nhip-24",
+    "stage": "m8",
+    "title": "Nhịp 2/4",
+    "focus": "Mỗi ô chỉ hai phách: mạnh, nhẹ.",
+    "time": "2/4",
+    "bpm": 84,
+    "part": "B4e B4e B4q|B4q B4q|B4e B4e B4e B4e|B4h|B4q B4e B4e|B4e B4e B4q|B4q. B4e|B4h"
+  }
+]

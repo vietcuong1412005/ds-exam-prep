@@ -75,7 +75,7 @@ export function CodingTab() {
             <span className="tabular-nums">{doneCount}/{codingProblems.length}</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div className="h-full rounded-full bg-emerald-600" style={{ width: `${(doneCount / codingProblems.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-brand" style={{ width: `${(doneCount / codingProblems.length) * 100}%` }} />
           </div>
         </div>
 
@@ -94,16 +94,16 @@ export function CodingTab() {
                         aria-current={current.id === p.id ? 'true' : undefined}
                         className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition ${
                           current.id === p.id
-                            ? 'lg:bg-indigo-50 lg:font-semibold lg:text-indigo-700 dark:lg:bg-indigo-500/15 dark:lg:text-indigo-300'
+                            ? 'lg:bg-brand-soft lg:font-semibold lg:text-brand-ink'
                             : 'hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         <span className="min-w-0 flex-1">{p.title}</span>
                         {progress[p.id] === 'done' && (
-                          <CheckCircle2 aria-label="Đã làm" className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                          <CheckCircle2 aria-label="Đã làm" className="h-4 w-4 shrink-0 text-brand-line" />
                         )}
                         {progress[p.id] === 'review' && (
-                          <RotateCcw aria-label="Cần xem lại" className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                          <RotateCcw aria-label="Cần xem lại" className="h-4 w-4 shrink-0 text-slate-600 dark:text-slate-300" />
                         )}
                         <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 lg:hidden" />
                       </button>

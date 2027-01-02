@@ -186,7 +186,7 @@ function Levels({ title, run }: { title: string; run: ReturnType<typeof quickSor
                 <span
                   key={cell}
                   style={{ gridColumn: cell + 1, gridRow: 1 }}
-                  className={`rounded-xs ${cell === segment.pivot ? 'bg-indigo-600 dark:bg-indigo-400' : 'bg-slate-300 dark:bg-slate-700'}`}
+                  className={`rounded-xs ${cell === segment.pivot ? 'bg-brand' : 'bg-slate-300 dark:bg-slate-700'}`}
                 />
               ))
             )}
@@ -306,7 +306,7 @@ export function QuickSortLesson({ isMastered, onToggleMastered }: QuickSortLesso
             type="button"
             onClick={onToggleMastered}
             aria-pressed={isMastered}
-            className={`${BUTTON} ${isMastered ? 'text-emerald-700 dark:text-emerald-400' : ''}`}
+            className={`${BUTTON} ${isMastered ? 'text-brand-line' : ''}`}
           >
             {isMastered ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
             {isMastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}

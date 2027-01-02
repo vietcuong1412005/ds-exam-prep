@@ -1,0 +1,2531 @@
+{
+  "course": {
+    "title": "Khóa Học Piano Online Cho Người Mới Bắt Đầu",
+    "channel": "Hùng Music",
+    "channelUrl": "https://www.youtube.com/@hungmusiclive",
+    "playlistId": "PLojLVt_OSk650HKuR5sALPOdMonSAzXHa",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PLojLVt_OSk650HKuR5sALPOdMonSAzXHa",
+    "language": "vi",
+    "totalLessons": 63,
+    "totalDurationSec": 13016,
+    "totalDurationFormatted": "3h 36m 56s",
+    "orderCorrectionNote": "Một số bài Phần II trên YouTube gốc bị xếp ngược (Bài 9..14-1 và Bài 18..19); mảng lessons đã được sắp đúng thứ tự học tăng dần.",
+    "localReferencePdfs": [
+      "OPEN-MUSIC-THEORY-1688414869.pdf",
+      "IMSLP863877-PMLP31149-beyer-scuola-preparatoria-del-pianoforte-op-101_compress.pdf",
+      "IMSLP86518-PMLP177048-CZERNY_Practical_Method_for_Beginners_on_the_Pianoforte_Op._599.pdf"
+    ]
+  },
+  "modules": [
+    {
+      "id": "m1",
+      "part": "Phần I",
+      "title": "Chặng 1: Làm quen phím đàn & Nhạc lý nền tảng",
+      "summary": "Nhận biết phím đàn, tên nốt, khuông nhạc, khóa nhạc, hình nốt, số ngón tay và đếm phách.",
+      "refs": [
+        "OPEN-MUSIC-THEORY-1688414869.pdf (Fundamentals: Pitch, Staff, Rhythm & Meter)"
+      ]
+    },
+    {
+      "id": "m2",
+      "part": "Phần I",
+      "title": "Chặng 2: Luyện 5 nốt đầu tiên — Khóa Sol",
+      "summary": "Làm chủ 5 nốt C4–G4 tay phải trên khóa Sol và chơi 2 giai điệu nhỏ đầu tiên.",
+      "refs": [
+        "Beyer Op. 101 (Bài 1–11)"
+      ]
+    },
+    {
+      "id": "m3",
+      "part": "Phần I",
+      "title": "Chặng 3: Khóa Fa & Tay trái",
+      "summary": "Đọc nốt khóa Fa và luyện độc lập ngón tay trái trên phạm vi C3–G3.",
+      "refs": [
+        "Beyer Op. 101 (Bài 12–20)"
+      ]
+    },
+    {
+      "id": "m4",
+      "part": "Phần II",
+      "title": "Chặng 4: Ghép 2 tay & Hợp âm cơ bản",
+      "summary": "Phối hợp hai tay trên khuông kép Grand Staff và luyện bấm hợp âm đệm cơ bản.",
+      "refs": [
+        "Beyer Op. 101 (Bài 21–35)"
+      ]
+    },
+    {
+      "id": "m5",
+      "part": "Phần II",
+      "title": "Chặng 5: Thang âm Đô/Sol trưởng & Dấu hóa",
+      "summary": "Kỹ thuật vắt ngón/luồn ngón thang âm C và G, rải hợp âm và đọc dấu hóa #, b, bình.",
+      "refs": [
+        "OPEN-MUSIC-THEORY-1688414869.pdf (Major Scales & Key Signatures)"
+      ]
+    },
+    {
+      "id": "m6",
+      "part": "Phần II",
+      "title": "Chặng 6: Dấu chấm dôi & Nốt móc đơn",
+      "summary": "Làm chủ nốt trắng chấm dôi, nhịp 3/4 Waltz và chia phách nốt móc đơn.",
+      "refs": [
+        "OPEN-MUSIC-THEORY-1688414869.pdf (Simple & Compound Meter)"
+      ]
+    },
+    {
+      "id": "m7",
+      "part": "Phần II",
+      "title": "Chặng 7: Dấu nối/luyến, Thang âm Fa trưởng & Tác phẩm mở rộng",
+      "summary": "Biểu cảm legato (dấu nối/luyến), thang âm F trưởng (Bb), chấm dôi nốt đen và chuyển ngón.",
+      "refs": [
+        "Beyer Op. 101 (Bài 50–70)"
+      ]
+    },
+    {
+      "id": "m8",
+      "part": "Phần II",
+      "title": "Chặng 8: Tác phẩm hoàn chỉnh, Móc giật, Etude & Móc đôi",
+      "summary": "Chơi trọn vẹn các bản nhạc quen thuộc, xử lý tiết tấu móc giật, nốt móc đôi và luyện ngón Etude.",
+      "refs": [
+        "Czerny Op. 599 (Bài 1–20)"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "order": 1,
+      "playlistIndex": 1,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-2",
+      "title": "Bài 2: Nhận Biết Phím Đàn - Tên Nốt - Piano Cho Người Mới Bắt Đầu.",
+      "videoId": "gc-BNnPc1io",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gc-BNnPc1io",
+      "embedUrl": "https://www.youtube.com/embed/gc-BNnPc1io",
+      "duration": "2:25",
+      "durationSec": 145,
+      "lessonType": "theory",
+      "skills": [
+        "keyboard-layout",
+        "note-names",
+        "black-white-keys"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          72
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "playlistIndex": 2,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-3",
+      "title": "Bài 3: Khuông Nhạc - Ô Nhịp - Vạch Nhịp - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "oex22yN0d-Y",
+      "youtubeUrl": "https://www.youtube.com/watch?v=oex22yN0d-Y",
+      "embedUrl": "https://www.youtube.com/embed/oex22yN0d-Y",
+      "duration": "1:11",
+      "durationSec": 71,
+      "lessonType": "theory",
+      "skills": [
+        "staff",
+        "measures",
+        "bar-lines"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          72
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "playlistIndex": 3,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-4",
+      "title": "Bài 4: Khóa Nhạc - Xác Định Vị Trí Nốt Nhạc - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "IM3kA7Sin88",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IM3kA7Sin88",
+      "embedUrl": "https://www.youtube.com/embed/IM3kA7Sin88",
+      "duration": "1:37",
+      "durationSec": 97,
+      "lessonType": "theory",
+      "skills": [
+        "treble-clef",
+        "bass-clef",
+        "note-reading"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          72
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "playlistIndex": 4,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-5",
+      "title": "Bài 5: Hình Nốt - Giá Trị Hình Nốt - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "qQuZt4Lbnig",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qQuZt4Lbnig",
+      "embedUrl": "https://www.youtube.com/embed/qQuZt4Lbnig",
+      "duration": "1:14",
+      "durationSec": 74,
+      "lessonType": "theory",
+      "skills": [
+        "whole-note",
+        "half-note",
+        "quarter-note",
+        "rhythm-values"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          72
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "playlistIndex": 5,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-6",
+      "title": "Bài 6: Số Ngón Tay - Vị Trí Số Ngón Tay - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "c7u8PcERWqY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=c7u8PcERWqY",
+      "embedUrl": "https://www.youtube.com/embed/c7u8PcERWqY",
+      "duration": "1:57",
+      "durationSec": 117,
+      "lessonType": "technique",
+      "skills": [
+        "finger-numbers",
+        "hand-posture",
+        "c-position"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          72
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "playlistIndex": 6,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m1",
+      "lessonCode": "I-7",
+      "title": "Bài 7: Bài Tập Tiết Tấu - Đếm Phách - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "z7G00Ump3NY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=z7G00Ump3NY",
+      "embedUrl": "https://www.youtube.com/embed/z7G00Ump3NY",
+      "duration": "13:05",
+      "durationSec": 785,
+      "lessonType": "rhythm",
+      "skills": [
+        "counting-beats",
+        "rhythm-drills",
+        "time-signature-4-4"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 7,
+      "playlistIndex": 7,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.1",
+      "title": "Bài 8-1: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "tejFStVHEvw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tejFStVHEvw",
+      "embedUrl": "https://www.youtube.com/embed/tejFStVHEvw",
+      "duration": "4:05",
+      "durationSec": 245,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 8,
+      "playlistIndex": 8,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.2",
+      "title": "Bài 8-2: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "Aex4to_JjaI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Aex4to_JjaI",
+      "embedUrl": "https://www.youtube.com/embed/Aex4to_JjaI",
+      "duration": "3:33",
+      "durationSec": 213,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 9,
+      "playlistIndex": 9,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.3",
+      "title": "Bài 8-3: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "ZvV77IQstaI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZvV77IQstaI",
+      "embedUrl": "https://www.youtube.com/embed/ZvV77IQstaI",
+      "duration": "3:18",
+      "durationSec": 198,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 10,
+      "playlistIndex": 10,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.4",
+      "title": "Bài 8-4: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "_p0kLJoV9Fk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_p0kLJoV9Fk",
+      "embedUrl": "https://www.youtube.com/embed/_p0kLJoV9Fk",
+      "duration": "3:24",
+      "durationSec": 204,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 11,
+      "playlistIndex": 11,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.5",
+      "title": "Bài 8-5: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "crdLeuCU57w",
+      "youtubeUrl": "https://www.youtube.com/watch?v=crdLeuCU57w",
+      "embedUrl": "https://www.youtube.com/embed/crdLeuCU57w",
+      "duration": "3:20",
+      "durationSec": 200,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 12,
+      "playlistIndex": 12,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.6",
+      "title": "Bài 8-6: Bài Tập Với 5 Nốt Nhạc Đầu Tiên - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "bBnP2c9ZRow",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bBnP2c9ZRow",
+      "embedUrl": "https://www.youtube.com/embed/bBnP2c9ZRow",
+      "duration": "4:07",
+      "durationSec": 247,
+      "lessonType": "exercise",
+      "skills": [
+        "five-finger-c",
+        "treble-clef",
+        "right-hand"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 13,
+      "playlistIndex": 13,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.7",
+      "title": "Bài 8-7: Bài Tập Giai Điệu Nhỏ 1 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "A7pGut-27qI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=A7pGut-27qI",
+      "embedUrl": "https://www.youtube.com/embed/A7pGut-27qI",
+      "duration": "2:35",
+      "durationSec": 155,
+      "lessonType": "song",
+      "skills": [
+        "melody",
+        "five-finger-c",
+        "treble-clef"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          90
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 14,
+      "playlistIndex": 14,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m2",
+      "lessonCode": "I-8.8",
+      "title": "Bài 8-8: Bài Tập Giai Điệu Nhỏ 2 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "fY87lgiy6-k",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fY87lgiy6-k",
+      "embedUrl": "https://www.youtube.com/embed/fY87lgiy6-k",
+      "duration": "2:22",
+      "durationSec": 142,
+      "lessonType": "song",
+      "skills": [
+        "melody",
+        "five-finger-c",
+        "treble-clef"
+      ],
+      "practiceConfig": {
+        "clef": "treble",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          90
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 15,
+      "playlistIndex": 15,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m3",
+      "lessonCode": "I-9.1",
+      "title": "Bài 9 & 9-1: Khóa FA - Xác Định Vị Trí Nốt Khóa FA - Bài Tập Khóa FA",
+      "videoId": "E4OCaVNEfBE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E4OCaVNEfBE",
+      "embedUrl": "https://www.youtube.com/embed/E4OCaVNEfBE",
+      "duration": "3:42",
+      "durationSec": 222,
+      "lessonType": "theory",
+      "skills": [
+        "bass-clef",
+        "left-hand",
+        "note-reading"
+      ],
+      "practiceConfig": {
+        "clef": "bass",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          76
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4"
+        ]
+      }
+    },
+    {
+      "order": 16,
+      "playlistIndex": 16,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m3",
+      "lessonCode": "I-9.2",
+      "title": "Bài 9-2: Khóa Fa - Bài Tập Khóa Fa - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "IfNpUOh3ODU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IfNpUOh3ODU",
+      "embedUrl": "https://www.youtube.com/embed/IfNpUOh3ODU",
+      "duration": "1:37",
+      "durationSec": 97,
+      "lessonType": "exercise",
+      "skills": [
+        "bass-clef",
+        "left-hand"
+      ],
+      "practiceConfig": {
+        "clef": "bass",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3"
+        ]
+      }
+    },
+    {
+      "order": 17,
+      "playlistIndex": 17,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m3",
+      "lessonCode": "I-9.3",
+      "title": "Bài 9-3: Khóa Fa - Bài Tập Khóa Fa - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "5QRfI6iuj1A",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5QRfI6iuj1A",
+      "embedUrl": "https://www.youtube.com/embed/5QRfI6iuj1A",
+      "duration": "2:25",
+      "durationSec": 145,
+      "lessonType": "exercise",
+      "skills": [
+        "bass-clef",
+        "left-hand"
+      ],
+      "practiceConfig": {
+        "clef": "bass",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3"
+        ]
+      }
+    },
+    {
+      "order": 18,
+      "playlistIndex": 18,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m3",
+      "lessonCode": "I-9.4",
+      "title": "Bài 9-4: Khóa Fa - Bài Tập Khóa Fa - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "f_yxO00TXbw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=f_yxO00TXbw",
+      "embedUrl": "https://www.youtube.com/embed/f_yxO00TXbw",
+      "duration": "2:35",
+      "durationSec": 155,
+      "lessonType": "exercise",
+      "skills": [
+        "bass-clef",
+        "left-hand"
+      ],
+      "practiceConfig": {
+        "clef": "bass",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3"
+        ]
+      }
+    },
+    {
+      "order": 19,
+      "playlistIndex": 19,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-1",
+      "title": "[Phần II] - Bài 1: Old To Joy - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "FO5HSftCQsE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FO5HSftCQsE",
+      "embedUrl": "https://www.youtube.com/embed/FO5HSftCQsE",
+      "duration": "2:59",
+      "durationSec": 179,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "grand-staff",
+        "ode-to-joy"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 20,
+      "playlistIndex": 20,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-2",
+      "title": "[Phần II] - Bài 2: Lovely Bees - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "uVwjg4ovp5Y",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uVwjg4ovp5Y",
+      "embedUrl": "https://www.youtube.com/embed/uVwjg4ovp5Y",
+      "duration": "2:37",
+      "durationSec": 157,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 21,
+      "playlistIndex": 21,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-3",
+      "title": "[Phần II] - Bài 3: Mary Had A Little Lamb - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "JVXka_s4UO0",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JVXka_s4UO0",
+      "embedUrl": "https://www.youtube.com/embed/JVXka_s4UO0",
+      "duration": "2:14",
+      "durationSec": 134,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          68,
+          96
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 22,
+      "playlistIndex": 22,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-4",
+      "title": "[Phần II] - Bài 4: In Nature - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "PYF3_cNoibM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=PYF3_cNoibM",
+      "embedUrl": "https://www.youtube.com/embed/PYF3_cNoibM",
+      "duration": "3:01",
+      "durationSec": 181,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          90
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 23,
+      "playlistIndex": 23,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-5",
+      "title": "[Phần II] - Bài 5: Bài Tập Bấm Hợp Âm - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "2Mu19mPg1hU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2Mu19mPg1hU",
+      "embedUrl": "https://www.youtube.com/embed/2Mu19mPg1hU",
+      "duration": "3:29",
+      "durationSec": 209,
+      "lessonType": "scale_chord",
+      "skills": [
+        "chords",
+        "triads",
+        "left-hand-chords"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C3",
+          "E3",
+          "G3",
+          "F3",
+          "A3",
+          "B3",
+          "C4",
+          "E4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 24,
+      "playlistIndex": 24,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-6.7",
+      "title": "[Phần II] - Bài 6-7: Bài Tập Bấm Hợp Âm - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "Z8n5S9TvZhA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Z8n5S9TvZhA",
+      "embedUrl": "https://www.youtube.com/embed/Z8n5S9TvZhA",
+      "duration": "3:02",
+      "durationSec": 182,
+      "lessonType": "scale_chord",
+      "skills": [
+        "chords",
+        "chord-transitions",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 25,
+      "playlistIndex": 25,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m4",
+      "lessonCode": "II-8",
+      "title": "[Phần II] - Bài 8: Lightly Row - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "60fW5J_czA8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=60fW5J_czA8",
+      "embedUrl": "https://www.youtube.com/embed/60fW5J_czA8",
+      "duration": "2:24",
+      "durationSec": 144,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "chords",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          70,
+          96
+        ],
+        "notes": [
+          "C3",
+          "E3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 26,
+      "playlistIndex": 33,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m4",
+      "lessonCode": "II-9",
+      "title": "[Phần II] - Bài 9: Twinkle Twinkle Little Star Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "nUedqOs2j50",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nUedqOs2j50",
+      "embedUrl": "https://www.youtube.com/embed/nUedqOs2j50",
+      "duration": "4:23",
+      "durationSec": 263,
+      "lessonType": "song",
+      "skills": [
+        "hands-together",
+        "chords",
+        "grand-staff"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          70,
+          96
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 27,
+      "playlistIndex": 32,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m5",
+      "lessonCode": "II-10",
+      "title": "[Phần II] - Bài 10: Thang Âm Đô Trưởng - Rải Ngón Hợp Âm C - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "WRt_Hx7AxQU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WRt_Hx7AxQU",
+      "embedUrl": "https://www.youtube.com/embed/WRt_Hx7AxQU",
+      "duration": "6:42",
+      "durationSec": 402,
+      "lessonType": "scale_chord",
+      "skills": [
+        "c-major-scale",
+        "thumb-under",
+        "arpeggio-c"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 28,
+      "playlistIndex": 31,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m5",
+      "lessonCode": "II-10.1",
+      "title": "[Phần II] - Bài 10-1: A Flock Of Chickens Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "KcZXz1CxwEE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KcZXz1CxwEE",
+      "embedUrl": "https://www.youtube.com/embed/KcZXz1CxwEE",
+      "duration": "3:27",
+      "durationSec": 207,
+      "lessonType": "song",
+      "skills": [
+        "c-major-scale",
+        "hands-together"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          68,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 29,
+      "playlistIndex": 30,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m5",
+      "lessonCode": "II-10.2",
+      "title": "[Phần II] Bài 10-2: Trang Trại Của Bác MacDonald - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "BrmZ21HBUrc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=BrmZ21HBUrc",
+      "embedUrl": "https://www.youtube.com/embed/BrmZ21HBUrc",
+      "duration": "2:09",
+      "durationSec": 129,
+      "lessonType": "song",
+      "skills": [
+        "c-major-scale",
+        "hands-together"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          72,
+          96
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 30,
+      "playlistIndex": 29,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m5",
+      "lessonCode": "II-11",
+      "title": "[Phần II] Bài 11: Dấu Hóa - Dấu Hóa Thành Lập - Dấu Hóa Bất Thường",
+      "videoId": "MWsGatpf3DA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=MWsGatpf3DA",
+      "embedUrl": "https://www.youtube.com/embed/MWsGatpf3DA",
+      "duration": "4:38",
+      "durationSec": 278,
+      "lessonType": "theory",
+      "skills": [
+        "accidentals",
+        "sharp",
+        "flat",
+        "natural",
+        "key-signature"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          76
+        ],
+        "notes": [
+          "C4",
+          "C#4",
+          "D4",
+          "Eb4",
+          "E4",
+          "F4",
+          "F#4",
+          "G4",
+          "Bb4",
+          "B4"
+        ]
+      }
+    },
+    {
+      "order": 31,
+      "playlistIndex": 28,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m5",
+      "lessonCode": "II-12",
+      "title": "[Phần II] Bài 12: Thang Âm Sol Trưởng - Rải Ngón Thang Âm Sol Trưởng",
+      "videoId": "d9QTB5o266s",
+      "youtubeUrl": "https://www.youtube.com/watch?v=d9QTB5o266s",
+      "embedUrl": "https://www.youtube.com/embed/d9QTB5o266s",
+      "duration": "5:17",
+      "durationSec": 317,
+      "lessonType": "scale_chord",
+      "skills": [
+        "g-major-scale",
+        "f-sharp",
+        "arpeggio-g"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          88
+        ],
+        "notes": [
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F#4",
+          "G4",
+          "A4",
+          "B4",
+          "C5",
+          "D5",
+          "E5",
+          "F#5",
+          "G5"
+        ]
+      }
+    },
+    {
+      "order": 32,
+      "playlistIndex": 27,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m6",
+      "lessonCode": "II-13",
+      "title": "[Phần II] Bài 13: Dấu Chấm Dôi - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "OMAF789xoEM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OMAF789xoEM",
+      "embedUrl": "https://www.youtube.com/embed/OMAF789xoEM",
+      "duration": "1:08",
+      "durationSec": 68,
+      "lessonType": "theory",
+      "skills": [
+        "dotted-notes",
+        "dotted-half-note",
+        "rhythm-values"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 33,
+      "playlistIndex": 34,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m6",
+      "lessonCode": "II-14",
+      "title": "[Phần II] Bài 14: Bài Tập Dấu Chấm Dôi Nhịp 4/4 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "OqS4-br7360",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OqS4-br7360",
+      "embedUrl": "https://www.youtube.com/embed/OqS4-br7360",
+      "duration": "3:27",
+      "durationSec": 207,
+      "lessonType": "exercise",
+      "skills": [
+        "dotted-notes",
+        "time-signature-4-4",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 34,
+      "playlistIndex": 26,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m6",
+      "lessonCode": "II-14.1",
+      "title": "[Phần II] Bài 14-1: Bài Tập Dấu Chấm Dôi Nhịp 4/4 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "_z88AOwCmDs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_z88AOwCmDs",
+      "embedUrl": "https://www.youtube.com/embed/_z88AOwCmDs",
+      "duration": "2:54",
+      "durationSec": 174,
+      "lessonType": "exercise",
+      "skills": [
+        "dotted-notes",
+        "time-signature-4-4",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 35,
+      "playlistIndex": 35,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m6",
+      "lessonCode": "II-14.2",
+      "title": "[Phần II] Bài 14-2: The Rose Waltz Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "pfVsVsJV79M",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pfVsVsJV79M",
+      "embedUrl": "https://www.youtube.com/embed/pfVsVsJV79M",
+      "duration": "2:22",
+      "durationSec": 142,
+      "lessonType": "song",
+      "skills": [
+        "waltz",
+        "time-signature-3-4",
+        "dotted-half-note"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          72,
+          100
+        ],
+        "notes": [
+          "C3",
+          "E3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 36,
+      "playlistIndex": 36,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m6",
+      "lessonCode": "II-15.1",
+      "title": "[Phần II] Bài 15-1: Nốt Móc Đơn - Bài Tập Nốt Móc Đơn",
+      "videoId": "ngyRx7SwEcY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ngyRx7SwEcY",
+      "embedUrl": "https://www.youtube.com/embed/ngyRx7SwEcY",
+      "duration": "3:54",
+      "durationSec": 234,
+      "lessonType": "exercise",
+      "skills": [
+        "eighth-notes",
+        "subdivision",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 37,
+      "playlistIndex": 37,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m6",
+      "lessonCode": "II-15.2",
+      "title": "[Phần II] Bài 15-2: Nốt Móc Đơn - Bài Tập Nốt Móc Đơn",
+      "videoId": "KQr_LdyRdBo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KQr_LdyRdBo",
+      "embedUrl": "https://www.youtube.com/embed/KQr_LdyRdBo",
+      "duration": "2:47",
+      "durationSec": 167,
+      "lessonType": "exercise",
+      "skills": [
+        "eighth-notes",
+        "subdivision",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 38,
+      "playlistIndex": 38,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m6",
+      "lessonCode": "II-15.3",
+      "title": "[Phần II] Bài 15-3: Nốt Móc Đơn - Bài Tập Nốt Móc Đơn",
+      "videoId": "et0fvexmxpc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=et0fvexmxpc",
+      "embedUrl": "https://www.youtube.com/embed/et0fvexmxpc",
+      "duration": "2:32",
+      "durationSec": 152,
+      "lessonType": "exercise",
+      "skills": [
+        "eighth-notes",
+        "subdivision",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 39,
+      "playlistIndex": 39,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m6",
+      "lessonCode": "II-15.4",
+      "title": "[Phần II] Bài 15-4: Nốt Móc Đơn - Bài Tập Nốt Móc Đơn",
+      "videoId": "0es77VuDE3I",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0es77VuDE3I",
+      "embedUrl": "https://www.youtube.com/embed/0es77VuDE3I",
+      "duration": "2:36",
+      "durationSec": 156,
+      "lessonType": "exercise",
+      "skills": [
+        "eighth-notes",
+        "subdivision",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4"
+        ]
+      }
+    },
+    {
+      "order": 40,
+      "playlistIndex": 40,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-16",
+      "title": "Bài 16: Hướng Dẫn Thực Hành Tác Phẩm Twinkle Twinkle Little Star Piano",
+      "videoId": "zoyMO0si9Us",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zoyMO0si9Us",
+      "embedUrl": "https://www.youtube.com/embed/zoyMO0si9Us",
+      "duration": "3:46",
+      "durationSec": 226,
+      "lessonType": "song",
+      "skills": [
+        "eighth-notes",
+        "hands-together",
+        "full-piece"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          72,
+          96
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 41,
+      "playlistIndex": 41,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-17",
+      "title": "Bài 17: Hướng Dẫn Happy Birthday Piano",
+      "videoId": "U2fqd-nhmL4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U2fqd-nhmL4",
+      "embedUrl": "https://www.youtube.com/embed/U2fqd-nhmL4",
+      "duration": "5:17",
+      "durationSec": 317,
+      "lessonType": "song",
+      "skills": [
+        "time-signature-3-4",
+        "pickup-measure",
+        "happy-birthday"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          76,
+          104
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 42,
+      "playlistIndex": 44,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m7",
+      "lessonCode": "II-18",
+      "title": "Bài 18: Dấu Nối - Dấu Luyến - Các Ký Hiệu Hồi Đoạn",
+      "videoId": "v99by_GxIcQ",
+      "youtubeUrl": "https://www.youtube.com/watch?v=v99by_GxIcQ",
+      "embedUrl": "https://www.youtube.com/embed/v99by_GxIcQ",
+      "duration": "3:29",
+      "durationSec": 209,
+      "lessonType": "theory",
+      "skills": [
+        "tie",
+        "slur",
+        "legato",
+        "repeat-signs"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 43,
+      "playlistIndex": 42,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m7",
+      "lessonCode": "II-19",
+      "title": "Bài 19: Hướng Dẫn Over And Over Piano",
+      "videoId": "fxRgCiWBICE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=fxRgCiWBICE",
+      "embedUrl": "https://www.youtube.com/embed/fxRgCiWBICE",
+      "duration": "4:48",
+      "durationSec": 288,
+      "lessonType": "song",
+      "skills": [
+        "slur",
+        "tie",
+        "hands-together"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          68,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 44,
+      "playlistIndex": 43,
+      "orderFixedFromPlaylist": true,
+      "moduleId": "m7",
+      "lessonCode": "II-20",
+      "title": "Bài 20: Hướng Dẫn Chạy Ngón Thang Âm Fa Trưởng",
+      "videoId": "JifV5N9nzeQ",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JifV5N9nzeQ",
+      "embedUrl": "https://www.youtube.com/embed/JifV5N9nzeQ",
+      "duration": "3:24",
+      "durationSec": 204,
+      "lessonType": "scale_chord",
+      "skills": [
+        "f-major-scale",
+        "b-flat",
+        "scale-fingering"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          88
+        ],
+        "notes": [
+          "F3",
+          "G3",
+          "A3",
+          "Bb3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "Bb4",
+          "C5",
+          "D5",
+          "E5",
+          "F5"
+        ]
+      }
+    },
+    {
+      "order": 45,
+      "playlistIndex": 45,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-21",
+      "title": "Bài 21: Hướng Dẫn Đàn Romance Piano",
+      "videoId": "GvotlWKhtjA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=GvotlWKhtjA",
+      "embedUrl": "https://www.youtube.com/embed/GvotlWKhtjA",
+      "duration": "4:06",
+      "durationSec": 246,
+      "lessonType": "song",
+      "skills": [
+        "arpeggio",
+        "triplet-feel",
+        "romance"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "E3",
+          "G3",
+          "B3",
+          "E4",
+          "F#4",
+          "G4",
+          "A4",
+          "B4",
+          "C5",
+          "D5",
+          "E5"
+        ]
+      }
+    },
+    {
+      "order": 46,
+      "playlistIndex": 46,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-21.1",
+      "title": "Bài 21-1: Hướng Dẫn Romance Piano (tiếp theo)",
+      "videoId": "Hx7SqZNa0WY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Hx7SqZNa0WY",
+      "embedUrl": "https://www.youtube.com/embed/Hx7SqZNa0WY",
+      "duration": "6:40",
+      "durationSec": 400,
+      "lessonType": "song",
+      "skills": [
+        "arpeggio",
+        "hands-together",
+        "romance"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "E3",
+          "G3",
+          "B3",
+          "E4",
+          "F#4",
+          "G4",
+          "A4",
+          "B4",
+          "C5",
+          "D5",
+          "E5"
+        ]
+      }
+    },
+    {
+      "order": 47,
+      "playlistIndex": 47,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-22",
+      "title": "Bài 22: Hướng Dẫn Dấu Chấm Dôi Cạnh Nốt Đen (1 phách rưỡi)",
+      "videoId": "gWdTaE1CkzM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=gWdTaE1CkzM",
+      "embedUrl": "https://www.youtube.com/embed/gWdTaE1CkzM",
+      "duration": "9:01",
+      "durationSec": 541,
+      "lessonType": "theory",
+      "skills": [
+        "dotted-quarter-note",
+        "syncopation",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 48,
+      "playlistIndex": 48,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-22.1",
+      "title": "Bài 22-1: Bài Tập Giai Điệu",
+      "videoId": "r_tq5fEsyb4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=r_tq5fEsyb4",
+      "embedUrl": "https://www.youtube.com/embed/r_tq5fEsyb4",
+      "duration": "3:04",
+      "durationSec": 184,
+      "lessonType": "exercise",
+      "skills": [
+        "dotted-quarter-note",
+        "melody"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          66,
+          90
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 49,
+      "playlistIndex": 49,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m7",
+      "lessonCode": "II-22.2",
+      "title": "Bài 22-2: Bài Tập Chuyển Ngón Piano",
+      "videoId": "46g9qDvWm9g",
+      "youtubeUrl": "https://www.youtube.com/watch?v=46g9qDvWm9g",
+      "embedUrl": "https://www.youtube.com/embed/46g9qDvWm9g",
+      "duration": "2:36",
+      "durationSec": 156,
+      "lessonType": "technique",
+      "skills": [
+        "finger-crossing",
+        "hand-shifting"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 50,
+      "playlistIndex": 50,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-23",
+      "title": "Bài 23: Hướng Dẫn London Bridge Is Calling Down - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "kGfo44LrODA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kGfo44LrODA",
+      "embedUrl": "https://www.youtube.com/embed/kGfo44LrODA",
+      "duration": "2:05",
+      "durationSec": 125,
+      "lessonType": "song",
+      "skills": [
+        "dotted-quarter-note",
+        "hands-together"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          76,
+          104
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4"
+        ]
+      }
+    },
+    {
+      "order": 51,
+      "playlistIndex": 51,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-24",
+      "title": "Bài 24: Hướng Dẫn Piano Silent Night - Hướng Dẫn Silent Night Piano",
+      "videoId": "9FTkv26T2YA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9FTkv26T2YA",
+      "embedUrl": "https://www.youtube.com/embed/9FTkv26T2YA",
+      "duration": "3:59",
+      "durationSec": 239,
+      "lessonType": "song",
+      "skills": [
+        "time-signature-3-4",
+        "dotted-quarter-note",
+        "arpeggio"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          60,
+          80
+        ],
+        "notes": [
+          "C3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5",
+          "D5",
+          "E5"
+        ]
+      }
+    },
+    {
+      "order": 52,
+      "playlistIndex": 52,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-25",
+      "title": "Bài 25: Hướng Dẫn Piano We Wish You A Merry Christmas - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "1lRbAE7WrDo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1lRbAE7WrDo",
+      "embedUrl": "https://www.youtube.com/embed/1lRbAE7WrDo",
+      "duration": "4:04",
+      "durationSec": 244,
+      "lessonType": "song",
+      "skills": [
+        "time-signature-3-4",
+        "hand-shifting",
+        "full-piece"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          76,
+          108
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 53,
+      "playlistIndex": 53,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-26",
+      "title": "Bài 26: Hướng Dẫn Làng Tôi Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "I5lMY-7axJg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=I5lMY-7axJg",
+      "embedUrl": "https://www.youtube.com/embed/I5lMY-7axJg",
+      "duration": "4:51",
+      "durationSec": 291,
+      "lessonType": "song",
+      "skills": [
+        "vietnamese-song",
+        "waltz",
+        "expression"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "3/4",
+        "bpmRange": [
+          66,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 54,
+      "playlistIndex": 54,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-27",
+      "title": "Bài 27: Hướng Dẫn Bài Tập Nốt Móc Giật - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "m28OnseJZmQ",
+      "youtubeUrl": "https://www.youtube.com/watch?v=m28OnseJZmQ",
+      "embedUrl": "https://www.youtube.com/embed/m28OnseJZmQ",
+      "duration": "3:25",
+      "durationSec": 205,
+      "lessonType": "rhythm",
+      "skills": [
+        "dotted-eighth-sixteenth",
+        "sharp-rhythm",
+        "rhythm-drills"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 55,
+      "playlistIndex": 55,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-28",
+      "title": "Bài 28: Hướng Dẫn Ánh Trăng Hòa Bình Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "J_kq2nwY8xI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=J_kq2nwY8xI",
+      "embedUrl": "https://www.youtube.com/embed/J_kq2nwY8xI",
+      "duration": "2:12",
+      "durationSec": 132,
+      "lessonType": "song",
+      "skills": [
+        "vietnamese-song",
+        "hands-together"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          68,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 56,
+      "playlistIndex": 56,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-29",
+      "title": "Bài 29: Hướng Dẫn Múa Đàn Piano - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "FUKuIpc91dU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FUKuIpc91dU",
+      "embedUrl": "https://www.youtube.com/embed/FUKuIpc91dU",
+      "duration": "3:39",
+      "durationSec": 219,
+      "lessonType": "song",
+      "skills": [
+        "vietnamese-song",
+        "rhythm-agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "2/4",
+        "bpmRange": [
+          72,
+          100
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 57,
+      "playlistIndex": 57,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-30",
+      "title": "Bài 30: Hướng Dẫn Piano Đôi Bờ - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "3A5FfOXSPp0",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3A5FfOXSPp0",
+      "embedUrl": "https://www.youtube.com/embed/3A5FfOXSPp0",
+      "duration": "4:44",
+      "durationSec": 284,
+      "lessonType": "song",
+      "skills": [
+        "expression",
+        "arpeggio",
+        "full-piece"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          84
+        ],
+        "notes": [
+          "A2",
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 58,
+      "playlistIndex": 58,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-31",
+      "title": "Bài 31: Hướng Dẫn Bài Tập Ngón Etude 1 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "EK1oIfiT02o",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EK1oIfiT02o",
+      "embedUrl": "https://www.youtube.com/embed/EK1oIfiT02o",
+      "duration": "2:58",
+      "durationSec": 178,
+      "lessonType": "etude",
+      "skills": [
+        "etude",
+        "finger-independence",
+        "agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          96
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 59,
+      "playlistIndex": 59,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-32",
+      "title": "Bài 32: Hướng Dẫn Bài Tập Ngón Etude 2 - Piano Cho Người Mới Bắt Đầu",
+      "videoId": "5kGI00jiUgw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5kGI00jiUgw",
+      "embedUrl": "https://www.youtube.com/embed/5kGI00jiUgw",
+      "duration": "3:36",
+      "durationSec": 216,
+      "lessonType": "etude",
+      "skills": [
+        "etude",
+        "finger-independence",
+        "agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          64,
+          96
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 60,
+      "playlistIndex": 60,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-33.1",
+      "title": "Bài 33-1: Hướng Dẫn Luyện Ngón - Bài Tập Nốt Móc Đôi",
+      "videoId": "KnmDBNcqpYE",
+      "youtubeUrl": "https://www.youtube.com/watch?v=KnmDBNcqpYE",
+      "embedUrl": "https://www.youtube.com/embed/KnmDBNcqpYE",
+      "duration": "2:17",
+      "durationSec": 137,
+      "lessonType": "technique",
+      "skills": [
+        "sixteenth-notes",
+        "finger-agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          56,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 61,
+      "playlistIndex": 61,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-33.2",
+      "title": "Bài 33-2: Hướng Dẫn Luyện Ngón - Bài Tập Nốt Móc Đôi (Tiếp Theo)",
+      "videoId": "Bd2R1X3uga8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Bd2R1X3uga8",
+      "embedUrl": "https://www.youtube.com/embed/Bd2R1X3uga8",
+      "duration": "2:03",
+      "durationSec": 123,
+      "lessonType": "technique",
+      "skills": [
+        "sixteenth-notes",
+        "finger-agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          56,
+          84
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 62,
+      "playlistIndex": 62,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-33.3",
+      "title": "Bài 33-3: Hướng Dẫn Luyện Ngón - Bài Tập Nốt Móc Đôi (Tiếp Theo)",
+      "videoId": "5OL_riCl6yk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5OL_riCl6yk",
+      "embedUrl": "https://www.youtube.com/embed/5OL_riCl6yk",
+      "duration": "2:12",
+      "durationSec": 132,
+      "lessonType": "technique",
+      "skills": [
+        "sixteenth-notes",
+        "finger-agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          88
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    },
+    {
+      "order": 63,
+      "playlistIndex": 63,
+      "orderFixedFromPlaylist": false,
+      "moduleId": "m8",
+      "lessonCode": "II-33.4",
+      "title": "Bài 33-4: Hướng Dẫn Luyện Ngón - Bài Tập Nốt Móc Đôi",
+      "videoId": "VJjk8OAWZnM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VJjk8OAWZnM",
+      "embedUrl": "https://www.youtube.com/embed/VJjk8OAWZnM",
+      "duration": "2:06",
+      "durationSec": 126,
+      "lessonType": "technique",
+      "skills": [
+        "sixteenth-notes",
+        "finger-agility"
+      ],
+      "practiceConfig": {
+        "clef": "grand",
+        "timeSignature": "4/4",
+        "bpmRange": [
+          60,
+          92
+        ],
+        "notes": [
+          "C3",
+          "D3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "B4",
+          "C5"
+        ]
+      }
+    }
+  ]
+}

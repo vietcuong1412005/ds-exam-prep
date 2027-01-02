@@ -23,7 +23,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       }}
       className="inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-sm text-slate-600 transition hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800"
     >
-      {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+      {copied ? <Check className="h-4 w-4 text-brand-line" /> : <Copy className="h-4 w-4" />}
       {copied ? 'Đã chép' : 'Chép'}
     </button>
   );

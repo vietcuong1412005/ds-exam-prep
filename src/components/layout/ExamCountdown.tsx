@@ -34,7 +34,7 @@ export function ExamCountdown() {
       className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-slate-200 pb-4 dark:border-slate-800"
     >
       <p className="flex items-center gap-2 text-sm">
-        <CalendarClock className="h-4 w-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+        <CalendarClock className="h-4 w-4 shrink-0 text-brand-ink" />
         <span className="font-semibold">{exam.title}</span>
         <time dateTime={exam.startsAt} className="text-slate-600 dark:text-slate-400">
           {exam.displayTime}
@@ -42,7 +42,7 @@ export function ExamCountdown() {
       </p>
 
       {isOver ? (
-        <p className="font-semibold text-indigo-600 dark:text-indigo-400">Đã đến giờ thi. Chúc bạn làm bài tốt!</p>
+        <p className="font-semibold text-brand-ink">Đã đến giờ thi. Chúc bạn làm bài tốt!</p>
       ) : (
         <p role="timer" className={`flex items-baseline gap-2.5 text-sm ${isLastDay ? 'text-rose-700 dark:text-rose-400' : ''}`}>
           {units.map(({ label, value }) => (

@@ -56,7 +56,7 @@ export function MockExamSetup({ questions, onStart }: MockExamSetupProps) {
                 onChange={(e) =>
                   setChapters((prev) => (e.target.checked ? [...prev, c.id] : prev.filter((id) => id !== c.id)))
                 }
-                className="h-4 w-4 accent-indigo-600"
+                className="h-4 w-4 accent-brand-line"
               />
               Ch.{c.id} {c.label}
             </label>

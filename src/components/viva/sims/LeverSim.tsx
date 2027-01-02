@@ -28,16 +28,16 @@ export function LeverSim() {
           strokeWidth={6}
           className="stroke-slate-400 dark:stroke-slate-500"
         />
-        <rect x={x - 22} y={BOTTOM - 37} width={44} height={34} rx={4} className="fill-orange-500/25 stroke-orange-600 dark:stroke-orange-400" strokeWidth={2} />
+        <rect x={x - 22} y={BOTTOM - 37} width={44} height={34} rx={4} className="fill-ink/10 stroke-ink" strokeWidth={2} />
         <text x={x} y={BOTTOM - 15} textAnchor="middle" fontSize={13} className={INK}>Hàng</text>
         {/* Xe muốn đổ ra ngoài: cụm trên móc phía sau cột giữ lại, cụm dưới tì vào mặt trước */}
         <path d={`M${COLUMN + 16} ${TOP}H${BACK}`} strokeWidth={6} className="stroke-slate-400 dark:stroke-slate-500" />
         <circle cx={BACK} cy={TOP} r={8} className={`fill-white dark:fill-slate-950 ${LINE}`} strokeWidth={3} />
         <circle cx={COLUMN + 14} cy={BOTTOM} r={8} className={`fill-white dark:fill-slate-950 ${LINE}`} strokeWidth={3} />
-        <Arrow x={BACK} y={TOP} dx={-push} dy={0} tone="blue" />
-        <Arrow x={COLUMN + 14} y={BOTTOM} dx={push} dy={0} tone="blue" />
-        <Arrow x={mid} y={BOTTOM + 4} dx={0} dy={carriage * FORCE} tone="orange" />
-        <Arrow x={x} y={BOTTOM + 4} dx={0} dy={load * FORCE} tone="orange" />
+        <Arrow x={BACK} y={TOP} dx={-push} dy={0} tone="brand" />
+        <Arrow x={COLUMN + 14} y={BOTTOM} dx={push} dy={0} tone="brand" />
+        <Arrow x={mid} y={BOTTOM + 4} dx={0} dy={carriage * FORCE} tone="ink" />
+        <Arrow x={x} y={BOTTOM + 4} dx={0} dy={load * FORCE} tone="ink" />
         <g fontSize={13} className={INK}>
           <text x={8} y={24}>Cột</text>
           <text x={8} y={TOP - 14}>Con lăn trên</text>

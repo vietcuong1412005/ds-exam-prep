@@ -1,0 +1,1192 @@
+[
+  {
+    "id": "m1",
+    "title": "Làm quen phím đàn",
+    "lead": "Hết chặng này, bạn tìm được mọi phím trắng, đọc được nốt ở khóa Sol, biết mỗi hình nốt ngân bao lâu và đặt tay đúng chỗ.",
+    "sections": [
+      {
+        "title": "Bảy tên nốt trên phím đàn",
+        "body": [
+          "Phím trắng mang bảy tên **Đô, Rê, Mi, Fa, Sol, La, Si**, sách nhạc quốc tế viết là **C, D, E, F, G, A, B**. Hết bảy tên thì lặp lại từ đầu.",
+          "Phím đen xếp thành nhóm hai và nhóm ba, dùng làm mốc: **Đô** nằm ngay bên trái nhóm hai phím đen, **Fa** nằm ngay bên trái nhóm ba phím đen."
+        ],
+        "keys": {
+          "notes": [
+            "C4",
+            "F4",
+            "C5",
+            "F5"
+          ],
+          "caption": "Đô và Fa: hai mốc để tìm các phím còn lại"
+        }
+      },
+      {
+        "title": "Quãng tám và Đô giữa",
+        "body": [
+          "Khoảng cách từ một nốt tới nốt cùng tên gần nhất gọi là **quãng tám**. Để khỏi nhầm, người ta ghi thêm số quãng tám: C4 là Đô ở giữa đàn, B3 là Si ngay bên trái nó, C5 là Đô cao hơn một quãng tám. Số đổi ở nốt Đô, không đổi ở nốt La.",
+          "C4 còn gọi là **Đô giữa**. Trên đàn 88 phím, đó là phím Đô thứ tư tính từ trái."
+        ],
+        "keys": {
+          "notes": [
+            "C4"
+          ],
+          "caption": "Đô giữa, C4"
+        }
+      },
+      {
+        "title": "Khuông nhạc, vạch nhịp, ô nhịp",
+        "body": [
+          "**Khuông nhạc** có 5 dòng kẻ và 4 khe, đều đếm từ dưới lên. Nốt càng cao trên khuông thì tiếng càng cao, phím càng về bên phải.",
+          "Từ một dòng lên khe kế tiếp là sang tên nốt kế tiếp. Nốt vượt ra ngoài khuông thì thêm **dòng kẻ phụ** ngắn, như Đô giữa nằm trên một dòng kẻ phụ dưới khuông khóa Sol.",
+          "**Vạch nhịp** chia bản nhạc thành các **ô nhịp** có số phách bằng nhau. Vạch đôi nét mảnh và nét đậm là hết bài."
+        ],
+        "example": {
+          "rh": "C4q D4q E4q F4q|G4q A4q B4q C5q|D5q E5q F5q G5q",
+          "time": "4/4",
+          "caption": "Bắt đầu từ Đô giữa, mỗi nốt lên một bậc: dòng, khe, dòng, khe"
+        }
+      },
+      {
+        "title": "Khóa Sol và khóa Fa",
+        "body": [
+          "Khóa đặt ở đầu khuông cho biết dòng nào là nốt nào. **Khóa Sol** cuộn quanh dòng 2, dòng đó là Sol 4. **Khóa Fa** có hai chấm ôm dòng 4, dòng đó là Fa 3.",
+          "Khóa Sol, từ dưới lên: năm dòng là E G B D F, bốn khe là F A C E. Khóa Fa, từ dưới lên: năm dòng là G B D F A, bốn khe là A C E G.",
+          "Đừng cố thuộc hết một lúc. Nhớ chắc nốt mốc của khóa, Đô giữa và Đô cao (khe 3 khóa Sol), rồi đếm bậc từ mốc gần nhất."
+        ],
+        "example": {
+          "rh": "E4q G4q B4q D5q|F5w|F4q A4q C5q E5q",
+          "time": "4/4",
+          "caption": "Khóa Sol: năm dòng, rồi bốn khe"
+        }
+      },
+      {
+        "title": "Hình nốt và dấu lặng",
+        "body": [
+          "Hình nốt cho biết ngân bao lâu so với nhau: mỗi bậc dài gấp đôi bậc sau. Mỗi hình nốt có một dấu lặng dài bằng nó.",
+          "Lặng tròn treo dưới dòng 4, lặng trắng nằm trên dòng 3. Lặng tròn còn dùng cho cả ô nhịp, dù ô đó có mấy phách."
+        ],
+        "table": {
+          "head": [
+            "Hình nốt",
+            "Số phách ở nhịp 4/4",
+            "Bằng"
+          ],
+          "rows": [
+            [
+              "Nốt tròn",
+              "4",
+              "2 nốt trắng"
+            ],
+            [
+              "Nốt trắng",
+              "2",
+              "2 nốt đen"
+            ],
+            [
+              "Nốt đen",
+              "1",
+              "2 nốt móc đơn"
+            ],
+            [
+              "Nốt móc đơn",
+              "1/2",
+              "2 nốt móc đôi"
+            ],
+            [
+              "Nốt móc đôi",
+              "1/4",
+              "một phần tư nốt đen"
+            ]
+          ]
+        },
+        "example": {
+          "rh": "B4w|B4h Rh|B4q Rq B4q Rq|Rw",
+          "time": "4/4",
+          "caption": "Nốt và dấu lặng tương ứng",
+          "counts": true
+        }
+      },
+      {
+        "title": "Số chỉ nhịp và cách đếm",
+        "body": [
+          "Ở các bài của khóa này, số trên cho biết mỗi ô có mấy phách, số dưới là 4 nghĩa là nốt đen bằng một phách. Nhịp 4/4 có phách 1 mạnh, phách 3 mạnh vừa, phách 2 và 4 nhẹ.",
+          "Đếm thành tiếng khi đánh: nốt tròn đếm đủ “1 2 3 4” rồi mới sang nốt sau."
+        ],
+        "example": {
+          "rh": "C4w|C4h E4h|C4q D4q E4q F4q|G4w",
+          "time": "4/4",
+          "counts": true,
+          "caption": "Số bên dưới là phách"
+        }
+      },
+      {
+        "title": "Số ngón tay và tư thế",
+        "body": [
+          "Ngón cái là 1, trỏ 2, giữa 3, áp út 4, út 5, giống nhau ở cả hai tay. Hai tay đối xứng nên đi từ trái sang phải, tay phải là 1 2 3 4 5 còn tay trái là 5 4 3 2 1.",
+          "Beyer dặn: khuỷu tay gần thân và ngang mặt phím, bàn tay thẳng hàng với cẳng tay, đầu ngón cong, ngón này nhấc đúng lúc ngón kia chạm phím. Bắt đầu rất chậm và đừng gõ mạnh, vì gõ mạnh làm tay cứng."
+        ],
+        "example": {
+          "rh": "C4q=1 D4q=2 E4q=3 F4q=4|G4w=5",
+          "time": "4/4",
+          "caption": "Số ngón tay phải ghi trên nốt"
+        }
+      }
+    ],
+    "tips": [
+      "Ngồi sao cho cẳng tay song song mặt đất, vai thả lỏng.",
+      "Đọc to tên nốt trong tuần đầu, sau đó chuyển sang đếm phách.",
+      "Mỗi ngày 2 phút luyện đọc nốt tốt hơn 15 phút một lần mỗi tuần."
+    ],
+    "refs": [
+      {
+        "book": "omt",
+        "page": 48,
+        "label": "Notation of Notes, Clefs",
+        "note": "nốt, khuông nhạc và khóa"
+      },
+      {
+        "book": "omt",
+        "page": 58,
+        "label": "Reading Clefs",
+        "note": "cách đọc từng khóa"
+      },
+      {
+        "book": "omt",
+        "page": 65,
+        "label": "The Keyboard and the Grand Staff",
+        "note": "phím đàn và khuông kép"
+      },
+      {
+        "book": "omt",
+        "page": 93,
+        "label": "Rhythmic and Rest Values",
+        "note": "hình nốt và dấu lặng"
+      },
+      {
+        "book": "beyer",
+        "page": 3,
+        "label": "Trang nhạc lý mở đầu",
+        "note": "đọc nốt xuôi, ngược và cách bậc"
+      },
+      {
+        "book": "beyer",
+        "page": 8,
+        "label": "Tư thế tay",
+        "note": "tư thế và 12 bài chạm phím đầu tiên"
+      }
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "Năm nốt tay phải",
+    "lead": "Hết chặng này, tay phải đánh trơn tru năm phím từ Đô 4 tới Sol 4 mà không nhìn xuống đàn.",
+    "sections": [
+      {
+        "title": "Thế tay Đô",
+        "body": [
+          "Ngón 1 ở Đô giữa, mỗi ngón kế tiếp một phím trắng. Cả chặng này tay không phải dời, nên mắt chỉ nhìn bản nhạc.",
+          "Beyer mở đầu giống vậy: cả bài số 1 chỉ dùng năm phím cho tay phải, gồm một chủ đề và 12 biến tấu. Sách viết cao hơn một quãng tám (C5 tới G5) vì là bè cao của bản bốn tay."
+        ],
+        "example": {
+          "rh": "C4q=1 D4q=2 E4q=3 F4q=4|G4q=5 F4q=4 E4q=3 D4q=2|C4w=1",
+          "time": "4/4"
+        },
+        "keys": {
+          "notes": [
+            "C4",
+            "D4",
+            "E4",
+            "F4",
+            "G4"
+          ],
+          "caption": "Năm phím của thế tay Đô"
+        }
+      },
+      {
+        "title": "Đọc theo khoảng cách",
+        "body": [
+          "Đọc nhanh không phải là đọc từng tên nốt mà là nhìn khoảng cách. **Lặp lại**: cùng vị trí. **Bước liền**: dòng sang khe kế, dùng ngón kế. **Nhảy cách bậc**: dòng sang dòng hoặc khe sang khe, bỏ qua một ngón.",
+          "Khoảng cách gọi là **quãng**, đếm cả nốt đầu lẫn nốt cuối: Đô tới Rê là quãng 2, Đô tới Mi là quãng 3, Đô tới Sol là quãng 5."
+        ],
+        "example": {
+          "rh": "C4q C4q D4q E4q|C4q E4q D4q F4q|C4h G4h",
+          "time": "4/4",
+          "caption": "Ô 1: lặp và bước liền. Ô 2: quãng 3. Ô 3: quãng 5"
+        }
+      },
+      {
+        "title": "Đánh liền tiếng (legato)",
+        "body": [
+          "Quy tắc của Beyer: chưa bấm nốt sau thì chưa nhấc ngón trước. Không để hở tiếng, cũng không để hai phím cùng chìm.",
+          "Hai nốt giống nhau liền kề thì buộc phải nhấc: nhấc tay vừa đủ cho phím lên hết rồi bấm lại."
+        ],
+        "example": {
+          "rh": "(C4q=1 D4q=2 E4q=3 F4q=4|G4h=5) G4h=5",
+          "time": "4/4",
+          "caption": "Đường cong là dấu luyến: đánh liền tiếng trong phạm vi của nó"
+        }
+      },
+      {
+        "title": "Dấu lặng cũng là nhạc",
+        "body": [
+          "Gặp dấu lặng, nhấc tay để tiếng dừng hẳn và đếm tiếp. Các biến tấu 7 tới 12 của Beyer số 1 tập đúng việc này."
+        ],
+        "example": {
+          "rh": "C4q Rq E4q Rq|G4h Rh",
+          "time": "4/4",
+          "counts": true
+        }
+      },
+      {
+        "title": "Câu nhạc",
+        "body": [
+          "Giai điệu nhỏ thường chia thành các câu 4 ô nhịp. Câu đầu hay dừng ở nốt chưa ổn định như Rê, câu sau về Đô nên nghe trọn vẹn. Lấy hơi giữa hai câu như khi hát."
+        ],
+        "example": {
+          "rh": "(C4q D4q E4q C4q|D4w)|(E4q F4q E4q D4q|C4w)",
+          "time": "4/4",
+          "caption": "Câu hỏi dừng ở Rê, câu trả lời về Đô"
+        }
+      }
+    ],
+    "tips": [
+      "Đánh một đoạn không vấp ba lần liền rồi mới tăng 5 BPM.",
+      "Ngón 4 và 5 yếu là bình thường. Tập chậm và nhẹ, đừng bù bằng cách gồng cổ tay.",
+      "Che phần nhãn phím đi khi đã quen để mắt chỉ nhìn khuông nhạc."
+    ],
+    "refs": [
+      {
+        "book": "beyer",
+        "page": 8,
+        "label": "Bài chạm phím tay phải",
+        "note": "24 mẫu ngắn trong năm phím, trang 8 và 9"
+      },
+      {
+        "book": "beyer",
+        "page": 12,
+        "label": "Số 1",
+        "note": "chủ đề và 12 biến tấu cho tay phải, trang 12 và 14"
+      },
+      {
+        "book": "omt",
+        "page": 163,
+        "label": "Intervals",
+        "note": "cách gọi tên quãng"
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "Tay trái và khóa Fa",
+    "lead": "Hết chặng này, bạn đọc được khóa Fa từ Đô 3 tới Đô 4 và năm ngón tay trái đánh đều nhau.",
+    "sections": [
+      {
+        "title": "Đọc khóa Fa",
+        "body": [
+          "Mốc là Fa 3 ở dòng 4, nằm giữa hai chấm. Từ đó đi xuống: Mi ở khe 3, Rê ở dòng 3, Đô ở khe 2.",
+          "Lỗi hay gặp nhất là đọc khóa Fa như khóa Sol. Cùng một vị trí, tên nốt ở khóa Fa tiến thêm hai bậc: dòng 1 khóa Sol là Mi, dòng 1 khóa Fa là Sol."
+        ],
+        "example": {
+          "lh": "F3h E3h|D3h C3h|G3h A3h|B3h C4h",
+          "time": "4/4",
+          "caption": "Từ mốc Fa đi xuống Đô, rồi đi lên Đô giữa"
+        }
+      },
+      {
+        "title": "Khuông kép và Đô giữa",
+        "body": [
+          "Nhạc piano viết trên hai khuông nối bằng dấu ngoặc ôm: khuông trên thường cho tay phải, khuông dưới thường cho tay trái. Đô giữa nằm trên dòng kẻ phụ ở giữa hai khuông, viết ở khuông nào thì cũng là cùng một phím."
+        ],
+        "example": {
+          "rh": "C4h D4h|E4w",
+          "lh": "C4h B3h|A3w",
+          "time": "4/4",
+          "caption": "Hai tay cùng xuất phát từ Đô giữa"
+        }
+      },
+      {
+        "title": "Thế tay trái ở Đô 3",
+        "body": [
+          "Ngón 5 ở Đô 3, ngón 1 ở Sol 3. Khi nốt đi lên, số ngón giảm dần.",
+          "Ngón 5 và 4 tay trái thường yếu nhất. Để tay hơi nghiêng về ngón út, đừng ép khuỷu vào người."
+        ],
+        "example": {
+          "lh": "C3q=5 D3q=4 E3q=3 F3q=2|G3q=1 F3q=2 E3q=3 D3q=4|C3w=5",
+          "time": "4/4"
+        },
+        "keys": {
+          "notes": [
+            "C3",
+            "D3",
+            "E3",
+            "F3",
+            "G3"
+          ],
+          "caption": "Năm phím của thế tay trái"
+        }
+      },
+      {
+        "title": "Khi mở Beyer và Czerny",
+        "body": [
+          "Hai sách này viết tay trái ở **khóa Sol** trong một quãng dài. Beyer số 2, bài tay trái đầu tiên, nằm ở Sol 4 tới Si 4. Czerny chỉ dùng khóa Fa từ số 32.",
+          "Vì thế, khi mở sách hãy nhìn khóa ở khuông dưới trước khi đặt tay. Bảng so hai khóa của Beyer ở trang PDF 41 đáng in ra dán cạnh đàn."
+        ],
+        "example": {
+          "lh": "G4w=3|B4w=1|A4w=2|B4w=1",
+          "lhClef": "treble",
+          "time": "4/4",
+          "caption": "Beyer số 2, tay trái ở khóa Sol"
+        }
+      }
+    ],
+    "tips": [
+      "Mỗi ngày đọc thành tiếng 10 nốt khóa Fa trước khi đặt tay.",
+      "Tập tay trái nhiều gấp rưỡi tay phải, vì hằng ngày nó ít được dùng hơn.",
+      "Ghi âm lại: tiếng ngón 4 và 5 thường nhỏ hơn bạn nghĩ."
+    ],
+    "refs": [
+      {
+        "book": "beyer",
+        "page": 9,
+        "label": "Bài chạm phím tay trái",
+        "note": "24 mẫu ngắn cho tay trái"
+      },
+      {
+        "book": "beyer",
+        "page": 16,
+        "label": "Số 2",
+        "note": "chủ đề và 8 biến tấu cho tay trái, trang 16 và 18"
+      },
+      {
+        "book": "beyer",
+        "page": 41,
+        "label": "Bảng so khóa Sol và khóa Fa",
+        "note": "đối chiếu vị trí nốt"
+      },
+      {
+        "book": "omt",
+        "page": 58,
+        "label": "Reading Clefs",
+        "note": "khóa Fa"
+      },
+      {
+        "book": "omt",
+        "page": 65,
+        "label": "The Keyboard and the Grand Staff",
+        "note": "khuông kép"
+      }
+    ]
+  },
+  {
+    "id": "m4",
+    "title": "Ghép hai tay và hợp âm",
+    "lead": "Hết chặng này, hai tay làm được hai việc khác nhau và tay trái đệm được ba hợp âm C, F, G7.",
+    "sections": [
+      {
+        "title": "Ba kiểu phối hợp hai tay",
+        "body": [
+          "**Song song**: hai tay cùng lên cùng xuống, tên nốt giống nhau nhưng số ngón khác nhau. **Ngược chiều**: hai tay soi gương, cùng số ngón nên dễ hơn. **Một tay chạy, một tay giữ**: nền tảng của mọi bài có giai điệu và đệm.",
+          "Beyer cũng đi theo hướng này: số 3 tới 7 hai tay chủ yếu song song, từ số 8 hai tay tách việc rõ hơn."
+        ],
+        "example": {
+          "rh": "C4q=1 D4q=2 E4q=3 F4q=4|G4w=5",
+          "lh": "G3q=1 F3q=2 E3q=3 D3q=4|C3w=5",
+          "time": "4/4",
+          "caption": "Ngược chiều: số ngón hai tay giống nhau"
+        }
+      },
+      {
+        "title": "Hợp âm ba",
+        "body": [
+          "Hợp âm ba gồm ba nốt xếp chồng quãng 3: **nốt gốc**, **nốt ba**, **nốt năm**. Trên khuông nhạc, ba nốt nằm cùng ba dòng liền nhau hoặc cùng ba khe liền nhau.",
+          "Đếm theo nửa cung: **hợp âm trưởng** là 4 rồi 3, **hợp âm thứ** là 3 rồi 4. Đô trưởng: Đô Mi Sol. La thứ: La Đô Mi."
+        ],
+        "table": {
+          "head": [
+            "Hợp âm",
+            "Nốt",
+            "Trong giọng Đô trưởng"
+          ],
+          "rows": [
+            [
+              "C",
+              "C E G",
+              "bậc I"
+            ],
+            [
+              "F",
+              "F A C",
+              "bậc IV"
+            ],
+            [
+              "G",
+              "G B D",
+              "bậc V"
+            ],
+            [
+              "G7",
+              "G B D F",
+              "bậc V7"
+            ],
+            [
+              "Am",
+              "A C E",
+              "bậc vi"
+            ]
+          ]
+        },
+        "example": {
+          "lh": "C3+E3+G3w|F3+A3+C4w|G3+B3+D4w",
+          "time": "4/4",
+          "caption": "C, F, G ở thế gốc"
+        }
+      },
+      {
+        "title": "Thế đảo: chuyển hợp âm mà tay gần như đứng yên",
+        "body": [
+          "Nếu lúc nào cũng bấm thế gốc thì tay phải nhảy xa. Đổi thứ tự các nốt, để nốt khác nằm dưới cùng, gọi là **thế đảo**. Tên hợp âm không đổi.",
+          "Vòng dưới đây giữ các nốt ở sát nhau: C rồi F (giữ Đô), G7 (giữ Fa, bỏ nốt Rê), rồi về C."
+        ],
+        "example": {
+          "lh": "C3+E3+G3w=5-3-1|C3+F3+A3w=5-2-1|B2+F3+G3w=5-2-1|C3+E3+G3w=5-3-1",
+          "time": "4/4",
+          "caption": "C, F/C, G7/B, C"
+        }
+      },
+      {
+        "title": "Giai điệu phải nổi hơn phần đệm",
+        "body": [
+          "Mặc định tay phải hát, tay trái đệm nhẹ hơn. Cách tập: tay trái chỉ chạm mặt phím không ra tiếng trong khi tay phải đánh bình thường, rồi cho tay trái vào dần.",
+          "Hai tay bấm cùng lúc thì phải nghe thành một tiếng. Nếu nghe “tà-rạp” là một tay đang tới trước."
+        ],
+        "example": {
+          "rh": "E4q=3 E4q F4q=4 G4q=5|G4q=5 F4q=4 E4q=3 D4q=2",
+          "lh": "C3+E3+G3w=5-3-1|B2+F3+G3w=5-2-1",
+          "time": "4/4"
+        }
+      },
+      {
+        "title": "Bốn bước tập một bài mới",
+        "body": [
+          "**1. Đọc trước khi đánh.** Xem khóa, hóa biểu, số chỉ nhịp, nốt cao nhất và thấp nhất.",
+          "**2. Tay riêng.** Khoảng 60% tốc độ mục tiêu, đếm to.",
+          "**3. Ghép từng hai ô nhịp.** Lặp chỗ vấp tới khi đúng ba lần liền, đừng đánh lại từ đầu bài.",
+          "**4. Tăng tốc.** Mỗi lần 5 BPM, chỉ khi đã sạch ở tốc độ hiện tại."
+        ]
+      }
+    ],
+    "tips": [
+      "Ghép không được thì giảm tốc độ xuống một nửa, không phải cố thêm.",
+      "Khi chuyển hợp âm, nghĩ xem ngón nào ở lại trước, ngón nào phải dời sau.",
+      "Tập riêng khoảnh khắc đổi hợp âm: phách cuối ô trước và phách đầu ô sau."
+    ],
+    "refs": [
+      {
+        "book": "beyer",
+        "page": 20,
+        "label": "Số 3 tới 7",
+        "note": "hai tay song song"
+      },
+      {
+        "book": "beyer",
+        "page": 25,
+        "label": "Số 12 tới 15",
+        "note": "một tay chạy, một tay giữ"
+      },
+      {
+        "book": "czerny",
+        "page": 3,
+        "label": "Số 1 tới 10",
+        "note": "hai tay, cả hai khuông khóa Sol"
+      },
+      {
+        "book": "czerny",
+        "page": 17,
+        "label": "Số 32 tới 35",
+        "note": "khuông dưới bắt đầu dùng khóa Fa"
+      },
+      {
+        "book": "omt",
+        "page": 177,
+        "label": "Triads",
+        "note": "hợp âm ba"
+      },
+      {
+        "book": "omt",
+        "page": 195,
+        "label": "Inversion and Figured Bass",
+        "note": "thế đảo"
+      }
+    ]
+  },
+  {
+    "id": "m5",
+    "title": "Thang âm và dấu hóa",
+    "lead": "Hết chặng này, bạn chạy được một quãng tám thang Đô và Sol trưởng, đọc được mọi dấu hóa.",
+    "sections": [
+      {
+        "title": "Nửa cung và một cung",
+        "body": [
+          "**Nửa cung** là khoảng cách giữa hai phím sát nhau, tính cả phím đen. **Một cung** bằng hai nửa cung.",
+          "Giữa Mi và Fa, giữa Si và Đô không có phím đen, nên hai cặp này chỉ cách nhau nửa cung."
+        ],
+        "keys": {
+          "notes": [
+            "E4",
+            "F4",
+            "B4",
+            "C5"
+          ],
+          "caption": "Hai cặp phím trắng cách nhau nửa cung: E–F và B–C"
+        }
+      },
+      {
+        "title": "Dấu thăng, giáng, bình",
+        "body": [
+          "**Thăng** (♯) nâng nửa cung, **giáng** (♭) hạ nửa cung, **bình** (♮) trả nốt về phím trắng. Dấu viết trước nốt nhưng đọc sau tên: “Fa thăng”.",
+          "**Dấu hóa bất thường** có hiệu lực tới hết ô nhịp, chỉ với đúng nốt ở quãng tám đó. Qua vạch nhịp thì hết, trừ khi nốt được nối sang bằng dấu nối.",
+          "Cùng một phím đen có hai tên: Đô thăng cũng là Rê giáng. Gọi là hai nốt **trùng âm**."
+        ],
+        "example": {
+          "rh": "F4q F#4q F4q E4q|Eb4h E4h|F#4q F#4q G4h",
+          "time": "4/4",
+          "caption": "Ô 1 phải có dấu bình để hủy dấu thăng. Ô 3 chỉ cần ghi một dấu thăng cho hai nốt Fa"
+        }
+      },
+      {
+        "title": "Công thức thang âm trưởng",
+        "body": [
+          "Mọi thang trưởng theo cùng một chuỗi: **cung, cung, nửa, cung, cung, cung, nửa**. Bắt đầu từ Đô thì toàn phím trắng. Bắt đầu từ Sol thì bậc 7 phải là Fa thăng mới đủ nửa cung cuối."
+        ],
+        "example": {
+          "rh": "G4q A4q B4q C5q|D5q E5q F#5q G5q",
+          "keySig": 1,
+          "time": "4/4",
+          "caption": "Sol trưởng, một dấu thăng ở hóa biểu"
+        },
+        "keys": {
+          "notes": [
+            "G4",
+            "A4",
+            "B4",
+            "C5",
+            "D5",
+            "E5",
+            "F#5",
+            "G5"
+          ],
+          "caption": "Thang Sol trưởng"
+        }
+      },
+      {
+        "title": "Hóa biểu",
+        "body": [
+          "Dấu hóa viết ngay sau khóa gọi là **hóa biểu**, có hiệu lực cho cả bài ở mọi quãng tám.",
+          "Dấu thăng luôn xuất hiện theo thứ tự F C G D A E B. Dấu giáng theo thứ tự ngược lại: B E A D G C F.",
+          "Tìm giọng trưởng: với dấu thăng, lên nửa cung từ dấu cuối. Với dấu giáng, lấy dấu áp chót. Một dấu giáng thì nhớ riêng: Fa trưởng."
+        ],
+        "table": {
+          "head": [
+            "Giọng trưởng",
+            "Hóa biểu",
+            "Giọng thứ cùng hóa biểu"
+          ],
+          "rows": [
+            [
+              "Đô",
+              "không có",
+              "La thứ"
+            ],
+            [
+              "Sol",
+              "F♯",
+              "Mi thứ"
+            ],
+            [
+              "Rê",
+              "F♯ C♯",
+              "Si thứ"
+            ],
+            [
+              "La",
+              "F♯ C♯ G♯",
+              "Fa thăng thứ"
+            ],
+            [
+              "Fa",
+              "B♭",
+              "Rê thứ"
+            ],
+            [
+              "Si giáng",
+              "B♭ E♭",
+              "Sol thứ"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Luồn ngón và vắt ngón",
+        "body": [
+          "Thang âm có 8 nốt mà tay có 5 ngón. Tay phải đi lên: 1 2 3 rồi **luồn ngón cái** xuống dưới thành 1 2 3 4 5. Đi xuống: 5 4 3 2 1 rồi **vắt ngón 3** qua ngón cái.",
+          "Tay trái thì ngược lại: đi lên vắt ngón 3, đi xuống luồn ngón cái.",
+          "Beyer dặn ngón cái phải chuẩn bị sẵn dưới lòng bàn tay, còn cánh tay và bàn tay không nhúc nhích."
+        ],
+        "example": {
+          "rh": "C4q=1 D4q=2 E4q=3 F4q=1|G4q=2 A4q=3 B4q=4 C5q=5",
+          "lh": "C3q=5 D3q=4 E3q=3 F3q=2|G3q=1 A3q=3 B3q=2 C4q=1",
+          "time": "4/4",
+          "caption": "Hai tay đổi thế ở hai chỗ khác nhau: tay phải ở Fa, tay trái ở La"
+        }
+      },
+      {
+        "title": "Rải hợp âm",
+        "body": [
+          "Đánh lần lượt từng nốt của hợp âm thay vì bấm cùng lúc gọi là **rải**. Rải Đô trưởng một quãng tám: tay phải 1 2 3 5, tay trái 5 4 2 1. Ngón cái và ngón út nhẹ tay, đừng để nốt đầu và nốt cuối to hơn."
+        ],
+        "example": {
+          "rh": "C4q=1 E4q=2 G4q=3 C5q=5|G4q=3 E4q=2 C4h=1",
+          "time": "4/4"
+        }
+      }
+    ],
+    "tips": [
+      "Tập riêng chỗ luồn ngón: E F E F với ngón 3 1 3 1 cho tới khi không còn nghe thấy điểm nối.",
+      "Chạy thang âm hai tay chỉ khi từng tay đã thuộc ngón.",
+      "Trước khi đánh một bài, đọc to hóa biểu rồi chỉ vào từng phím đen sẽ gặp."
+    ],
+    "refs": [
+      {
+        "book": "omt",
+        "page": 73,
+        "label": "Half Steps, Whole Steps, and Accidentals",
+        "note": "cung, nửa cung và dấu hóa"
+      },
+      {
+        "book": "omt",
+        "page": 125,
+        "label": "Major Scales, Scale Degrees, and Key Signatures",
+        "note": "thang trưởng và hóa biểu"
+      },
+      {
+        "book": "beyer",
+        "page": 49,
+        "label": "Luồn ngón cái và thang Đô trưởng",
+        "note": "kèm số 65"
+      },
+      {
+        "book": "beyer",
+        "page": 51,
+        "label": "Thang Sol trưởng",
+        "note": "kèm số 68 tới 73, trang 51 và 52"
+      },
+      {
+        "book": "beyer",
+        "page": 76,
+        "label": "Thang nửa cung",
+        "note": "số ngón 1 3 1 3"
+      },
+      {
+        "book": "czerny",
+        "page": 18,
+        "label": "Số 36 tới 38",
+        "note": "bài tập có dấu thăng và giáng"
+      },
+      {
+        "book": "czerny",
+        "page": 20,
+        "label": "Số 39 và 41",
+        "note": "giọng Sol trưởng"
+      }
+    ]
+  },
+  {
+    "id": "m6",
+    "title": "Chấm dôi, nhịp ba, móc đơn",
+    "lead": "Hết chặng này, bạn đếm đúng nốt trắng chấm dôi, đệm được nhịp valse và chia một phách thành hai nốt đều nhau.",
+    "sections": [
+      {
+        "title": "Dấu chấm dôi",
+        "body": [
+          "Dấu chấm bên phải nốt thêm **một nửa** giá trị của chính nốt đó. Nốt trắng 2 phách thêm 1 thành 3 phách.",
+          "Đừng nhầm với chấm nằm **trên** hoặc **dưới** nốt: đó là dấu nảy, làm nốt ngắn lại."
+        ],
+        "table": {
+          "head": [
+            "Nốt",
+            "Không chấm",
+            "Có chấm"
+          ],
+          "rows": [
+            [
+              "Trắng",
+              "2 phách",
+              "3 phách"
+            ],
+            [
+              "Đen",
+              "1 phách",
+              "1 phách rưỡi"
+            ],
+            [
+              "Móc đơn",
+              "1/2 phách",
+              "3/4 phách"
+            ]
+          ]
+        },
+        "example": {
+          "rh": "C4h. D4q|E4h. F4q|G4w",
+          "time": "4/4",
+          "counts": true
+        }
+      },
+      {
+        "title": "Nhịp 3/4 và điệu valse",
+        "body": [
+          "Mỗi ô ba phách: mạnh, nhẹ, nhẹ. Tay trái đệm valse đánh nốt trầm ở phách 1 và hợp âm nhẹ ở phách 2, 3.",
+          "Nốt trắng chấm dôi lấp đầy đúng một ô 3/4."
+        ],
+        "example": {
+          "rh": "E4h.|G4h.|F4h.|D4h.",
+          "lh": "C3q=5 E3+G3q=3-1 E3+G3q|C3q E3+G3q E3+G3q|B2q=5 F3+G3q=2-1 F3+G3q|B2q F3+G3q F3+G3q",
+          "time": "3/4"
+        }
+      },
+      {
+        "title": "Nốt móc đơn",
+        "body": [
+          "Hai móc đơn vừa khít một phách, đếm “1 và 2 và”. Số rơi vào lúc chân chạm đất, chữ “và” rơi vào lúc chân nhấc lên.",
+          "Móc đơn đi một mình có đuôi. Nhiều móc trong cùng nhóm phách thì nối bằng một **vạch ngang** để mắt thấy ngay đâu là đầu phách."
+        ],
+        "example": {
+          "rh": "C4q D4e E4e F4q G4e F4e|E4e D4e E4e F4e G4h",
+          "time": "4/4",
+          "counts": true
+        }
+      },
+      {
+        "title": "Phách chia hai và phách chia ba",
+        "body": [
+          "Ở 2/4, 3/4, 4/4, mỗi phách chia tự nhiên thành **hai**. Ở 6/8, 9/8, 12/8, mỗi phách là một nốt đen chấm dôi và chia tự nhiên thành **ba** móc đơn.",
+          "Vì vậy 6/8 và 3/4 cùng có sáu móc đơn nhưng khác nhau: 6/8 đếm hai phách lớn, 3/4 đếm ba.",
+          "Sách tiếng Anh gọi hai loại này là simple meter và compound meter. Đừng dịch thẳng thành nhịp đơn, nhịp kép, vì trong sách tiếng Việt hai từ đó chỉ số trọng âm trong ô nhịp."
+        ],
+        "table": {
+          "head": [
+            "Số phách",
+            "Phách chia hai",
+            "Phách chia ba"
+          ],
+          "rows": [
+            [
+              "2",
+              "2/4",
+              "6/8"
+            ],
+            [
+              "3",
+              "3/4",
+              "9/8"
+            ],
+            [
+              "4",
+              "4/4",
+              "12/8"
+            ]
+          ]
+        }
+      }
+    ],
+    "tips": [
+      "Bật máy đếm nhịp với tiếng “và” khi mới tập móc đơn, sau đó tắt tiếng “và”.",
+      "Nếu cứ tới móc đơn là nhanh dần, hãy gõ tiết tấu bằng một phím trước, chưa quan tâm cao độ.",
+      "Với valse, tập riêng tay trái tới khi vừa đánh vừa nói chuyện được."
+    ],
+    "refs": [
+      {
+        "book": "beyer",
+        "page": 22,
+        "label": "Số 8 và 9",
+        "note": "nhịp 3/4 đầu tiên cho hai tay tách việc"
+      },
+      {
+        "book": "beyer",
+        "page": 39,
+        "label": "Bài tập móc đơn",
+        "note": "kèm số 45 và 46"
+      },
+      {
+        "book": "beyer",
+        "page": 5,
+        "label": "Bảng các loại nhịp",
+        "note": "nhịp chia hai và chia ba"
+      },
+      {
+        "book": "omt",
+        "page": 101,
+        "label": "Simple Meter and Time Signatures",
+        "note": "nhịp có phách chia hai"
+      },
+      {
+        "book": "omt",
+        "page": 113,
+        "label": "Compound Meter and Time Signatures",
+        "note": "nhịp có phách chia ba"
+      }
+    ]
+  },
+  {
+    "id": "m7",
+    "title": "Bài dài hơn, tay dời chỗ",
+    "lead": "Hết chặng này, bạn phân biệt được nối với luyến, chạy được thang Fa trưởng và đánh được bài phải dời tay.",
+    "sections": [
+      {
+        "title": "Dấu nối và dấu luyến",
+        "body": [
+          "Cùng là đường cong nhưng khác hẳn nhau. **Dấu nối** buộc hai nốt **cùng cao độ** liền kề: bấm một lần, ngân tổng số phách. **Dấu luyến** ôm các nốt **khác cao độ**: bấm đủ từng nốt, đánh liền tiếng.",
+          "Mẹo phân biệt: nhìn hai đầu đường cong. Cùng một phím và không có nốt nào ở giữa thì là nối."
+        ],
+        "example": {
+          "rh": "G4h~ G4q E4q|(C4q D4q E4q F4q|G4w)",
+          "time": "4/4",
+          "counts": true,
+          "caption": "Ô 1: dấu nối, Sol ngân 3 phách. Ô 2 và 3: dấu luyến"
+        }
+      },
+      {
+        "title": "Nốt đen chấm dôi",
+        "body": [
+          "Một phách rưỡi, gần như luôn đi với một móc đơn để đủ hai phách. Móc đơn rơi vào chữ “và” của phách 2.",
+          "Cách tập chắc nhất: đánh “đen, hai móc đơn” trước, rồi nối nốt đen với móc đơn đầu tiên."
+        ],
+        "example": {
+          "rh": "C4q D4e D4e E4h|C4q~ C4e D4e E4h|C4q. D4e E4h",
+          "time": "4/4",
+          "counts": true,
+          "caption": "Ô 2 và ô 3 nghe giống hệt nhau"
+        }
+      },
+      {
+        "title": "Ký hiệu nhắc lại và hồi đoạn",
+        "body": [
+          "Người chơi đi theo các ký hiệu này chứ không đọc thẳng một mạch."
+        ],
+        "table": {
+          "head": [
+            "Ký hiệu",
+            "Cách chơi"
+          ],
+          "rows": [
+            [
+              "Vạch nhắc lại (hai chấm trước vạch đôi)",
+              "Quay về vạch có hai chấm mở đầu, nếu không có thì về đầu bài"
+            ],
+            [
+              "Khung số 1, khung số 2",
+              "Lần đầu chơi khung 1 rồi quay lại, lần sau bỏ khung 1, nhảy thẳng vào khung 2"
+            ],
+            [
+              "D.C. (Da Capo)",
+              "Quay về đầu bài"
+            ],
+            [
+              "D.S. (Dal Segno)",
+              "Quay về dấu segno 𝄋"
+            ],
+            [
+              "al Fine",
+              "Chơi tới chữ Fine thì hết"
+            ],
+            [
+              "al Coda",
+              "Chơi tới chữ To Coda thì nhảy sang đoạn Coda 𝄌"
+            ]
+          ]
+        },
+        "example": {
+          "rh": "C4q E4q G4q E4q|C4w",
+          "time": "4/4",
+          "repeat": true,
+          "caption": "Hai chấm ở vạch cuối: chơi lại một lần nữa"
+        }
+      },
+      {
+        "title": "Thang âm Fa trưởng",
+        "body": [
+          "Công thức thang trưởng bắt đầu từ Fa cho ra một dấu giáng: **Si giáng**.",
+          "Tay phải khác các thang đã học: **1 2 3 4 rồi 1 2 3 4**. Nếu luồn ngón cái sau ngón 3 như Đô trưởng thì ngón cái rơi vào phím đen Si giáng, rất vướng. Tay trái vẫn 5 4 3 2 1 3 2 1."
+        ],
+        "example": {
+          "rh": "F4q=1 G4q=2 A4q=3 Bb4q=4|C5q=1 D5q=2 E5q=3 F5q=4",
+          "lh": "F3q=5 G3q=4 A3q=3 Bb3q=2|C4q=1 D4q=3 E4q=2 F4q=1",
+          "keySig": -1,
+          "time": "4/4"
+        },
+        "keys": {
+          "notes": [
+            "F4",
+            "G4",
+            "A4",
+            "Bb4",
+            "C5",
+            "D5",
+            "E5",
+            "F5"
+          ],
+          "caption": "Thang Fa trưởng"
+        }
+      },
+      {
+        "title": "Phách lấy đà và đảo phách",
+        "body": [
+          "**Lấy đà**: bài mở đầu bằng một ô thiếu phách, như hai nốt đầu của Happy Birthday rơi vào phách 3. Ô cuối bài bớt đi đúng số phách đó.",
+          "**Đảo phách**: nốt bắt đầu ở phần yếu rồi ngân sang phần mạnh, làm trọng âm như bị dời đi."
+        ],
+        "example": {
+          "rh": "C4e C4e|D4q C4q F4q|E4h",
+          "pickup": 1,
+          "time": "3/4",
+          "counts": true,
+          "caption": "Ô đầu một phách, ô cuối hai phách"
+        }
+      },
+      {
+        "title": "Chùm ba",
+        "body": [
+          "Chùm ba chia một phách vốn chia hai thành **ba** phần đều nhau, ghi số 3 trên nhóm nốt. Cả bè rải của Romance là chùm ba.",
+          "Đếm “một la li, hai la li”. Đừng đánh thành hai móc đôi và một móc đơn."
+        ],
+        "example": {
+          "rh": "E4q E4q E4q|E4et G4et B4et E4et G4et B4et E4et G4et B4et",
+          "time": "3/4",
+          "keySig": 1,
+          "counts": true
+        }
+      },
+      {
+        "title": "Giọng Mi thứ của Romance",
+        "body": [
+          "Mi thứ dùng chung hóa biểu một dấu thăng với Sol trưởng, gọi là hai giọng **song song**. Biết bài ở giọng nào nhờ nốt kết và hợp âm kết: Romance kết ở Mi với hợp âm Mi, Sol, Si.",
+          "Trong giọng thứ, bậc 7 thường được nâng nửa cung để kéo về nốt chủ. Ở Mi thứ đó là Rê thăng, bạn sẽ gặp trong câu gần cuối."
+        ]
+      }
+    ],
+    "tips": [
+      "Dấu nối: đếm to cả phách không bấm, ngón vẫn giữ phím.",
+      "Chỗ dời tay thì nhìn phím đích trước khi buông nốt đang đánh.",
+      "Rải hợp âm tay trái mệt nhanh là do nhấc ngón quá cao, hãy để cổ tay xoay nhẹ."
+    ],
+    "refs": [
+      {
+        "book": "beyer",
+        "page": 30,
+        "label": "Số 29 tới 31",
+        "note": "giải thích dấu nối"
+      },
+      {
+        "book": "beyer",
+        "page": 53,
+        "label": "Số 74",
+        "note": "chùm ba"
+      },
+      {
+        "book": "beyer",
+        "page": 67,
+        "label": "Thang Fa trưởng",
+        "note": "kèm số 94 và 95"
+      },
+      {
+        "book": "czerny",
+        "page": 20,
+        "label": "Số 40 và 42",
+        "note": "giọng Fa trưởng, trang 20 và 21"
+      },
+      {
+        "book": "omt",
+        "page": 84,
+        "label": "Other Aspects of Notation",
+        "note": "dấu luyến, nhắc lại và hồi đoạn"
+      },
+      {
+        "book": "omt",
+        "page": 121,
+        "label": "Other Rhythmic Essentials",
+        "note": "dấu nối, chùm ba, đảo phách"
+      },
+      {
+        "book": "omt",
+        "page": 136,
+        "label": "Minor Scales",
+        "note": "giọng thứ"
+      }
+    ]
+  },
+  {
+    "id": "m8",
+    "title": "Móc đôi, sắc thái, bài hoàn chỉnh",
+    "lead": "Hết chặng này, bạn đánh trọn một bài có sắc thái, xử lý được móc giật và chạy móc đôi đều ở 60 BPM trở lên.",
+    "sections": [
+      {
+        "title": "Móc đôi",
+        "body": [
+          "Bốn móc đôi vừa khít một phách, đếm “1 e và a”. Hai mẫu trộn hay gặp: một móc đơn rồi hai móc đôi, và ngược lại."
+        ],
+        "example": {
+          "rh": "C4s D4s E4s F4s G4q C4e D4s E4s F4s E4s D4e|C4w",
+          "time": "4/4",
+          "counts": true
+        }
+      },
+      {
+        "title": "Móc giật",
+        "body": [
+          "Móc đơn chấm dôi dài 3/4 phách, móc đôi theo sau dài 1/4 phách. Nốt ngắn rơi vào “a” và gần như dính vào phách kế tiếp.",
+          "Lỗi hay gặp là đánh thành chùm ba (2/3 và 1/3). Nghĩ bốn móc đôi và nối ba nốt đầu lại thì sẽ đúng."
+        ],
+        "example": {
+          "rh": "C4s C4s C4s D4s E4q C4e. D4s E4q|F4e. E4s D4q C4h",
+          "time": "4/4",
+          "counts": true
+        }
+      },
+      {
+        "title": "Các kiểu đệm tay trái",
+        "body": [
+          "Cùng một hợp âm C có nhiều cách đệm: bấm khối, trầm rồi hợp âm (valse), rải lên, và **Alberti** theo thứ tự thấp, cao, giữa, cao. Alberti giữ hòa âm đầy mà tiếng vẫn nhẹ.",
+          "Nhận ra hợp âm đằng sau mẫu rải thì đọc một ô nhịp bằng một lần nhìn, không phải tám lần."
+        ],
+        "example": {
+          "lh": "C3+E3+G3w|C3q E3+G3q E3+G3q E3+G3q|C3q E3q G3q E3q|C3e G3e E3e G3e C3e G3e E3e G3e",
+          "time": "4/4",
+          "caption": "Khối, trầm và hợp âm, rải, Alberti"
+        }
+      },
+      {
+        "title": "Cách chạm phím",
+        "body": [
+          "**Nảy** (staccato, chấm trên hoặc dưới nốt): nhấc ngay sau khi bấm, nốt nghe ngắn bằng khoảng nửa. **Liền tiếng** (legato, dấu luyến). **Nhấn** (dấu >): mạnh hơn các nốt xung quanh. **Dấu miễn nhịp** (fermata): ngân lâu hơn giá trị nốt, tùy người chơi."
+        ],
+        "example": {
+          "rh": "C4q! E4q! G4q! E4q!|(C4q E4q G4q E4q|C4w)",
+          "time": "4/4",
+          "caption": "Ô 1 nảy, ô 2 và 3 liền tiếng"
+        }
+      },
+      {
+        "title": "Sắc thái và nhịp độ",
+        "body": [
+          "Chữ viết tắt tiếng Ý dưới khuông cho biết to nhỏ, chữ ở đầu bài cho biết nhanh chậm. Số BPM trong bảng chỉ là khoảng thường gặp."
+        ],
+        "table": {
+          "head": [
+            "Ký hiệu",
+            "Nghĩa"
+          ],
+          "rows": [
+            [
+              "p, mp",
+              "nhỏ, nhỏ vừa"
+            ],
+            [
+              "mf, f",
+              "to vừa, to"
+            ],
+            [
+              "crescendo (<)",
+              "to dần"
+            ],
+            [
+              "decrescendo (>)",
+              "nhỏ dần"
+            ],
+            [
+              "Andante",
+              "khoan thai, khoảng 76 tới 108 BPM"
+            ],
+            [
+              "Moderato",
+              "vừa phải, khoảng 108 tới 120 BPM"
+            ],
+            [
+              "Allegro",
+              "nhanh, khoảng 120 tới 168 BPM"
+            ],
+            [
+              "ritardando (rit.)",
+              "chậm dần"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Tập etude và luyện tốc độ",
+        "body": [
+          "Etude là bài viết để luyện một kỹ thuật. Trước khi tập, trả lời câu hỏi: bài này luyện gì? Rồi chỉ nghe đúng điều đó.",
+          "Khi đã sạch ở tốc độ chậm, đổi tiết tấu để ngón chắc hơn: đánh đoạn móc đôi theo kiểu dài ngắn, rồi ngắn dài, rồi trở lại đều.",
+          "Czerny gợi ý ở trang 3: chơi 18 bài đầu cao hơn và thấp hơn nửa cung mà giữ nguyên số ngón. Cách này giúp quen phím đen rất nhanh."
+        ],
+        "example": {
+          "rh": "C4s=1 D4s=2 E4s=3 F4s=4 G4s=5 F4s=4 E4s=3 D4s=2 C4h=1|C4e.=1 D4s=2 E4e.=3 F4s=4 G4e.=5 F4s=4 E4e.=3 D4s=2|C4w=1",
+          "time": "4/4",
+          "caption": "Ô 1 là đoạn gốc, ô 2 là cách biến tiết tấu dài ngắn"
+        }
+      }
+    ],
+    "tips": [
+      "Chia bài dài thành đoạn 4 ô. Tập đoạn cuối trước để càng về sau càng tự tin.",
+      "Chạy móc đôi mà cổ tay cứng lại thì dừng, lắc tay rồi giảm tốc độ.",
+      "Thu âm cả bài mỗi tuần một lần để nghe tiến bộ của mình."
+    ],
+    "refs": [
+      {
+        "book": "czerny",
+        "page": 6,
+        "label": "Số 11 tới 18",
+        "note": "năm ngón với tay kia giữ yên, trang 6 tới 10"
+      },
+      {
+        "book": "czerny",
+        "page": 11,
+        "label": "Số 19 tới 31",
+        "note": "mở rộng ra một quãng tám và hơn, trang 11 tới 16"
+      },
+      {
+        "book": "beyer",
+        "page": 46,
+        "label": "Số 62",
+        "note": "nảy"
+      },
+      {
+        "book": "beyer",
+        "page": 62,
+        "label": "Số 86 và 87",
+        "note": "từ nốt tròn tới móc đôi"
+      },
+      {
+        "book": "beyer",
+        "page": 63,
+        "label": "Số 88 và 89",
+        "note": "móc giật"
+      },
+      {
+        "book": "beyer",
+        "page": 79,
+        "label": "Phụ lục",
+        "note": "34 bài kỹ thuật hằng ngày, trang 79 tới 86"
+      },
+      {
+        "book": "omt",
+        "page": 84,
+        "label": "Other Aspects of Notation",
+        "note": "sắc thái, cách chạm phím, nhịp độ"
+      },
+      {
+        "book": "omt",
+        "page": 219,
+        "label": "Texture",
+        "note": "giai điệu và phần đệm"
+      }
+    ]
+  }
+]
