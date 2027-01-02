@@ -115,16 +115,6 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
-          {/* Guitar là trang riêng, mã nguồn ở thư mục guitar/ */}
-          <a
-            href="./guitar/"
-            aria-label="Guitar"
-            title="Guitar"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 sm:px-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
-            <span aria-hidden>🎸</span>
-            <span className="hidden sm:inline">Guitar</span>
-          </a>
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
