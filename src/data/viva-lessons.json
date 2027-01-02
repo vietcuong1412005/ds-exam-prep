@@ -1,0 +1,700 @@
+{
+  "chapters": [
+    {
+      "title": "Xe nâng và động cơ",
+      "lessons": [
+        {
+          "id": "thanh-rang",
+          "title": "Bánh răng leo thanh răng",
+          "question": "Bánh răng chỉ quay tròn, sao xe lại đi lên thẳng?",
+          "sim": "rack",
+          "tryIt": "Kéo thanh trượt để quay bánh răng một vòng.",
+          "takeaways": [
+            "Thanh răng gắn chặt vào cột. Bánh răng ăn khớp với nó nên vừa quay vừa leo lên, kéo theo cả xe.",
+            "Quay hết một vòng, xe lên đúng bằng chu vi vòng lăn, khoảng 503 mm.",
+            "Hai bên xe có hai bánh răng giống nhau, cùng quay nên xe lên đều."
+          ],
+          "calc": [
+            {
+              "say": "Quay một vòng, xe lên bằng chu vi vòng lăn Ø160.",
+              "math": "3,1416 × 160",
+              "result": "503 mm"
+            },
+            {
+              "say": "Đề yêu cầu nâng 6 m mỗi phút, tức 6000 mm. Chia cho quãng đường một vòng ra số vòng cần quay mỗi phút.",
+              "math": "6000 / 503",
+              "result": "11,94 vòng/phút"
+            }
+          ],
+          "source": "mục 1.6.2",
+          "checks": [
+            "gioi-thieu",
+            "so-lieu-dau-vao"
+          ]
+        },
+        {
+          "id": "con-lan",
+          "title": "Hàng ở xa, con lăn chịu nặng",
+          "question": "Xe và hàng chỉ nặng 700 kg, sao con lăn phải chịu hơn 2 tấn?",
+          "sim": "lever",
+          "tryIt": "Kéo hàng lại gần cột rồi đẩy ra xa, nhìn mũi tên xanh ở con lăn.",
+          "takeaways": [
+            "Hàng nằm ở đầu khung nên xe luôn muốn đổ ra ngoài. Hai cụm con lăn giữ nó lại bằng hai lực bằng nhau, ngược chiều.",
+            "Giống đòn bẩy: cánh tay đòn của hàng dài 1200 mm, còn hai cụm con lăn chỉ cách nhau 300 mm. Khoảng cách càng ngắn, lực càng lớn.",
+            "Lực này ép con lăn vào cột và sinh ra ma sát."
+          ],
+          "calc": [
+            {
+              "say": "Mô-men làm lật của xe: trọng lượng 2943 N, trọng tâm cách cột 0,6 m.",
+              "math": "2943 × 0,6",
+              "result": "1766 N.m"
+            },
+            {
+              "say": "Mô-men làm lật của hàng: trọng lượng 3924 N, cách cột 1,2 m.",
+              "math": "3924 × 1,2",
+              "result": "4709 N.m"
+            },
+            {
+              "say": "Hai cụm con lăn cách nhau 0,3 m phải cân lại tổng hai mô-men đó.",
+              "math": "(1766 + 4709) / 0,3",
+              "result": "21582 N"
+            },
+            {
+              "say": "Cả hai cụm cùng sinh ma sát, hệ số quy đổi 0,01.",
+              "math": "2 × 21582 × 0,01",
+              "result": "432 N"
+            }
+          ],
+          "source": "mục 1.5.1 và 1.5.2",
+          "checks": [
+            "luc-can"
+          ]
+        },
+        {
+          "id": "nang-ha",
+          "title": "Nâng và hạ khác nhau chỗ nào",
+          "question": "Nâng và hạ cùng một khối hàng, lúc nào máy vất vả hơn?",
+          "sim": "updown",
+          "tryIt": "Đổi giữa nâng và hạ, xem mũi tên ma sát.",
+          "takeaways": [
+            "Trọng lượng luôn kéo xuống. Ma sát thì luôn chống lại chiều chạy.",
+            "Khi nâng, ma sát về phe trọng lượng nên máy kéo nặng hơn. Khi hạ, ma sát đỡ bớt cho máy.",
+            "Vì vậy động cơ được chọn theo lúc nâng. Còn lúc hạ, lực kéo xuống vẫn rất lớn nên phải có phanh giữ."
+          ],
+          "calc": [
+            {
+              "say": "Trọng lượng cả xe và hàng.",
+              "math": "700 × 9,81",
+              "result": "6867 N"
+            },
+            {
+              "say": "Lực cản khi nâng: cộng ma sát.",
+              "math": "6867 + 432",
+              "result": "7299 N"
+            },
+            {
+              "say": "Lực khi hạ: trừ ma sát.",
+              "math": "6867 − 432",
+              "result": "6435 N"
+            }
+          ],
+          "source": "mục 1.5.3 và 1.5.4",
+          "checks": [
+            "mat-dien"
+          ]
+        },
+        {
+          "id": "dong-co",
+          "title": "Chọn động cơ",
+          "question": "Nâng xe chỉ cần 0,73 kW, sao phải chọn động cơ 1,1 kW?",
+          "sim": "power",
+          "tryIt": "Tăng khối lượng hàng đến khi động cơ quá tải.",
+          "takeaways": [
+            "Qua mỗi khớp nối, ổ lăn, cặp bánh răng, công suất mất đi một ít. Động cơ phải bù phần mất đó.",
+            "Mức cần là 0,837 kW nên lấy động cơ 1,1 kW, còn dư khoảng 31%.",
+            "Công suất đủ chưa xong: còn phải đúng tốc độ và đủ mô-men lúc khởi động."
+          ],
+          "calc": [
+            {
+              "say": "Công suất để nâng xe: lực nhân vận tốc.",
+              "math": "7299 × 6 / 60000",
+              "result": "0,73 kW"
+            },
+            {
+              "say": "Hiệu suất chung: nhân hiệu suất khớp nối, 3 cặp ổ, 2 cặp bánh răng và thanh răng.",
+              "math": "0,99 × 0,995³ × 0,97² × 0,95",
+              "result": "0,872"
+            },
+            {
+              "say": "Công suất động cơ phải có.",
+              "math": "0,73 / 0,872",
+              "result": "0,837 kW"
+            },
+            {
+              "say": "Tốc độ động cơ nên có, với tỉ số truyền sơ bộ 60.",
+              "math": "11,94 × 60",
+              "result": "716 vòng/phút"
+            },
+            {
+              "say": "Mô-men khởi động của động cơ 3K112Ma8, lớn hơn 11,2 N.m cần có.",
+              "math": "1,6 × 14,69",
+              "result": "23,5 N.m"
+            }
+          ],
+          "source": "mục 1.4, 1.6 và 1.7",
+          "checks": [
+            "hieu-suat",
+            "chon-dong-co",
+            "dong-co-8-cuc"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bánh răng trong hộp",
+      "lessons": [
+        {
+          "id": "hai-cap",
+          "title": "Hai cấp giảm tốc",
+          "question": "Động cơ quay 715 vòng, trục ra chỉ gần 12 vòng. Giảm bằng cách nào?",
+          "sim": "train",
+          "tryIt": "Bấm Chạy, rồi đảo chiều. Hình vẽ đúng tỉ lệ và quay đúng tỉ số truyền.",
+          "takeaways": [
+            "Bánh nhỏ kéo bánh lớn thì bánh lớn quay chậm đi. Làm hai lần liên tiếp: chậm 9 lần rồi chậm thêm 6,68 lần.",
+            "Hai bánh ăn khớp quay ngược chiều nhau. Qua hai cấp là đổi chiều hai lần, nên trục III cùng chiều trục I.",
+            "Chậm đi bao nhiêu thì khỏe lên gần bấy nhiêu. Mô-men tăng từ 11 lên 620 N.m."
+          ],
+          "calc": [
+            {
+              "say": "Cấp nhanh: bánh 2 có 180 răng, bánh 1 có 20 răng.",
+              "math": "180 / 20",
+              "result": "9"
+            },
+            {
+              "say": "Cấp chậm: bánh 4 có 167 răng, bánh 3 có 25 răng.",
+              "math": "167 / 25",
+              "result": "6,68"
+            },
+            {
+              "say": "Tỉ số truyền chung.",
+              "math": "9 × 6,68",
+              "result": "60,12"
+            },
+            {
+              "say": "Tốc độ trục ra.",
+              "math": "715 / 60,12",
+              "result": "11,89 vòng/phút"
+            },
+            {
+              "say": "Vận tốc nâng thật, lệch 0,37% so với 6 m/phút.",
+              "math": "3,1416 × 0,16 × 11,89",
+              "result": "5,978 m/phút"
+            }
+          ],
+          "source": "mục 1.8 và 1.9",
+          "checks": [
+            "phan-ti-so",
+            "momen-tang",
+            "van-toc-thuc"
+          ]
+        },
+        {
+          "id": "so-rang",
+          "title": "Mô đun và số răng",
+          "question": "Mô đun là gì mà chọn nó xong mới ra được số răng?",
+          "sim": "module",
+          "tryIt": "Đổi mô đun, xem răng to lên thì số răng thay đổi ra sao.",
+          "takeaways": [
+            "Mô đun cho biết răng to hay nhỏ. Hai bánh ăn khớp được với nhau phải cùng mô đun.",
+            "Khoảng cách trục đã giữ cố định, nên răng càng to thì số răng càng ít.",
+            "Bánh nhỏ không nên dưới 17 răng, nếu không chân răng bị cắt lẹm."
+          ],
+          "calc": [
+            {
+              "say": "Cấp nhanh: tính bền tiếp xúc ra khoảng cách trục 146,8 mm, làm tròn lên.",
+              "math": "146,8 → 150",
+              "result": "150 mm"
+            },
+            {
+              "say": "Mô đun lấy từ 0,01 đến 0,02 khoảng cách trục, tức 1,5 đến 3, rồi chọn trong dãy tiêu chuẩn.",
+              "math": "0,01 × 150",
+              "result": "1,5 mm"
+            },
+            {
+              "say": "Số răng bánh nhỏ.",
+              "math": "2 × 150 / (1,5 × 10)",
+              "result": "20 răng"
+            },
+            {
+              "say": "Số răng bánh lớn.",
+              "math": "9 × 20",
+              "result": "180 răng"
+            },
+            {
+              "say": "Thử lại khoảng cách trục.",
+              "math": "1,5 × (20 + 180) / 2",
+              "result": "150 mm"
+            }
+          ],
+          "source": "mục 3.2.1 và 3.2.2, cấp chậm ở mục 3.3.2",
+          "checks": [
+            "modun",
+            "khoang-cach-truc",
+            "cat-chan-rang"
+          ]
+        },
+        {
+          "id": "luc-rang",
+          "title": "Lực ở chỗ ăn khớp",
+          "question": "Hai bánh răng đẩy nhau theo hướng nào?",
+          "sim": "force",
+          "tryIt": "Xem lực trên từng bánh, rồi đổi sang lúc hạ.",
+          "takeaways": [
+            "Lực vòng làm bánh quay. Lực hướng tâm đẩy hai bánh ra xa nhau, không làm quay nhưng làm trục cong.",
+            "Răng thẳng nên không có lực đẩy dọc trục. Nhờ vậy dùng được ổ bi đỡ đơn giản.",
+            "Cấp chậm chịu lực lớn gấp khoảng 4 lần cấp nhanh, nên răng to hơn và bánh dày hơn."
+          ],
+          "calc": [
+            {
+              "say": "Lực vòng cấp nhanh: hai lần mô-men trục I chia cho đường kính bánh 1.",
+              "math": "2 × 11070 / 30",
+              "result": "738 N"
+            },
+            {
+              "say": "Lực hướng tâm cấp nhanh, góc ăn khớp 20°.",
+              "math": "738 × tan 20°",
+              "result": "269 N"
+            },
+            {
+              "say": "Lực vòng cấp chậm tính theo trục II ra 3077 N, thuyết minh lấy nhích lên cho an toàn.",
+              "math": "2 × 96161 / 62,5 → 3089",
+              "result": "3089 N"
+            },
+            {
+              "say": "Lực hướng tâm cấp chậm.",
+              "math": "3089 × tan 20°",
+              "result": "1124 N"
+            }
+          ],
+          "source": "mục 3.2.5 và 3.3.5",
+          "checks": [
+            "rang-thang",
+            "lam-viec-hai-chieu"
+          ]
+        },
+        {
+          "id": "ben-rang",
+          "title": "Răng hỏng ra sao",
+          "question": "Bánh răng trong hộp kín thường hỏng kiểu gì, mình phòng bằng cách nào?",
+          "figure": {
+            "sheet": "plan",
+            "view": [
+              1120,
+              530,
+              640,
+              380
+            ],
+            "marks": [
+              [
+                1586,
+                580,
+                30,
+                94
+              ],
+              [
+                1190,
+                690,
+                50,
+                188
+              ]
+            ]
+          },
+          "tryIt": "Tìm trên bản vẽ hai chỗ ăn khớp. Chạm vào hình để phóng to.",
+          "takeaways": [
+            "Cấp nhanh: hai mặt răng ép nhau lặp đi lặp lại nên dễ bị rỗ bề mặt. Vì vậy phải kiểm ứng suất tiếp xúc trước.",
+            "Cấp chậm: chịu lực lớn nhất nên sát giới hạn nhất, chỉ còn dư chưa tới 2%."
+          ],
+          "calc": [
+            {
+              "say": "Vật liệu đều là thép 45. Bánh nhỏ cứng hơn vì mỗi răng của nó vào khớp nhiều lần hơn.",
+              "math": "Bánh nhỏ HB 245, bánh lớn HB 230",
+              "result": "lệch 15 HB"
+            },
+            {
+              "say": "Ứng suất tiếp xúc cấp nhanh so với mức cho phép.",
+              "math": "408 < 433,6 MPa",
+              "result": "đạt"
+            },
+            {
+              "say": "Ứng suất tiếp xúc cấp chậm so với mức cho phép.",
+              "math": "425,8 < 433,6 MPa",
+              "result": "đạt"
+            }
+          ],
+          "source": "mục 3.1 đến 3.3",
+          "checks": [
+            "dang-hong-br",
+            "do-ran",
+            "be-rong"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trục và then",
+      "lessons": [
+        {
+          "id": "suc-ben-truc",
+          "title": "Chỗ nào trên trục phải to",
+          "question": "Cùng một trục, sao có chỗ phải to, có chỗ nhỏ cũng được?",
+          "sim": "shaft",
+          "tryIt": "Trượt dọc trục và nhìn phần xanh phình ra ở đâu.",
+          "takeaways": [
+            "Trục vừa bị bẻ cong vừa bị vặn. Hai thứ cộng lại lớn nhất ở chỗ lắp bánh răng, nên chỗ đó cần to nhất.",
+            "Đường kính thật (vạch cam) luôn lớn hơn mức cần, vì còn phải vừa ổ lăn, vừa khớp nối và có bậc để chặn chi tiết.",
+            "Chỗ lắp bánh răng còn có rãnh then làm trục yếu đi, nên phải kiểm thêm độ bền mỏi."
+          ],
+          "calc": [
+            {
+              "say": "Mô-men uốn của trục III tại bánh răng 4, gộp từ hai mặt phẳng.",
+              "math": "√(50,8² + 248,4²)",
+              "result": "253,6 N.m"
+            },
+            {
+              "say": "Mô-men xoắn mỗi bên: lực chia đều ra hai đầu trục.",
+              "math": "620 / 2",
+              "result": "310 N.m"
+            },
+            {
+              "say": "Gộp uốn và xoắn thành một mô-men tương đương.",
+              "math": "√(253,6² + 0,75 × 310²)",
+              "result": "369,3 N.m"
+            },
+            {
+              "say": "Đường kính cần, ứng suất cho phép 50 MPa.",
+              "math": "∛(369275 / (0,1 × 50))",
+              "result": "42 mm"
+            },
+            {
+              "say": "Hệ số an toàn mỏi sau khi lấy Ø60, yêu cầu từ 2,5.",
+              "math": "Trục I 3,89, trục II 3,33",
+              "result": "trục III 5,01"
+            }
+          ],
+          "source": "mục 4.5, 4.6 và 4.8",
+          "checks": [
+            "ung-suat-truc",
+            "tiet-dien-nguy-hiem",
+            "duong-kinh-lon"
+          ]
+        },
+        {
+          "id": "bac-truc",
+          "title": "Vì sao trục có nhiều bậc",
+          "question": "Sao trục không làm một cỡ từ đầu đến cuối cho dễ tiện?",
+          "figure": {
+            "sheet": "plan",
+            "view": [
+              400,
+              95,
+              700,
+              800
+            ],
+            "marks": [
+              [
+                690,
+                106,
+                118,
+                256
+              ],
+              [
+                608,
+                458,
+                282,
+                74
+              ],
+              [
+                679,
+                680,
+                140,
+                182
+              ]
+            ]
+          },
+          "tryIt": "Đi từ đầu trục III vào giữa theo chữ A, B, C.",
+          "takeaways": [
+            "Đầu trục Ø50, vừa lỗ khớp nối.",
+            "Ngõng Ø55, vừa lỗ ổ lăn 311. To hơn đầu trục để luồn ổ qua được.",
+            "Chỗ lắp bánh răng 4 Ø60, to nhất vì chịu mô-men lớn nhất."
+          ],
+          "calc": [
+            {
+              "say": "Đầu trục: tính sơ bộ theo xoắn được 46,9 mm, làm tròn lên cho vừa lỗ khớp nối.",
+              "math": "∛(619970 / (0,2 × 30)) = 46,9",
+              "result": "Ø50"
+            },
+            {
+              "say": "Ngõng ổ phải lớn hơn đầu trục và chia hết cho 5 vì ổ lăn chỉ có các cỡ đó.",
+              "math": "50 + 5",
+              "result": "Ø55"
+            },
+            {
+              "say": "Chỗ lắp bánh răng lớn hơn ngõng ổ để lắp từ hai đầu vào không bị vướng.",
+              "math": "55 + 5",
+              "result": "Ø60"
+            }
+          ],
+          "source": "mục 4.2 và 4.5.5",
+          "checks": [
+            "vai-truc",
+            "mayo-dai-hon",
+            "truc-ii-36-38"
+          ]
+        },
+        {
+          "id": "then",
+          "title": "Then truyền mô-men",
+          "question": "Một miếng thép nhỏ truyền cả 620 N.m, nó sẽ hỏng ở đâu trước?",
+          "sim": "key",
+          "tryIt": "Chọn then ngắn hơn rồi dài hơn.",
+          "takeaways": [
+            "Cạnh then bị mayơ ép vào. Chỗ ép nhỏ nên then bị bẹp cạnh trước khi bị cắt đứt.",
+            "Hai đầu then tròn không tính, chỉ phần thẳng mới chịu ép.",
+            "Then dài hơn thì chỗ ép rộng hơn, ứng suất giảm."
+          ],
+          "calc": [
+            {
+              "say": "Phần thẳng của then 18 × 11 × 70.",
+              "math": "70 − 18",
+              "result": "52 mm"
+            },
+            {
+              "say": "Chiều cao then cắm vào mayơ.",
+              "math": "11 − 7",
+              "result": "4 mm"
+            },
+            {
+              "say": "Ứng suất dập, cho phép 100.",
+              "math": "2 × 619970 / (60 × 52 × 4)",
+              "result": "99,4 MPa"
+            },
+            {
+              "say": "Ứng suất cắt, cho phép 60.",
+              "math": "2 × 619970 / (60 × 18 × 52)",
+              "result": "22,1 MPa"
+            }
+          ],
+          "source": "mục 4.7",
+          "checks": [
+            "kiem-then",
+            "chon-then",
+            "then-sat"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Ổ lăn",
+      "lessons": [
+        {
+          "id": "o-lan",
+          "title": "Tuổi thọ ổ lăn",
+          "question": "Ổ nào trong hộp dễ hết tuổi thọ nhất, ổ to hay ổ nhỏ?",
+          "sim": "bearing",
+          "tryIt": "Chọn từng ổ, tăng tải và xem tuổi thọ tụt xuống.",
+          "takeaways": [
+            "Ổ lăn hỏng chủ yếu do mỏi: viên bi lăn qua một chỗ quá nhiều lần làm bề mặt bị rỗ. Vì vậy phải tính số vòng quay.",
+            "Ổ 311 chịu lực lớn nhất nhưng quay rất chậm nên dư nhiều. Ổ 306 mới là ổ dư ít nhất.",
+            "Tải gấp đôi thì tuổi thọ giảm 8 lần."
+          ],
+          "calc": [
+            {
+              "say": "Số triệu vòng ổ 311 phải quay trong 12000 giờ.",
+              "math": "60 × 11,89 × 12000 / 10⁶",
+              "result": "8,56 triệu vòng"
+            },
+            {
+              "say": "Lực lên ổ nặng nhất của trục III, lấy lúc lực khớp nối bất lợi nhất.",
+              "math": "√(2947² + 720²)",
+              "result": "3033 N"
+            },
+            {
+              "say": "Khả năng tải cần có. Ổ 311 có tới 56 kN.",
+              "math": "3,033 × ∛8,56",
+              "result": "6,2 kN"
+            },
+            {
+              "say": "Trục II quay nhanh hơn, ổ 306 cần nhiều hơn dù lực nhỏ hơn. Ổ này có 22 kN.",
+              "math": "2,302 × ∛57,2",
+              "result": "8,87 kN"
+            },
+            {
+              "say": "Trục I dùng ổ 305, có 17,6 kN.",
+              "math": "0,676 × ∛514,8",
+              "result": "5,42 kN"
+            }
+          ],
+          "source": "mục 5.3",
+          "checks": [
+            "tinh-o",
+            "ky-hieu-o",
+            "o-du-tai"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Vỏ hộp, lắp ghép, dầu",
+      "lessons": [
+        {
+          "id": "vo-hop",
+          "title": "Vỏ hộp",
+          "question": "Vỏ hộp chỉ để che bánh răng thôi à?",
+          "figure": {
+            "sheet": "front",
+            "view": [
+              120,
+              440,
+              1340,
+              800
+            ],
+            "marks": [
+              [
+                1071,
+                510,
+                60,
+                240
+              ],
+              [
+                258,
+                554,
+                54,
+                156
+              ],
+              [
+                968,
+                1094,
+                116,
+                62
+              ]
+            ]
+          },
+          "tryIt": "Tìm ba loại bu lông trên hình chiếu đứng.",
+          "takeaways": [
+            "Bu lông cạnh ổ M16, đặt sát gối trục để giữ chặt chỗ chịu lực.",
+            "Bu lông bích M14, kẹp nắp với thân. Mặt ghép đi qua tâm ba trục nên thả cả cụm trục vào được.",
+            "Bu lông nền M20, lớn nhất vì giữ cả hộp xuống bệ."
+          ],
+          "calc": [
+            {
+              "say": "Chiều dày thân hộp, tính theo khoảng cách trục lớn nhất rồi làm tròn lên.",
+              "math": "0,03 × 240 + 3 = 10,2",
+              "result": "11 mm"
+            },
+            {
+              "say": "Nắp chịu lực ít hơn nên mỏng hơn.",
+              "math": "0,9 × 11 = 9,9",
+              "result": "10 mm"
+            },
+            {
+              "say": "Bu lông nền.",
+              "math": "0,04 × 240 + 10 = 19,6",
+              "result": "M20"
+            },
+            {
+              "say": "Bu lông cạnh ổ, lấy 0,7 đến 0,8 bu lông nền.",
+              "math": "0,8 × 20",
+              "result": "M16"
+            },
+            {
+              "say": "Bu lông bích, lấy 0,8 đến 0,9 bu lông cạnh ổ.",
+              "math": "0,9 × 16 = 14,4",
+              "result": "M14"
+            }
+          ],
+          "source": "mục 6.1",
+          "checks": [
+            "chieu-day-vo",
+            "mat-ghep",
+            "bu-long-canh-o"
+          ]
+        },
+        {
+          "id": "lap-ghep",
+          "title": "Lắp chặt hay lỏng",
+          "question": "Ø60 H7/k6 nghĩa là lắp chặt hay lắp lỏng?",
+          "sim": "fit",
+          "tryIt": "Bấm gia công vài cặp, xem lắp vào hở hay dôi.",
+          "takeaways": [
+            "Không ai gia công đúng tuyệt đối 60 mm. H7 và k6 là khoảng cho phép lệch của lỗ và của trục.",
+            "Hai khoảng chồng lên nhau là lắp trung gian: lúc hở nhẹ, lúc dôi nhẹ. Tách rời nhau là luôn hở hoặc luôn dôi.",
+            "Chữ hoa là lỗ, chữ thường là trục. Số càng nhỏ thì làm càng chính xác."
+          ],
+          "calc": [
+            {
+              "say": "Hở nhiều nhất của Ø60 H7/k6: lỗ to nhất, trục nhỏ nhất.",
+              "math": "30 − 2",
+              "result": "hở 28 µm"
+            },
+            {
+              "say": "Dôi nhiều nhất: lỗ nhỏ nhất, trục to nhất.",
+              "math": "0 − 21",
+              "result": "dôi 21 µm"
+            }
+          ],
+          "source": "mục 7.1",
+          "checks": [
+            "h7-k6",
+            "lap-o-lan",
+            "then-p9"
+          ]
+        },
+        {
+          "id": "muc-dau",
+          "title": "Dầu trong hộp",
+          "question": "Đổ dầu tới đâu thì vừa?",
+          "sim": "oil",
+          "tryIt": "Kéo mức dầu lên xuống, để ý bánh 4 và bánh 2.",
+          "takeaways": [
+            "Bánh 4 nhúng trong dầu rồi mang dầu lên chỗ ăn khớp.",
+            "Bánh 2 nhỏ hơn nên đáy của nó cao hơn bánh 4 gần 75 mm, không chạm tới dầu. Cấp nhanh phải có bơm dầu riêng.",
+            "Ổ lăn không dùng dầu này mà bôi mỡ, có vòng chắn dầu ngăn lại."
+          ],
+          "calc": [
+            {
+              "say": "Răng bánh 4 cao bao nhiêu thì dầu phải ngập ít nhất bấy nhiêu.",
+              "math": "2,25 × 2,5",
+              "result": "5,63 mm"
+            },
+            {
+              "say": "Ở vạch MIN, mặt dầu cách đáy 56 mm, đáy bánh 4 cách 40 mm.",
+              "math": "56 − 40",
+              "result": "ngập 16 mm"
+            },
+            {
+              "say": "Ở vạch MAX, mặt dầu cách đáy 93 mm.",
+              "math": "93 − 40",
+              "result": "ngập 53 mm"
+            },
+            {
+              "say": "So với bán kính bánh 4.",
+              "math": "53 / 211",
+              "result": "khoảng 1/4"
+            },
+            {
+              "say": "Đáy bánh 2 cao hơn đáy bánh 4.",
+              "math": "(422,5 − 273) / 2",
+              "result": "74,75 mm"
+            }
+          ],
+          "source": "mục 6.5.2 và 7.2",
+          "checks": [
+            "boi-tron-br",
+            "dang-dau-cao",
+            "muc-dau"
+          ]
+        }
+      ]
+    }
+  ]
+}

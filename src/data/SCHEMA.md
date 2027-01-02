@@ -95,3 +95,8 @@ Mỗi `point` có `text` và `keys`: khớp một cụm là đủ, `a&b` là ph�
 `facts[].cards[]` là số liệu cần thuộc, mỗi thẻ một hình: `title`, `figure` (như dưới, thêm `covers` là chỗ bản vẽ in sẵn số, bị che khi tự nhớ), `numbers[]` (`label`, `value`, `unit?`, `at?` là thứ tự khung trong `marks`, `limit?` là giới hạn), `tip` (mẹo nhớ).
 `figure` (bắt buộc): `{sheet, view, marks, hideMarks?}` là vùng cắt và khung chỉ chi tiết, tọa độ theo `SHEETS` trong `VivaFigure.tsx`; hoặc `{sketch}`. Dùng `hideMarks` khi khung làm lộ đáp án.
 `data` hiện sau khi trả lời: `figure`, `sketch` (`chain`, `key`, `cycle`, `fit`), `bars` (giá trị so với giới hạn), `rows`.
+
+## Bài học đồ án (`viva-lessons.json`)
+
+`chapters[].lessons[]`: `id` (giữ nguyên, bài đã học lưu theo id), `title`, `question` (câu hỏi dẫn vào bài), `tryIt` (việc cần làm với hình), `takeaways[]`, `calc[]` (`say`, `math`, `result`, hiện từng bước), `source` (mục trong thuyết minh), `checks[]` (id câu hỏi trong `viva.json`).
+Hình là một trong hai: `sim` (tên trong `src/components/viva/sims/index.tsx`) hoặc `figure` như trong `viva.json`; với `figure`, `takeaways` đi theo đúng thứ tự khung A, B, C trong `marks`.

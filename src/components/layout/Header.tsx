@@ -2,12 +2,10 @@ import {
   BookOpen,
   BrainCircuit,
   Clock,
-  FlaskConical,
   GitFork,
-  GraduationCap,
-  Languages,
   Settings,
 } from 'lucide-react';
+import { CourseMenu } from './CourseMenu';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
 import type { HubPage } from '../../hooks/useHubPage';
@@ -24,15 +22,6 @@ interface HeaderProps {
   onOpenPage: (page: HubPage) => void;
   wrongCount: number;
 }
-
-const INDIGO = 'bg-indigo-600 dark:bg-indigo-500';
-
-const COURSES: { id: ActiveCourse; label: string; extra?: string; icon: typeof BookOpen; active: string }[] = [
-  { id: 'dsa', label: 'DSA', extra: 'Exam', icon: GitFork, active: INDIGO },
-  { id: 'ml', label: 'ML', extra: 'Research', icon: FlaskConical, active: 'bg-teal-600 dark:bg-teal-500' },
-  { id: 'ielts', label: 'IELTS', icon: Languages, active: INDIGO },
-  { id: 'viva', label: 'Q&A', icon: GraduationCap, active: INDIGO },
-];
 
 const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
   { id: 'time', label: 'Thời gian học', icon: Clock },
@@ -65,35 +54,9 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-6">
-        {/* Unified Study Hub Switcher */}
-        <div className="flex items-center gap-2">
-          <div
-            className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100/90 p-1 dark:border-slate-800 dark:bg-slate-900"
-            role="tablist"
-            aria-label="Chọn môn học"
-          >
-            {COURSES.map(({ id, label, extra, icon: Icon, active }) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={!page && activeCourse === id}
-                onClick={() => onCourseChange(id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:px-3 sm:text-sm ${
-                  !page && activeCourse === id
-                    ? `${active} text-white shadow-xs`
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-                }`}
-              >
-                <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
-                <span>
-                  {label}
-                  {extra && <span className="hidden sm:inline"> {extra}</span>}
-                </span>
-              </button>
-            ))}
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5">
+        <div className="flex min-h-10 items-center gap-2 lg:flex-1">
+          <CourseMenu activeCourse={activeCourse} onHubPage={page !== null} onCourseChange={onCourseChange} />
         </div>
 
         {/* Center Navigation (DSA sub-tabs or ML info strip) */}
@@ -146,14 +109,12 @@ export function Header({
           </nav>
         ) : activeCourse === 'ml' ? (
           <div className="order-3 hidden items-center gap-2 text-xs text-slate-500 dark:text-slate-400 md:flex lg:order-2">
-            <span className="font-semibold text-teal-700 dark:text-teal-300">ML Milk Research</span>
-            <span>·</span>
             <span>Lộ trình, Quiz song ngữ, Radar Rubric &amp; Nhật ký lỗi sai</span>
           </div>
         ) : null}
 
         {/* Right Controls */}
-        <div className="order-2 flex items-center gap-2 lg:order-3">
+        <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}

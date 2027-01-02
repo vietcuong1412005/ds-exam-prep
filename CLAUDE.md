@@ -5,13 +5,13 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
 1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 3. **IELTS** (`src/components/ielts/`): 4 kỹ năng, mỗi kỹ năng có phần tóm tắt cấu trúc và cách làm (`src/data/ielts.json`) cùng sổ kinh nghiệm người học tự ghi. Chưa có đề thi.
-4. **Q&A** (trên menu; trong code tên là `viva`, `src/components/viva/`): Luyện trả lời câu hỏi bảo vệ đồ án hộp giảm tốc. "Thầy" hỏi từng câu, so câu trả lời với từ khóa (`src/utils/vivaMatch.js`), chỉ ra ý còn thiếu rồi hỏi xoáy. Luyện từng phần là trắc nghiệm (`VivaChoice.tsx`, đáp án nhiễu dài ngang đáp án đúng để không đoán được). Số liệu cần thuộc học bằng hình, che số được (`VivaFacts.tsx`). Mỗi câu có hình cắt từ bản vẽ (`src/assets/viva/`, `VivaFigure.tsx`) hoặc hình vẽ SVG (`VivaSketch.tsx`), trả lời xong hiện số liệu (`VivaEvidence.tsx`). Ảnh không được chứa khung tên. Dữ liệu ở `src/data/viva.json`; không ghi tên, MSSV, tên giảng viên.
+4. **Q&A** (trên menu; trong code tên là `viva`, `src/components/viva/`): Luyện trả lời câu hỏi bảo vệ đồ án hộp giảm tốc. "Thầy" hỏi từng câu, so câu trả lời với từ khóa (`src/utils/vivaMatch.js`), chỉ ra ý còn thiếu rồi hỏi xoáy. Luyện từng phần là trắc nghiệm (`VivaChoice.tsx`, đáp án nhiễu dài ngang đáp án đúng để không đoán được). Số liệu cần thuộc học bằng hình, che số được (`VivaFacts.tsx`). Hiểu đồ án bằng hình: 15 bài ngắn (`VivaLesson.tsx`, dữ liệu `src/data/viva-lessons.json`), mỗi bài gồm hình tương tác trong `viva/sims/`, phép tính và câu tự kiểm tra; công thức và số liệu của hình ở `src/utils/liftMath.ts`. Mọi số lấy từ thuyết minh đề 4-1, không lấy từ đề khác. Mỗi câu có hình cắt từ bản vẽ (`src/assets/viva/`, `VivaFigure.tsx`) hoặc hình vẽ SVG (`VivaSketch.tsx`), trả lời xong hiện số liệu (`VivaEvidence.tsx`). Ảnh không được chứa khung tên. Dữ liệu ở `src/data/viva.json`; không ghi tên, MSSV, tên giảng viên.
 
 ## Tech Stack & Commands
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
-- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json`, `src/data/review.json` hoặc `src/data/viva.json`.
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json`, `src/data/review.json` `src/data/viva.json` hoặc `src/data/viva-lessons.json`.
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
@@ -31,11 +31,11 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
    - Hub & DSA: `study-hub-active-course`, `study-hub-study-time`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
-   - Viva: `viva-progress`.
+   - Viva: `viva-progress`, `viva-lessons`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
-- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh chuyển nhanh giữa **DSA Exam** và **ML Research**; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Hai trang này mở bằng hash (`src/hooks/useHubPage.ts`), môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
+- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh trên cùng; nút ba gạch (`CourseMenu.tsx`) mở bảng chọn môn bên trái, rộng vừa nội dung và cao hết màn hình; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Hai trang này mở bằng hash (`src/hooks/useHubPage.ts`), môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".

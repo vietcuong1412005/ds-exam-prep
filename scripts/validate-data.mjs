@@ -141,6 +141,24 @@ for (const card of viva.facts.flatMap((group) => group.cards)) {
   }
 }
 
+const vivaChapters = JSON.parse(readFileSync(join(root, 'src/data/viva-lessons.json'), 'utf8')).chapters;
+checkText('viva-lessons.json', vivaChapters);
+const sims = new Set(
+  [...readFileSync(join(root, 'src/components/viva/sims/index.tsx'), 'utf8').matchAll(/^  (\w+): \w+Sim,/gm)].map((m) => m[1]),
+);
+const lessonIds = new Set();
+for (const lesson of vivaChapters.flatMap((chapter) => chapter.lessons)) {
+  const where = `viva-lessons.json > ${lesson.id}`;
+  check(!lessonIds.has(lesson.id), `${where}: trùng id`);
+  lessonIds.add(lesson.id);
+  check(lesson.title && lesson.question && lesson.tryIt && lesson.source, `${where}: thiếu title, question, tryIt hoặc source`);
+  check(Boolean(lesson.sim) !== Boolean(lesson.figure), `${where}: cần đúng một trong sim và figure`);
+  check(!lesson.sim || sims.has(lesson.sim), `${where}: không có hình "${lesson.sim}"`);
+  check(!lesson.figure || lesson.figure.marks.length === lesson.takeaways.length, `${where}: số khung phải bằng số takeaways`);
+  check(lesson.calc.length > 0 && lesson.takeaways.length > 0, `${where}: thiếu calc hoặc takeaways`);
+  check(lesson.checks.length > 0 && lesson.checks.every((id) => vivaIds.has(id)), `${where}: checks trỏ tới câu không có`);
+}
+
 // Các file có danh sách sinh viên không được nằm trong repo
 const tracked = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
 for (const name of tracked.split('\n')) check(!/175919|(^|\/)Quiz_1\.pdf$/.test(name), `File cấm trong repo: ${name}`);
@@ -149,4 +167,4 @@ if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size - theoryCount} câu hỏi, ${theoryCount} câu quiz lý thuyết, ${problems.length} bài lập trình, ${vivaIds.size} câu bảo vệ đồ án.`);
+console.log(`Dữ liệu hợp lệ: ${deckIds.size} bộ đề, ${questionIds.size - theoryCount} câu hỏi, ${theoryCount} câu quiz lý thuyết, ${problems.length} bài lập trình, ${vivaIds.size} câu và ${lessonIds.size} bài học đồ án.`);
