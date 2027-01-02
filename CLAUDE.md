@@ -29,10 +29,10 @@ Cổng web ôn thi & tự học thống nhất gồm **6 phần tích hợp chun
    - Khi muốn sửa nội dung/giao diện ML Milk Research, sửa trực tiếp `public/ml-study/index.html`.
 3. **Đồng bộ Dark/Light Mode 2 chiều**:
    - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
-   - Bảng màu chỉ có `#9edba2`, đen, trắng và xám trung tính, khai báo ở đầu `src/index.css` (trang ML: biến CSS đầu `public/ml-study/index.html`). `brand` là màu nền, chữ trên đó luôn đen; chữ và nét mảnh dùng `brand-line`, `brand-ink`, `ink`. Piano: tay phải `brand`, tay trái xám (`slate-400`), đánh đúng hoặc đang bấm `brand-mid`. Xanh nghĩa là đúng, đỏ (`rose`) chỉ dành cho sai và cảnh báo, không thêm màu khác.
+   - Màu chủ đạo do người dùng chọn trong Cài đặt (`AccentPicker.tsx`, khóa `study-hub-accent`): 5 tông xanh khai báo ở `public/accents.css`, `public/accent.js` áp dụng cho cả 4 trang (Hub, ML, Piano, Guitar). Ngoài ra chỉ dùng đen, trắng, xám trung tính và đỏ (`rose`) cho sai, cảnh báo; không viết mã màu xanh vào component. Nền `bg-brand` luôn đi với chữ `text-on-brand`, không dùng `text-black`; chữ và nét mảnh dùng `brand-line`, `brand-ink`, `ink`; phím đàn và hình vẽ dùng `brand-key`, `brand-mid` với chữ đen. Piano: tay phải `brand-key`, tay trái xám (`slate-400`), đánh đúng hoặc đang bấm `brand-mid`.
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
-   - Hub & DSA: `study-hub-active-course`, `study-hub-study-time`, `study-hub-sidebar`, `study-hub-recent`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.
+   - Hub & DSA: `study-hub-active-course`, `study-hub-study-time`, `study-hub-sidebar`, `study-hub-recent`, `study-hub-accent`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
    - Viva: `viva-progress`, `viva-lessons`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.

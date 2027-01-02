@@ -93,7 +93,7 @@ export function CodeBlock({ code, title, language = 'cpp' }: CodeBlockProps) {
         <code>
           {lines.map((line, idx) => (
             <div key={idx} className="flex">
-              <span className="mr-4 inline-block w-5 shrink-0 select-none text-right text-xs text-slate-400 dark:text-slate-600">
+              <span className="mr-4 inline-block w-5 shrink-0 select-none text-right text-xs text-slate-500 dark:text-slate-400">
                 {idx + 1}
               </span>
               <span className="whitespace-pre">{highlightLine(line)}</span>

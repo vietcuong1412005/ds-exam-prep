@@ -61,7 +61,7 @@ export function Metronome({ range, time: initialTime = '4/4' }: MetronomeProps) 
           <span
             key={i}
             className={`flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold transition-colors duration-75 ${
-              beat === i ? (i === 0 ? 'bg-ink text-white dark:text-black' : 'bg-brand text-black') : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+              beat === i ? (i === 0 ? 'bg-ink text-white dark:text-black' : 'bg-brand text-on-brand') : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
             }`}
           >
             {i + 1}

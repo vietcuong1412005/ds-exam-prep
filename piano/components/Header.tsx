@@ -29,7 +29,7 @@ export function Header({ section, still = false }: { section: Section; still?: b
               aria-current={section === id ? 'page' : undefined}
               className={`flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-sm sm:px-3 font-semibold whitespace-nowrap transition lg:flex-initial ${
                 section === id
-                  ? 'bg-brand text-black'
+                  ? 'bg-brand text-on-brand'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
@@ -45,7 +45,7 @@ export function Header({ section, still = false }: { section: Section; still?: b
             aria-current={section === 'cai-dat' ? 'page' : undefined}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
               section === 'cai-dat'
-                ? 'border-transparent bg-brand text-black'
+                ? 'border-transparent bg-brand text-on-brand'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >

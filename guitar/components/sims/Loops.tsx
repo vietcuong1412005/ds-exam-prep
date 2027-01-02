@@ -239,7 +239,7 @@ export function OrderChords({ config: { key, palette, style, bpm = 104, tasks },
             key={numeral}
             type="button"
             onClick={() => put(numeral)}
-            className="flex min-h-14 min-w-18 flex-col items-center justify-center rounded-xl bg-brand px-3 text-black transition hover:bg-brand-hover"
+            className="flex min-h-14 min-w-18 flex-col items-center justify-center rounded-xl bg-brand px-3 text-on-brand transition hover:bg-brand-hover"
           >
             <span className="text-sm">{numeralLabel(numeral)}</span>
             <span className="text-lg leading-tight font-bold">{chordLabel(numeralToChord(numeral, key))}</span>

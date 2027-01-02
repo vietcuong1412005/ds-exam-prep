@@ -5,6 +5,7 @@ import type { Theme } from '../../../src/hooks/useTheme';
 import { noteOn, noteOff } from '../../lib/audio';
 import { lessons } from '../../lib/course';
 import { exportData, readBackup, resetAll, settingsStore, updateSettings, useStore, type Backup } from '../../lib/storage';
+import { AccentPicker } from '../../../src/components/layout/AccentPicker';
 import { MidiStatusText } from '../keyboard/PianoDock';
 
 export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
@@ -15,6 +16,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
 
       <div className={`${CARD} mt-6 divide-y divide-slate-100 px-5 dark:divide-slate-800`}>
         <Switch label="Chế độ tối" checked={theme === 'dark'} onChange={onToggleTheme} />
+        <AccentPicker />
         <Row label="Cách gọi tên nốt">
           <Segmented
             label="Cách gọi tên nốt"

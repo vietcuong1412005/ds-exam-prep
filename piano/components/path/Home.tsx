@@ -84,13 +84,13 @@ export function Home() {
                       <span className="relative block aspect-[5/3] bg-slate-100 dark:bg-slate-800/70">
                         <Thumb lesson={lesson} />
                         {state?.done && (
-                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-black">
+                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-on-brand">
                             <Check className="h-4 w-4" aria-label="Đã xong" />
                           </span>
                         )}
                       </span>
                       <span className="h-1 bg-slate-200 dark:bg-slate-800">
-                        <span className={`block h-full ${state?.done ? 'bg-brand' : 'bg-brand'}`} style={{ width: `${part * 100}%` }} />
+                        <span className={`block h-full bg-brand`} style={{ width: `${part * 100}%` }} />
                       </span>
                       <span className="flex-1 px-3 py-2.5">
                         <span className="block text-sm text-slate-600 dark:text-slate-400">Bài {lessonNumber(lesson)}</span>

@@ -65,7 +65,7 @@ export function RouteSim({ config, onDone }: SimProps<RouteSimConfig>) {
                     <span className="h-full border-l-2 border-slate-900 dark:border-slate-100" />
                   </span>
                 )}
-                <span className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${wrong === i ? 'bg-rose-600 text-white' : visits ? 'bg-brand text-black' : 'bg-white text-slate-800 ring-1 ring-slate-300 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600'}`}>
+                <span className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${wrong === i ? 'bg-rose-600 text-white' : visits ? 'bg-brand text-on-brand' : 'bg-white text-slate-800 ring-1 ring-slate-300 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600'}`}>
                   {i + 1}
                 </span>
               </button>
@@ -76,7 +76,7 @@ export function RouteSim({ config, onDone }: SimProps<RouteSimConfig>) {
       </ol>
       <p className="flex min-h-9 flex-wrap items-center justify-center gap-1.5" aria-label="Đường đã đi">
         {task.order.slice(0, steps).map((bar, i) => (
-          <span key={i} className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand font-semibold text-black">
+          <span key={i} className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand font-semibold text-on-brand">
             {bar + 1}
           </span>
         ))}

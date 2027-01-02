@@ -117,7 +117,7 @@ function TaskRow({ task }: { task: Task }) {
         <span
           aria-hidden
           className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-lg border-2 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-line ${
-            done ? 'border-brand bg-brand text-black' : 'border-slate-400 dark:border-slate-500'
+            done ? 'border-brand bg-brand text-on-brand' : 'border-slate-400 dark:border-slate-500'
           }`}
         >
           {done && <Check className="h-4.5 w-4.5" />}

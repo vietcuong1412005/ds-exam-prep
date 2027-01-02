@@ -53,7 +53,7 @@ export function TaskBar({ asks, tasks: { index, passed, done }, hint, info }: Ta
           {asks.map((_, i) => {
             const ok = i < index || (i === index && passed);
             return (
-              <span key={i} className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-brand text-black' : 'border-2 border-slate-300 dark:border-slate-600'}`}>
+              <span key={i} className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-brand text-on-brand' : 'border-2 border-slate-300 dark:border-slate-600'}`}>
                 {ok && <Check className="h-3.5 w-3.5" aria-hidden />}
               </span>
             );

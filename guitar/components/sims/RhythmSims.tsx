@@ -31,13 +31,13 @@ const COUNT = { 2: ['', '&'], 3: ['', 'la', 'li'], 4: ['', 'e', '&', 'a'] };
 const same = (a: number[] = [], b: number[] = []) => a.length === b.length && a.every((cell) => b.includes(cell));
 
 const FILL: Record<Kind, string> = {
-  strum: 'bg-brand text-black',
+  strum: 'bg-brand text-on-brand',
   mute: 'bg-slate-500 text-white',
   bass: 'bg-ink text-white dark:text-black',
-  chord: 'bg-brand text-black',
+  chord: 'bg-brand text-on-brand',
   slap: 'border-3 border-ink bg-white dark:bg-black',
   thump: 'bg-slate-500 text-white',
-  mel: 'bg-brand text-black',
+  mel: 'bg-brand text-on-brand',
 };
 
 /** Lưới tiết tấu nhiều lớp: bật tắt từng ô, nghe vòng lặp, xếp đúng mẫu được giao */
@@ -227,7 +227,7 @@ export function SwingSim({ config: { need }, onDone }: SimProps<{ need: number }
       </div>
       <div className="mx-auto flex h-20 max-w-xl gap-1" role="img" aria-label={shown === null ? 'Tỉ lệ đang giấu' : `Nốt đầu chiếm ${shown} phần trăm phách`}>
         {[shown ?? 50, 100 - (shown ?? 50)].map((size, i) => (
-          <div key={i} style={{ width: `${size}%` }} className={`flex flex-col items-center justify-center rounded-xl font-bold transition-[width] ${at === i ? 'bg-brand text-black' : 'bg-slate-200 dark:bg-slate-700'}`}>
+          <div key={i} style={{ width: `${size}%` }} className={`flex flex-col items-center justify-center rounded-xl font-bold transition-[width] ${at === i ? 'bg-brand text-on-brand' : 'bg-slate-200 dark:bg-slate-700'}`}>
             {shown === null ? '?' : i ? '&' : '1'}
             {shown !== null && <span className="text-sm font-medium tabular-nums">{size}%</span>}
           </div>

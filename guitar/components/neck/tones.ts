@@ -1,8 +1,8 @@
 import type { Degree } from '../../lib/theory.js';
 
 /**
- * Kiểu chấm theo bậc, giống nhau trên mọi hình. Bảng màu của web chỉ có #9edba2, đen, trắng và xám,
- * nên các bậc khác nhau ở độ đậm và viền: gốc đen đặc, bậc 3 xanh, bậc 5 xám, bậc 7 viền đậm, bậc mở rộng viền đứt.
+ * Kiểu chấm theo bậc, giống nhau trên mọi hình. Bảng màu của web chỉ có màu chủ đạo, đen, trắng và xám,
+ * nên các bậc khác nhau ở độ đậm và viền: gốc đen đặc, bậc 3 màu chủ đạo, bậc 5 xám, bậc 7 viền đậm, bậc mở rộng viền đứt.
  */
 export type Tone = 'root' | 'third' | 'fifth' | 'seventh' | 'extra' | 'plain' | 'ghost' | 'ok' | 'bad';
 
@@ -27,7 +27,7 @@ export const DOT_FILL: Record<Tone, string> = {
 };
 export const DOT_TEXT: Record<Tone, string> = {
   root: ON_INK,
-  third: 'fill-black',
+  third: 'fill-on-brand',
   fifth: 'fill-white',
   seventh: INK,
   extra: INK,
@@ -40,7 +40,7 @@ export const DOT_TEXT: Record<Tone, string> = {
 /** Ô chữ nhật ghi bậc và tên nốt, cùng kiểu với chấm */
 export const CHIP: Record<Tone, string> = {
   root: 'bg-ink text-white dark:text-black',
-  third: 'bg-brand text-black',
+  third: 'bg-brand text-on-brand',
   fifth: 'bg-slate-500 text-white',
   seventh: 'bg-white text-ink ring-2 ring-ink ring-inset dark:bg-black',
   extra: 'bg-white text-ink outline-2 -outline-offset-2 outline-slate-400 outline-dashed dark:bg-black dark:outline-slate-500',

@@ -24,7 +24,7 @@ const SHEETS: Record<VivaSheet, { src: string; w: number; h: number; name: strin
 /** Chữ A, B, C nối khung trên hình với con số bên dưới */
 export function MarkBadge({ index }: { index: number }) {
   return (
-    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-black ring-1 ring-black">
+    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-on-brand ring-1 ring-black">
       {String.fromCharCode(65 + index)}
     </span>
   );

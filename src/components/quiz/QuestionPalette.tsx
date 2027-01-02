@@ -5,7 +5,7 @@ const STATUS_CLASS: Record<PaletteStatus, string> = {
   answered:
     'border-ink bg-ink text-white dark:text-black',
   correct:
-    'border-brand bg-brand text-black',
+    'border-brand bg-brand text-on-brand',
   wrong: 'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-300',
 };
 const STATUS_LABEL: Record<PaletteStatus, string> = { none: '', answered: ', đã chọn', correct: ', đúng', wrong: ', sai' };

@@ -88,7 +88,7 @@ export function Home() {
                       <span className="relative block aspect-[5/3] bg-slate-100 dark:bg-slate-800/70">
                         <Thumb lesson={lesson} />
                         {state?.done && (
-                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-black">
+                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-on-brand">
                             <Check className="h-4 w-4" aria-label="Đã xong" />
                           </span>
                         )}

@@ -99,7 +99,7 @@ export function QuizCard({
             if (isRightOption) {
               optionStyle =
                 'border-brand-line bg-brand-soft';
-              badgeStyle = 'bg-brand text-black';
+              badgeStyle = 'bg-brand text-on-brand';
             } else if (isChosen && !isRightOption) {
               optionStyle =
                 'border-rose-400 bg-rose-50/80 dark:border-rose-500/60 dark:bg-rose-500/15';

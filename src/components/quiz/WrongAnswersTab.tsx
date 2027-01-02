@@ -89,7 +89,7 @@ export function WrongAnswersTab({
                   onClick={() => onRemoveWrong(q.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                     fixedNow
-                      ? 'bg-brand text-black hover:bg-brand-hover'
+                      ? 'bg-brand text-on-brand hover:bg-brand-hover'
                       : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                   }`}
                 >

@@ -43,7 +43,7 @@ function Chords({ chords }: { chords: string[] }) {
     return (
       <g key={chord} transform={`translate(${left + i * w} 36)`}>
         <rect x={2} width={w - 4} height={48} rx={9} className={i === 0 ? 'fill-brand' : 'fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-600'} />
-        <text x={w / 2} y={30} textAnchor="middle" fontSize={Math.min(18, (w - 12) / (text.length * 0.6))} fontWeight={700} className={i === 0 ? 'fill-black' : INK}>
+        <text x={w / 2} y={30} textAnchor="middle" fontSize={Math.min(18, (w - 12) / (text.length * 0.6))} fontWeight={700} className={i === 0 ? 'fill-on-brand' : INK}>
           {text}
         </text>
       </g>
