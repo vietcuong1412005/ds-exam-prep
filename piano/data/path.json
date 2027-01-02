@@ -245,7 +245,7 @@
     "steps": [
       {
         "title": "Kéo nốt lên xuống",
-        "text": "Kéo nốt tròn và nhìn phím sáng ở dưới. Ba nốt màu vàng là mốc, thuộc ba mốc là đọc được các nốt quanh nó.",
+        "text": "Kéo nốt tròn và nhìn phím sáng ở dưới. Ba nốt màu xám là mốc, thuộc ba mốc là đọc được các nốt quanh nó.",
         "sim": "staff",
         "config": {
           "clef": "treble",
@@ -1399,7 +1399,7 @@
     "steps": [
       {
         "title": "Chấm thêm bao nhiêu?",
-        "text": "Phần màu vàng là phần dấu chấm cộng thêm, luôn bằng nửa nốt gốc.",
+        "text": "Phần màu xám là phần dấu chấm cộng thêm, luôn bằng nửa nốt gốc.",
         "sim": "length",
         "config": {
           "bpm": 76,

@@ -22,7 +22,7 @@ export function BpmControl({ bpm, onChange }: { bpm: number; onChange: (bpm: num
           value={bpm}
           aria-label="Tốc độ, BPM"
           onChange={(event) => onChange(Number(event.target.value))}
-          className="w-24 min-w-0 accent-indigo-600 sm:w-28"
+          className="w-24 min-w-0 accent-brand-line sm:w-28"
         />
         <span className="w-16 shrink-0 text-sm font-semibold whitespace-nowrap tabular-nums">{bpm} BPM</span>
       </label>

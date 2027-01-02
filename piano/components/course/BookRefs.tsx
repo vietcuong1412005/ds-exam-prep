@@ -31,7 +31,7 @@ export function BookRefs({ refs }: { refs: BookRef[] }) {
         <div key={book}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-semibold">{BOOKS[book]}</h3>
-            <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm font-medium text-indigo-600 focus-within:underline hover:underline dark:text-indigo-400">
+            <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-sm font-medium text-brand-line focus-within:underline hover:underline">
               <FileUp className="h-4 w-4" aria-hidden />
               {books[book] ? 'Đổi file' : 'Mở file PDF trên máy'}
               <input type="file" accept="application/pdf" className="sr-only" onChange={(event) => event.target.files?.[0] && openBook(book, event.target.files[0])} />
@@ -43,7 +43,7 @@ export function BookRefs({ refs }: { refs: BookRef[] }) {
               .map((ref) => (
                 <li key={`${ref.page}${ref.label}`}>
                   {books[book] ? (
-                    <a href={`${books[book]}#page=${ref.page}`} target="_blank" rel="noreferrer" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+                    <a href={`${books[book]}#page=${ref.page}`} target="_blank" rel="noreferrer" className="font-medium text-brand-line hover:underline">
                       {ref.label}, trang {ref.page}
                     </a>
                   ) : (

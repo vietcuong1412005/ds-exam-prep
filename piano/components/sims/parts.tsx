@@ -57,7 +57,7 @@ interface TaskBarProps {
 export function TaskBar({ asks, tasks: { index, passed, done }, hint, info }: TaskBarProps) {
   if (!asks.length) return null;
   return (
-    <div className={`rounded-xl px-4 py-3 transition-colors ${passed || done ? 'bg-emerald-50 dark:bg-emerald-500/10' : 'bg-slate-100 dark:bg-slate-800/70'}`}>
+    <div className={`rounded-xl px-4 py-3 transition-colors ${passed || done ? 'bg-brand-soft' : 'bg-slate-100 dark:bg-slate-800/70'}`}>
       <div className="flex items-center justify-between gap-4">
         <p className="font-medium" aria-live="polite">
           {done ? 'Xong phần này.' : passed ? 'Đúng rồi.' : asks[index]}
@@ -66,7 +66,7 @@ export function TaskBar({ asks, tasks: { index, passed, done }, hint, info }: Ta
           {asks.map((_, i) => {
             const ok = i < index || (i === index && passed);
             return (
-              <span key={i} className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-emerald-600 text-white' : 'border-2 border-slate-300 dark:border-slate-600'}`}>
+              <span key={i} className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? 'bg-brand text-black' : 'border-2 border-slate-300 dark:border-slate-600'}`}>
                 {ok && <Check className="h-3.5 w-3.5" aria-hidden />}
               </span>
             );
@@ -134,7 +134,7 @@ export function Arcs({ width, height = 54, arcs }: { width: number; height?: num
         const middle = (from + to) / 2;
         const top = Math.max(16, height - 14 - Math.abs(to - from) * 0.35);
         return (
-          <g key={i} className={tone === 'main' ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-600 dark:text-amber-400'}>
+          <g key={i} className={tone === 'main' ? 'text-brand-line' : 'text-slate-500 dark:text-slate-400'}>
             <path d={`M${from} ${height - 2}Q${middle} ${2 * top - height + 2} ${to} ${height - 2}`} fill="none" stroke="currentColor" strokeWidth={2} />
             <text x={middle} y={top - 5} textAnchor="middle" fontSize={12} fontWeight={700} fill="currentColor">
               {label}

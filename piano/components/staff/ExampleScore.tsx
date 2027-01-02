@@ -17,7 +17,7 @@ export function ExampleScore({ example, silent = false }: { example: Example; si
           <button
             type="button"
             onClick={() => (playing ? stop() : play({ bpm: example.bpm ?? 72 }))}
-            className="inline-flex min-h-9 items-center gap-1.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="inline-flex min-h-9 items-center gap-1.5 font-medium text-brand-line hover:underline"
           >
             {playing ? <Square className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
             {playing ? 'Dừng' : 'Nghe'}

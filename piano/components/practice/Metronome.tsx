@@ -61,7 +61,7 @@ export function Metronome({ range, time: initialTime = '4/4' }: MetronomeProps) 
           <span
             key={i}
             className={`flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold transition-colors duration-75 ${
-              beat === i ? (i === 0 ? 'bg-rose-500 text-white' : 'bg-indigo-600 text-white') : 'bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+              beat === i ? (i === 0 ? 'bg-ink text-white dark:text-black' : 'bg-brand text-black') : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
             }`}
           >
             {i + 1}
@@ -82,7 +82,7 @@ export function Metronome({ range, time: initialTime = '4/4' }: MetronomeProps) 
         />
         <Segmented label="Số chỉ nhịp" value={time} options={TIMES.map((value) => ({ value, label: value }))} onChange={(value) => change({ time: value })} />
         <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={half} onChange={(event) => change({ half: event.target.checked })} className="h-4 w-4 accent-indigo-600" />
+          <input type="checkbox" checked={half} onChange={(event) => change({ half: event.target.checked })} className="h-4 w-4 accent-brand-line" />
           Thêm tiếng “và”
         </label>
       </div>

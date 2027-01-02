@@ -1,5 +1,5 @@
 import { Settings } from 'lucide-react';
-import { CourseMenu, type MenuCourse } from '../../src/components/layout/CourseMenu';
+import { SidebarButton } from '../../src/components/layout/Sidebar';
 import { href } from '../lib/route';
 
 const NAV = [
@@ -10,22 +10,13 @@ const NAV = [
 ] as const;
 export type Section = (typeof NAV)[number]['id'] | 'cai-dat';
 
-const HUB_PATH: Record<Exclude<MenuCourse, 'piano'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
-
 /** Thanh trên cùng, cùng kiểu với Header của Study Hub; still là không dính theo khi cuộn */
 export function Header({ section, still = false }: { section: Section; still?: boolean }) {
   return (
     <header className={`${still ? '' : 'sticky top-0 [@media(max-height:500px)]:static'} z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90`}>
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5">
         <div className="flex min-h-10 items-center gap-2 lg:flex-1">
-          <CourseMenu
-            activeCourse="piano"
-            onHubPage={section === 'cai-dat'}
-            onCourseChange={(course) => {
-              if (course === 'piano') window.location.hash = '#/';
-              else window.location.assign(`../#/${HUB_PATH[course]}`);
-            }}
-          />
+          <SidebarButton activeCourse={section === 'cai-dat' ? null : 'piano'} />
         </div>
         <nav
           aria-label="Mục của phần Piano"
@@ -38,7 +29,7 @@ export function Header({ section, still = false }: { section: Section; still?: b
               aria-current={section === id ? 'page' : undefined}
               className={`flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-sm sm:px-3 font-semibold whitespace-nowrap transition lg:flex-initial ${
                 section === id
-                  ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                  ? 'bg-brand text-black'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
@@ -54,7 +45,7 @@ export function Header({ section, still = false }: { section: Section; still?: b
             aria-current={section === 'cai-dat' ? 'page' : undefined}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
               section === 'cai-dat'
-                ? 'border-transparent bg-indigo-600 text-white dark:bg-indigo-500'
+                ? 'border-transparent bg-brand text-black'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >

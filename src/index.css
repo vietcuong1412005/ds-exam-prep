@@ -19,6 +19,8 @@
   /* Màu chủ đạo. Chữ đặt trên nền này luôn là màu đen. */
   --color-brand: #9edba2;
   --color-brand-hover: #86cd8b;
+  /* Đậm hơn một bậc, chữ trên nền này cũng là màu đen: nốt đã đánh đúng, phím đang bấm */
+  --color-brand-mid: #57b560;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;

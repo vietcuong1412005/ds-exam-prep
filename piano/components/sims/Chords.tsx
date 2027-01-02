@@ -140,7 +140,7 @@ export function ChordMoves({ config, onDone }: SimProps<ChordMovesConfig>) {
                 setFree(i);
                 sound(chords[i].notes.map(midiOf), 1.5);
               }}
-              className={`min-h-10 min-w-14 rounded-xl px-3 font-bold transition ${(tasks.done ? i === free : k === tasks.index) ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'}`}
+              className={`min-h-10 min-w-14 rounded-xl px-3 font-bold transition ${(tasks.done ? i === free : k === tasks.index) ? 'bg-brand text-black' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'}`}
             >
               {chords[i].name}
             </button>

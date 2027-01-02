@@ -20,7 +20,7 @@ export function PianoDock({ marks, low, high, above, children }: PianoDockProps)
   const { keyLabels, computerKeys } = useStore(settingsStore);
 
   return (
-    <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-slate-200 bg-slate-50/95 px-4 pt-3 pb-3 backdrop-blur-md sm:-mx-6 sm:px-6 dark:border-slate-800 dark:bg-slate-950/95">
+    <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-slate-200 bg-white/95 px-4 pt-3 pb-3 backdrop-blur-md sm:-mx-6 sm:px-6 dark:border-slate-800 dark:bg-slate-950/95">
       {children && (
         <div className="mb-2 flex min-h-10 items-center justify-between gap-x-4 text-sm" aria-live="polite">
           {children}
@@ -41,7 +41,7 @@ export function PianoDock({ marks, low, high, above, children }: PianoDockProps)
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
     <label className="inline-flex min-h-9 cursor-pointer items-center gap-2">
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-brand-line" />
       {label}
     </label>
   );
@@ -51,8 +51,8 @@ export function MidiStatusText() {
   const { status, devices } = useMidi();
   if (status === 'connected')
     return (
-      <span className="ml-auto inline-flex min-h-9 items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
-        <span className="h-2 w-2 rounded-full bg-emerald-500" />
+      <span className="ml-auto inline-flex min-h-9 items-center gap-2 font-medium text-brand-line">
+        <span className="h-2 w-2 rounded-full bg-brand" />
         {devices.join(', ')}
       </span>
     );
@@ -63,7 +63,7 @@ export function MidiStatusText() {
       type="button"
       onClick={() => void connectMidi()}
       disabled={status === 'asking'}
-      className="ml-auto inline-flex min-h-9 items-center gap-2 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+      className="ml-auto inline-flex min-h-9 items-center gap-2 font-medium text-brand-line hover:underline"
     >
       <Usb className="h-4 w-4" aria-hidden />
       {status === 'denied' ? 'Chưa được phép dùng MIDI, thử lại' : status === 'asking' ? 'Đang chờ cho phép' : 'Kết nối đàn MIDI'}

@@ -16,11 +16,11 @@ import type { TouchSimConfig } from '../sims/TouchSim';
 
 const LINE = 'stroke-slate-400 dark:stroke-slate-500';
 const INK = 'fill-slate-800 dark:fill-slate-200';
-const MAIN = 'fill-indigo-600 dark:fill-indigo-400';
-const WARM = 'fill-amber-500';
-const TEAL = 'fill-teal-600 dark:fill-teal-400';
+const MAIN = 'fill-brand';
+const WARM = 'fill-brand-mid';
+const TEAL = 'fill-slate-400';
 const SOFT = 'fill-slate-300 dark:fill-slate-700';
-const ON_MAIN = 'fill-white dark:fill-slate-950';
+const ON_MAIN = 'fill-black';
 
 const stepOf = (name: string) => parsePitch(name).step;
 
@@ -203,8 +203,8 @@ const ART: Record<SimKind, (config: never) => ReactNode> = {
     ),
   scale: ({ tasks }: ScaleBuilderConfig) => (
     <>
-      <path d="M17 58q7 -18 14 0q7 -18 14 0q4 -11 8 0q7 -18 14 0q7 -18 14 0q7 -18 14 0q4 -11 8 0" fill="none" strokeWidth={2} className="stroke-indigo-600 dark:stroke-indigo-400" />
-      <Label x={60} y={36} size={26} tone={MAIN}>{tasks[0].root[0]}</Label>
+      <path d="M17 58q7 -18 14 0q7 -18 14 0q4 -11 8 0q7 -18 14 0q7 -18 14 0q7 -18 14 0q4 -11 8 0" fill="none" strokeWidth={2} className="stroke-brand-line" />
+      <Label x={60} y={36} size={26} tone="fill-brand-line">{tasks[0].root[0]}</Label>
       {[17, 31, 45, 53, 67, 81, 95, 103].map((x) => <circle key={x} cx={x} cy={59} r={3.5} className={MAIN} />)}
     </>
   ),
@@ -235,7 +235,7 @@ const ART: Record<SimKind, (config: never) => ReactNode> = {
       <line x1={98} x2={98} y1={26} y2={58} strokeWidth={5} className="stroke-slate-900 dark:stroke-slate-100" />
       <circle cx={84} cy={38} r={3} className={INK} />
       <circle cx={84} cy={46} r={3} className={INK} />
-      <path d="M94 20Q56 0 20 18m0 0l9 -7m-9 7l11 2" fill="none" strokeWidth={2.5} strokeLinecap="round" className="stroke-indigo-600 dark:stroke-indigo-400" />
+      <path d="M94 20Q56 0 20 18m0 0l9 -7m-9 7l11 2" fill="none" strokeWidth={2.5} strokeLinecap="round" className="stroke-brand-line" />
     </>
   ),
 };

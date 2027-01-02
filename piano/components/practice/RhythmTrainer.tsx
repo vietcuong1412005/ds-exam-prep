@@ -193,7 +193,7 @@ export function RhythmTrainer({ pattern, onFinish }: { pattern: RhythmPattern; o
           }}
         />
         <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={counts} onChange={(event) => setCounts(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+          <input type="checkbox" checked={counts} onChange={(event) => setCounts(event.target.checked)} className="h-4 w-4 accent-brand-line" />
           Hiện cách đếm
         </label>
       </div>
@@ -211,7 +211,7 @@ export function RhythmTrainer({ pattern, onFinish }: { pattern: RhythmPattern; o
         }}
         onClick={() => phase === 'idle' && start('tapping')}
         className={`sticky bottom-3 z-10 flex min-h-28 w-full touch-manipulation select-none flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed text-center transition-colors duration-75 ${
-          flash ? 'border-indigo-600 bg-indigo-100 dark:bg-indigo-900' : 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
+          flash ? 'border-brand-line bg-brand-soft' : 'border-slate-300 bg-slate-50 dark:border-slate-700 dark:bg-slate-950'
         }`}
       >
         <span className="text-3xl font-bold tabular-nums">{position === null ? 'Space' : position + 1}</span>
@@ -233,7 +233,7 @@ export function RhythmTrainer({ pattern, onFinish }: { pattern: RhythmPattern; o
                 Bạn lệch đều nhau ở mọi nốt, có thể do loa hoặc tai nghe phát trễ.{' '}
                 <button
                   type="button"
-                  className="font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                  className="font-medium text-brand-line hover:underline"
                   onClick={() => {
                     updateSettings({ latency: Math.round(latency + middle) });
                     setResult(null);

@@ -145,7 +145,7 @@ export function DrillPlayer({ drill, onFinish }: { drill: Drill; onFinish?: () =
             {player.playing ? 'Dừng' : 'Nghe mẫu'}
           </button>
           <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-            <input type="checkbox" checked={click} onChange={(event) => setClick(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+            <input type="checkbox" checked={click} onChange={(event) => setClick(event.target.checked)} className="h-4 w-4 accent-brand-line" />
             Gõ nhịp
           </label>
           <BpmControl
@@ -189,7 +189,7 @@ export function DrillPlayer({ drill, onFinish }: { drill: Drill; onFinish?: () =
           </p>
         )}
         {attempt.index > 0 && !player.playing && (
-          <button type="button" onClick={reset} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+          <button type="button" onClick={reset} className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-brand-line hover:underline">
             <RotateCcw className="h-4 w-4" aria-hidden />
             Đánh lại
           </button>

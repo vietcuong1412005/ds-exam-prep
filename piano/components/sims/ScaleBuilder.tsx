@@ -67,7 +67,7 @@ export function ScaleBuilder({ config, onDone }: SimProps<ScaleBuilderConfig>) {
             key={i}
             aria-current={i === count - 1 ? 'step' : undefined}
             className={`flex h-10 flex-1 items-center justify-center rounded-lg text-sm font-bold sm:max-w-20 ${
-              i < count - 1 ? 'bg-emerald-600 text-white' : i === count - 1 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+              i < count - 1 ? 'bg-brand text-black' : i === count - 1 ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
             }`}
           >
             {size === 2 ? 'cung' : 'nửa'}

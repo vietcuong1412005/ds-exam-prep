@@ -114,7 +114,7 @@ export function MeasureFill({ config, onDone }: SimProps<MeasureFillConfig>) {
             >
               <span
                 className={`flex h-full items-center justify-center overflow-hidden rounded-lg px-1 text-center text-sm leading-tight font-semibold ${
-                  block.rest ? 'border-2 border-dashed border-slate-400 text-slate-600 dark:border-slate-500 dark:text-slate-300' : 'bg-indigo-600 text-white'
+                  block.rest ? 'border-2 border-dashed border-slate-400 text-slate-600 dark:border-slate-500 dark:text-slate-300' : 'bg-brand text-black'
                 }`}
               >
                 {block.beats >= 1 ? block.name : plain(block.beats)}
@@ -238,7 +238,7 @@ export function PulseSim({ config, onDone }: SimProps<PulseSimConfig>) {
           const lit = playing === 'show' && beat === i;
           return (
             <g key={i}>
-              <rect x={x - 12 - level * 7} y={130} width={24 + level * 14} height={8 + level * 2} rx={4} className={lit ? 'fill-amber-500' : level === 3 ? 'fill-indigo-600' : 'fill-slate-400 dark:fill-slate-500'} />
+              <rect x={x - 12 - level * 7} y={130} width={24 + level * 14} height={8 + level * 2} rx={4} className={lit ? 'fill-ink' : level === 3 ? 'fill-brand' : 'fill-slate-400 dark:fill-slate-500'} />
               <text x={x} y={164} textAnchor="middle" fontSize={16} fontWeight={700} className="fill-slate-900 dark:fill-slate-100">
                 {i + 1}
               </text>
@@ -248,7 +248,7 @@ export function PulseSim({ config, onDone }: SimProps<PulseSimConfig>) {
             </g>
           );
         })}
-        <circle ref={ball} cx={gap / 2} cy={118} r={11} className="fill-rose-600" />
+        <circle ref={ball} cx={gap / 2} cy={118} r={11} className="fill-brand-line" />
       </svg>
       {guess.length > 0 && (
         <>
@@ -385,8 +385,8 @@ export function BeatGrid({ config, onDone }: SimProps<BeatGridConfig>) {
                   aria-pressed={lit}
                   aria-label={`Phách ${beat + 1}${part ? ` ${SAY[split][part]}` : ''}`}
                   onClick={() => toggle(cell)}
-                  className={`flex h-20 min-w-0 flex-1 flex-col items-center justify-end rounded-lg border-2 pb-1.5 transition-colors ${active === cell ? 'border-amber-500' : 'border-transparent'} ${
-                    lit ? 'bg-indigo-600 text-white' : part === 0 ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                  className={`flex h-20 min-w-0 flex-1 flex-col items-center justify-end rounded-lg border-2 pb-1.5 transition-colors ${active === cell ? 'border-ink' : 'border-transparent'} ${
+                    lit ? 'bg-brand text-black' : part === 0 ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                   }`}
                 >
                   <span className={part === 0 ? 'text-base font-bold' : 'text-xs sm:text-sm'}>{part === 0 ? beat + 1 : SAY[split][part]}</span>
@@ -469,11 +469,11 @@ export function NoteMaker({ config, onDone }: SimProps<NoteMakerConfig>) {
           {[1, 2, 3, 4, 5].map((beat) => (
             <span key={beat} className="absolute inset-y-0 border-l border-dashed border-slate-300 dark:border-slate-700" style={{ left: `${(beat / 6) * 100}%` }} />
           ))}
-          <div className={`z-10 my-1 ml-0.5 flex items-center justify-center bg-indigo-600 text-sm font-semibold text-white transition-all ${added ? 'rounded-l-lg' : 'rounded-lg'}`} style={{ width: `${(BEATS[base] / 6) * 100}%` }}>
+          <div className={`z-10 my-1 ml-0.5 flex items-center justify-center bg-brand text-sm font-semibold text-black transition-all ${added ? 'rounded-l-lg' : 'rounded-lg'}`} style={{ width: `${(BEATS[base] / 6) * 100}%` }}>
             {plain(BEATS[base])}
           </div>
           {added > 0 && (
-            <div className="z-10 my-1 flex items-center justify-center rounded-r-lg bg-amber-500 text-sm font-semibold text-slate-950 transition-all" style={{ width: `${(added / 6) * 100}%` }}>
+            <div className="z-10 my-1 flex items-center justify-center rounded-r-lg bg-slate-300 text-sm font-semibold text-black transition-all" style={{ width: `${(added / 6) * 100}%` }}>
               {added >= 0.5 ? `+${plain(added)}` : ''}
             </div>
           )}
