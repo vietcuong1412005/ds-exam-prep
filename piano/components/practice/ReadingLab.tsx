@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eye, RotateCcw } from 'lucide-react';
 import { CARD, FIELD, Segmented } from '../../../src/components/layout/ui';
-import { findLesson, lessonNumber, lessons, lessonsOf, noteOfLesson, stageNumber, stages } from '../../lib/course';
+import { findSource, findStage, sources, stageNumber, stages } from '../../lib/course';
 import { useNotePress } from '../../lib/input';
 import { midiOf, nameOf, noteLabel } from '../../lib/music';
 import { parsePitch } from '../../lib/notation.js';
 import { navigate } from '../../lib/route';
 import { readingStore, settingsStore, useStore } from '../../lib/storage';
-import type { Clef, Example, Lesson } from '../../types';
+import type { Clef, Example, SourceLesson } from '../../types';
 import type { KeyMark } from '../keyboard/Keyboard';
 import { PianoDock } from '../keyboard/PianoDock';
 import { Score, type NoteState } from '../staff/Score';
@@ -26,7 +26,7 @@ interface Pool {
 }
 
 /** Đô giữa viết được ở cả hai khuông nên khuông kép luyện cả hai cách */
-function poolOf(list: Lesson[], staff: Staff, keySig: number): Pool {
+function poolOf(list: SourceLesson[], staff: Staff, keySig: number): Pool {
   const map = new Map<string, PoolNote>();
   for (const { practiceConfig } of list)
     for (const name of practiceConfig.notes) {
@@ -84,16 +84,23 @@ function toScore(notes: PoolNote[], grand: boolean, clef: Clef, keySig: number):
   return clef === 'bass' ? { lh: part(null), time: '4/4', keySig } : { rh: part(null), time: '4/4', keySig };
 }
 
-/** Địa chỉ: mã bài (I-8.1) hoặc mã chặng (m3) */
+/** Hai giọng có hóa biểu, lấy phạm vi nốt từ bài thang âm tương ứng */
+const KEYS = [
+  { id: 'sol-truong', label: 'Giọng Sol trưởng (có Fa thăng)', code: 'II-12', keySig: 1 },
+  { id: 'fa-truong', label: 'Giọng Fa trưởng (có Si giáng)', code: 'II-20', keySig: -1 },
+];
+export const isReadingSource = (id: string) => Boolean(findStage(id)) || KEYS.some((key) => key.id === id);
+
+/** source là mã chặng (m3) hoặc mã giọng (sol-truong) */
 export function ReadingLab({ source }: { source: string }) {
-  const lesson = findLesson(source);
-  const list = useMemo(() => (lesson ? [lesson] : lessonsOf(source)), [lesson, source]);
+  const key = KEYS.find(({ id }) => id === source);
+  const list = useMemo(() => (key ? [findSource(key.code)] : sources.filter((item) => item.moduleId === source)), [key, source]);
   const clefs = new Set(list.flatMap(({ practiceConfig }) => (practiceConfig.clef === 'grand' ? ['treble', 'bass'] : [practiceConfig.clef])));
   const [staff, setStaff] = useState<Staff>('both');
   const [count, setCount] = useState<Count>('1');
   const grand = clefs.size === 2 && staff === 'both';
   const clef: Clef = staff === 'both' ? (clefs.has('treble') ? 'treble' : 'bass') : staff;
-  const keySig = lesson ? (noteOfLesson(lesson).keySig ?? 0) : 0;
+  const keySig = key?.keySig ?? 0;
   const pool = useMemo(() => poolOf(list, clefs.size === 2 ? staff : 'both', keySig), [list, staff, keySig, clefs.size]);
 
   return (
@@ -106,16 +113,14 @@ export function ReadingLab({ source }: { source: string }) {
           className={`${FIELD} min-w-0 flex-1 basis-64`}
         >
           {stages.map((stage) => (
-            <optgroup key={stage.id} label={`Chặng ${stageNumber(stage.id)}`}>
-              <option value={stage.id}>
-                Chặng {stageNumber(stage.id)}: tất cả nốt
-              </option>
-              {lessonsOf(stage.id).map((item) => (
-                <option key={item.lessonCode} value={item.lessonCode}>
-                  {lessonNumber(item)}: {noteOfLesson(item).title}
-                </option>
-              ))}
-            </optgroup>
+            <option key={stage.id} value={stage.id}>
+              Chặng {stageNumber(stage.id)}: {stage.title}
+            </option>
+          ))}
+          {KEYS.map(({ id, label }) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
           ))}
         </select>
         {clefs.size === 2 && (
@@ -283,6 +288,3 @@ function Stat({ label, value }: { label: string; value: string }) {
     </div>
   );
 }
-
-/** Bài mở mặc định của phòng thị tấu khi chưa chọn gì */
-export const defaultReading = (lastLesson: string) => lastLesson || lessons[0].lessonCode;

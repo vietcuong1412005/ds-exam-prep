@@ -76,7 +76,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
       <div className={`${CARD} mt-3 space-y-3 p-5 text-sm text-slate-700 dark:text-slate-300`}>
         <p>
           Video: khóa học piano của{' '}
-          <Out to="https://www.youtube.com/@hungmusiclive">Hùng Music</Out> trên YouTube. Trang này chỉ nhúng video, phần ghi chú do trang tự soạn và không phải lời của video.
+          <Out to="https://www.youtube.com/@hungmusiclive">Hùng Music</Out> trên YouTube. Trang này chỉ nhúng video, còn bài học và mô phỏng do trang tự soạn.
         </p>
         <p>
           Nhạc lý soạn theo <Out to="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory</Out>, giấy phép{' '}

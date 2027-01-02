@@ -3,8 +3,8 @@ import type { ScoreText } from './lib/notation.js';
 export type LessonType = 'theory' | 'technique' | 'rhythm' | 'exercise' | 'song' | 'scale_chord' | 'etude';
 export type Clef = 'treble' | 'bass';
 
-/** Một bài trong lessons.json, giữ đúng tên trường của file gốc */
-export interface Lesson {
+/** Một video trong lessons.json, giữ đúng tên trường của file gốc */
+export interface SourceLesson {
   order: number;
   playlistIndex: number;
   moduleId: string;
@@ -23,18 +23,6 @@ export interface Lesson {
     bpmRange: [number, number];
     notes: string[];
   };
-}
-
-/** Phần biên soạn thêm cho từng bài */
-export interface LessonNote {
-  title: string;
-  goal: string;
-  points: string[];
-  tips: string[];
-  drills: string[];
-  rhythms: string[];
-  /** Hóa biểu khi luyện đọc nốt: 1 là Sol trưởng, -1 là Fa trưởng */
-  keySig?: number;
 }
 
 export interface Example extends ScoreText {
@@ -108,4 +96,39 @@ export interface QuizQuestion {
   explain: string;
   source: string;
   example?: Example;
+}
+
+/** Một bước của bài học: mô phỏng, bài luyện ngón, gõ tiết tấu hoặc câu hỏi */
+export interface Step {
+  title: string;
+  text?: string;
+  /** Tên mô phỏng trong piano/components/sims/index.tsx, config theo kiểu của mô phỏng đó */
+  sim?: string;
+  config?: unknown;
+  drill?: string;
+  rhythm?: string;
+  quiz?: string[];
+}
+
+/** Một bài trong lộ trình; số thứ tự là vị trí trong path.json */
+export interface PathLesson {
+  /** Tiến độ lưu theo id, không đổi */
+  id: string;
+  stage: string;
+  title: string;
+  goal: string;
+  steps: Step[];
+  recap: string[];
+  /** Bài luyện ngón để tập thêm */
+  more?: string[];
+}
+
+/** watch: nên xem; song: bài còn bản quyền, xem khi muốn tập; skip: bài học đã thay thế */
+export interface VideoPick {
+  code: string;
+  title: string;
+  use: 'watch' | 'song' | 'skip';
+  /** Bài trong lộ trình đi kèm hoặc thay cho video */
+  lesson: string;
+  why?: string;
 }

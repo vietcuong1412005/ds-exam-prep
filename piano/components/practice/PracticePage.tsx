@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { CARD, FIELD } from '../../../src/components/layout/ui';
-import { drills, findDrill, findLesson, findRhythm, findStage, lessonNumber, lessons, noteOfLesson, rhythms, stageNumber, stages } from '../../lib/course';
+import { drills, findDrill, findLesson, findRhythm, rhythms, stageNumber, stages } from '../../lib/course';
 import { usePressed } from '../../lib/input';
 import { nameOf, noteLabel } from '../../lib/music';
 import { href } from '../../lib/route';
@@ -12,12 +12,12 @@ import { PianoDock } from '../keyboard/PianoDock';
 import { Score } from '../staff/Score';
 import { DrillPlayer } from './DrillPlayer';
 import { Metronome } from './Metronome';
-import { ReadingLab } from './ReadingLab';
+import { isReadingSource, ReadingLab } from './ReadingLab';
 import { RhythmTrainer } from './RhythmTrainer';
 
 const ROOMS = [
-  { id: 'thi-tau', label: 'Thị tấu' },
   { id: 'luyen-ngon', label: 'Luyện ngón' },
+  { id: 'thi-tau', label: 'Đọc nốt' },
   { id: 'tiet-tau', label: 'Tiết tấu' },
   { id: 'dan', label: 'Đàn tự do' },
 ] as const;
@@ -26,7 +26,7 @@ export const isRoom = (value: string): value is Room => ROOMS.some((room) => roo
 
 export function PracticePage({ room, item }: { room: Room; item: string | undefined }) {
   const last = useStore(lastLessonStore);
-  const source = item && (findLesson(item) || findStage(item)) ? item : last || lessons[0].lessonCode;
+  const source = item && isReadingSource(item) ? item : (findLesson(last)?.stage ?? 'm1');
   // Đang mở một bài thì nhường chỗ cho bản nhạc, đã có nút về danh sách
   const inside = (room === 'luyen-ngon' && findDrill(item)) || (room === 'tiet-tau' && findRhythm(item));
   return (
@@ -35,7 +35,7 @@ export function PracticePage({ room, item }: { room: Room; item: string | undefi
         {ROOMS.map(({ id, label }) => (
           <a
             key={id}
-            href={href(id === 'thi-tau' ? `thi-tau/${source}` : id)}
+            href={href(id)}
             aria-current={room === id ? 'page' : undefined}
             className={`inline-flex min-h-10 items-center rounded-xl px-2.5 text-sm sm:px-3.5 font-semibold whitespace-nowrap transition ${
               room === id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:bg-slate-800'
@@ -69,7 +69,7 @@ function Back({ to, label }: { to: string; label: string }) {
 
 function DrillRoom({ item, last }: { item: string | undefined; last: string }) {
   const drill = findDrill(item);
-  const [stage, setStage] = useState(findLesson(last)?.moduleId ?? 'm1');
+  const [stage, setStage] = useState(findLesson(last)?.stage ?? 'm1');
   const records = useStore(drillStore);
 
   if (drill) {
@@ -156,11 +156,9 @@ function RhythmRoom({ item }: { item: string | undefined }) {
       {stages.map((stage) => {
         const list = rhythms.filter((rhythm) => rhythm.stage === stage.id);
         if (!list.length) return null;
-        const codes = lessons.filter((lesson) => noteOfLesson(lesson).rhythms.some((id) => list.some((rhythm) => rhythm.id === id)));
         return (
           <section key={stage.id} className={`${CARD} mt-4 px-5 pt-5 pb-2`}>
             <h2 className="font-semibold">Chặng {stageNumber(stage.id)}</h2>
-            {codes.length > 0 && <p className="text-sm text-slate-500 dark:text-slate-400">Dùng cho {codes.map(lessonNumber).join(', ')}</p>}
             <LinkList items={list.map((rhythm) => ({ to: `tiet-tau/${rhythm.id}`, title: rhythm.title, detail: `${rhythm.time}, ${rhythm.bpm} BPM${records[rhythm.id] ? `, cao nhất ${records[rhythm.id].best} điểm` : ''}`, done: (records[rhythm.id]?.best ?? 0) >= 90 }))} />
           </section>
         );

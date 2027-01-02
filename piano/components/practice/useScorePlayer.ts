@@ -56,5 +56,8 @@ export function useScorePlayer(score: Example) {
   };
   const setBpm = useCallback((bpm: number) => transport.current?.setBpm(bpm), []);
 
-  return { playing, event, play, stop, setBpm };
+  /** Phách đang nghe thấy; null khi không phát */
+  const beatNow = useCallback(() => transport.current?.beat ?? null, []);
+
+  return { playing, event, play, stop, setBpm, beatNow };
 }

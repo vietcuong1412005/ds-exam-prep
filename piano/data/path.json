@@ -1,0 +1,2255 @@
+[
+  {
+    "id": "tim-do",
+    "stage": "m1",
+    "title": "Tìm Đô trên đàn",
+    "goal": "Nhìn phím đen để biết ngay Đô và Fa ở đâu.",
+    "steps": [
+      {
+        "title": "Phím đen đi theo nhóm",
+        "text": "Cả cây đàn chỉ lặp lại một mẫu: nhóm hai phím đen, rồi nhóm ba phím đen.",
+        "sim": "keys",
+        "config": {
+          "low": "C3",
+          "high": "C5",
+          "groups": true,
+          "tasks": [
+            {
+              "ask": "Bấm hai phím đen của nhóm hai ở bên trái",
+              "find": ["C#3", "D#3"],
+              "hint": "Tìm ngoặc có số 2 ở ngoài cùng bên trái."
+            },
+            {
+              "ask": "Bấm ba phím đen của nhóm ba ở bên phải",
+              "find": ["F#4", "G#4", "A#4"],
+              "hint": "Tìm ngoặc có số 3 ở bên phải."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đô nằm sát trái nhóm hai",
+        "text": "Thấy nhóm hai phím đen thì phím trắng ngay bên trái nó là Đô (C).",
+        "sim": "keys",
+        "config": {
+          "low": "C3",
+          "high": "C5",
+          "groups": true,
+          "tasks": [
+            {
+              "ask": "Bấm cả ba phím Đô (C)",
+              "find": ["C3", "C4", "C5"],
+              "hint": "Đô là phím trắng ngay trước nhóm hai phím đen."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Fa nằm sát trái nhóm ba",
+        "text": "Làm tương tự với nhóm ba, bạn có thêm Fa (F). Lần này không còn ngoặc chỉ nhóm.",
+        "sim": "keys",
+        "config": {
+          "low": "C3",
+          "high": "C5",
+          "tasks": [
+            {
+              "ask": "Bấm cả hai phím Fa (F)",
+              "find": ["F3", "F4"],
+              "hint": "Fa là phím trắng ngay trước nhóm ba phím đen."
+            },
+            {
+              "ask": "Bấm lại cả ba phím Đô (C)",
+              "find": ["C3", "C4", "C5"],
+              "hint": "Đô đứng trước nhóm hai phím đen."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đánh thử",
+        "text": "Nốt rơi xuống phím nào thì bấm phím đó.",
+        "drill": "tim-not-do"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-01"]
+      }
+    ],
+    "recap": ["Đô đứng ngay trước nhóm hai phím đen.", "Fa đứng ngay trước nhóm ba phím đen."]
+  },
+  {
+    "id": "bay-ten-not",
+    "stage": "m1",
+    "title": "Bảy tên nốt",
+    "goal": "Gọi đúng tên mọi phím trắng, kể cả số quãng tám.",
+    "steps": [
+      {
+        "title": "Rê, Mi, Sol, La, Si",
+        "text": "Giữa Đô và Fa đã biết, các phím còn lại xếp đúng thứ tự Đô Rê Mi Fa Sol La Si.",
+        "sim": "keys",
+        "config": {
+          "low": "C4",
+          "high": "C5",
+          "tasks": [
+            {
+              "ask": "Bấm Rê (D)",
+              "find": ["D4"],
+              "hint": "Rê nằm giữa nhóm hai phím đen."
+            },
+            {
+              "ask": "Bấm Mi (E)",
+              "find": ["E4"],
+              "hint": "Mi nằm sát phải nhóm hai phím đen."
+            },
+            {
+              "ask": "Bấm Sol (G)",
+              "find": ["G4"],
+              "hint": "Sol là phím ngay sau Fa."
+            },
+            {
+              "ask": "Bấm Si (B)",
+              "find": ["B4"],
+              "hint": "Si nằm sát phải nhóm ba phím đen."
+            },
+            {
+              "ask": "Bấm La (A)",
+              "find": ["A4"],
+              "hint": "La là phím ngay trước Si."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Hai chỗ không có phím đen",
+        "text": "Chỉ có hai cặp phím trắng đứng sát nhau, không có phím đen chen giữa.",
+        "sim": "keys",
+        "config": {
+          "low": "C4",
+          "high": "C5",
+          "tasks": [
+            {
+              "ask": "Bấm cặp đầu tiên, tính từ trái",
+              "find": ["E4", "F4"],
+              "hint": "Tìm hai phím trắng liền nhau mà ở giữa không có phím đen."
+            },
+            {
+              "ask": "Bấm cặp thứ hai",
+              "find": ["B4", "C5"],
+              "hint": "Cặp này nằm sau nhóm ba phím đen."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Số đứng sau tên nốt",
+        "text": "Đô nào cũng là Đô, nên thêm số để biết đó là Đô nào. Số tăng dần sang phải, Đô giữa là Đô 4.",
+        "sim": "keys",
+        "config": {
+          "low": "C3",
+          "high": "C5",
+          "groups": true,
+          "tasks": [
+            {
+              "ask": "Bấm Đô giữa, tức Đô 4 (C4)",
+              "find": ["C4"],
+              "hint": "Trên hình này, Đô 4 nằm ở chính giữa."
+            },
+            {
+              "ask": "Bấm La 3 (A3)",
+              "find": ["A3"],
+              "hint": "Số 3 là đoạn bên trái Đô giữa."
+            },
+            {
+              "ask": "Bấm Sol 4 (G4)",
+              "find": ["G4"],
+              "hint": "Số 4 bắt đầu từ Đô giữa sang phải."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đi một vòng bảy nốt",
+        "text": "Vừa bấm vừa đọc to tên nốt.",
+        "drill": "bay-ten-not"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-02", "m1-03"]
+      }
+    ],
+    "recap": ["Bảy nốt: Đô Rê Mi Fa Sol La Si, rồi lặp lại.", "Giữa Mi Fa và giữa Si Đô không có phím đen.", "Đô giữa là Đô 4 (C4)."],
+    "more": ["doc-cach-bac"]
+  },
+  {
+    "id": "ban-tay",
+    "stage": "m1",
+    "title": "Bàn tay và số ngón",
+    "goal": "Ngón cái là 1, ngón út là 5, ở cả hai tay.",
+    "steps": [
+      {
+        "title": "Tay phải",
+        "text": "Mỗi ngón ngồi trên một phím trắng. Bấm theo số ngón ở hàng trên.",
+        "sim": "hand",
+        "config": {
+          "hand": "rh",
+          "keys": ["C4", "D4", "E4", "F4", "G4"],
+          "tasks": [
+            {
+              "ask": "Đi lần lượt từ ngón cái tới ngón út",
+              "fingers": [1, 2, 3, 4, 5]
+            },
+            {
+              "ask": "Nhảy cách ngón",
+              "fingers": [1, 3, 5, 3, 1]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tay trái",
+        "text": "Tay trái soi gương với tay phải: ngón út (5) ở bên trái, ngón cái (1) ở bên phải.",
+        "sim": "hand",
+        "config": {
+          "hand": "lh",
+          "keys": ["G3", "F3", "E3", "D3", "C3"],
+          "tasks": [
+            {
+              "ask": "Đi từ ngón út lên ngón cái",
+              "fingers": [5, 4, 3, 2, 1]
+            },
+            {
+              "ask": "Nhảy cách ngón",
+              "fingers": [5, 3, 1, 3, 5]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Năm ngón tay phải",
+        "text": "Ngón cong như đang cầm quả bóng nhỏ, khuỷu tay ngang mặt phím.",
+        "drill": "nam-ngon-tay-phai"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-12", "m1-13"]
+      }
+    ],
+    "recap": ["Ngón cái 1, trỏ 2, giữa 3, áp út 4, út 5.", "Khuỷu tay gần thân và ngang với mặt phím."],
+    "more": ["nam-ngon-tay-trai"]
+  },
+  {
+    "id": "khuong-nhac",
+    "stage": "m1",
+    "title": "Khuông nhạc là bản đồ",
+    "goal": "Nốt nằm càng cao trên giấy thì phím càng ở bên phải.",
+    "steps": [
+      {
+        "title": "Kéo nốt lên xuống",
+        "text": "Kéo nốt tròn và nhìn phím sáng ở dưới. Ba nốt màu vàng là mốc, thuộc ba mốc là đọc được các nốt quanh nó.",
+        "sim": "staff",
+        "config": {
+          "clef": "treble",
+          "low": "C4",
+          "high": "G5",
+          "start": "E4",
+          "anchors": ["C4", "G4", "C5"],
+          "tasks": [
+            {
+              "ask": "Đưa nốt về Đô giữa (C4), trên dòng kẻ phụ",
+              "note": "C4"
+            },
+            {
+              "ask": "Đưa nốt tới Sol (G4), dòng mà khóa Sol cuộn quanh",
+              "note": "G4"
+            },
+            {
+              "ask": "Đưa nốt tới La (A4), ngay trên mốc Sol",
+              "note": "A4"
+            },
+            {
+              "ask": "Đưa nốt tới Mi (E5), cao hơn mốc Đô cao hai bậc",
+              "note": "E5"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tự đoán tên",
+        "text": "Lần này tên nốt và tên phím bị giấu. Thả tay ra mới thấy bạn đang ở đâu.",
+        "sim": "staff",
+        "config": {
+          "clef": "treble",
+          "low": "C4",
+          "high": "G5",
+          "start": "B4",
+          "anchors": ["G4"],
+          "hideName": true,
+          "tasks": [
+            {
+              "ask": "Tìm Fa (F4)",
+              "note": "F4"
+            },
+            {
+              "ask": "Tìm Đô cao (C5)",
+              "note": "C5"
+            },
+            {
+              "ask": "Tìm Rê (D4)",
+              "note": "D4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nhìn nốt, bấm phím",
+        "text": "Đây là việc mắt và tay làm mỗi khi đọc bản nhạc.",
+        "sim": "read",
+        "config": {
+          "clef": "treble",
+          "notes": ["G4", "C4", "E4", "C5", "F4", "A4"],
+          "hint": "Đếm từng bậc từ mốc gần nhất: Đô giữa, Sol hoặc Đô cao."
+        }
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-06", "m1-07"]
+      }
+    ],
+    "recap": ["Khóa Sol cuộn quanh dòng của nốt Sol.", "Ba mốc cần thuộc: Đô giữa, Sol, Đô cao.", "Lên một bậc trên khuông là sang phải một phím trắng."]
+  },
+  {
+    "id": "hinh-not",
+    "stage": "m1",
+    "title": "Nốt dài, nốt ngắn",
+    "goal": "Hình nốt cho biết ngân bao nhiêu phách.",
+    "steps": [
+      {
+        "title": "Xếp đầy ô nhịp",
+        "text": "Một ô nhịp 4/4 chứa đúng bốn phách. Chọn nốt bên dưới để lấp đầy, đủ là nghe được ngay.",
+        "sim": "fill",
+        "config": {
+          "time": "4/4",
+          "bpm": 84,
+          "blocks": ["B4w", "B4h", "B4q"],
+          "tasks": [
+            {
+              "ask": "Lấp đầy bằng một nốt tròn",
+              "use": ["B4w"]
+            },
+            {
+              "ask": "Lấp đầy bằng hai nốt trắng",
+              "use": ["B4h", "B4h"]
+            },
+            {
+              "ask": "Dùng một nốt trắng và hai nốt đen",
+              "use": ["B4h", "B4q", "B4q"]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ theo nhịp",
+        "text": "Nghe đếm một ô rồi gõ mỗi nốt một lần. Nốt dài thì gõ một lần rồi chờ.",
+        "rhythm": "tron-trang-den"
+      },
+      {
+        "title": "Giữ phím đủ phách",
+        "text": "Nốt rơi càng dài thì giữ phím càng lâu.",
+        "drill": "tron-trang-den"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-08"]
+      }
+    ],
+    "recap": ["Nốt tròn 4 phách, nốt trắng 2 phách, nốt đen 1 phách.", "Ô nhịp 4/4 luôn đủ bốn phách."]
+  },
+  {
+    "id": "dau-lang",
+    "stage": "m1",
+    "title": "Im lặng cũng phải đếm",
+    "goal": "Dấu lặng cho biết nghỉ bao lâu, số chỉ nhịp cho biết mỗi ô mấy phách.",
+    "steps": [
+      {
+        "title": "Chèn dấu lặng",
+        "text": "Khối viền đứt là lặng: không bấm nhưng vẫn chiếm phách.",
+        "sim": "fill",
+        "config": {
+          "time": "4/4",
+          "bpm": 84,
+          "blocks": ["B4h", "B4q", "Rq", "Rh"],
+          "tasks": [
+            {
+              "ask": "Dùng một nốt trắng, một nốt đen và một lặng đen",
+              "use": ["B4h", "B4q", "Rq"]
+            },
+            {
+              "ask": "Xếp đúng thứ tự: đen, lặng đen, đen, lặng đen",
+              "use": ["B4q", "Rq", "B4q", "Rq"],
+              "order": true
+            }
+          ]
+        }
+      },
+      {
+        "title": "Phách mạnh, phách nhẹ",
+        "text": "Ô nhịp nào cũng có phách 1 mạnh nhất. Nhờ vậy tai biết một ô bắt đầu ở đâu.",
+        "sim": "pulse",
+        "config": {
+          "bpm": 88,
+          "meters": ["3/4", "4/4"],
+          "guess": ["4/4", "3/4", "4/4"]
+        }
+      },
+      {
+        "title": "Gõ có nghỉ",
+        "text": "Gặp dấu lặng thì nhấc tay, miệng vẫn đếm.",
+        "rhythm": "dau-lang"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m1-09", "m1-10", "m1-11"]
+      }
+    ],
+    "recap": ["Lặng đen nghỉ 1 phách, lặng trắng nghỉ 2 phách.", "Số trên của số chỉ nhịp là số phách trong một ô.", "Phách 1 luôn mạnh nhất."]
+  },
+  {
+    "id": "the-tay-do",
+    "stage": "m2",
+    "title": "Thế tay Đô",
+    "goal": "Đặt tay phải một lần, đánh được năm nốt mà không cần nhìn xuống.",
+    "steps": [
+      {
+        "title": "Năm ngón, năm nốt",
+        "text": "Ngón cái ngồi ở Đô giữa. Từ giờ số ngón và tên nốt đi liền nhau.",
+        "sim": "hand",
+        "config": {
+          "hand": "rh",
+          "keys": ["C4", "D4", "E4", "F4", "G4"],
+          "tasks": [
+            {
+              "ask": "Ngón 1, 2, 3 rồi về 1",
+              "fingers": [1, 2, 3, 1]
+            },
+            {
+              "ask": "Ngón 5, 4, 3, 2, 1",
+              "fingers": [5, 4, 3, 2, 1]
+            },
+            {
+              "ask": "Ngón 3, 4, 5, 3, 1",
+              "fingers": [3, 4, 5, 3, 1]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đọc nốt bằng ngón",
+        "text": "Nhìn nốt trên khuông rồi bấm bằng đúng ngón của nó, đừng nhìn tay.",
+        "sim": "read",
+        "config": {
+          "clef": "treble",
+          "notes": ["C4", "D4", "G4", "E4", "F4", "D4"],
+          "hint": "Từ Đô giữa lên: Đô ngón 1, Rê 2, Mi 3, Fa 4, Sol 5."
+        }
+      },
+      {
+        "title": "Bước liền",
+        "text": "Mỗi nốt kế tiếp là ngón kế tiếp.",
+        "drill": "buoc-lien"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m2-01", "m2-07"]
+      }
+    ],
+    "recap": ["Thế tay Đô: ngón 1 tới 5 ở Đô Rê Mi Fa Sol.", "Đọc khoảng cách giữa hai nốt nhanh hơn đọc từng tên."],
+    "more": ["beyer-1"]
+  },
+  {
+    "id": "buoc-va-nhay",
+    "stage": "m2",
+    "title": "Bước liền hay nhảy cách",
+    "goal": "Nhìn hình dáng hai nốt là biết tay phải làm gì.",
+    "steps": [
+      {
+        "title": "Đo khoảng cách",
+        "text": "Nốt bên trái đứng yên ở Đô. Kéo nốt màu xanh để xem khoảng cách đổi thì ngón tay đổi thế nào.",
+        "sim": "staff",
+        "config": {
+          "clef": "treble",
+          "low": "C4",
+          "high": "C5",
+          "start": "C4",
+          "from": "C4",
+          "tasks": [
+            {
+              "ask": "Tạo quãng 2, bước liền",
+              "interval": 2
+            },
+            {
+              "ask": "Tạo quãng 3, cách một phím",
+              "interval": 3
+            },
+            {
+              "ask": "Tạo quãng 5, trọn bàn tay",
+              "interval": 5
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nhảy cách một bậc",
+        "text": "Từ dòng sang dòng, hoặc khe sang khe, là bỏ qua một phím.",
+        "drill": "nhay-cach-bac"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m2-02", "m2-03", "m2-04"]
+      }
+    ],
+    "recap": ["Dòng sang khe kế bên: bước liền, quãng 2.", "Dòng sang dòng: nhảy cách, quãng 3."]
+  },
+  {
+    "id": "lien-tieng",
+    "stage": "m2",
+    "title": "Đánh liền tiếng",
+    "goal": "Nốt sau vang lên đúng lúc nốt trước tắt.",
+    "steps": [
+      {
+        "title": "Nhìn tiếng đàn của mình",
+        "text": "Mỗi lần giữ phím hiện thành một vệt. Liền tiếng (legato) là các vệt chạm nhau, không hở.",
+        "sim": "touch",
+        "config": {
+          "notes": ["C4", "D4", "E4", "F4", "G4"],
+          "tasks": [
+            {
+              "ask": "Đánh Đô Rê Mi Fa Sol thật liền tiếng",
+              "touch": "legato"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Hai ngón thay nhau",
+        "text": "Như bước đi: chân này chạm đất rồi chân kia mới nhấc.",
+        "drill": "luan-phien-hai-ngon"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m2-05", "m2-06"]
+      }
+    ],
+    "recap": ["Bấm nốt sau rồi mới nhấc ngón trước.", "Hai nốt giống nhau thì phải nhấc tay để bấm lại."]
+  },
+  {
+    "id": "ngon-yeu",
+    "stage": "m2",
+    "title": "Hai ngón yếu và dấu lặng",
+    "goal": "Ngón 4, 5 đều tiếng với các ngón khác, tay nhấc đúng chỗ nghỉ.",
+    "steps": [
+      {
+        "title": "Đánh thức ngón 4 và 5",
+        "text": "Hai ngón này yếu tự nhiên. Đánh chậm, chỉ động ngón tay, không lắc cổ tay.",
+        "sim": "hand",
+        "config": {
+          "hand": "rh",
+          "keys": ["C4", "D4", "E4", "F4", "G4"],
+          "tasks": [
+            {
+              "ask": "Ngón 4 và 5 thay nhau",
+              "fingers": [4, 5, 4, 5, 4, 5]
+            },
+            {
+              "ask": "Ngón 3, 4, 5 đi về",
+              "fingers": [3, 4, 5, 4, 3, 5, 4, 3]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Bài cho ngón 4 và 5",
+        "text": "Nghe xem tiếng ngón 5 có nhỏ hơn không.",
+        "drill": "ngon-4-5"
+      },
+      {
+        "title": "Nhấc tay ở dấu lặng",
+        "text": "Chỗ trống giữa hai nốt rơi là lúc nhấc tay.",
+        "drill": "lang-den"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m2-10", "m2-12"]
+      }
+    ],
+    "recap": ["Tập ngón yếu chậm, đều, không gồng.", "Gặp dấu lặng thì nhấc hẳn phím lên."]
+  },
+  {
+    "id": "giai-dieu-dau",
+    "stage": "m2",
+    "title": "Giai điệu đầu tiên",
+    "goal": "Nhìn ra các câu lặp lại để chỉ phải tập một nửa bài.",
+    "steps": [
+      {
+        "title": "Bài nhạc có mấy câu khác nhau?",
+        "text": "Mỗi ô là một câu, hình bên trong là giai điệu lên xuống. Bấm vào để nghe.",
+        "sim": "form",
+        "config": {
+          "drill": "giai-dieu-1",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 8
+            },
+            {
+              "letter": "B",
+              "from": 8,
+              "to": 16
+            },
+            {
+              "letter": "A",
+              "from": 16,
+              "to": 24
+            },
+            {
+              "letter": "C",
+              "from": 24,
+              "to": 32
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn hai câu giống hệt nhau",
+              "pick": [0, 2]
+            },
+            {
+              "ask": "Chọn câu nghe đã kết thúc hẳn",
+              "pick": [3]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ tiết tấu của câu",
+        "text": "Gõ đúng nhịp trước, rồi mới thêm nốt.",
+        "rhythm": "cau-tam-phach"
+      },
+      {
+        "title": "Đánh cả bài",
+        "text": "Hai câu giống nhau thì tay đánh y hệt.",
+        "drill": "giai-dieu-1"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m2-11", "m2-13"]
+      }
+    ],
+    "recap": ["Tìm câu lặp lại trước khi tập.", "Bài giọng Đô trưởng thường kết ở Đô."]
+  },
+  {
+    "id": "khoa-fa",
+    "stage": "m3",
+    "title": "Khóa Fa",
+    "goal": "Đọc nốt của tay trái bằng hai mốc: Fa và Đô.",
+    "steps": [
+      {
+        "title": "Mốc mới",
+        "text": "Hai chấm của khóa Fa ôm dòng của nốt Fa 3. Kéo nốt để làm quen vị trí mới.",
+        "sim": "staff",
+        "config": {
+          "clef": "bass",
+          "low": "C3",
+          "high": "C4",
+          "start": "A3",
+          "anchors": ["F3", "C3", "C4"],
+          "tasks": [
+            {
+              "ask": "Đưa nốt về Fa (F3), dòng nằm giữa hai chấm",
+              "note": "F3"
+            },
+            {
+              "ask": "Đưa nốt về Đô thấp (C3)",
+              "note": "C3"
+            },
+            {
+              "ask": "Đưa nốt tới Sol (G3), ngay trên mốc Fa",
+              "note": "G3"
+            },
+            {
+              "ask": "Đưa nốt tới Mi (E3), ngay dưới mốc Fa",
+              "note": "E3"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nhìn nốt, bấm phím",
+        "text": "Cẩn thận: cùng một dòng nhưng khóa Fa đọc khác khóa Sol.",
+        "sim": "read",
+        "config": {
+          "clef": "bass",
+          "notes": ["F3", "G3", "C3", "D3", "E3", "C4"],
+          "hint": "Đếm từ Fa ở giữa hai chấm, hoặc từ Đô thấp."
+        }
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m3-01", "m3-04", "m3-10"]
+      }
+    ],
+    "recap": ["Hai chấm khóa Fa ôm dòng của Fa 3.", "Hai mốc: Fa 3 và Đô 3."],
+    "more": ["doc-khoa-fa"]
+  },
+  {
+    "id": "tay-trai",
+    "stage": "m3",
+    "title": "Tay trái vào thế",
+    "goal": "Ngón út tay trái ở Đô, đánh đều năm nốt.",
+    "steps": [
+      {
+        "title": "Thứ tự ngược lại",
+        "text": "Đi lên từ Đô tới Sol thì tay trái dùng ngón 5 4 3 2 1.",
+        "sim": "hand",
+        "config": {
+          "hand": "lh",
+          "keys": ["G3", "F3", "E3", "D3", "C3"],
+          "tasks": [
+            {
+              "ask": "Đi lên: Đô tới Sol",
+              "fingers": [5, 4, 3, 2, 1]
+            },
+            {
+              "ask": "Đi xuống rồi về giữa",
+              "fingers": [1, 2, 3, 4, 5, 3]
+            },
+            {
+              "ask": "Nhảy cách",
+              "fingers": [5, 3, 4, 2, 3, 1]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tay trái cũng liền tiếng",
+        "text": "Tay trái thường rời rạc hơn tay phải, nhìn vệt để chỉnh.",
+        "sim": "touch",
+        "config": {
+          "notes": ["C3", "D3", "E3", "F3", "G3"],
+          "tasks": [
+            {
+              "ask": "Đánh Đô Rê Mi Fa Sol bằng tay trái, liền tiếng",
+              "touch": "legato"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Bước liền tay trái",
+        "text": "Nhìn nốt rơi, giữ cổ tay yên.",
+        "drill": "tay-trai-buoc-lien"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m3-06", "m3-07"]
+      }
+    ],
+    "recap": ["Thế tay trái: ngón 5 ở Đô 3, ngón 1 ở Sol 3.", "Nốt càng cao thì số ngón tay trái càng nhỏ."],
+    "more": ["tay-trai-cach-bac", "tay-trai-ngon-4-5", "beyer-2"]
+  },
+  {
+    "id": "khuong-kep",
+    "stage": "m3",
+    "title": "Hai khuông gặp nhau",
+    "goal": "Thấy hai khuông là một bản đồ liền mạch, Đô giữa nằm ở giữa.",
+    "steps": [
+      {
+        "title": "Đi từ khuông này sang khuông kia",
+        "text": "Kéo nốt xuyên qua khoảng giữa. Đô giữa là cây cầu nối hai khuông.",
+        "sim": "staff",
+        "config": {
+          "clef": "grand",
+          "low": "C3",
+          "high": "C5",
+          "start": "G4",
+          "anchors": ["C4"],
+          "tasks": [
+            {
+              "ask": "Đưa nốt về Đô giữa (C4)",
+              "note": "C4"
+            },
+            {
+              "ask": "Đi xuống một bậc, sang khuông dưới: Si (B3)",
+              "note": "B3"
+            },
+            {
+              "ask": "Xuống mốc Fa (F3)",
+              "note": "F3"
+            },
+            {
+              "ask": "Lên mốc Sol (G4)",
+              "note": "G4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đọc trên khuông kép",
+        "text": "Nhìn xem nốt ở khuông nào trước, rồi mới đọc tên.",
+        "sim": "read",
+        "config": {
+          "clef": "grand",
+          "notes": ["G4", "F3", "C4", "A3", "E4", "G3"],
+          "hint": "Khuông trên đếm từ Sol, khuông dưới đếm từ Fa."
+        }
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m3-05", "m3-12"]
+      }
+    ],
+    "recap": ["Đô giữa nằm trên dòng kẻ phụ giữa hai khuông.", "Khuông trên cho tay phải, khuông dưới cho tay trái."]
+  },
+  {
+    "id": "tay-trai-hat",
+    "stage": "m3",
+    "title": "Tay trái giữ giai điệu",
+    "goal": "Đánh trọn một bài nhỏ chỉ bằng tay trái.",
+    "steps": [
+      {
+        "title": "Tìm câu lặp lại",
+        "text": "Làm như với tay phải: nghe, so hình, tìm câu giống nhau.",
+        "sim": "form",
+        "config": {
+          "drill": "giai-dieu-tay-trai",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 8
+            },
+            {
+              "letter": "B",
+              "from": 8,
+              "to": 16
+            },
+            {
+              "letter": "A",
+              "from": 16,
+              "to": 24
+            },
+            {
+              "letter": "C",
+              "from": 24,
+              "to": 32
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn hai câu giống hệt nhau",
+              "pick": [0, 2]
+            },
+            {
+              "ask": "Chọn câu kết ở Đô",
+              "pick": [3]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nhảy cách bậc",
+        "text": "Khởi động trước khi vào bài.",
+        "drill": "tay-trai-cach-bac"
+      },
+      {
+        "title": "Đánh cả bài",
+        "text": "Để tiếng đàn liền và đều như tay phải.",
+        "drill": "giai-dieu-tay-trai"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m3-03", "m3-11"]
+      }
+    ],
+    "recap": ["Tay trái thường cần tập nhiều hơn tay phải."],
+    "more": ["tay-trai-ngon-4-5"]
+  },
+  {
+    "id": "soi-guong",
+    "stage": "m4",
+    "title": "Hai tay cùng đi",
+    "goal": "Phân biệt hai kiểu phối hợp: soi gương và song song.",
+    "steps": [
+      {
+        "title": "Bấm một tay, xem tay kia",
+        "text": "Bấm một phím dưới ngón tay, tay còn lại tự đi theo.",
+        "sim": "mirror",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Kiểu soi gương: bấm đủ cả năm ngón",
+              "mode": "mirror"
+            },
+            {
+              "ask": "Chuyển sang song song: bấm đủ cả năm ngón",
+              "mode": "parallel"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Hai tay ngược chiều",
+        "text": "Hai tay dùng cùng số ngón nên đây là kiểu dễ nhất.",
+        "drill": "nghich-huong"
+      },
+      {
+        "title": "Hai tay cùng chiều",
+        "text": "Cùng tên nốt nhưng khác số ngón.",
+        "drill": "beyer-4"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-06", "m4-07"]
+      }
+    ],
+    "recap": ["Soi gương: cùng số ngón, khác tên nốt.", "Song song: cùng tên nốt, số ngón cộng lại bằng 6."],
+    "more": ["beyer-3"]
+  },
+  {
+    "id": "hai-viec",
+    "stage": "m4",
+    "title": "Mỗi tay một việc",
+    "goal": "Tay phải đi giai điệu, tay trái giữ nốt dài và nhỏ hơn.",
+    "steps": [
+      {
+        "title": "Chỉnh to nhỏ từng tay",
+        "text": "Kéo hai thanh trong lúc nhạc chạy. Tai bạn sẽ bám theo tay nào to hơn.",
+        "sim": "balance",
+        "config": {
+          "drill": "ode-to-joy",
+          "tasks": [
+            {
+              "ask": "Cho giai điệu nổi hẳn lên trên phần đệm",
+              "louder": "rh"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tay phải đi, tay trái giữ",
+        "text": "Tay trái bấm rồi giữ trọn bốn phách.",
+        "drill": "beyer-12"
+      },
+      {
+        "title": "Đổi vai",
+        "text": "Giờ tay trái đi, tay phải giữ.",
+        "drill": "beyer-13"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-08", "m4-11"]
+      }
+    ],
+    "recap": ["Giai điệu to hơn phần đệm.", "Ghép hai tay từng hai ô nhịp, chậm hơn lúc tập riêng."],
+    "more": ["beyer-14", "czerny-1"]
+  },
+  {
+    "id": "ode-to-joy",
+    "stage": "m4",
+    "title": "Ode to Joy",
+    "goal": "Bài đầu tiên với cả hai tay.",
+    "steps": [
+      {
+        "title": "Bản đồ bài",
+        "text": "Bốn câu, nhưng chỉ cần tập hai câu rưỡi.",
+        "sim": "form",
+        "config": {
+          "drill": "ode-to-joy",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 8
+            },
+            {
+              "letter": "B",
+              "from": 8,
+              "to": 16
+            },
+            {
+              "letter": "A",
+              "from": 16,
+              "to": 24
+            },
+            {
+              "letter": "C",
+              "from": 24,
+              "to": 32
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn hai câu giống hệt nhau",
+              "pick": [0, 2]
+            },
+            {
+              "ask": "Câu 2 và câu 4 chỉ khác ở cuối. Chọn câu kết ở Đô",
+              "pick": [3]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ nhịp",
+        "text": "Bốn nốt đen đều nhau, rất dễ bị vội ở phách 4.",
+        "rhythm": "nhip-ode"
+      },
+      {
+        "title": "Đánh cả bài",
+        "text": "Chọn Tay phải, rồi Tay trái, sau đó mới tới Hai tay.",
+        "drill": "ode-to-joy"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-13"]
+      }
+    ],
+    "recap": ["Tập từng tay cho chắc rồi mới ghép."],
+    "more": ["mary", "lightly-row"]
+  },
+  {
+    "id": "hop-am",
+    "stage": "m4",
+    "title": "Xếp hợp âm ba nốt",
+    "goal": "Tự dựng được hợp âm trưởng và thứ từ bất kỳ nốt nào.",
+    "steps": [
+      {
+        "title": "Trưởng là 4 rồi 3",
+        "text": "Bật ba phím. Số trên vòng cung là số phím đi qua, đếm cả phím đen.",
+        "sim": "chord",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Dựng Đô trưởng: Đô Mi Sol",
+              "root": "C",
+              "quality": "major"
+            },
+            {
+              "ask": "Dựng Fa trưởng, bắt đầu từ Fa",
+              "root": "F",
+              "quality": "major"
+            },
+            {
+              "ask": "Dựng Sol trưởng, bắt đầu từ Sol",
+              "root": "G",
+              "quality": "major"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Thứ là 3 rồi 4",
+        "text": "Hạ nốt giữa xuống một phím, màu sắc đổi từ sáng sang trầm.",
+        "sim": "chord",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Dựng Đô thứ: hạ nốt giữa của Đô trưởng",
+              "root": "C",
+              "quality": "minor"
+            },
+            {
+              "ask": "Dựng La thứ, bắt đầu từ La",
+              "root": "A",
+              "quality": "minor"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-01", "m4-02", "m4-09"]
+      }
+    ],
+    "recap": ["Trưởng: 4 rồi 3 nửa cung.", "Thứ: 3 rồi 4 nửa cung."]
+  },
+  {
+    "id": "doi-hop-am",
+    "stage": "m4",
+    "title": "Đổi C, F, G7",
+    "goal": "Chuyển ba hợp âm mà tay gần như đứng yên.",
+    "steps": [
+      {
+        "title": "Ngón nào ở lại?",
+        "text": "Giữa hai hợp âm luôn có nốt chung. Giữ nốt đó, chỉ dời ngón còn lại.",
+        "sim": "moves",
+        "config": {
+          "chords": [
+            {
+              "name": "C",
+              "notes": ["C3", "E3", "G3"],
+              "fingers": [5, 3, 1]
+            },
+            {
+              "name": "F",
+              "notes": ["C3", "F3", "A3"],
+              "fingers": [5, 2, 1]
+            },
+            {
+              "name": "G7",
+              "notes": ["B2", "F3", "G3"],
+              "fingers": [5, 2, 1]
+            }
+          ],
+          "path": [0, 1, 0, 2, 0]
+        }
+      },
+      {
+        "title": "Vòng hợp âm",
+        "text": "Ba ngón xuống cùng lúc, tiếng gọn không lệch.",
+        "drill": "hop-am-c-f-g7"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-04", "m4-05", "m4-03"]
+      }
+    ],
+    "recap": ["C sang F: ngón 5 đứng yên ở Đô.", "C sang G7: ngón 1 đứng yên ở Sol."],
+    "more": ["giai-dieu-hop-am"]
+  },
+  {
+    "id": "twinkle",
+    "stage": "m4",
+    "title": "Twinkle Twinkle",
+    "goal": "Ghép giai điệu với ba hợp âm vừa học.",
+    "steps": [
+      {
+        "title": "Bản đồ bài",
+        "text": "Mười hai ô nhịp, nhưng chỉ có ba câu khác nhau.",
+        "sim": "form",
+        "config": {
+          "drill": "twinkle-1",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 8
+            },
+            {
+              "letter": "B",
+              "from": 8,
+              "to": 16
+            },
+            {
+              "letter": "C",
+              "from": 16,
+              "to": 24
+            },
+            {
+              "letter": "C",
+              "from": 24,
+              "to": 32
+            },
+            {
+              "letter": "A",
+              "from": 32,
+              "to": 40
+            },
+            {
+              "letter": "B",
+              "from": 40,
+              "to": 48
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn hai câu giống nhau nằm cạnh nhau",
+              "pick": [2, 3]
+            },
+            {
+              "ask": "Chọn hai câu mở đầu bằng Đô Đô Sol Sol",
+              "pick": [0, 4]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Khởi động: giai điệu trên hợp âm",
+        "text": "Mỗi ô một hợp âm, chưa phải đổi nhanh.",
+        "drill": "giai-dieu-hop-am"
+      },
+      {
+        "title": "Đánh cả bài",
+        "text": "Chỗ khó là đổi hợp âm giữa ô nhịp, tập riêng tay trái trước.",
+        "drill": "twinkle-1"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m4-12", "m4-10"]
+      }
+    ],
+    "recap": ["Phần đệm đổi hợp âm ở phách 1 và phách 3."],
+    "more": ["czerny-32"]
+  },
+  {
+    "id": "nua-cung",
+    "stage": "m5",
+    "title": "Cung và nửa cung",
+    "goal": "Biết vì sao thang Đô trưởng nghe ra \"Đô Rê Mi\".",
+    "steps": [
+      {
+        "title": "Đi theo công thức",
+        "text": "Nửa cung là sang phím sát bên, một cung là hai lần như vậy. Đi đúng công thức là ra thang âm trưởng.",
+        "sim": "scale",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Dựng thang Đô trưởng, bắt đầu từ phím xanh",
+              "root": "C4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Đi từng nửa cung",
+        "text": "Chạm mọi phím, cả trắng lẫn đen.",
+        "drill": "nua-cung"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m5-08", "m5-01"]
+      }
+    ],
+    "recap": ["Nửa cung: phím sát bên, tính cả phím đen.", "Thang trưởng: cung, cung, nửa, cung, cung, cung, nửa."]
+  },
+  {
+    "id": "luon-ngon",
+    "stage": "m5",
+    "title": "Luồn ngón cái",
+    "goal": "Năm ngón đánh được tám nốt mà không đứt tiếng.",
+    "steps": [
+      {
+        "title": "Tay phải đi lên",
+        "text": "Bấm Nốt sau để xem từng bước. Số màu đỏ là chỗ bàn tay phải đổi vị trí.",
+        "sim": "walk",
+        "config": {
+          "hand": "rh",
+          "notes": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"],
+          "fingers": [1, 2, 3, 1, 2, 3, 4, 5]
+        }
+      },
+      {
+        "title": "Tay trái đi lên",
+        "text": "Tay trái ngược lại: ngón 3 vắt qua trên ngón cái.",
+        "sim": "walk",
+        "config": {
+          "hand": "lh",
+          "notes": ["C3", "D3", "E3", "F3", "G3", "A3", "B3", "C4"],
+          "fingers": [5, 4, 3, 2, 1, 3, 2, 1]
+        }
+      },
+      {
+        "title": "Chỉ tập chỗ luồn",
+        "text": "Ngón cái đi sớm, chờ sẵn trên phím mới.",
+        "drill": "luon-ngon-tay-phai"
+      },
+      {
+        "title": "Thang Đô trưởng",
+        "text": "Tay phải trước, tay trái sau, rồi hai tay.",
+        "drill": "thang-am-c"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m5-02", "m5-03", "m5-12"]
+      }
+    ],
+    "recap": ["Tay phải đi lên: 1 2 3 rồi 1 2 3 4 5.", "Tay trái đi lên: 5 4 3 2 1 rồi 3 2 1.", "Cánh tay đi ngang, khuỷu tay không hất ra."],
+    "more": ["luon-ngon-tay-trai"]
+  },
+  {
+    "id": "dau-hoa",
+    "stage": "m5",
+    "title": "Thăng, giáng, bình",
+    "goal": "Đọc đúng ba dấu hóa và biết chúng kéo dài tới đâu.",
+    "steps": [
+      {
+        "title": "Thêm dấu, phím nhảy sang bên",
+        "text": "Thăng là sang phải nửa cung, giáng là sang trái nửa cung.",
+        "sim": "staff",
+        "config": {
+          "clef": "treble",
+          "low": "C4",
+          "high": "C5",
+          "start": "E4",
+          "accidentals": true,
+          "tasks": [
+            {
+              "ask": "Tạo Fa thăng (F♯4)",
+              "note": "F#4"
+            },
+            {
+              "ask": "Tạo Si giáng (B♭4)",
+              "note": "Bb4"
+            },
+            {
+              "ask": "Tạo Rê giáng (D♭4)",
+              "note": "Db4"
+            },
+            {
+              "ask": "Cùng phím đó, viết thành Đô thăng (C♯4)",
+              "note": "C#4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Dấu hóa trong giai điệu",
+        "text": "Dấu hóa có hiệu lực tới hết ô nhịp.",
+        "drill": "dau-hoa"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m5-05", "m5-06", "m5-07"]
+      }
+    ],
+    "recap": ["Dấu hóa giữa bài kéo dài tới vạch nhịp.", "Một phím đen có hai tên."]
+  },
+  {
+    "id": "sol-truong",
+    "stage": "m5",
+    "title": "Thang Sol trưởng",
+    "goal": "Hiểu vì sao giọng Sol cần Fa thăng, rồi chạy được nó.",
+    "steps": [
+      {
+        "title": "Cùng công thức, nốt gốc khác",
+        "text": "Đi đúng công thức từ Sol, tới bậc 7 bạn buộc phải bấm một phím đen.",
+        "sim": "scale",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Dựng thang Sol trưởng",
+              "root": "G4"
+            },
+            {
+              "ask": "Thử thêm Rê trưởng",
+              "root": "D4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Số ngón không đổi",
+        "text": "Thang Sol dùng đúng số ngón của thang Đô.",
+        "sim": "walk",
+        "config": {
+          "hand": "rh",
+          "notes": ["G4", "A4", "B4", "C5", "D5", "E5", "F#5", "G5"],
+          "fingers": [1, 2, 3, 1, 2, 3, 4, 5]
+        }
+      },
+      {
+        "title": "Chạy thang Sol trưởng",
+        "text": "Nhìn hóa biểu: mọi nốt Fa đều là Fa thăng.",
+        "drill": "thang-am-g"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m5-04", "m5-13", "m5-10"]
+      }
+    ],
+    "recap": ["Sol trưởng có một dấu: Fa thăng.", "Hóa biểu áp dụng cho cả bài."]
+  },
+  {
+    "id": "rai-hop-am",
+    "stage": "m5",
+    "title": "Rải hợp âm",
+    "goal": "Bung các nốt hợp âm ra thành một quãng tám.",
+    "steps": [
+      {
+        "title": "Bàn tay mở rộng",
+        "text": "Bốn nốt Đô Mi Sol Đô với ngón 1 2 3 5. Cổ tay đi theo ngón, không căng cứng.",
+        "sim": "walk",
+        "config": {
+          "hand": "rh",
+          "notes": ["C4", "E4", "G4", "C5"],
+          "fingers": [1, 2, 3, 5]
+        }
+      },
+      {
+        "title": "Rải Đô trưởng",
+        "text": "Nghe như hợp âm được tháo ra từng nốt.",
+        "drill": "rai-hop-am-c"
+      },
+      {
+        "title": "Rải Sol trưởng",
+        "text": "Cùng hình tay, dời sang Sol.",
+        "drill": "rai-hop-am-g"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m5-11"]
+      }
+    ],
+    "recap": ["Rải một quãng tám tay phải: 1 2 3 5."]
+  },
+  {
+    "id": "cham-doi",
+    "stage": "m6",
+    "title": "Dấu chấm dôi",
+    "goal": "Một dấu chấm làm nốt dài thêm một nửa.",
+    "steps": [
+      {
+        "title": "Chấm thêm bao nhiêu?",
+        "text": "Phần màu vàng là phần dấu chấm cộng thêm, luôn bằng nửa nốt gốc.",
+        "sim": "length",
+        "config": {
+          "bpm": 76,
+          "tasks": [
+            {
+              "ask": "Tạo nốt dài 3 phách bằng một dấu chấm",
+              "beats": 3,
+              "with": "dot"
+            },
+            {
+              "ask": "Tạo nốt dài 1,5 phách bằng một dấu chấm",
+              "beats": 1.5,
+              "with": "dot"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ráp vào ô nhịp",
+        "text": "Trắng chấm dôi chiếm 3 phách, còn lại đúng một nốt đen.",
+        "sim": "fill",
+        "config": {
+          "time": "4/4",
+          "bpm": 84,
+          "blocks": ["B4h.", "B4h", "B4q"],
+          "tasks": [
+            {
+              "ask": "Trắng chấm dôi rồi nốt đen",
+              "use": ["B4h.", "B4q"],
+              "order": true
+            },
+            {
+              "ask": "Đảo lại: nốt đen rồi trắng chấm dôi",
+              "use": ["B4q", "B4h."],
+              "order": true
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ trắng chấm dôi",
+        "text": "Lỗi hay gặp là vào nốt đen sớm ở phách 3. Hãy đếm đủ tới 4.",
+        "rhythm": "cham-doi-44"
+      },
+      {
+        "title": "Đánh thử",
+        "text": "Giữ phím tới khi nốt rơi chạy hết.",
+        "drill": "cham-doi-44"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m6-01", "m6-10"]
+      }
+    ],
+    "recap": ["Dấu chấm cộng thêm một nửa giá trị nốt.", "Trắng chấm dôi dài 3 phách."],
+    "more": ["beyer-5"]
+  },
+  {
+    "id": "valse",
+    "stage": "m6",
+    "title": "Nhịp ba và điệu valse",
+    "goal": "Nghe ra nhịp 3/4 và đệm được kiểu bùm chách chách.",
+    "steps": [
+      {
+        "title": "Hai, ba hay bốn?",
+        "text": "Xem quả bóng nảy, rồi thử đoán nhịp chỉ bằng tai.",
+        "sim": "pulse",
+        "config": {
+          "bpm": 104,
+          "meters": ["2/4", "3/4", "4/4"],
+          "guess": ["3/4", "4/4", "2/4", "3/4"]
+        }
+      },
+      {
+        "title": "Từ hợp âm khối sang valse",
+        "text": "Nốt trầm ở phách 1, hai nốt trên ở phách 2 và 3.",
+        "sim": "pattern",
+        "config": {
+          "bpm": 104,
+          "patterns": ["block", "waltz"],
+          "guess": ["waltz", "block"]
+        }
+      },
+      {
+        "title": "Gõ nhịp valse",
+        "text": "Phách 1 gõ nặng hơn.",
+        "rhythm": "valse"
+      },
+      {
+        "title": "Đệm valse",
+        "text": "Tập riêng tay trái tới khi không phải nghĩ nữa.",
+        "drill": "valse"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m6-03", "m6-04", "m6-12"]
+      }
+    ],
+    "recap": ["3/4: mạnh, nhẹ, nhẹ.", "Đệm valse: nốt trầm, rồi hai lần nốt trên."],
+    "more": ["beyer-9"]
+  },
+  {
+    "id": "moc-don",
+    "stage": "m6",
+    "title": "Móc đơn: một phách hai nốt",
+    "goal": "Đếm \"1 và 2 và\" thật đều.",
+    "steps": [
+      {
+        "title": "Bật tắt từng ô",
+        "text": "Chữ \"và\" nằm đúng giữa hai phách. Bấm ô để thêm nốt, nghe và xem nốt nhạc đổi theo.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 72,
+          "start": [0, 2, 4, 6],
+          "tasks": [
+            {
+              "ask": "Thêm một nốt vào chữ \"và\" của phách 2",
+              "on": [0, 2, 3, 4, 6]
+            },
+            {
+              "ask": "Bật hết để có tám móc đơn",
+              "on": [0, 1, 2, 3, 4, 5, 6, 7]
+            },
+            {
+              "ask": "Tạo mẫu: đen, đen, rồi bốn móc đơn",
+              "on": [0, 2, 4, 5, 6, 7]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ móc đơn",
+        "text": "Miệng đếm \"1 và 2 và\", tay gõ theo nốt.",
+        "rhythm": "moc-don-1"
+      },
+      {
+        "title": "Xen kẽ móc đơn và nốt đen",
+        "text": "Móc đơn nhẹ tay, không chạy vội.",
+        "drill": "moc-don-den"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m6-05", "m6-06", "m6-07"]
+      }
+    ],
+    "recap": ["Hai móc đơn bằng một nốt đen.", "Nốt thứ hai rơi vào chữ \"và\"."],
+    "more": ["beyer-moc-don", "beyer-45"]
+  },
+  {
+    "id": "nay-tieng",
+    "stage": "m6",
+    "title": "Nảy tiếng",
+    "goal": "Đổi được giữa liền tiếng và nảy tiếng.",
+    "steps": [
+      {
+        "title": "Ngắn và hở",
+        "text": "Chấm nằm trên hoặc dưới nốt nghĩa là nảy (staccato): chạm rồi nhấc ngay.",
+        "sim": "touch",
+        "config": {
+          "notes": ["C4", "D4", "E4", "F4", "G4"],
+          "tasks": [
+            {
+              "ask": "Đánh năm nốt thật nảy",
+              "touch": "staccato"
+            },
+            {
+              "ask": "Đổi lại thành liền tiếng",
+              "touch": "legato"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Czerny cho tay trái nảy",
+        "text": "Cổ tay mềm, mỗi nốt như giọt nước.",
+        "drill": "czerny-32"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m6-02"]
+      }
+    ],
+    "recap": ["Chấm cạnh nốt: dài thêm. Chấm trên hoặc dưới nốt: nảy."]
+  },
+  {
+    "id": "noi-va-luyen",
+    "stage": "m7",
+    "title": "Dấu nối hay dấu luyến?",
+    "goal": "Hai đường cong giống nhau nhưng ý nghĩa khác hẳn.",
+    "steps": [
+      {
+        "title": "Dấu nối cộng độ dài",
+        "text": "Nối hai nốt cùng cao độ: bấm một lần, ngân bằng cả hai.",
+        "sim": "length",
+        "config": {
+          "bpm": 76,
+          "tie": true,
+          "tasks": [
+            {
+              "ask": "Tạo 3 phách bằng dấu nối",
+              "beats": 3,
+              "with": "tie"
+            },
+            {
+              "ask": "Tạo 3 phách bằng dấu chấm",
+              "beats": 3,
+              "with": "dot"
+            },
+            {
+              "ask": "Tạo 1,5 phách bằng dấu nối",
+              "beats": 1.5,
+              "with": "tie"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Dấu luyến gom tiếng",
+        "text": "Đường cong trên các nốt khác nhau nghĩa là đánh liền tiếng trong một hơi.",
+        "sim": "touch",
+        "config": {
+          "notes": ["E4", "D4"],
+          "tasks": [
+            {
+              "ask": "Đánh Mi sang Rê liền tiếng",
+              "touch": "legato"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ dấu nối",
+        "text": "Nốt được nối tới thì không gõ, chỉ đếm.",
+        "rhythm": "dau-noi"
+      },
+      {
+        "title": "Luyến từng đôi nốt",
+        "text": "Nốt đầu thả nặng tay, nốt sau nhấc nhẹ.",
+        "drill": "luyen-hai-not"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-01", "m7-02", "m7-13"]
+      }
+    ],
+    "recap": ["Nối: cùng cao độ, bấm một lần.", "Luyến: khác cao độ, bấm đủ và liền tiếng."],
+    "more": ["beyer-29"]
+  },
+  {
+    "id": "den-cham-doi",
+    "stage": "m7",
+    "title": "Đen chấm dôi",
+    "goal": "Đánh đúng mẫu một phách rưỡi rồi nửa phách.",
+    "steps": [
+      {
+        "title": "Nốt ngắn rơi vào đâu?",
+        "text": "Đen chấm dôi ngân hết chữ \"1 và 2\", móc đơn rơi đúng vào chữ \"và\" của phách 2.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 72,
+          "start": [0, 2, 4, 6],
+          "tasks": [
+            {
+              "ask": "Tạo mẫu: đen chấm dôi, móc đơn, đen, đen",
+              "on": [0, 3, 4, 6]
+            },
+            {
+              "ask": "Lặp mẫu đó ở cả nửa sau ô nhịp",
+              "on": [0, 3, 4, 7]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ đen chấm dôi",
+        "text": "Đếm \"1 và 2 và\", đừng ước chừng.",
+        "rhythm": "den-cham-doi-1"
+      },
+      {
+        "title": "Ode to Joy, tiết tấu thật",
+        "text": "Ô cuối mỗi câu có đen chấm dôi như bản gốc.",
+        "drill": "ode-cham-doi"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-05", "m7-11"]
+      }
+    ],
+    "recap": ["Đen chấm dôi dài một phách rưỡi.", "Móc đơn theo sau rơi vào chữ \"và\"."],
+    "more": ["den-cham-doi"]
+  },
+  {
+    "id": "fa-truong",
+    "stage": "m7",
+    "title": "Thang Fa trưởng",
+    "goal": "Thang duy nhất trong ba thang đầu mà số ngón tay phải đổi.",
+    "steps": [
+      {
+        "title": "Vì sao có Si giáng",
+        "text": "Từ Fa đi đúng công thức, bậc 4 rơi vào phím đen.",
+        "sim": "scale",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Dựng thang Fa trưởng",
+              "root": "F4"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Ngón 4 đón phím đen",
+        "text": "Tay phải đánh bốn ngón rồi mới luồn: 1 2 3 4, 1 2 3 4.",
+        "sim": "walk",
+        "config": {
+          "hand": "rh",
+          "notes": ["F4", "G4", "A4", "Bb4", "C5", "D5", "E5", "F5"],
+          "fingers": [1, 2, 3, 4, 1, 2, 3, 4]
+        }
+      },
+      {
+        "title": "Chạy thang Fa trưởng",
+        "text": "Ngón cái luôn rơi vào phím trắng.",
+        "drill": "thang-am-f"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-03", "m7-04"]
+      }
+    ],
+    "recap": ["Fa trưởng có một dấu: Si giáng.", "Tay phải: 1 2 3 4, 1 2 3 4."]
+  },
+  {
+    "id": "happy-birthday",
+    "stage": "m7",
+    "title": "Happy Birthday",
+    "goal": "Đánh bài bắt đầu từ trước phách 1.",
+    "steps": [
+      {
+        "title": "Bốn câu, một cao trào",
+        "text": "Nhìn hình giai điệu để biết câu nào cao nhất, đó là chỗ đánh to nhất.",
+        "sim": "form",
+        "config": {
+          "drill": "happy-birthday",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 6
+            },
+            {
+              "letter": "A",
+              "from": 6,
+              "to": 12
+            },
+            {
+              "letter": "B",
+              "from": 12,
+              "to": 18
+            },
+            {
+              "letter": "C",
+              "from": 18,
+              "to": 24
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn câu vọt lên cao nhất",
+              "pick": [2]
+            },
+            {
+              "ask": "Chọn hai câu đầu, gần như giống hệt nhau",
+              "pick": [0, 1]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Lấy đà",
+        "text": "Hai móc đơn đầu tiên nằm ở phách 3, chưa phải phách 1.",
+        "rhythm": "lay-da"
+      },
+      {
+        "title": "Đánh cả bài",
+        "text": "Nhấn vào nốt ngay sau vạch nhịp.",
+        "drill": "happy-birthday"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-08"]
+      }
+    ],
+    "recap": ["Ô lấy đà mượn phách của ô cuối bài."]
+  },
+  {
+    "id": "doi-the-tay",
+    "stage": "m7",
+    "title": "Dời thế tay",
+    "goal": "Nhấc cả bàn tay sang chỗ mới mà không hụt nhịp.",
+    "steps": [
+      {
+        "title": "Nhấc, bay, đáp",
+        "text": "Số màu đỏ là lúc cả bàn tay dời đi. Mắt nhìn chỗ đáp trước khi tay tới.",
+        "sim": "walk",
+        "config": {
+          "hand": "rh",
+          "notes": ["C4", "D4", "E4", "G4", "D4", "E4", "F4", "A4"],
+          "fingers": [1, 2, 3, 5, 1, 2, 3, 5],
+          "shifts": [4]
+        }
+      },
+      {
+        "title": "Dời từng bậc",
+        "text": "Mỗi ô nhịp bắt đầu ở một thế tay mới.",
+        "drill": "chuyen-the-tay"
+      }
+    ],
+    "recap": ["Tay phải rời phím sớm một chút để kịp đáp."]
+  },
+  {
+    "id": "hoi-doan",
+    "stage": "m7",
+    "title": "Đường đi của bài",
+    "goal": "Đọc dấu nhắc lại mà không bị lạc.",
+    "steps": [
+      {
+        "title": "Quay lại chỗ nào?",
+        "text": "Bản nhạc không phải lúc nào cũng đọc thẳng một mạch. Bấm các ô nhịp theo đúng thứ tự phải chơi.",
+        "sim": "route",
+        "config": {
+          "tasks": [
+            {
+              "ask": "Gặp dấu nhắc lại (hai chấm): chơi lại đoạn đó một lần",
+              "bars": [
+                {},
+                {},
+                {
+                  "mark": "repeat"
+                },
+                {}
+              ],
+              "order": [0, 1, 2, 0, 1, 2, 3]
+            },
+            {
+              "ask": "Có khung 1 và khung 2: lượt sau bỏ khung 1",
+              "bars": [
+                {},
+                {},
+                {
+                  "volta": 1,
+                  "mark": "repeat"
+                },
+                {
+                  "volta": 2
+                }
+              ],
+              "order": [0, 1, 2, 0, 1, 3]
+            },
+            {
+              "ask": "D.C. al Fine: về đầu bài, chơi tới chữ Fine",
+              "bars": [
+                {},
+                {
+                  "text": "Fine"
+                },
+                {},
+                {
+                  "text": "D.C. al Fine"
+                }
+              ],
+              "order": [0, 1, 2, 3, 0, 1]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Old MacDonald, có nhắc lại",
+        "text": "Hết câu thì quay về đầu và chơi thêm lượt nữa. Để ý Si giáng ở hóa biểu.",
+        "drill": "macdonald"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-06", "m7-07"]
+      }
+    ],
+    "recap": ["Hai chấm cạnh vạch đôi: chơi lại.", "Lượt hai bỏ khung 1, vào khung 2."]
+  },
+  {
+    "id": "romance",
+    "stage": "m7",
+    "title": "Chùm ba và Romance",
+    "goal": "Chia một phách làm ba nốt đều nhau.",
+    "steps": [
+      {
+        "title": "Ba nốt trong một phách",
+        "text": "Mỗi phách giờ có ba ô. So với móc đơn, chùm ba nghe cuộn tròn hơn.",
+        "sim": "grid",
+        "config": {
+          "beats": 3,
+          "split": 3,
+          "bpm": 60,
+          "start": [0, 3, 6],
+          "tasks": [
+            {
+              "ask": "Chia phách 1 thành chùm ba",
+              "on": [0, 1, 2, 3, 6]
+            },
+            {
+              "ask": "Bật cả ô nhịp thành chùm ba",
+              "on": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ chùm ba",
+        "text": "Ba nốt đều tăm tắp, không kéo dài nốt đầu.",
+        "rhythm": "chum-ba"
+      },
+      {
+        "title": "Romance, đoạn Mi thứ",
+        "text": "Tay trái rải chùm ba làm nền, tay phải hát giai điệu.",
+        "drill": "romance"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m7-09", "m7-10"]
+      }
+    ],
+    "recap": ["Chùm ba móc đơn chiếm đúng một phách.", "Mi thứ dùng chung hóa biểu với Sol trưởng."]
+  },
+  {
+    "id": "moc-doi",
+    "stage": "m8",
+    "title": "Móc đôi: một phách bốn nốt",
+    "goal": "Chạy bốn nốt đều trong một phách mà tay vẫn mềm.",
+    "steps": [
+      {
+        "title": "1 e và a",
+        "text": "Một phách chia bốn ô. Bật ô để thấy móc đơn và móc đôi ghép với nhau thế nào.",
+        "sim": "grid",
+        "config": {
+          "beats": 2,
+          "split": 4,
+          "bpm": 60,
+          "start": [0, 4],
+          "tasks": [
+            {
+              "ask": "Phách 1 có bốn móc đôi, phách 2 là nốt đen",
+              "on": [0, 1, 2, 3, 4]
+            },
+            {
+              "ask": "Phách 1: móc đơn rồi hai móc đôi",
+              "on": [0, 2, 3, 4]
+            },
+            {
+              "ask": "Phách 1: hai móc đôi rồi móc đơn",
+              "on": [0, 1, 2, 4]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ móc đôi",
+        "text": "Đọc \"1 e và a\" thành tiếng.",
+        "rhythm": "moc-doi-1"
+      },
+      {
+        "title": "Móc đôi tay phải",
+        "text": "Mỏi là dừng. Đều quan trọng hơn nhanh.",
+        "drill": "moc-doi-tay-phai"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-01", "m8-10", "m8-13"]
+      }
+    ],
+    "recap": ["Một phách có bốn móc đôi.", "Tay cứng lại thì giảm tốc độ."],
+    "more": ["moc-doi-tay-trai", "moc-doi-hai-tay", "moc-doi-cach-bac"]
+  },
+  {
+    "id": "moc-giat",
+    "stage": "m8",
+    "title": "Móc giật",
+    "goal": "Nghe được khác biệt giữa chia đều và chia giật.",
+    "steps": [
+      {
+        "title": "Dài, rồi rất ngắn",
+        "text": "Nốt đầu chiếm ba ô, nốt sau chỉ còn ô \"a\". Nghe như ngựa phi.",
+        "sim": "grid",
+        "config": {
+          "beats": 2,
+          "split": 4,
+          "bpm": 60,
+          "start": [0, 2, 4, 6],
+          "tasks": [
+            {
+              "ask": "Đổi phách 1 từ móc đơn đều sang móc giật",
+              "on": [0, 3, 4, 6]
+            },
+            {
+              "ask": "Đổi nốt cả phách 2",
+              "on": [0, 3, 4, 7]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Gõ móc giật",
+        "text": "Nốt ngắn dính vào nốt sau nó.",
+        "rhythm": "moc-giat-1"
+      },
+      {
+        "title": "Móc giật trong thế tay Đô",
+        "text": "Năm ngón quen thuộc, chỉ khác tiết tấu.",
+        "drill": "moc-giat-nam-ngon"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-02", "m8-03"]
+      }
+    ],
+    "recap": ["Móc đơn chấm dôi chiếm 3/4 phách, móc đôi chiếm 1/4."],
+    "more": ["beyer-88"]
+  },
+  {
+    "id": "alberti",
+    "stage": "m8",
+    "title": "Bốn kiểu đệm",
+    "goal": "Cùng một vòng hợp âm, đổi kiểu đệm là đổi cả tính cách bài.",
+    "steps": [
+      {
+        "title": "Nghe và so sánh",
+        "text": "Đổi kiểu ngay khi nhạc đang chạy. Giai điệu và hợp âm không đổi, chỉ thứ tự nốt đổi.",
+        "sim": "pattern",
+        "config": {
+          "bpm": 92,
+          "patterns": ["block", "broken", "alberti", "waltz"],
+          "guess": ["alberti", "waltz", "block", "broken"]
+        }
+      },
+      {
+        "title": "Alberti",
+        "text": "Thấp, cao, giữa, cao. Ngón cái nhẹ hơn ngón út.",
+        "drill": "alberti"
+      },
+      {
+        "title": "Twinkle với tay trái móc đơn",
+        "text": "Bài cũ, áo mới.",
+        "drill": "twinkle-2"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-04"]
+      }
+    ],
+    "recap": ["Alberti: thấp, cao, giữa, cao."],
+    "more": ["rai-la-thu"]
+  },
+  {
+    "id": "sac-thai",
+    "stage": "m8",
+    "title": "To nhỏ trong câu nhạc",
+    "goal": "Cho câu nhạc biết thở bằng lực ngón tay.",
+    "steps": [
+      {
+        "title": "Vẽ câu nhạc",
+        "text": "Kéo ngang các cột để vẽ độ to của từng nốt, thả tay là nghe được.",
+        "sim": "shape",
+        "config": {
+          "notes": ["C4", "D4", "E4", "F4", "G4", "F4", "E4", "D4"],
+          "bpm": 96,
+          "tasks": [
+            {
+              "ask": "Vẽ to dần (crescendo)",
+              "shape": "up"
+            },
+            {
+              "ask": "Vẽ nhỏ dần (diminuendo)",
+              "shape": "down"
+            },
+            {
+              "ask": "Vẽ phồng ở giữa rồi lắng xuống",
+              "shape": "arch"
+            }
+          ]
+        }
+      },
+      {
+        "title": "Bản đồ Silent Night",
+        "text": "Tìm câu cao nhất, đó là chỗ mở to ra.",
+        "sim": "form",
+        "config": {
+          "drill": "silent-night",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 12
+            },
+            {
+              "letter": "B",
+              "from": 12,
+              "to": 24
+            },
+            {
+              "letter": "C",
+              "from": 24,
+              "to": 36
+            },
+            {
+              "letter": "C",
+              "from": 36,
+              "to": 48
+            },
+            {
+              "letter": "D",
+              "from": 48,
+              "to": 60
+            },
+            {
+              "letter": "E",
+              "from": 60,
+              "to": 72
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Chọn hai câu giống hệt nhau",
+              "pick": [2, 3]
+            },
+            {
+              "ask": "Chọn câu có nốt cao nhất",
+              "pick": [4]
+            }
+          ]
+        }
+      },
+      {
+        "title": "Silent Night",
+        "text": "Đánh nhỏ, mềm, chỉ mở to ở câu 5.",
+        "drill": "silent-night"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-05", "m8-06", "m8-07"]
+      }
+    ],
+    "recap": ["p là nhỏ, f là to, crescendo là to dần.", "Câu nhạc thường to lên về phía nốt cao nhất."]
+  },
+  {
+    "id": "etude",
+    "stage": "m8",
+    "title": "Etude và nhịp 2/4",
+    "goal": "Dùng bài ngắn của Czerny để luyện đúng một kỹ thuật.",
+    "steps": [
+      {
+        "title": "Nghe ra nhịp 2/4",
+        "text": "Hai phách quay vòng nhanh, giống bước đều.",
+        "sim": "pulse",
+        "config": {
+          "bpm": 112,
+          "meters": ["2/4", "3/4", "4/4"],
+          "guess": ["2/4", "3/4", "2/4"]
+        }
+      },
+      {
+        "title": "Nhịp 2/4 nhanh và gọn",
+        "text": "Nốt có chấm thì nảy, móc đơn thì đều.",
+        "drill": "nhip-24"
+      },
+      {
+        "title": "Czerny số 12",
+        "text": "Chạy năm ngón rồi nảy hai nốt cuối, tay trái giữ hợp âm.",
+        "drill": "czerny-12"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-08", "m8-09", "m8-12"]
+      }
+    ],
+    "recap": ["Etude là bài để luyện một kỹ thuật cụ thể."],
+    "more": ["czerny-11"]
+  },
+  {
+    "id": "tot-nghiep",
+    "stage": "m8",
+    "title": "Bài tốt nghiệp",
+    "goal": "Tự mổ xẻ một bài mới rồi đánh trọn cả bài.",
+    "steps": [
+      {
+        "title": "Mổ xẻ bài mới",
+        "text": "Trước khi chạm đàn, hãy tìm câu lặp và chỗ khó.",
+        "sim": "form",
+        "config": {
+          "drill": "we-wish-you",
+          "phrases": [
+            {
+              "letter": "A",
+              "from": 0,
+              "to": 6
+            },
+            {
+              "letter": "A",
+              "from": 6,
+              "to": 12
+            },
+            {
+              "letter": "A",
+              "from": 12,
+              "to": 18
+            },
+            {
+              "letter": "B",
+              "from": 18,
+              "to": 24
+            }
+          ],
+          "tasks": [
+            {
+              "ask": "Ba câu cùng một hình, câu sau cao hơn câu trước. Chọn cả ba",
+              "pick": [0, 1, 2]
+            },
+            {
+              "ask": "Chọn câu kết bài",
+              "pick": [3]
+            }
+          ]
+        }
+      },
+      {
+        "title": "We Wish You a Merry Christmas",
+        "text": "Lấy đà ở phách 3, hợp âm tay trái đổi mỗi ô.",
+        "drill": "we-wish-you"
+      },
+      {
+        "title": "London Bridge",
+        "text": "Mở đầu bằng đen chấm dôi, đệm hợp âm C và G7.",
+        "drill": "london-bridge"
+      },
+      {
+        "title": "Kiểm tra nhanh",
+        "quiz": ["m8-11", "m6-09", "m5-09"]
+      }
+    ],
+    "recap": ["Bài mới nào cũng làm theo thứ tự: tìm câu lặp, gõ tiết tấu, từng tay, ghép hai ô, cả bài."]
+  }
+]

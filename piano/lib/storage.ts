@@ -5,11 +5,9 @@ import type { NoteNames } from './music';
 /** Mọi khóa localStorage của phân hệ này bắt đầu bằng piano_, không đụng tới các môn khác. */
 
 export interface LessonProgress {
-  video?: boolean;
-  hands?: boolean;
-  together?: boolean;
+  /** Các bước đã làm xong, đếm từ 0 */
+  steps: number[];
   done?: boolean;
-  bpm?: number;
   note?: string;
 }
 export interface DrillRecord {
@@ -39,6 +37,8 @@ export interface Settings {
   midiSound: boolean;
   /** Bù trễ khi gõ tiết tấu, mili giây; loa Bluetooth thường trễ 100–250 ms */
   latency: number;
+  /** Cách hiện bài luyện ngón: nốt rơi xuống phím hay bản nhạc */
+  view: 'fall' | 'score';
 }
 
 type Dict<T> = Record<string, T>;
@@ -103,13 +103,12 @@ function createStore<T>(key: string, parse: (raw: unknown) => T) {
 export type Store<T> = ReturnType<typeof createStore<T>>;
 
 export const progressStore = createStore<Dict<LessonProgress>>(
-  'piano_progress',
-  dict((v, code) => {
-    if (!findLesson(code)) return null;
-    const item: LessonProgress = {};
-    for (const flag of ['video', 'hands', 'together', 'done'] as const) if (v[flag] === true) item[flag] = true;
-    const bpm = number(v.bpm, 20, 300);
-    if (bpm) item.bpm = Math.round(bpm);
+  'piano_path',
+  dict((v, id) => {
+    const lesson = findLesson(id);
+    if (!lesson) return null;
+    const item: LessonProgress = { steps: Array.isArray(v.steps) ? lesson.steps.flatMap((_, i) => ((v.steps as unknown[]).includes(i) ? [i] : [])) : [] };
+    if (v.done === true) item.done = true;
     if (typeof v.note === 'string' && v.note) item.note = v.note.slice(0, 5000);
     return item;
   })
@@ -142,6 +141,7 @@ export const settingsStore = createStore<Settings>('piano_settings', (raw) => {
     volume: number(v.volume, 0, 1) ?? 0.8,
     midiSound: v.midiSound !== false,
     latency: number(v.latency, -300, 500) ?? 0,
+    view: v.view === 'score' ? 'score' : 'fall',
   };
 });
 export const lastLessonStore = createStore<string>('piano_last_lesson', (raw) => (typeof raw === 'string' && findLesson(raw) ? raw : ''));
@@ -152,15 +152,23 @@ export function useStore<T>(store: Store<T>): T {
 
 export const updateSettings = (patch: Partial<Settings>) => settingsStore.set((prev) => ({ ...prev, ...patch }));
 
-export function updateProgress(code: string, patch: Partial<LessonProgress>) {
-  progressStore.set((all) => {
-    const next = { ...all[code], ...patch };
-    for (const key of Object.keys(next) as (keyof LessonProgress)[]) if (!next[key]) delete next[key];
-    return { ...all, [code]: next };
-  });
+export function updateProgress(id: string, patch: Partial<LessonProgress>) {
+  progressStore.set((all) => ({ ...all, [id]: { ...(all[id] ?? { steps: [] }), ...patch } }));
+}
+export function finishStep(id: string, step: number) {
+  const steps = progressStore.get()[id]?.steps ?? [];
+  if (!steps.includes(step)) updateProgress(id, { steps: [...steps, step].sort((a, b) => a - b) });
 }
 
-export const countDone = (progress: Dict<LessonProgress>, list = lessons) => list.filter((lesson) => progress[lesson.lessonCode]?.done).length;
+export const countDone = (progress: Dict<LessonProgress>, list = lessons) => list.filter((lesson) => progress[lesson.id]?.done).length;
+
+/** Bài nên mở tiếp: bài đang học dở, hoặc bài chưa xong đầu tiên sau nó */
+export function nextLesson(progress: Dict<LessonProgress>, lastId: string) {
+  const last = findLesson(lastId);
+  if (last && !progress[last.id]?.done) return last;
+  const after = last ? lessons.slice(lessons.indexOf(last) + 1) : lessons;
+  return after.find((lesson) => !progress[lesson.id]?.done) ?? lessons.find((lesson) => !progress[lesson.id]?.done);
+}
 
 // Sao lưu
 
@@ -198,4 +206,6 @@ export function readBackup(text: string): Backup {
 
 export function resetAll() {
   for (const store of STORES) if (store !== (settingsStore as Store<unknown>)) store.reset();
+  // Khóa của bản đầu tiên, khi tiến độ còn tính theo video
+  localStorage.removeItem('piano_progress');
 }

@@ -19,10 +19,12 @@ interface Result {
 type Phase = 'idle' | 'demo' | 'tapping';
 
 const GOOD = 0.07;
+/** Trong bài học, từ mức này là đủ để đi tiếp */
+const PASS = 60;
 const median = (list: number[]) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
 /** Gõ tiết tấu bằng phím Space, chạm màn hình hoặc một phím đàn bất kỳ */
-export function RhythmTrainer({ pattern }: { pattern: RhythmPattern }) {
+export function RhythmTrainer({ pattern, onFinish }: { pattern: RhythmPattern; onFinish?: () => void }) {
   const [bpm, setBpm] = useState(pattern.bpm);
   const [counts, setCounts] = useState(true);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -112,6 +114,7 @@ export function RhythmTrainer({ pattern }: { pattern: RhythmPattern }) {
           const old = all[pattern.id];
           return judged.score > (old?.best ?? 0) || !old ? { ...all, [pattern.id]: { best: judged.score, bpm } } : all;
         });
+        if (judged.score >= PASS) onFinish?.();
       },
       onStop: () => {
         setPhase('idle');

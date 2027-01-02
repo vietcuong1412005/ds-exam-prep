@@ -1,7 +1,8 @@
+import { ChevronDown } from 'lucide-react';
 import { CARD } from '../../../src/components/layout/ui';
-import { drills, lessonNumber, lessonsOf, noteOfLesson, questionsOf, rhythms, stageNumber } from '../../lib/course';
+import { drills, questionsOf, rhythms, stageNumber } from '../../lib/course';
 import { midiOf } from '../../lib/music';
-import { countDone, drillStore, progressStore, quizStore, rhythmStore, useStore } from '../../lib/storage';
+import { drillStore, quizStore, rhythmStore, useStore } from '../../lib/storage';
 import type { Section, Stage } from '../../types';
 import { Keyboard } from '../keyboard/Keyboard';
 import { Prose } from '../Prose';
@@ -9,28 +10,28 @@ import { ExampleScore } from '../staff/ExampleScore';
 import { BookRefs } from './BookRefs';
 import { LinkList } from './LinkList';
 
-/** Bài giảng của một chặng: nhạc lý, mẹo, bài luyện, sách tham khảo */
+/** Sổ tay của một chặng, để tra lại: nhạc lý, mẹo, bài luyện, sách tham khảo */
 export function StagePage({ stage }: { stage: Stage }) {
-  const progress = useStore(progressStore);
   const drillRecords = useStore(drillStore);
   const rhythmRecords = useStore(rhythmStore);
   const answers = useStore(quizStore);
-  const list = lessonsOf(stage.id);
   const questions = questionsOf(stage.id);
   const right = questions.filter((question) => answers[question.id]).length;
   const taps = rhythms.filter((rhythm) => rhythm.stage === stage.id);
 
   return (
     <article>
-      <p className="text-sm text-slate-500 dark:text-slate-400">Chặng {stageNumber(stage.id)}</p>
+      <p className="text-sm text-slate-500 dark:text-slate-400">Sổ tay, chặng {stageNumber(stage.id)}</p>
       <h1 className="mt-1 text-2xl font-bold">{stage.title}</h1>
       <p className="mt-2 text-slate-600 dark:text-slate-400">{stage.lead}</p>
 
-      {stage.sections.map((section) => (
-        <SectionView key={section.title} section={section} />
-      ))}
+      <div className={`${CARD} mt-6 divide-y divide-slate-100 px-5 dark:divide-slate-800`}>
+        {stage.sections.map((section) => (
+          <SectionView key={section.title} section={section} />
+        ))}
+      </div>
 
-      <div className={`${CARD} mt-10 p-5`}>
+      <div className={`${CARD} mt-4 p-5`}>
         <h2 className="text-lg font-semibold">Mẹo luyện tập</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
           {stage.tips.map((tip) => (
@@ -51,13 +52,6 @@ export function StagePage({ stage }: { stage: Stage }) {
         />
       </div>
 
-      <div className={`${CARD} mt-4 px-5 pt-5 pb-2`}>
-        <h2 className="text-lg font-semibold">
-          Video của chặng <span className="font-normal text-slate-500 dark:text-slate-400">({countDone(progress, list)}/{list.length})</span>
-        </h2>
-        <LinkList items={list.map((lesson) => ({ to: `bai/${lesson.lessonCode}`, title: noteOfLesson(lesson).title, detail: `${lessonNumber(lesson)} · ${lesson.duration}`, done: progress[lesson.lessonCode]?.done }))} />
-      </div>
-
       <div className={`${CARD} mt-4 p-5`}>
         <h2 className="mb-4 text-lg font-semibold">Đọc thêm trong sách</h2>
         <BookRefs refs={stage.refs} />
@@ -68,9 +62,12 @@ export function StagePage({ stage }: { stage: Stage }) {
 
 function SectionView({ section }: { section: Section }) {
   return (
-    <section className="mt-9">
-      <h2 className="text-lg font-semibold">{section.title}</h2>
-      <div className="mt-2 space-y-3 leading-relaxed text-slate-700 dark:text-slate-300">
+    <details className="group pb-1">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold">
+        <h2>{section.title}</h2>
+        <ChevronDown className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 dark:text-slate-400" aria-hidden />
+      </summary>
+      <div className="space-y-3 leading-relaxed text-slate-700 dark:text-slate-300">
         {section.body.map((text) => (
           <p key={text}>
             <Prose text={text} />
@@ -109,7 +106,8 @@ function SectionView({ section }: { section: Section }) {
         </div>
       )}
       {section.keys && <KeyFigure notes={section.keys.notes} caption={section.keys.caption} />}
-    </section>
+      <div className="h-5" />
+    </details>
   );
 }
 

@@ -1,7 +1,7 @@
 [
   {
     "id": "m1",
-    "title": "Làm quen phím đàn và nhạc lý nền tảng",
+    "title": "Làm quen phím đàn",
     "lead": "Hết chặng này, bạn tìm được mọi phím trắng, đọc được nốt ở khóa Sol, biết mỗi hình nốt ngân bao lâu và đặt tay đúng chỗ.",
     "sections": [
       {
@@ -178,7 +178,7 @@
   },
   {
     "id": "m2",
-    "title": "Năm nốt đầu tiên, khóa Sol",
+    "title": "Năm nốt tay phải",
     "lead": "Hết chặng này, tay phải đánh trơn tru năm phím từ Đô 4 tới Sol 4 mà không nhìn xuống đàn.",
     "sections": [
       {
@@ -277,7 +277,7 @@
   },
   {
     "id": "m3",
-    "title": "Khóa Fa và tay trái",
+    "title": "Tay trái và khóa Fa",
     "lead": "Hết chặng này, bạn đọc được khóa Fa từ Đô 3 tới Đô 4 và năm ngón tay trái đánh đều nhau.",
     "sections": [
       {
@@ -379,7 +379,7 @@
   },
   {
     "id": "m4",
-    "title": "Ghép hai tay và hợp âm cơ bản",
+    "title": "Ghép hai tay và hợp âm",
     "lead": "Hết chặng này, hai tay làm được hai việc khác nhau và tay trái đệm được ba hợp âm C, F, G7.",
     "sections": [
       {
@@ -521,7 +521,7 @@
   },
   {
     "id": "m5",
-    "title": "Thang âm Đô, Sol trưởng và dấu hóa",
+    "title": "Thang âm và dấu hóa",
     "lead": "Hết chặng này, bạn chạy được một quãng tám thang Đô và Sol trưởng, đọc được mọi dấu hóa.",
     "sections": [
       {
@@ -702,7 +702,7 @@
   },
   {
     "id": "m6",
-    "title": "Dấu chấm dôi và nốt móc đơn",
+    "title": "Chấm dôi, nhịp ba, móc đơn",
     "lead": "Hết chặng này, bạn đếm đúng nốt trắng chấm dôi, đệm được nhịp valse và chia một phách thành hai nốt đều nhau.",
     "sections": [
       {
@@ -838,7 +838,7 @@
   },
   {
     "id": "m7",
-    "title": "Dấu nối, dấu luyến, Fa trưởng và tác phẩm mở rộng",
+    "title": "Bài dài hơn, tay dời chỗ",
     "lead": "Hết chặng này, bạn phân biệt được nối với luyến, chạy được thang Fa trưởng và đánh được bài phải dời tay.",
     "sections": [
       {
@@ -1024,7 +1024,7 @@
   },
   {
     "id": "m8",
-    "title": "Tác phẩm hoàn chỉnh, móc giật, etude và móc đôi",
+    "title": "Móc đôi, sắc thái, bài hoàn chỉnh",
     "lead": "Hết chặng này, bạn đánh trọn một bài có sắc thái, xử lý được móc giật và chạy móc đôi đều ở 60 BPM trở lên.",
     "sections": [
       {

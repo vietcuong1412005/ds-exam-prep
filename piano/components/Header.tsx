@@ -1,21 +1,21 @@
 import { Settings } from 'lucide-react';
 import { CourseMenu, type MenuCourse } from '../../src/components/layout/CourseMenu';
 import { href } from '../lib/route';
-import { lastLessonStore } from '../lib/storage';
 
 const NAV = [
   { id: 'lo-trinh', label: 'Lộ trình', to: '' },
-  { id: 'phong-tap', label: 'Phòng tập', to: 'thi-tau' },
+  { id: 'phong-tap', label: 'Phòng tập', to: 'luyen-ngon' },
   { id: 'trac-nghiem', label: 'Trắc nghiệm', to: 'trac-nghiem' },
+  { id: 'video', label: 'Video', to: 'video' },
 ] as const;
 export type Section = (typeof NAV)[number]['id'] | 'cai-dat';
 
 const HUB_PATH: Record<Exclude<MenuCourse, 'piano'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
 
-/** Thanh trên cùng, cùng kiểu với Header của Study Hub */
-export function Header({ section }: { section: Section }) {
+/** Thanh trên cùng, cùng kiểu với Header của Study Hub; still là không dính theo khi cuộn */
+export function Header({ section, still = false }: { section: Section; still?: boolean }) {
   return (
-    <header className="sticky top-0 z-30 border-b [@media(max-height:500px)]:static border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
+    <header className={`${still ? '' : 'sticky top-0 [@media(max-height:500px)]:static'} z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90`}>
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5">
         <div className="flex min-h-10 items-center gap-2 lg:flex-1">
           <CourseMenu
@@ -34,9 +34,9 @@ export function Header({ section }: { section: Section }) {
           {NAV.map(({ id, label, to }) => (
             <a
               key={id}
-              href={href(id === 'phong-tap' && lastLessonStore.get() ? `thi-tau/${lastLessonStore.get()}` : to)}
+              href={href(to)}
               aria-current={section === id ? 'page' : undefined}
-              className={`flex flex-1 items-center justify-center rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:flex-initial ${
+              className={`flex flex-1 items-center justify-center rounded-lg px-2 py-1.5 text-sm sm:px-3 font-semibold whitespace-nowrap transition lg:flex-initial ${
                 section === id
                   ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'

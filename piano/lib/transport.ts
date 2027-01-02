@@ -12,7 +12,7 @@ const AHEAD_HIDDEN = 1.5;
 export interface Cue {
   beat: number;
   click?: ClickKind;
-  notes?: { midi: number; beats: number }[];
+  notes?: { midi: number; beats: number; velocity?: number }[];
 }
 
 export interface TransportOptions {
@@ -58,6 +58,12 @@ export class Transport {
     return this.anchorTime + ((beat - this.anchorBeat) * 60) / this.bpm;
   }
 
+  /** Phách người học đang nghe, có phần lẻ */
+  get beat() {
+    const ctx = audio();
+    return this.anchorBeat + ((ctx.currentTime - (ctx.outputLatency || 0) - this.anchorTime) * this.bpm) / 60;
+  }
+
   setBpm(bpm: number) {
     if (bpm === this.bpm) return;
     const last = this.pending.at(-1);
@@ -80,7 +86,7 @@ export class Transport {
       const time = this.timeOf(cue.beat);
       if (time > now + ahead) break;
       if (cue.click) playClick(cue.click, time);
-      for (const note of cue.notes ?? []) playNote(note.midi, time, (note.beats * 60) / this.bpm);
+      for (const note of cue.notes ?? []) playNote(note.midi, time, (note.beats * 60) / this.bpm, note.velocity);
       // Giữ mốc theo phách vừa hẹn để đổi tốc độ giữa chừng không bị nhảy
       this.anchorTime = time;
       this.anchorBeat = cue.beat;

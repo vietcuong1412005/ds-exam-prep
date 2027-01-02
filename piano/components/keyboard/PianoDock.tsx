@@ -2,17 +2,20 @@ import type { ReactNode } from 'react';
 import { Usb } from 'lucide-react';
 import { connectMidi, useComputerKeyboard, useMidi } from '../../lib/input';
 import { settingsStore, updateSettings, useStore } from '../../lib/storage';
-import { Keyboard, type KeyMark } from './Keyboard';
+import { Keyboard, type KeyGeometry, type KeyMark } from './Keyboard';
 
 interface PianoDockProps {
   marks?: ReadonlyMap<number, KeyMark>;
   low?: number;
+  high?: number;
+  /** Hình vẽ ngay trên phím, như nốt rơi */
+  above?: (geometry: KeyGeometry) => ReactNode;
   /** Dòng nhắc nằm ngay trên phím, luôn nhìn thấy khi bản nhạc dài */
   children?: ReactNode;
 }
 
 /** Đàn ảo dính ở cuối màn hình, dùng chung cho thị tấu, luyện ngón và đàn tự do */
-export function PianoDock({ marks, low, children }: PianoDockProps) {
+export function PianoDock({ marks, low, high, above, children }: PianoDockProps) {
   useComputerKeyboard();
   const { keyLabels, computerKeys } = useStore(settingsStore);
 
@@ -23,7 +26,7 @@ export function PianoDock({ marks, low, children }: PianoDockProps) {
           {children}
         </div>
       )}
-      <Keyboard marks={marks} low={low} />
+      <Keyboard marks={marks} low={low} high={high} above={above} />
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
         <Toggle label="Tên nốt" checked={keyLabels} onChange={(value) => updateSettings({ keyLabels: value })} />
         <span className="hidden sm:block">

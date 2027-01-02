@@ -4,12 +4,13 @@ import { BUTTON, CARD, Segmented } from '../../../src/components/layout/ui';
 import { useNotePress } from '../../lib/input';
 import { buildTimeline, type Hands } from '../../lib/notation.js';
 import { midiOf, nameOf, noteLabel } from '../../lib/music';
-import { drillStore, settingsStore, useStore } from '../../lib/storage';
+import { drillStore, settingsStore, updateSettings, useStore } from '../../lib/storage';
 import type { Drill } from '../../types';
 import type { KeyMark } from '../keyboard/Keyboard';
 import { PianoDock } from '../keyboard/PianoDock';
 import { Score, type NoteState } from '../staff/Score';
 import { BpmControl } from './Bpm';
+import { FallingNotes } from './FallingNotes';
 import { useScorePlayer } from './useScorePlayer';
 
 interface Attempt {
@@ -26,14 +27,14 @@ interface Attempt {
 const FRESH: Attempt = { index: 0, hit: [], missed: [], wrong: null, startedAt: 0, endedAt: 0 };
 
 /** Luyện một bài: bấm đúng nốt mới đi tiếp, hoặc nghe mẫu có tô sáng */
-export function DrillPlayer({ drill }: { drill: Drill }) {
+export function DrillPlayer({ drill, onFinish }: { drill: Drill; onFinish?: () => void }) {
   const both = Boolean(drill.rh && drill.lh);
   const [hands, setHands] = useState<Hands>('both');
   const [bpm, setBpm] = useState(drill.bpm);
   const [click, setClick] = useState(true);
   const [attempt, setAttempt] = useState(FRESH);
   const latest = useRef(FRESH);
-  const { noteNames } = useStore(settingsStore);
+  const { noteNames, view } = useStore(settingsStore);
   const record = useStore(drillStore)[drill.id];
   const player = useScorePlayer(drill);
 
@@ -78,8 +79,9 @@ export function DrillPlayer({ drill }: { drill: Drill }) {
         }
       }
       setAttempt(latest.current);
+      if (latest.current.index >= events.length) onFinish?.();
     },
-    [events, drill.id]
+    [events, drill.id, onFinish]
   );
   useNotePress(player.playing ? null : onPress);
 
@@ -112,7 +114,16 @@ export function DrillPlayer({ drill }: { drill: Drill }) {
   return (
     <div>
       <div className={`${CARD} p-4 sm:p-5`}>
-        <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className={`flex flex-wrap items-center gap-3 ${view === 'score' ? 'mb-4' : ''}`}>
+          <Segmented
+            label="Cách xem"
+            value={view}
+            options={[
+              { value: 'fall', label: 'Nốt rơi' },
+              { value: 'score', label: 'Bản nhạc' },
+            ]}
+            onChange={(value) => updateSettings({ view: value })}
+          />
           {both && (
             <Segmented
               label="Chọn tay"
@@ -146,9 +157,17 @@ export function DrillPlayer({ drill }: { drill: Drill }) {
           />
         </div>
 
-        <Score score={drill} states={states} label={`Bản nhạc ${drill.title}`} />
+        {view === 'score' && <Score score={drill} states={states} label={`Bản nhạc ${drill.title}`} />}
       </div>
-      <PianoDock marks={marks} low={lowOctave(lowest)}>
+      <PianoDock
+        marks={marks}
+        low={lowOctave(lowest)}
+        above={
+          view === 'fall'
+            ? (geometry) => <FallingNotes key={`${drill.id}${hands}`} geometry={geometry} events={events} index={attempt.index} missed={attempt.missed} playing={player.playing} beatNow={player.beatNow} />
+            : undefined
+        }
+      >
         {player.playing ? (
           <p>Đang đánh mẫu ở {bpm} BPM.</p>
         ) : finished ? (
