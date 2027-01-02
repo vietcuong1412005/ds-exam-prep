@@ -195,7 +195,7 @@ export function App() {
         activeCourse={page ? null : activeCourse}
         place={lesson && { href: `#/${lesson.path}`, title: lesson.title }}
         onCourseChange={(course) => {
-          if (course === 'piano') window.location.assign('./piano/');
+          if (course === 'piano' || course === 'guitar') window.location.assign(`./${course}/`);
           // Đang ở Cài đặt mà chọn lại môn cũ thì về đúng bài đang học
           else if (page && course === activeCourse) closePage();
           else navigate(COURSE_PATH[course]);

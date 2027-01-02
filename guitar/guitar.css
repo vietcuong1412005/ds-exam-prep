@@ -1,0 +1,35 @@
+@import "../src/index.css";
+
+/* Giữ nguyên vị trí cuộn do guitar/lib/route.ts đặt, không trượt từ từ khi đổi trang */
+html {
+  scroll-behavior: auto;
+}
+
+/* Vòng sáng lan ra từ nốt vừa gảy */
+.guitar-ring {
+  animation: guitar-ring 0.5s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes guitar-ring {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Dây rung sau khi gảy */
+.guitar-string {
+  animation: guitar-string 0.45s linear;
+}
+@keyframes guitar-string {
+  0%, 100% { transform: translateY(0); }
+  10%, 40%, 70% { transform: translateY(1.6px); }
+  25%, 55%, 85% { transform: translateY(-1.4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guitar-ring, .guitar-string { animation-duration: 0.01s; }
+}

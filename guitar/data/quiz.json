@@ -1,0 +1,1166 @@
+{
+  "topics": [
+    { "id": "ky-hieu", "title": "Ký hiệu hợp âm" },
+    { "id": "pop", "title": "Vòng hợp âm pop" },
+    { "id": "blues", "title": "12 ô blues" },
+    { "id": "jazz", "title": "ii – V – I và voicing jazz" },
+    { "id": "can-dan", "title": "Cần đàn và âm giai" },
+    { "id": "nhip", "title": "Tay phải và tiết tấu" }
+  ],
+  "questions": [
+    {
+      "id": "c01",
+      "topic": "ky-hieu",
+      "question": "Hợp âm ba trưởng khác hợp âm ba thứ ở nốt nào?",
+      "options": ["Bậc 3", "Bậc 5", "Bậc 7", "Nốt gốc"],
+      "answer": 0,
+      "explain": "Hạ bậc 3 nửa cung là từ trưởng sang thứ: C E G thành C E♭ G.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["C", "Cm"]
+    },
+    {
+      "id": "c02",
+      "topic": "ky-hieu",
+      "question": "Hợp âm C giảm (C°) gồm những nốt nào?",
+      "options": ["C E♭ G", "C E♭ G♭", "C E G♯", "C E G♭"],
+      "answer": 1,
+      "explain": "Giảm là hai quãng 3 thứ chồng lên nhau: 1 ♭3 ♭5.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Cdim"]
+    },
+    {
+      "id": "c03",
+      "topic": "ky-hieu",
+      "question": "Ký hiệu C+ gồm những nốt nào?",
+      "options": ["C E G A", "C E♭ G♭", "C F G", "C E G♯"],
+      "answer": 3,
+      "explain": "Dấu cộng là tăng: bậc 3 trưởng, bậc 5 thăng.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Caug"]
+    },
+    {
+      "id": "c04",
+      "topic": "ky-hieu",
+      "question": "Bản nhạc chỉ ghi chữ C. Đó là hợp âm gì?",
+      "options": ["C thứ, ba nốt", "C bảy, bốn nốt", "C trưởng, ba nốt", "Chỉ một nốt C trầm"],
+      "answer": 2,
+      "explain": "Không ghi gì thêm thì hiểu là hợp âm ba trưởng.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["C"]
+    },
+    {
+      "id": "c05",
+      "topic": "ky-hieu",
+      "question": "C7 gồm những nốt nào?",
+      "options": ["C E G B♭", "C E G B", "C E♭ G B♭", "C E G A"],
+      "answer": 0,
+      "explain": "Số 7 đứng một mình là bậc 7 thứ, tức là B♭.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["C7"]
+    },
+    {
+      "id": "c06",
+      "topic": "ky-hieu",
+      "question": "Cmaj7 khác C7 ở nốt nào?",
+      "options": ["Bậc 3 là E♭, không phải E", "Bậc 7 là B, không phải B♭", "Bậc 5 là G♯, không phải G", "Có thêm bậc 9 là D"],
+      "answer": 1,
+      "explain": "Chữ maj chỉ nói về bậc 7. Hợp âm ba bên dưới vẫn là C trưởng.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cmaj7", "C7"]
+    },
+    {
+      "id": "c07",
+      "topic": "ky-hieu",
+      "question": "Trong ký hiệu Cm7, chữ m nói về bậc nào?",
+      "options": ["Cả bậc 3 và bậc 7", "Bậc 5", "Bậc 3", "Bậc 7"],
+      "answer": 2,
+      "explain": "Bậc 7 mặc định đã là thứ, nên chữ m chỉ còn nói về bậc 3.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cm7"]
+    },
+    {
+      "id": "c08",
+      "topic": "ky-hieu",
+      "question": "Ký hiệu nào cùng nghĩa với Cm7♭5?",
+      "options": ["C°7", "C+7", "Cm(maj7)", "Cø7"],
+      "answer": 3,
+      "explain": "ø là nửa giảm: hợp âm ba giảm với bậc 7 thứ.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cm7b5"]
+    },
+    {
+      "id": "c09",
+      "topic": "ky-hieu",
+      "question": "C°7 và Cø7 khác nhau ở bậc nào?",
+      "options": ["Bậc 7", "Bậc 5", "Bậc 3", "Nốt gốc"],
+      "answer": 0,
+      "explain": "C°7 có bậc 7 giảm (B𝄫, kêu như A). Cø7 có bậc 7 thứ (B♭).",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cdim7", "Cm7b5"]
+    },
+    {
+      "id": "c10",
+      "topic": "ky-hieu",
+      "question": "C9 gồm những nốt nào?",
+      "options": ["C E G D", "C E G B D", "C E G B♭ D", "C E G A D"],
+      "answer": 2,
+      "explain": "Ghi 9 là đã gồm cả bậc 7 thứ.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["C9"]
+    },
+    {
+      "id": "c11",
+      "topic": "ky-hieu",
+      "question": "Cadd9 khác C9 ở điểm nào?",
+      "options": ["Chỉ khác cách viết", "Cadd9 không có bậc 7", "Cadd9 không có bậc 3", "Cadd9 dùng bậc 9 giáng"],
+      "answer": 1,
+      "explain": "Add là chỉ thêm đúng bậc đó vào hợp âm ba.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Cadd9", "C9"]
+    },
+    {
+      "id": "c12",
+      "topic": "ky-hieu",
+      "question": "Csus4 thay bậc nào của hợp âm bằng bậc 4?",
+      "options": ["Bậc 7", "Nốt gốc", "Bậc 5", "Bậc 3"],
+      "answer": 3,
+      "explain": "Bậc 3 bị treo lại, nên hợp âm không trưởng cũng không thứ.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Csus4", "C"]
+    },
+    {
+      "id": "c13",
+      "topic": "ky-hieu",
+      "question": "Bản nhạc ghi Csus, không kèm số. Nên bấm gì?",
+      "options": ["C5", "Cadd9", "Csus4", "Csus2"],
+      "answer": 2,
+      "explain": "Sus không kèm số thì hiểu là sus4.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Csus4"]
+    },
+    {
+      "id": "c14",
+      "topic": "ky-hieu",
+      "question": "D/F♯ nghĩa là gì?",
+      "options": ["Hợp âm D, nốt trầm F♯", "Chọn D hoặc F♯", "Đánh D rồi sang F♯", "Hợp âm F♯, nốt trầm D"],
+      "answer": 0,
+      "explain": "Trước dấu gạch là hợp âm, sau dấu gạch là nốt trầm.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["D", "D/F#"]
+    },
+    {
+      "id": "c15",
+      "topic": "ky-hieu",
+      "question": "Nốt sau dấu gạch chéo có phải luôn thuộc hợp âm không?",
+      "options": ["Có, luôn là nốt gốc", "Không, có thể là nốt ngoài", "Có, bậc 3 hoặc bậc 5", "Có, luôn là bậc 3"],
+      "answer": 1,
+      "explain": "Am/G có nốt trầm G, không nằm trong A C E.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["Am", "Am/G"]
+    },
+    {
+      "id": "c16",
+      "topic": "ky-hieu",
+      "question": "Theo cách ghi, G13 kéo theo những bậc nào?",
+      "options": ["11 và 13, không có 9", "9 và 13, không có 7", "Chỉ bậc 13", "7, 9, 11 và 13"],
+      "answer": 3,
+      "explain": "Số lớn nhất kéo theo các bậc mở rộng dưới nó. Khi bấm thật thì bỏ bớt cho gọn.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["G13"]
+    },
+    {
+      "id": "c17",
+      "topic": "ky-hieu",
+      "question": "Trong C7♯9, nốt ♯9 là nốt nào?",
+      "options": ["G♯", "D♭", "D", "D♯"],
+      "answer": 3,
+      "explain": "Bậc 9 của C là D, thăng lên thành D♯.",
+      "source": "Open Music Theory, Triads và Chord Symbols",
+      "play": ["C7#9"]
+    },
+    {
+      "id": "c18",
+      "topic": "ky-hieu",
+      "question": "Cma7, Cmaj7 và CΔ7 khác nhau thế nào?",
+      "options": ["Khác nhau ở thế bấm", "Chỉ là ba cách viết", "Khác nhau ở bậc 5", "Khác nhau ở bậc 7"],
+      "answer": 1,
+      "explain": "Mỗi sách một kiểu viết, đều là C E G B.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cmaj7"]
+    },
+    {
+      "id": "c19",
+      "topic": "ky-hieu",
+      "question": "Trong giọng trưởng, hai bậc nào cho hợp âm maj7?",
+      "options": ["ii và vi", "IV và V", "I và IV", "I và V"],
+      "answer": 2,
+      "explain": "Ở giọng C là Cmaj7 và Fmaj7.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Cmaj7", "Fmaj7"]
+    },
+    {
+      "id": "c20",
+      "topic": "ky-hieu",
+      "question": "Hợp âm bảy dựng trên bậc vii của giọng C trưởng là gì?",
+      "options": ["Bm7♭5", "B°7", "Bm7", "B7"],
+      "answer": 0,
+      "explain": "B D F A: hợp âm ba giảm với bậc 7 thứ.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Bm7b5"]
+    },
+    {
+      "id": "c21",
+      "topic": "ky-hieu",
+      "question": "Các bậc ii, iii và vi của giọng trưởng cho loại hợp âm bảy nào?",
+      "options": ["m7♭5", "7", "m7", "maj7"],
+      "answer": 2,
+      "explain": "Ở giọng C là Dm7, Em7, Am7.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["Dm7", "Em7", "Am7"]
+    },
+    {
+      "id": "c22",
+      "topic": "ky-hieu",
+      "question": "Trong giọng trưởng, loại hợp âm bảy nào chỉ có ở bậc V?",
+      "options": ["Trưởng bảy (maj7)", "Thứ bảy (m7)", "Giảm bảy (°7)", "Bảy át (7)"],
+      "answer": 3,
+      "explain": "Vì vậy chỉ cần nghe một hợp âm bảy át là đoán được giọng.",
+      "source": "Open Music Theory, Seventh Chords",
+      "play": ["G7", "C"]
+    },
+    {
+      "id": "p01",
+      "topic": "pop",
+      "question": "Doo-wop là vòng nào?",
+      "options": ["I – vi – IV – V", "i – ♭VII – ♭VI – V", "IV – V – vi – I", "I – V – vi – IV"],
+      "answer": 0,
+      "explain": "Ở giọng C là C – Am – F – G, rất phổ biến trong pop thập niên 1950 và 1960.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["C", "Am", "F", "G"]
+    },
+    {
+      "id": "p02",
+      "topic": "pop",
+      "question": "Ở giọng G, vòng G – D – Em – C là vòng nào?",
+      "options": ["Doo-wop", "Singer/songwriter", "Hopscotch", "Puff"],
+      "answer": 1,
+      "explain": "G là I, D là V, Em là vi, C là IV.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["G", "D", "Em", "C"]
+    },
+    {
+      "id": "p03",
+      "topic": "pop",
+      "question": "Nốt gốc trong vòng hopscotch di chuyển thế nào?",
+      "options": ["Lên hai bước rồi nhảy", "Xuống từng quãng 5", "Qua lại hai nốt", "Xuống từng bước"],
+      "answer": 0,
+      "explain": "IV – V – vi là hai bước liền, rồi nhảy về I.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["F", "G", "Am", "C"]
+    },
+    {
+      "id": "p04",
+      "topic": "pop",
+      "question": "Vì sao vòng Bm – G – D – A nghe nước đôi?",
+      "options": ["Không có hợp âm thứ nào", "Các hợp âm thuộc nhiều giọng", "Không có hợp âm trưởng nào", "D và Bm đều có thể là chủ âm"],
+      "answer": 3,
+      "explain": "Hai giọng D trưởng và B thứ dùng chung bốn hợp âm này. Despacito là ví dụ.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["Bm", "G", "D", "A"]
+    },
+    {
+      "id": "p05",
+      "topic": "pop",
+      "question": "Double plagal là vòng nào?",
+      "options": ["V – IV – I", "♭VII – IV – I", "ii – V – I", "IV – iv – I"],
+      "answer": 1,
+      "explain": "Hai lần IV về I nối nhau: ♭VII là IV của IV.",
+      "source": "Open Music Theory, Pop Schemas, Blues-based schemas",
+      "play": ["C", "G", "D"]
+    },
+    {
+      "id": "p06",
+      "topic": "pop",
+      "question": "Ở giọng E, vòng ♭VI – ♭III – ♭VII – IV – I là những hợp âm nào?",
+      "options": ["C♯m – G♯m – D – A – E", "A – E – B – F♯ – E", "C – G – D – A – E", "C – G – D – B – E"],
+      "answer": 2,
+      "explain": "Đây là vòng của Hey Joe.",
+      "source": "Open Music Theory, Pop Schemas, Blues-based schemas",
+      "play": ["C", "G", "D", "A", "E"]
+    },
+    {
+      "id": "p07",
+      "topic": "pop",
+      "question": "Trong chuỗi C – G – D – A – E, mỗi gốc sau cách gốc trước bao nhiêu?",
+      "options": ["Cao hơn một quãng 5", "Thấp hơn một quãng 3", "Cao hơn một cung", "Thấp hơn một quãng 5"],
+      "answer": 0,
+      "explain": "Mỗi cặp là một lần IV về I: C là IV của G, G là IV của D.",
+      "source": "Open Music Theory, Pop Schemas, Blues-based schemas",
+      "play": ["C", "G", "D", "A", "E"]
+    },
+    {
+      "id": "p08",
+      "topic": "pop",
+      "question": "Ở giọng C, vòng F – Fm – C nghe như tiếng thở dài nhờ đường đi nào?",
+      "options": ["C – B – A", "A – A♭ – G", "E – F – G", "F – E – D"],
+      "answer": 1,
+      "explain": "Bậc 6 hạ nửa cung rồi xuống bậc 5.",
+      "source": "Open Music Theory, Pop Schemas, Blues-based schemas",
+      "play": ["F", "Fm", "C"]
+    },
+    {
+      "id": "p09",
+      "topic": "pop",
+      "question": "Kiểu lặp I – IV ở giọng A dùng hai hợp âm nào?",
+      "options": ["A và G", "A và E", "A và D", "Am và D"],
+      "answer": 2,
+      "explain": "D là bậc IV của A. Soul Man và In the Midnight Hour đi theo kiểu này.",
+      "source": "Open Music Theory, Pop Schemas, Blues-based schemas",
+      "play": ["A", "D", "A", "D"]
+    },
+    {
+      "id": "p10",
+      "topic": "pop",
+      "question": "Vòng lament ở giọng La thứ là gì?",
+      "options": ["Am – D – Am – D", "Am – Dm – G – C", "Am – F – C – G", "Am – G – F – E"],
+      "answer": 3,
+      "explain": "i – ♭VII – ♭VI – V, như trong Sultans of Swing.",
+      "source": "Open Music Theory, Pop Schemas, Classical schemas",
+      "play": ["Am", "G", "F", "E"]
+    },
+    {
+      "id": "p11",
+      "topic": "pop",
+      "question": "Nốt trầm của vòng lament đi thế nào?",
+      "options": ["Nhảy từng quãng 4", "Lên từng bậc tới bậc 5", "Xuống từng bậc tới bậc 5", "Đứng yên ở nốt gốc"],
+      "answer": 2,
+      "explain": "Ở La thứ: A, G, F, E.",
+      "source": "Open Music Theory, Pop Schemas, Classical schemas",
+      "play": ["Am", "G", "F", "E"]
+    },
+    {
+      "id": "p12",
+      "topic": "pop",
+      "question": "Am – Dm – G – C thuộc vòng nào?",
+      "options": ["Doo-wop", "Hopscotch", "Lament", "Vòng quãng 5"],
+      "answer": 3,
+      "explain": "Mỗi gốc thấp hơn gốc trước một quãng 5.",
+      "source": "Open Music Theory, Pop Schemas, Classical schemas",
+      "play": ["Am", "Dm", "G", "C"]
+    },
+    {
+      "id": "p13",
+      "topic": "pop",
+      "question": "Vòng puff mở đầu bằng ba hợp âm nào?",
+      "options": ["I – ii – V", "I – iii – IV", "I – IV – V", "I – vi – IV"],
+      "answer": 1,
+      "explain": "Ở giọng C là C – Em – F.",
+      "source": "Open Music Theory, Pop Schemas, Puff schemas",
+      "play": ["C", "Em", "F"]
+    },
+    {
+      "id": "p14",
+      "topic": "pop",
+      "question": "G – B – C – Cm khác vòng puff gốc ở chỗ nào?",
+      "options": ["III trưởng, thêm iv thứ", "Đảo vị trí III và IV", "Bỏ hợp âm I", "Thay IV bằng V"],
+      "answer": 0,
+      "explain": "B trưởng làm tai chờ Em, nhưng lại tới C. Đây là vòng của Creep.",
+      "source": "Open Music Theory, Pop Schemas, Puff schemas",
+      "play": ["G", "B", "C", "Cm"]
+    },
+    {
+      "id": "p15",
+      "topic": "pop",
+      "question": "Subtonic shuttle qua lại giữa hai hợp âm nào?",
+      "options": ["i và IV", "I và ♭VII", "I và V", "I và IV"],
+      "answer": 1,
+      "explain": "Ở giọng A là A và G, màu Mixolydian.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["A", "G", "A", "G"]
+    },
+    {
+      "id": "p16",
+      "topic": "pop",
+      "question": "Trong giọng La thứ, hợp âm nào cho biết đang là Dorian?",
+      "options": ["D trưởng", "E thứ", "D thứ", "F trưởng"],
+      "answer": 0,
+      "explain": "D trưởng chứa F♯, bậc 6 trưởng của A.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["Am", "D", "Am", "D"]
+    },
+    {
+      "id": "p17",
+      "topic": "pop",
+      "question": "Lydian khác gam trưởng ở bậc nào?",
+      "options": ["Bậc 7 giáng", "Bậc 3 giáng", "Bậc 6 giáng", "Bậc 4 thăng"],
+      "answer": 3,
+      "explain": "Vì vậy hợp âm II của Lydian là trưởng.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["D", "E", "D", "E"]
+    },
+    {
+      "id": "p18",
+      "topic": "pop",
+      "question": "Mixolydian khác gam trưởng ở bậc nào?",
+      "options": ["Bậc 2 giáng", "Bậc 4 thăng", "Bậc 7 giáng", "Bậc 6 giáng"],
+      "answer": 2,
+      "explain": "Vì vậy có hợp âm ♭VII trưởng thay cho vii°.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["A", "G", "A", "G"]
+    },
+    {
+      "id": "p19",
+      "topic": "pop",
+      "question": "F – G – Am ở cuối câu, hay gặp trong nhạc phim và game, gọi là gì?",
+      "options": ["Plagal sigh", "Aeolian cadence", "Lydian shuttle", "Turnaround"],
+      "answer": 1,
+      "explain": "♭VI – ♭VII – i: hai bước đi lên rồi tới đích.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["F", "G", "Am"]
+    },
+    {
+      "id": "p20",
+      "topic": "pop",
+      "question": "Chủ âm vắng mặt (absent tonic) là gì?",
+      "options": ["Nghe ra giọng, không có hợp âm I", "I luôn ở thế đảo", "I chỉ có ở điệp khúc", "Bài không thuộc giọng nào"],
+      "answer": 0,
+      "explain": "Các hợp âm khác đủ gợi ra giọng dù I không vang lên. Last Friday Night là ví dụ.",
+      "source": "Open Music Theory, Pop Schemas, Fragile, absent, and emergent tonics"
+    },
+    {
+      "id": "p21",
+      "topic": "pop",
+      "question": "Chủ âm nổi dần (emergent tonic) là gì?",
+      "options": ["I xuất hiện ở mọi ô nhịp", "Không bao giờ có I", "Để dành I tới điệp khúc", "Đổi giọng ở đoạn cuối"],
+      "answer": 2,
+      "explain": "Phiên khúc tránh I, nên tới điệp khúc I nghe rất đã.",
+      "source": "Open Music Theory, Pop Schemas, Fragile, absent, and emergent tonics"
+    },
+    {
+      "id": "p22",
+      "topic": "pop",
+      "question": "i – ♭VII – ♭VI – ♭VII ở giọng La thứ là gì?",
+      "options": ["Am – G – F – E", "Am – C – F – G", "Am – F – G – Am", "Am – G – F – G"],
+      "answer": 3,
+      "explain": "Aeolian shuttle: đi xuống rồi quay lên, không có E trưởng.",
+      "source": "Open Music Theory, Pop Schemas, Modal schemas",
+      "play": ["Am", "G", "F", "G"]
+    },
+    {
+      "id": "p23",
+      "topic": "pop",
+      "question": "Nghe hợp âm ngay trước I là V. Vòng đó nhiều khả năng là gì?",
+      "options": ["Singer/songwriter", "Hopscotch", "Doo-wop", "Double plagal"],
+      "answer": 2,
+      "explain": "Singer/songwriter vào I từ IV, hopscotch nhảy từ vi.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["C", "Am", "F", "G", "C"]
+    },
+    {
+      "id": "p24",
+      "topic": "pop",
+      "question": "Trong doo-wop, thay IV bằng hợp âm nào thì vẫn giữ được màu?",
+      "options": ["iii", "ii", "V", "♭VII"],
+      "answer": 1,
+      "explain": "ii và IV chung hai nốt. Ở giọng C: D F A và F A C.",
+      "source": "Open Music Theory, Pop Schemas, Four-chord schemas",
+      "play": ["C", "Am", "Dm", "G"]
+    },
+    {
+      "id": "b01",
+      "topic": "blues",
+      "question": "Ba câu của 12 ô blues là gì?",
+      "options": ["I I I I, V V I I, IV V I I", "I I V V, IV IV I I, V V I I", "I IV V I, I IV V I, I IV V I", "I I I I, IV IV I I, V IV I I"],
+      "answer": 3,
+      "explain": "Câu 1 đứng yên, câu 2 lên IV, câu 3 đi V, IV rồi về.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["A7", "A7", "A7", "A7", "D7", "D7", "A7", "A7", "E7", "D7", "A7", "A7"]
+    },
+    {
+      "id": "b02",
+      "topic": "blues",
+      "question": "Blues giọng A dùng ba hợp âm nào?",
+      "options": ["A7, D7, E7", "A7, E7, B7", "Amaj7, Dmaj7, E7", "Am7, D7, G7"],
+      "answer": 0,
+      "explain": "I, IV, V đều là bảy át.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["A7", "D7", "E7"]
+    },
+    {
+      "id": "b03",
+      "topic": "blues",
+      "question": "Ô 9 và ô 10 của khung blues cơ bản là gì?",
+      "options": ["V rồi I", "V rồi IV", "IV rồi V", "ii rồi V"],
+      "answer": 1,
+      "explain": "Đi ngược với thói quen của nhạc cổ điển, nơi IV đứng trước V.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["E7", "D7", "A7", "A7"]
+    },
+    {
+      "id": "b04",
+      "topic": "blues",
+      "question": "Quick change trong blues là gì?",
+      "options": ["Lên IV ngay ở ô 2", "Bỏ bớt ô 12", "Đổi giọng ở ô 5", "Chơi nhanh gấp đôi ở ô 9"],
+      "answer": 0,
+      "explain": "Câu 1 thành I IV I I.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["A7", "D7", "A7", "A7"]
+    },
+    {
+      "id": "b05",
+      "topic": "blues",
+      "question": "Turnaround của 12 ô blues dùng để làm gì?",
+      "options": ["Mở đầu bài", "Báo hiệu đổi giọng", "Kéo về đầu vòng sau", "Chuyển sang IV ở ô 5"],
+      "answer": 2,
+      "explain": "Nó nằm ở hai ô cuối, thường kết bằng V.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["A7", "E7", "A7"]
+    },
+    {
+      "id": "b06",
+      "topic": "blues",
+      "question": "Hợp âm I của blues lạ ở chỗ nào so với giọng trưởng?",
+      "options": ["I là hợp âm thứ", "I luôn ở thế đảo", "I không có bậc 5", "I là bảy át"],
+      "answer": 3,
+      "explain": "Bảy át bình thường chỉ ở bậc V. Trong blues cả I và IV đều dùng.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["A7", "D7"]
+    },
+    {
+      "id": "b07",
+      "topic": "blues",
+      "question": "Blues thứ giọng A: hợp âm i và iv là gì?",
+      "options": ["A7 và D7", "Amaj7 và Dm7", "Am7 và Dm7", "Am7 và D7"],
+      "answer": 2,
+      "explain": "Cả hai đều là thứ bảy.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["Am7", "Dm7", "Am7"]
+    },
+    {
+      "id": "b08",
+      "topic": "blues",
+      "question": "Jazz blues thường thay V – IV ở câu cuối bằng gì?",
+      "options": ["ii – V", "I – vi", "♭VI – V", "IV – I"],
+      "answer": 0,
+      "explain": "Ở giọng F: Gm7 – C7 rồi về F7.",
+      "source": "Open Music Theory, Jazz, Blues Harmony",
+      "play": ["Gm7", "C7", "F7"]
+    },
+    {
+      "id": "b09",
+      "topic": "blues",
+      "question": "Âm giai blues La gồm những nốt nào?",
+      "options": ["A B C♯ E F♯", "A C D E G", "A B C D E F G", "A C D E♭ E G"],
+      "answer": 3,
+      "explain": "Pentatonic thứ thêm nốt blue, nằm giữa bậc 4 và bậc 5.",
+      "source": "Open Music Theory, Jazz, Blues Melodies and the Blues Scale"
+    },
+    {
+      "id": "b10",
+      "topic": "blues",
+      "question": "Lời blues theo dạng AAB nghĩa là gì?",
+      "options": ["Hai câu hỏi khác nhau, một câu kết", "Một câu, lặp lại, rồi câu đáp", "Hai ô giọng A, một ô giọng B", "Hai phiên khúc, một điệp khúc"],
+      "answer": 1,
+      "explain": "Mỗi câu ứng với bốn ô.",
+      "source": "Open Music Theory, Jazz, Blues Harmony"
+    },
+    {
+      "id": "b11",
+      "topic": "blues",
+      "question": "Chơi theo lối hỏi – đáp trong blues là làm gì?",
+      "options": ["Chừa chỗ sau mỗi câu để đáp lại", "Chỉ đánh ở ô 11 và 12", "Lặp một nốt suốt câu", "Đánh liên tục không nghỉ"],
+      "answer": 0,
+      "explain": "Giọng hát hỏi, guitar đáp vào chỗ trống.",
+      "source": "Open Music Theory, Jazz, Blues Melodies and the Blues Scale"
+    },
+    {
+      "id": "b12",
+      "topic": "blues",
+      "question": "Blues 16 ô thường dài thêm 4 ô ở đâu?",
+      "options": ["Lặp lại hai ô IV", "Thêm bốn ô V ở cuối", "Lặp lại bốn ô I đầu", "Thêm bốn ô nghỉ"],
+      "answer": 2,
+      "explain": "Phần I đầu bài dài gấp đôi, phần sau giữ nguyên.",
+      "source": "Open Music Theory, Pop Schemas, Introduction"
+    },
+    {
+      "id": "j01",
+      "topic": "jazz",
+      "question": "ii – V – I ở giọng C là gì?",
+      "options": ["Dm7 – F7 – Cmaj7", "Dm7 – G7 – Cmaj7", "Em7 – A7 – Cmaj7", "Fmaj7 – G7 – Cmaj7"],
+      "answer": 1,
+      "explain": "Ba loại hợp âm lần lượt là m7, 7, maj7.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Dm7", "G7", "Cmaj7"]
+    },
+    {
+      "id": "j02",
+      "topic": "jazz",
+      "question": "ii – V – I ở giọng B♭ là gì?",
+      "options": ["Cm7 – E♭7 – B♭maj7", "Dm7 – G7 – B♭maj7", "C7 – F7 – B♭maj7", "Cm7 – F7 – B♭maj7"],
+      "answer": 3,
+      "explain": "Bậc 2 của B♭ là C, bậc 5 là F.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Cm7", "F7", "Bbmaj7"]
+    },
+    {
+      "id": "j03",
+      "topic": "jazz",
+      "question": "Trong ii – V – i giọng thứ, hợp âm ii là loại nào?",
+      "options": ["7", "maj7", "m7♭5", "m7"],
+      "answer": 2,
+      "explain": "Ở La thứ: Bm7♭5 – E7 – Am7.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Bm7b5", "E7", "Am7"]
+    },
+    {
+      "id": "j04",
+      "topic": "jazz",
+      "question": "Hai bậc nào đủ để nghe ra loại của một hợp âm bảy?",
+      "options": ["Bậc 5 và bậc 9", "Gốc và bậc 9", "Gốc và bậc 5", "Bậc 3 và bậc 7"],
+      "answer": 3,
+      "explain": "Bậc 3 cho biết trưởng hay thứ, bậc 7 cho biết maj7 hay 7.",
+      "source": "Open Music Theory, Jazz, Jazz Voicings"
+    },
+    {
+      "id": "j05",
+      "topic": "jazz",
+      "question": "Thiếu ngón để bấm đủ nốt, nên bỏ bậc nào trước?",
+      "options": ["Bậc 5", "Bậc 9 có ghi trong ký hiệu", "Bậc 7", "Bậc 3"],
+      "answer": 0,
+      "explain": "Bậc 5 đúng hầu như không đổi màu hợp âm.",
+      "source": "Open Music Theory, Jazz, Jazz Voicings",
+      "play": ["C9"]
+    },
+    {
+      "id": "j06",
+      "topic": "jazz",
+      "question": "Từ Dm7 sang G7, nốt C (bậc 7 của Dm7) nên đi đâu?",
+      "options": ["Lên D", "Xuống B", "Xuống A", "Giữ nguyên"],
+      "answer": 1,
+      "explain": "Bậc 7 xuống nửa cung thành bậc 3 của hợp âm sau.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Dm7", "G7"]
+    },
+    {
+      "id": "j07",
+      "topic": "jazz",
+      "question": "Từ Dm7 sang G7, nốt F (bậc 3 của Dm7) nên đi đâu?",
+      "options": ["Giữ nguyên", "Xuống E", "Lên G", "Lên F♯"],
+      "answer": 0,
+      "explain": "F cũng là bậc 7 của G7.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Dm7", "G7"]
+    },
+    {
+      "id": "j08",
+      "topic": "jazz",
+      "question": "Giữ bậc 9 của ii sang hợp âm V thì nó thành bậc mấy?",
+      "options": ["Bậc 3", "Bậc 5", "Bậc 13", "Bậc 9"],
+      "answer": 2,
+      "explain": "Nốt E là bậc 9 của Dm và bậc 13 của G.",
+      "source": "Open Music Theory, Jazz, Jazz Voicings",
+      "play": ["Dm9", "G13", "Cmaj9"]
+    },
+    {
+      "id": "j09",
+      "topic": "jazz",
+      "question": "Chơi cùng người đánh bass, vì sao guitar có thể bỏ nốt gốc?",
+      "options": ["Gốc làm sai loại hợp âm", "Bass đã chơi nốt gốc", "Gốc không thuộc hợp âm", "Gốc luôn chói tai"],
+      "answer": 1,
+      "explain": "Tay bạn rảnh để thêm bậc 9, 13.",
+      "source": "Open Music Theory, Jazz, Jazz Voicings"
+    },
+    {
+      "id": "j10",
+      "topic": "jazz",
+      "question": "Xếp nốt trong hợp âm thế nào thì nghe thoáng?",
+      "options": ["Dưới dày, trên thưa", "Dồn hết xuống trầm", "Mọi nốt cách đều nhau", "Dưới thưa, trên dày"],
+      "answer": 3,
+      "explain": "Nốt trầm đứng sát nhau nghe đục.",
+      "source": "Open Music Theory, Jazz, Jazz Voicings",
+      "play": ["Cmaj9"]
+    },
+    {
+      "id": "j11",
+      "topic": "jazz",
+      "question": "Hợp âm thay tritone của G7 là gì?",
+      "options": ["A♭7", "D♭7", "D7", "F7"],
+      "answer": 1,
+      "explain": "D♭ cách G đúng ba cung.",
+      "source": "Open Music Theory, Jazz, Substitutions",
+      "play": ["Dm7", "Db7", "Cmaj7"]
+    },
+    {
+      "id": "j12",
+      "topic": "jazz",
+      "question": "Vì sao D♭7 thay được cho G7?",
+      "options": ["Chung cả bốn nốt", "Cùng thuộc giọng C trưởng", "Chung cặp bậc 3 và bậc 7", "Chung nốt gốc"],
+      "answer": 2,
+      "explain": "Cả hai đều chứa F và B (viết là C♭ trong D♭7), chỉ đổi vai cho nhau.",
+      "source": "Open Music Theory, Jazz, Substitutions",
+      "play": ["G7", "Db7"]
+    },
+    {
+      "id": "j13",
+      "topic": "jazz",
+      "question": "Sau khi thay tritone, nốt trầm của ii – V – I giọng C đi thế nào?",
+      "options": ["D – D♭ – C", "D – G – C", "D – E♭ – C", "D – F – C"],
+      "answer": 0,
+      "explain": "Xuống từng nửa cung.",
+      "source": "Open Music Theory, Jazz, Substitutions",
+      "play": ["Dm7", "Db7", "Cmaj7"]
+    },
+    {
+      "id": "j14",
+      "topic": "jazz",
+      "question": "V7/ii ở giọng C là hợp âm nào?",
+      "options": ["D7", "E7", "G7", "A7"],
+      "answer": 3,
+      "explain": "ii là Dm, và V của D là A.",
+      "source": "Open Music Theory, Jazz, Embellishing Chords",
+      "play": ["Cmaj7", "A7", "Dm7", "G7"]
+    },
+    {
+      "id": "j15",
+      "topic": "jazz",
+      "question": "Turnaround I – vi – ii – V ở giọng C là gì?",
+      "options": ["Cmaj7 – Am7 – Dm7 – G7", "Cmaj7 – Am7 – Fmaj7 – C7", "Cmaj7 – Em7 – Am7 – G7", "Cmaj7 – Fmaj7 – Dm7 – G7"],
+      "answer": 0,
+      "explain": "G7 ở cuối kéo về Cmaj7 của vòng sau.",
+      "source": "Open Music Theory, Jazz, ii–V–I",
+      "play": ["Cmaj7", "Am7", "Dm7", "G7"]
+    },
+    {
+      "id": "j16",
+      "topic": "jazz",
+      "question": "Dm7♭5 – G7♭9 – Cmaj7 đổi màu bằng cách nào?",
+      "options": ["Thay tritone", "Chuyển sang giọng F", "Thêm hợp âm giảm chung nốt", "Mượn từ giọng C thứ"],
+      "answer": 3,
+      "explain": "A♭ trong hai hợp âm đầu là của C thứ.",
+      "source": "Open Music Theory, Jazz, Substitutions",
+      "play": ["Dm7b5", "G7b9", "Cmaj7"]
+    },
+    {
+      "id": "j17",
+      "topic": "jazz",
+      "question": "Đi từ C°7 về Cmaj7, nốt nào đứng yên?",
+      "options": ["E", "G", "C", "B"],
+      "answer": 2,
+      "explain": "Vì vậy gọi là giảm bảy chung nốt.",
+      "source": "Open Music Theory, Jazz, Embellishing Chords",
+      "play": ["Cmaj7", "Cdim7", "Cmaj7"]
+    },
+    {
+      "id": "j18",
+      "topic": "jazz",
+      "question": "Âm giai nào thường đi với hợp âm V7?",
+      "options": ["Dorian", "Mixolydian", "Lydian", "Locrian"],
+      "answer": 1,
+      "explain": "Gam trưởng với ♭7, trùng với bậc 7 của hợp âm.",
+      "source": "Open Music Theory, Jazz, Chord-Scale Theory",
+      "play": ["G7"]
+    },
+    {
+      "id": "j19",
+      "topic": "jazz",
+      "question": "Âm giai nào thường đi với hợp âm ii7?",
+      "options": ["Phrygian", "Ionian", "Mixolydian", "Dorian"],
+      "answer": 3,
+      "explain": "Ở giọng C: D Dorian, cùng bảy nốt với C trưởng.",
+      "source": "Open Music Theory, Jazz, Chord-Scale Theory",
+      "play": ["Dm7"]
+    },
+    {
+      "id": "j20",
+      "topic": "jazz",
+      "question": "Khi ứng tấu, nên đặt nốt hợp âm vào đâu?",
+      "options": ["Phách mạnh", "Nốt cuối bài", "Giữa hai phách", "Chỗ nào cũng như nhau"],
+      "answer": 0,
+      "explain": "Nốt ngoài hợp âm đi ngang qua ở chỗ yếu.",
+      "source": "Open Music Theory, Jazz, Chord-Scale Theory"
+    },
+    {
+      "id": "j21",
+      "topic": "jazz",
+      "question": "Âm giai nào thường đi với hợp âm m7♭5 ở bậc vii?",
+      "options": ["Phrygian", "Locrian", "Dorian", "Aeolian"],
+      "answer": 1,
+      "explain": "Đó là điệu thức duy nhất có bậc 5 giáng.",
+      "source": "Open Music Theory, Jazz, Chord-Scale Theory",
+      "play": ["Bm7b5"]
+    },
+    {
+      "id": "n01",
+      "topic": "can-dan",
+      "question": "Năm hình CAGED là gì?",
+      "options": ["Năm giọng dễ bấm nhất", "Năm vòng hợp âm của nhạc pop", "Năm thế mở C A G E D đem dời đi", "Năm ngón của tay trái"],
+      "answer": 2,
+      "explain": "Mỗi thế mở thành một hình dời được dọc cần đàn.",
+      "source": "Trang tự soạn",
+      "play": ["C", "A", "G", "E", "D"]
+    },
+    {
+      "id": "n02",
+      "topic": "can-dan",
+      "question": "Hình E dời lên 3 ngăn là hợp âm gì?",
+      "options": ["F♯", "A", "F", "G"],
+      "answer": 3,
+      "explain": "E, F, F♯, G: mỗi ngăn nửa cung.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n03",
+      "topic": "can-dan",
+      "question": "Hình A dời lên 3 ngăn là hợp âm gì?",
+      "options": ["C", "C♯", "D", "B"],
+      "answer": 0,
+      "explain": "A, B♭, B, C.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n04",
+      "topic": "can-dan",
+      "question": "Hợp âm C, đi từ hình C lên phía thân đàn thì gặp hình nào tiếp theo?",
+      "options": ["Hình G", "Hình E", "Hình A", "Hình D"],
+      "answer": 2,
+      "explain": "Thứ tự đúng như chữ CAGED, hết D lại tới C.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n05",
+      "topic": "can-dan",
+      "question": "Nốt gốc của thế G mở (320003) nằm ở những dây nào?",
+      "options": ["Dây 4 và 2", "Dây 6, 3 và 1", "Dây 5 và 3", "Dây 5 và 2"],
+      "answer": 1,
+      "explain": "Dây 6 ngăn 3, dây 3 buông, dây 1 ngăn 3.",
+      "source": "Trang tự soạn",
+      "play": ["G"]
+    },
+    {
+      "id": "n06",
+      "topic": "can-dan",
+      "question": "Bậc 3 của thế E mở (022100) nằm ở đâu?",
+      "options": ["Dây 3, ngăn 1", "Dây 1, buông", "Dây 4, ngăn 2", "Dây 5, ngăn 2"],
+      "answer": 0,
+      "explain": "Đó là G♯. Nhấc ngón này lên là thành Em.",
+      "source": "Trang tự soạn",
+      "play": ["E", "Em"]
+    },
+    {
+      "id": "n07",
+      "topic": "can-dan",
+      "question": "Pentatonic La thứ gồm những nốt nào?",
+      "options": ["A C D E♭ G", "A B D E G", "A B C♯ E F♯", "A C D E G"],
+      "answer": 3,
+      "explain": "1 ♭3 4 5 ♭7.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n08",
+      "topic": "can-dan",
+      "question": "Pentatonic Đô trưởng có cùng năm nốt với pentatonic nào?",
+      "options": ["Sol thứ", "Mi thứ", "La thứ", "Đô thứ"],
+      "answer": 2,
+      "explain": "C D E G A và A C D E G.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n09",
+      "topic": "can-dan",
+      "question": "Dây 6, ngăn 5 là nốt gì?",
+      "options": ["B♭", "A", "B", "G"],
+      "answer": 1,
+      "explain": "Bằng cao độ với dây 5 buông.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n10",
+      "topic": "can-dan",
+      "question": "Dây 5, ngăn 3 là nốt gì?",
+      "options": ["B♭", "D", "C", "B"],
+      "answer": 2,
+      "explain": "A, B♭, B, C.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n11",
+      "topic": "can-dan",
+      "question": "Dây 1 buông (E) kêu giống hệt chỗ nào?",
+      "options": ["Dây 4, ngăn 2", "Dây 2, ngăn 5", "Dây 3, ngăn 7", "Dây 2, ngăn 4"],
+      "answer": 1,
+      "explain": "Dây 4 ngăn 2 cũng là E nhưng thấp hơn một quãng tám.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n12",
+      "topic": "can-dan",
+      "question": "Bỏ bậc 4 và bậc 7 khỏi gam trưởng thì còn lại gì?",
+      "options": ["Pentatonic trưởng", "Pentatonic thứ", "Âm giai blues", "Mixolydian"],
+      "answer": 0,
+      "explain": "Còn 1 2 3 5 6.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n13",
+      "topic": "can-dan",
+      "question": "Nhạc viết cho guitar kêu thế nào so với nốt ghi?",
+      "options": ["Thấp hơn một quãng 5", "Cao hơn một quãng tám", "Đúng như nốt ghi", "Thấp hơn một quãng tám"],
+      "answer": 3,
+      "explain": "Nhờ vậy cả sáu dây nằm gọn trên một khuông khóa Sol.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n14",
+      "topic": "can-dan",
+      "question": "Câu solo nên kết vào nốt nào để nghe khớp nhất?",
+      "options": ["Nốt gốc của giọng", "Nốt của hợp âm đang vang", "Nốt cao nhất của khung", "Nốt blue"],
+      "answer": 1,
+      "explain": "Bậc 3 của hợp âm là chỗ đậu nghe rõ màu nhất.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n15",
+      "topic": "can-dan",
+      "question": "Trên cùng một dây, quãng 3 trưởng là mấy ngăn?",
+      "options": ["5 ngăn", "3 ngăn", "2 ngăn", "4 ngăn"],
+      "answer": 3,
+      "explain": "Mỗi ngăn nửa cung, quãng 3 trưởng là 4 nửa cung.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n16",
+      "topic": "can-dan",
+      "question": "Lật ngược quãng 3 thứ thì được quãng nào?",
+      "options": ["Quãng 7 thứ", "Quãng 5 đúng", "Quãng 6 trưởng", "Quãng 6 thứ"],
+      "answer": 2,
+      "explain": "Hai quãng cộng lại đủ 12 nửa cung: 3 và 9.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n17",
+      "topic": "can-dan",
+      "question": "Quãng nào chia đôi quãng tám và nghe căng nhất?",
+      "options": ["Ba cung (tritone)", "Quãng 4 đúng", "Quãng 5 đúng", "Quãng 6 thứ"],
+      "answer": 0,
+      "explain": "6 nửa cung, đúng một nửa của 12.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "n18",
+      "topic": "can-dan",
+      "question": "Quãng 5 đúng là mấy nửa cung?",
+      "options": ["8", "6", "5", "7"],
+      "answer": 3,
+      "explain": "Từ nốt gốc lên bậc 5, như dây 6 ngăn 3 và dây 5 ngăn 5.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r01",
+      "topic": "nhip",
+      "question": "Trong ký hiệu tay phải, p là ngón nào?",
+      "options": ["Ngón trỏ", "Ngón cái", "Ngón giữa", "Ngón út"],
+      "answer": 1,
+      "explain": "p là pulgar, ngón cái trong tiếng Tây Ban Nha.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r02",
+      "topic": "nhip",
+      "question": "i, m, a lần lượt là những ngón nào?",
+      "options": ["Trỏ, giữa, áp út", "Giữa, trỏ, áp út", "Trỏ, áp út, út", "Cái, trỏ, giữa"],
+      "answer": 0,
+      "explain": "índice, medio, anular.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r03",
+      "topic": "nhip",
+      "question": "Ở thế C mở, vì sao p bắt đầu từ dây 5?",
+      "options": ["Dây 6 quá căng", "i cần dùng dây 6", "Nốt gốc C nằm ở dây 5", "Dây 5 kêu to hơn"],
+      "answer": 2,
+      "explain": "Ngón cái đi tìm nốt gốc. Sang G7 thì gốc ở dây 6.",
+      "source": "Trang tự soạn",
+      "play": ["C", "G7"]
+    },
+    {
+      "id": "r04",
+      "topic": "nhip",
+      "question": "Khi nào nên tăng tốc độ tập?",
+      "options": ["Khi vừa nhớ mẫu", "Mỗi ngày, kể cả còn vấp", "Khi tay bắt đầu mỏi", "Khi đã đều và sạch"],
+      "answer": 3,
+      "explain": "Tập nhanh lúc còn vấp là tập luôn chỗ vấp.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r05",
+      "topic": "nhip",
+      "question": "Chùm ba là gì?",
+      "options": ["Ba nốt đều nhau trong một phách", "Ba nốt, nốt đầu dài gấp đôi", "Ba phách trong một ô", "Ba nốt chơi cùng lúc"],
+      "answer": 0,
+      "explain": "Đếm một-la-li, hai-la-li.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r06",
+      "topic": "nhip",
+      "question": "Ở 60 BPM, đánh bốn nốt một phách là mấy nốt mỗi giây?",
+      "options": ["2", "1", "4", "8"],
+      "answer": 2,
+      "explain": "60 BPM là mỗi giây một phách.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r07",
+      "topic": "nhip",
+      "question": "Một phách 16 nốt đếm thế nào?",
+      "options": ["1 & 2 &", "1 e & a", "1 la li", "1 2 3 4"],
+      "answer": 1,
+      "explain": "Bốn nốt trong một phách, & nằm đúng giữa.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r08",
+      "topic": "nhip",
+      "question": "Hai nốt móc đơn swing chia phách gần với tỉ lệ nào?",
+      "options": ["4 : 1", "2 : 1", "1 : 2", "1 : 1"],
+      "answer": 1,
+      "explain": "Nốt đầu dài gấp đôi nốt sau, như chùm ba bỏ nốt giữa.",
+      "source": "Open Music Theory, Jazz, Swing Rhythms"
+    },
+    {
+      "id": "r09",
+      "topic": "nhip",
+      "question": "Nhạc càng nhanh thì swing thường thay đổi thế nào?",
+      "options": ["Nốt sau dài hơn nốt đầu", "Lệch nhiều hơn", "Không đổi", "Gần thẳng hơn"],
+      "answer": 3,
+      "explain": "Ở tốc độ cao hai nốt gần như đều nhau.",
+      "source": "Open Music Theory, Jazz, Swing Rhythms"
+    },
+    {
+      "id": "r10",
+      "topic": "nhip",
+      "question": "Đảo phách là gì?",
+      "options": ["Nhấn vào chỗ vốn yếu", "Lặp lại một ô nhịp", "Chơi chậm dần", "Đổi từ 4/4 sang 3/4"],
+      "answer": 0,
+      "explain": "Ví dụ nhấn vào & thay vì vào phách.",
+      "source": "Open Music Theory, Jazz, Swing Rhythms"
+    },
+    {
+      "id": "r11",
+      "topic": "nhip",
+      "question": "Backbeat nhấn vào phách nào của nhịp 4/4?",
+      "options": ["Cả bốn phách", "Chỉ phách 1", "2 và 4", "1 và 3"],
+      "answer": 2,
+      "explain": "Đó là chỗ của trống snare hoặc hi-hat.",
+      "source": "Open Music Theory, Jazz, Swing Rhythms"
+    },
+    {
+      "id": "r12",
+      "topic": "nhip",
+      "question": "Khi quạt 16 nốt, tay phải chuyển động thế nào?",
+      "options": ["Chỉ khi có nốt", "Dừng ở mỗi phách", "Chỉ quạt xuống", "Lên xuống đều, không ngừng"],
+      "answer": 3,
+      "explain": "Chỗ không có nốt thì tay vẫn đi, chỉ không chạm dây.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r13",
+      "topic": "nhip",
+      "question": "Nốt câm trong funk dùng để làm gì?",
+      "options": ["Giữ nhịp 16 giữa các hợp âm", "Làm tiếng đàn to hơn", "Thay cho hợp âm khó", "Báo hiệu hết câu"],
+      "answer": 0,
+      "explain": "Tay trái buông nhẹ, tay phải vẫn quạt.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r14",
+      "topic": "nhip",
+      "question": "Trong Bossa Nova, ngón cái thường làm gì?",
+      "options": ["Đánh giai điệu", "Đi bass đều theo phách", "Vỗ vào thùng đàn", "Nhấn lệch phách"],
+      "answer": 1,
+      "explain": "Bass đều để ba ngón kia nhấn lệch lên trên.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r15",
+      "topic": "nhip",
+      "question": "Shuffle chia mỗi phách thế nào?",
+      "options": ["Bốn phần bằng nhau", "Hai phần bằng nhau", "Dài rồi ngắn", "Ngắn rồi dài"],
+      "answer": 2,
+      "explain": "Giống swing, nghe lắc lư.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r16",
+      "topic": "nhip",
+      "question": "Tiếng vỗ dây trong fingerstyle thường rơi vào đâu?",
+      "options": ["Phách 2 và 4", "Mọi nốt &", "Chỉ phách 1", "Phách 1 và 3"],
+      "answer": 0,
+      "explain": "Nó thay cho trống snare.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r17",
+      "topic": "nhip",
+      "question": "Kiểu quạt “xuống, xuống lên, lên xuống lên” bỏ trống phách nào?",
+      "options": ["Phách 4", "Phách 2", "Phách 3", "Phách 1"],
+      "answer": 2,
+      "explain": "Tay vẫn đi xuống ở phách 3 nhưng không chạm dây.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r18",
+      "topic": "nhip",
+      "question": "Ba ngón nhấn mấy lần trong mẫu Bossa hai ô nhịp ở bài này?",
+      "options": ["4", "3", "8", "5"],
+      "answer": 3,
+      "explain": "Ô đầu ba lần, ô sau hai lần.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r19",
+      "topic": "nhip",
+      "question": "Gõ cổ tay vào thùng đàn thay cho tiếng gì của bộ trống?",
+      "options": ["Cymbal", "Trống bass", "Hi-hat", "Trống snare"],
+      "answer": 1,
+      "explain": "Tiếng trầm và tròn. Vỗ dây thì sắc hơn, giống snare.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r20",
+      "topic": "nhip",
+      "question": "Rải p i m a, ngón nào thường yếu tiếng nhất?",
+      "options": ["p", "a", "i", "m"],
+      "answer": 1,
+      "explain": "Ngón áp út ít dùng riêng lẻ, cần để ý cho nó đều với i và m.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r21",
+      "topic": "nhip",
+      "question": "Khi quạt 16 nốt, ô e và ô a là động tác nào?",
+      "options": ["Quạt xuống", "Nghỉ tay", "Quạt lên", "Vỗ dây"],
+      "answer": 2,
+      "explain": "Ô số và ô & là quạt xuống.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r22",
+      "topic": "nhip",
+      "question": "Mẫu có p và a chụm thì hai ngón gảy thế nào?",
+      "options": ["a trước một chút", "Luân phiên từng ô nhịp", "p trước một chút", "Cùng một lúc"],
+      "answer": 3,
+      "explain": "Hai ngón đi ngược chiều nhau, như nắm tay lại.",
+      "source": "Trang tự soạn"
+    },
+    {
+      "id": "r23",
+      "topic": "nhip",
+      "question": "Trong mẫu rải hai bè, giai điệu thường nằm ở ngón nào?",
+      "options": ["a", "p", "m", "i"],
+      "answer": 0,
+      "explain": "a giữ dây 1, dây cao nhất. p lo bè trầm.",
+      "source": "Trang tự soạn"
+    }
+  ]
+}

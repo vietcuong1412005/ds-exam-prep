@@ -14,7 +14,7 @@ import { lessonNumber, lessons, stages } from './lib/course';
 import { reconnectMidi } from './lib/input';
 import { href, useSegments } from './lib/route';
 
-const HUB_PATH: Record<Exclude<MenuCourse, 'piano'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
+const HUB_PATH: Record<Exclude<MenuCourse, 'piano' | 'guitar'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
 const ROOM_TITLE = { 'thi-tau': 'Đọc nốt', 'luyen-ngon': 'Luyện ngón', 'tiet-tau': 'Tiết tấu', dan: 'Đàn tự do' };
 const PAGE_TITLE: Record<string, string> = { 'trac-nghiem': 'Trắc nghiệm', 'cai-dat': 'Cài đặt', video: 'Video' };
 
@@ -40,6 +40,7 @@ export function PianoApp() {
         place={lesson ? { href: `piano/#/bai/${lessonNumber(lesson)}`, title: lesson.title } : null}
         onCourseChange={(course) => {
           if (course === 'piano') window.location.hash = '#/';
+          else if (course === 'guitar') window.location.assign('../guitar/');
           else window.location.assign(`../#/${HUB_PATH[course]}`);
         }}
       />

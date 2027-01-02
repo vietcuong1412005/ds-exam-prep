@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, FlaskConical, GitFork, GraduationCap, Languages, Menu, PanelLeft, Piano } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, FlaskConical, GitFork, GraduationCap, Guitar, Languages, Menu, PanelLeft, Piano } from 'lucide-react';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import type { ActiveCourse } from '../../types/dsa';
 
-/** Piano là trang riêng ở /piano/, dùng chung thanh bên này */
-export type MenuCourse = ActiveCourse | 'piano';
+/** Piano và Guitar là trang riêng ở /piano/ và /guitar/, dùng chung thanh bên này */
+export type MenuCourse = ActiveCourse | 'piano' | 'guitar';
 
 /** Một bài cụ thể đang mở; href tính từ trang chủ Study Hub, ví dụ `#/q-a/bai/thanh-rang` hay `piano/#/bai/3` */
 export interface Place {
@@ -18,6 +18,7 @@ const COURSES: { id: MenuCourse; label: string; icon: typeof Menu }[] = [
   { id: 'ielts', label: 'IELTS', icon: Languages },
   { id: 'viva', label: 'Q&A', icon: GraduationCap },
   { id: 'piano', label: 'Piano', icon: Piano },
+  { id: 'guitar', label: 'Guitar', icon: Guitar },
 ];
 
 const MAX_RECENT = 5;

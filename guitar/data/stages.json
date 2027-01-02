@@ -1,0 +1,90 @@
+[
+  {
+    "id": "g1",
+    "title": "Nhạc lý và hòa âm",
+    "lead": "Hiểu ký hiệu hợp âm, các vòng hay gặp trong pop, blues và jazz.",
+    "books": [
+      "Sách gốc, để tra khi cần. Không phải đọc hết.",
+      "Phần vòng hợp âm pop, ứng với Bài 5 đến Bài 8.",
+      "Hợp âm ba và cách ghi ký hiệu, ứng với Bài 1 và Bài 3.",
+      "Hợp âm bảy, ứng với Bài 2 và Bài 4.",
+      "Hòa âm jazz và voicing, ứng với Bài 9 đến Bài 13."
+    ],
+    "tasks": [
+      { "id": "g1-1", "text": "Bấm Cmaj7, C7, Cm7, Cm7♭5 liền nhau, đọc tên bậc 3 và bậc 7" },
+      { "id": "g1-2", "text": "Đánh I – V – vi – IV ở giọng G, C và D", "bpm": 90 },
+      { "id": "g1-3", "text": "Đánh trọn 12 ô blues giọng A, không nhìn giấy", "bpm": 90 },
+      { "id": "g1-4", "text": "Đánh ii – V – I ở giọng C, F và B♭", "bpm": 80, "detail": "Bậc 3 và bậc 7 đi đường ngắn nhất." },
+      { "id": "g1-5", "text": "Chép vòng hợp âm của 3 bài bạn thích ra bậc La Mã" },
+      { "id": "g1-6", "text": "Viết một vòng 4 ô có ít nhất một hợp âm mượn" }
+    ]
+  },
+  {
+    "id": "g2",
+    "title": "Tay phải",
+    "lead": "Rải dây đều và sạch với p, i, m, a, theo 120 bài của Giuliani.",
+    "books": ["20 mẫu đầu, in rõ. Bắt đầu từ đây.", "Đủ 120 mẫu có TAB, dùng khi chưa quen đọc nốt.", "Đủ 120 mẫu trên khuông nhạc."],
+    "tasks": [
+      { "id": "g2-1", "text": "Số 1 đến 10, mỗi mẫu 2 phút không dừng", "bpm": 80, "tool": "tay-phai/1" },
+      { "id": "g2-2", "text": "Số 11 đến 20, các ngón chụm phải chạm cùng lúc", "bpm": 70, "tool": "tay-phai/11" },
+      { "id": "g2-3", "text": "Số 86 đến 90, bốn nốt một phách", "bpm": 70, "tool": "tay-phai/87" },
+      { "id": "g2-4", "text": "Số 36, 38 và 106, nghe rõ hai bè", "bpm": 70, "tool": "tay-phai/36" },
+      { "id": "g2-5", "text": "Đọc 20 mẫu đầu thẳng từ sách, không nhìn web", "bpm": 60 },
+      { "id": "g2-6", "text": "Rải vòng G – D – Em – C bằng ba mẫu khác nhau", "bpm": 80 }
+    ]
+  },
+  {
+    "id": "g3",
+    "title": "Đọc nốt và âm giai",
+    "lead": "Đọc được nốt ở đầu cần, đi gam đều hai tay.",
+    "books": ["Carcassi Op. 59: chọn một giọng, tập gam rồi một bài ngắn của giọng đó.", "Sor: đọc phần quãng 3 và quãng 6, tập một ví dụ."],
+    "tasks": [
+      { "id": "g3-1", "text": "Đọc nốt ở đầu cần 5 phút, không viết tên nốt ra giấy" },
+      { "id": "g3-2", "text": "Gam Đô trưởng lên xuống, luân phiên i và m", "bpm": 100, "tool": "can-dan" },
+      { "id": "g3-3", "text": "Gam Sol trưởng và Rê trưởng, luân phiên i và m", "bpm": 90 },
+      { "id": "g3-4", "text": "Một bài ngắn trong Carcassi Op. 59, đánh trọn không dừng", "bpm": 70 },
+      { "id": "g3-5", "text": "Chuỗi quãng 3 và quãng 6 của gam Đô trưởng, lên và xuống", "bpm": 70 }
+    ]
+  },
+  {
+    "id": "g4",
+    "title": "CAGED và solo",
+    "lead": "Thấy hợp âm và âm giai ở mọi chỗ trên cần đàn, rồi đặt câu solo.",
+    "books": [],
+    "tasks": [
+      { "id": "g4-1", "text": "Đánh hợp âm C bằng đủ 5 hình, từ đầu cần lên ngăn 12", "tool": "can-dan" },
+      { "id": "g4-2", "text": "Chỉ ra gốc, bậc 3, bậc 5 của G và D trong từng hình", "tool": "can-dan" },
+      { "id": "g4-3", "text": "Pentatonic La thứ, lên xuống bằng nốt móc đơn", "bpm": 100 },
+      { "id": "g4-4", "text": "Nối hai hình kề nhau bằng một cú trượt ngón", "bpm": 80 },
+      { "id": "g4-5", "text": "Viết 3 câu lót để chêm giữa hai câu hát" },
+      { "id": "g4-6", "text": "Solo 12 ô blues, mỗi câu kết vào nốt hợp âm", "bpm": 90 }
+    ]
+  },
+  {
+    "id": "g5",
+    "title": "Tiết tấu và đệm hát",
+    "lead": "16 nốt, đảo phách, funk, blues shuffle và Bossa Nova.",
+    "books": [],
+    "tasks": [
+      { "id": "g5-1", "text": "Quạt 16 nốt 2 phút, cổ tay không ngừng", "bpm": 80 },
+      { "id": "g5-2", "text": "Đệm funk một hợp âm, phần lớn là nốt câm", "bpm": 95 },
+      { "id": "g5-3", "text": "Blues shuffle trọn 12 ô, giọng E hoặc A", "bpm": 100 },
+      { "id": "g5-4", "text": "Bossa: ngón cái đều, ba ngón lệch", "bpm": 110, "tool": "tay-phai/bossa" },
+      { "id": "g5-5", "text": "Đệm trọn một bài hát cùng máy đếm nhịp", "bpm": 80 }
+    ]
+  },
+  {
+    "id": "g6",
+    "title": "Fingerstyle và cảm âm",
+    "lead": "Thêm tiếng gõ vào bài fingerstyle, nghe ra quãng, hợp âm và vòng.",
+    "books": [],
+    "tasks": [
+      { "id": "g6-1", "text": "Vỗ dây ở phách 2 và 4 trong lúc vẫn rải hợp âm", "bpm": 70 },
+      { "id": "g6-2", "text": "Thêm giai điệu lên trên bass và tiếng vỗ", "bpm": 60 },
+      { "id": "g6-3", "text": "Nghe quãng 10 câu mỗi ngày, trong 7 ngày", "tool": "cam-am" },
+      { "id": "g6-4", "text": "Nghe và chép vòng hợp âm của 5 bài hát" },
+      { "id": "g6-5", "text": "Hát một câu giai điệu rồi tìm lại trên đàn" },
+      { "id": "g6-6", "text": "Soạn 16 ô fingerstyle có bass, giai điệu và tiếng gõ", "bpm": 70 }
+    ]
+  }
+]
