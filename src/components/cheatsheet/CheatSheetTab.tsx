@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import type { CheatSheetData } from '../../types/dsa';
+import { goUp, navigate, useCourseSegments } from '../../hooks/useRoute';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { theoryQuizByTopic } from '../../utils/practiceData';
 import { QuickSortLesson } from '../lesson/QuickSortLesson';
@@ -16,6 +17,7 @@ interface CheatSheetTabProps {
   onToggleMastered: (id: string) => void;
 }
 
+const HOME = 'dsa/ly-thuyet';
 const OVERVIEW_ID = 'overview';
 const OVERVIEW_NAME = 'Bảng so sánh Big-O';
 
@@ -26,7 +28,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
   const [search, setSearch] = useState('');
   const [answers, setAnswers] = useLocalStorage<TheoryAnswers>('dsa-prep-theory-quiz', {});
   // null: chưa chọn gì. Màn hình rộng hiện mục đầu tiên, điện thoại hiện danh mục.
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const requestedId = useCourseSegments()[2];
 
   const topics = [...data.dataStructures, ...data.sortingAlgorithms];
   const masteredCount = topics.filter((topic) => masteredIds.includes(topic.id)).length;
@@ -60,6 +62,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
     ...data.quickFormulas.map((f) => ({ id: f.id, name: f.title })),
     { id: OVERVIEW_ID, name: OVERVIEW_NAME },
   ];
+  const selectedId = order.some((entry) => entry.id === requestedId) ? requestedId : null;
   const currentId = selectedId ?? order[0].id;
   const position = order.findIndex((entry) => entry.id === currentId);
   const previous = position > 0 ? order[position - 1] : undefined;
@@ -68,10 +71,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
   const Lesson = LESSONS[currentId];
   const formula = data.quickFormulas.find((f) => f.id === currentId);
 
-  const open = (id: string | null) => {
-    setSelectedId(id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const open = (id: string) => navigate(`${HOME}/${id}`);
 
   const renderLink = (id: string, name: string) => {
     const questions = theoryQuizByTopic.get(id) ?? [];
@@ -144,7 +144,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
 
       {/* Nội dung */}
       <div className={`min-w-0 ${selectedId ? '' : 'hidden lg:block'}`}>
-        <button type="button" onClick={() => open(null)} className={`${BUTTON} mb-4 lg:hidden`}>
+        <button type="button" onClick={() => goUp(HOME)} className={`${BUTTON} mb-4 lg:hidden`}>
           <ChevronLeft className="h-4 w-4" /> Danh mục
         </button>
 

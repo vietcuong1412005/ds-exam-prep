@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { navigate, useCourseSegments } from '../../hooks/useRoute';
 import type { QuizData, QuizQuestion, QuizStorageState } from '../../types/dsa';
 import { CodingTab } from '../coding/CodingTab';
 import { Segmented } from '../layout/ui';
@@ -22,19 +22,24 @@ interface PracticeTabProps {
 
 type PracticeMode = 'quiz' | 'coding' | 'mock' | 'study';
 
+const MODE_PATH: Record<PracticeMode, string> = {
+  quiz: 'dsa/luyen-de',
+  coding: 'dsa/luyen-de/lap-trinh',
+  mock: 'dsa/luyen-de/thi-thu',
+  study: 'dsa/luyen-de/can-hoc',
+};
+
 export function PracticeTab({ onRecordWrong, ...quizProps }: PracticeTabProps) {
   const { entries } = useStudyList();
-  const [mode, setMode] = useState<PracticeMode>('quiz');
+  const base = useCourseSegments().slice(0, 3).join('/');
+  const mode = (Object.keys(MODE_PATH) as PracticeMode[]).find((key) => MODE_PATH[key] === base) ?? 'quiz';
 
   return (
     <div className="space-y-6">
       <Segmented
         label="Kiểu luyện tập"
         value={mode}
-        onChange={(value) => {
-          setMode(value);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }}
+        onChange={(value) => navigate(MODE_PATH[value])}
         className="w-full max-sm:grid max-sm:grid-cols-2 sm:w-auto"
         options={[
           { value: 'quiz', label: 'Trắc nghiệm' },

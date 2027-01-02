@@ -92,6 +92,7 @@ Nút **Nhập đề (.json)** ở **Trắc nghiệm > Theo đề** nhận dạng
 `choices`: 4 lựa chọn trắc nghiệm, câu đầu là đáp án đúng, web tự xáo thứ tự khi hiện.
 Mỗi `point` có `text` và `keys`: khớp một cụm là đủ, `a&b` là phải có cả hai; so khớp không phân biệt dấu và chữ hoa.
 `answer` phải khớp mọi `points`, `npm run check:data` sẽ kiểm tra. 
+`topics[].id` và `facts[].id` nằm trong địa chỉ web nên giữ nguyên.
 `facts[].cards[]` là số liệu cần thuộc, mỗi thẻ một hình: `title`, `figure` (như dưới, thêm `covers` là chỗ bản vẽ in sẵn số, bị che khi tự nhớ), `numbers[]` (`label`, `value`, `unit?`, `at?` là thứ tự khung trong `marks`, `limit?` là giới hạn), `tip` (mẹo nhớ).
 `figure` (bắt buộc): `{sheet, view, marks, hideMarks?}` là vùng cắt và khung chỉ chi tiết, tọa độ theo `SHEETS` trong `VivaFigure.tsx`; hoặc `{sketch}`. Dùng `hideMarks` khi khung làm lộ đáp án.
 `data` hiện sau khi trả lời: `figure`, `sketch` (`chain`, `key`, `cycle`, `fit`), `bars` (giá trị so với giới hạn), `rows`.

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo } from 'react';
 import cheatsheetRaw from './data/cheatsheet.json';
 import type {
   ActiveCourse,
@@ -11,7 +11,8 @@ import type {
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IeltsSkill } from './types/ielts';
 import { baseQuiz } from './utils/practiceData';
-import { useHubPage } from './hooks/useHubPage';
+import { goUp, navigate, useRoute } from './hooks/useRoute';
+import { routeTitle } from './utils/routeTitle';
 import { useStudyTimer } from './hooks/useStudyTimer';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
@@ -33,17 +34,35 @@ const INITIAL_QUIZ_STORAGE: QuizStorageState = {
   wrongAnswers: {},
 };
 
+const COURSE_PATH: Record<ActiveCourse, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
+const TAB_PATH: Record<ActiveTab, string> = { cheatsheet: 'ly-thuyet', quiz: 'luyen-de', visualizer: 'mo-phong' };
+const SKILLS: IeltsSkill[] = ['listening', 'reading', 'writing', 'speaking'];
+
+/** Địa chỉ gõ sai thì về phần đầu tiên */
+const keyOf = <K extends string>(paths: Record<K, string>, segment: string | undefined, fallback: NoInfer<K>): K =>
+  (Object.keys(paths) as K[]).find((key) => paths[key] === segment) ?? fallback;
+
 export function App() {
   const { theme, setTheme, toggleTheme } = useTheme();
-  const [activeCourse, setActiveCourse] = useLocalStorage<ActiveCourse>(
-    'study-hub-active-course',
-    'dsa'
-  );
-  const { page, openPage, closePage } = useHubPage();
+  const route = useRoute();
+  const [courseSegment, section] = route.coursePath.split('/');
+  const activeCourse = keyOf(COURSE_PATH, courseSegment, 'dsa');
+  const activeTab = keyOf(TAB_PATH, section, 'cheatsheet');
+  const ieltsSkill = SKILLS.find((skill) => skill === section) ?? 'listening';
+  const page = route.path === 'thoi-gian-hoc' ? 'time' : route.path === 'cai-dat' ? 'settings' : null;
+  const closePage = () => goUp(route.coursePath);
+
+  // Lần sau mở web thì vào lại môn này
+  const [, setLastCourse] = useLocalStorage<ActiveCourse>('study-hub-active-course', 'dsa');
+  useEffect(() => setLastCourse(activeCourse), [activeCourse, setLastCourse]);
+
+  useLayoutEffect(() => {
+    document.title = routeTitle(route.path);
+    if (route.scrollTo !== null) window.scrollTo({ top: route.scrollTo, behavior: 'instant' });
+  }, [route]);
+
   // Xem giờ học hay cài đặt thì không tính là đang học
   useStudyTimer(page ? null : activeCourse);
-  const [activeTab, setActiveTab] = useState<ActiveTab>('cheatsheet');
-  const [ieltsSkill, setIeltsSkill] = useState<IeltsSkill>('listening');
 
   const [masteredIds, setMasteredIds] = useLocalStorage<string[]>('dsa-prep-mastered-topics', []);
   const [quizStorage, setQuizStorage] = useLocalStorage<QuizStorageState>(
@@ -171,21 +190,16 @@ export function App() {
       <Header
         activeCourse={activeCourse}
         onCourseChange={(course) => {
-          setActiveCourse(course);
-          closePage();
+          // Đang ở Cài đặt mà chọn lại môn cũ thì về đúng bài đang học
+          if (page && course === activeCourse) closePage();
+          else navigate(COURSE_PATH[course]);
         }}
         activeTab={activeTab}
-        onTabChange={(tab) => {
-          setActiveTab(tab);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }}
+        onTabChange={(tab) => navigate(`dsa/${TAB_PATH[tab]}`)}
         ieltsSkill={ieltsSkill}
-        onIeltsSkillChange={(skill) => {
-          setIeltsSkill(skill);
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }}
+        onIeltsSkillChange={(skill) => navigate(`ielts/${skill}`)}
         page={page}
-        onOpenPage={openPage}
+        onOpenPage={(next) => navigate(next === 'time' ? 'thoi-gian-hoc' : 'cai-dat')}
         wrongCount={wrongCount}
       />
 

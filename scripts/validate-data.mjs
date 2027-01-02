@@ -124,6 +124,7 @@ for (const q of viva.topics.flatMap((t) => t.questions)) {
   }
 }
 
+check(new Set(viva.facts.map((g) => g.id)).size === viva.facts.length && viva.facts.every((g) => /^[a-z0-9-]+$/.test(g.id)), 'viva.json > facts: id trùng hoặc sai dạng');
 for (const card of viva.facts.flatMap((group) => group.cards)) {
   const where = `viva.json > số liệu "${card.title}"`;
   check(card.numbers.length > 0 && card.tip, `${where}: thiếu numbers hoặc tip`);
