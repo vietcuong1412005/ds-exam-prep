@@ -18,5 +18,5 @@
     "noFallthroughCasesInSwitch": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "piano"]
+  "include": ["src", "piano", "guitar"]
 }

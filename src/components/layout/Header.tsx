@@ -25,8 +25,11 @@ interface HeaderProps {
   wrongCount: number;
 }
 
-/** Phân hệ Piano là trang riêng, mã nguồn ở thư mục piano/ */
-const PIANO_URL = './piano/';
+/** Piano và Guitar là hai trang riêng, mã nguồn ở thư mục piano/ và guitar/ */
+const INSTRUMENTS = [
+  { id: 'piano', label: 'Piano', emoji: '🎹', url: './piano/' },
+  { id: 'guitar', label: 'Guitar', emoji: '🎸', url: './guitar/' },
+] as const;
 
 const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
   { id: 'time', label: 'Thời gian học', icon: Clock },
@@ -64,7 +67,10 @@ export function Header({
           <CourseMenu
             activeCourse={activeCourse}
             onHubPage={page !== null}
-            onCourseChange={(course) => (course === 'piano' ? window.location.assign(PIANO_URL) : onCourseChange(course))}
+            onCourseChange={(course) => {
+              if (course === 'piano' || course === 'guitar') window.location.assign(`./${course}/`);
+              else onCourseChange(course);
+            }}
           />
         </div>
 
@@ -124,13 +130,18 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
-          <a
-            href={PIANO_URL}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
-            <span aria-hidden>🎹</span>
-            Piano
-          </a>
+          {INSTRUMENTS.map(({ id, label, emoji, url }) => (
+            <a
+              key={id}
+              href={url}
+              aria-label={label}
+              title={label}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 sm:px-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <span aria-hidden>{emoji}</span>
+              <span className="hidden sm:inline">{label}</span>
+            </a>
+          ))}
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}

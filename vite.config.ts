@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   build: {
-    // Hai trang tách riêng: Study Hub và phân hệ Piano ở /piano/
-    rollupOptions: { input: ['index.html', 'piano/index.html'] },
+    // Ba trang tách riêng: Study Hub, Piano ở /piano/ và Guitar ở /guitar/
+    rollupOptions: { input: ['index.html', 'piano/index.html', 'guitar/index.html'] },
   },
 });

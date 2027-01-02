@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ky-hieu",
+    "title": "Ký hiệu hợp âm",
+    "sections": [
+      {
+        "id": "ba-not",
+        "title": "Hợp âm ba nốt",
+        "body": ["Chỉ ghi tên nốt là hợp âm trưởng. Các loại khác phải ghi thêm."],
+        "table": {
+          "head": ["Ký hiệu", "Cách ghi khác", "Các bậc", "Màu"],
+          "play": 0,
+          "rows": [
+            ["C", "Cma, CM", "1 3 5", "Sáng"],
+            ["Cm", "Cmi, C-", "1 ♭3 5", "Buồn"],
+            ["Cdim", "Cdim", "1 ♭3 ♭5", "Căng"],
+            ["Caug", "Caug", "1 3 ♯5", "Lơ lửng"]
+          ]
+        }
+      },
+      {
+        "id": "bay",
+        "title": "Hợp âm bảy",
+        "body": ["Số 7 đứng một mình là bậc 7 thứ. Bậc 7 trưởng phải có chữ maj (hoặc Δ).", "Chữ m chỉ nói về bậc 3, không nói về bậc 7."],
+        "table": {
+          "head": ["Ký hiệu", "Cách ghi khác", "Các bậc", "Nốt"],
+          "play": 0,
+          "rows": [
+            ["Cmaj7", "Cma7, CΔ7", "1 3 5 7", "C E G B"],
+            ["C7", "", "1 3 5 ♭7", "C E G B♭"],
+            ["Cm7", "Cmi7, C-7", "1 ♭3 5 ♭7", "C E♭ G B♭"],
+            ["Cm7b5", "Cø7", "1 ♭3 ♭5 ♭7", "C E♭ G♭ B♭"],
+            ["Cdim7", "Cdim7", "1 ♭3 ♭5 𝄫7", "C E♭ G♭ B𝄫"]
+          ]
+        }
+      },
+      {
+        "id": "mo-rong",
+        "title": "9, 13 và add9",
+        "body": [
+          "Số lớn kéo theo các số dưới nó: C9 đã gồm cả bậc 7.",
+          "Add9 chỉ thêm đúng bậc 9, không có bậc 7.",
+          "Dấu ♭ hay ♯ trong ngoặc là sửa riêng bậc đó."
+        ],
+        "table": {
+          "head": ["Ký hiệu", "Các bậc", "Nốt"],
+          "play": 0,
+          "rows": [
+            ["Cadd9", "1 3 5 9", "C E G D"],
+            ["C9", "1 3 5 ♭7 9", "C E G B♭ D"],
+            ["Cmaj9", "1 3 5 7 9", "C E G B D"],
+            ["Cm9", "1 ♭3 5 ♭7 9", "C E♭ G B♭ D"],
+            ["C13", "1 3 5 ♭7 9 11 13", "C E G B♭ D F A, khi bấm thì bỏ bớt"],
+            ["C7#9", "1 3 5 ♭7 ♯9", "C E G B♭ D♯"]
+          ]
+        }
+      },
+      {
+        "id": "sus-slash",
+        "title": "Sus và dấu gạch chéo",
+        "body": [
+          "Sus là treo: bậc 3 nhường chỗ cho bậc 4 hoặc bậc 2. Chỉ ghi sus thì hiểu là sus4.",
+          "D/F♯ là hợp âm D với nốt trầm F♯. Nốt sau dấu gạch có thể nằm ngoài hợp âm."
+        ],
+        "table": {
+          "head": ["Ký hiệu", "Các bậc", "Nốt"],
+          "play": 0,
+          "rows": [
+            ["Dsus4", "1 4 5", "D G A"],
+            ["Dsus2", "1 2 5", "D E A"],
+            ["G7sus4", "1 4 5 ♭7", "G C D F"],
+            ["D/F#", "1 3 5", "F♯ ở dưới cùng, trên là D F♯ A"],
+            ["Am/G", "1 ♭3 5", "G ở dưới cùng, trên là A C E"]
+          ]
+        }
+      },
+      {
+        "id": "trong-giong",
+        "title": "Bảy hợp âm của giọng trưởng",
+        "body": ["Ví dụ ở giọng C. Giọng nào thì thứ tự loại hợp âm cũng như vậy."],
+        "table": {
+          "head": ["Bậc", "Hợp âm", "Loại", "Âm giai đi kèm"],
+          "play": 1,
+          "rows": [
+            ["I", "Cmaj7", "maj7", "C trưởng (Ionian)"],
+            ["ii", "Dm7", "m7", "D Dorian"],
+            ["iii", "Em7", "m7", "E Phrygian"],
+            ["IV", "Fmaj7", "maj7", "F Lydian"],
+            ["V", "G7", "7", "G Mixolydian"],
+            ["vi", "Am7", "m7", "A thứ tự nhiên (Aeolian)"],
+            ["vii", "Bm7b5", "m7♭5", "B Locrian"]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "vong-pop",
+    "title": "Vòng hợp âm pop",
+    "sections": [
+      {
+        "id": "bon-hop-am",
+        "title": "Vòng bốn hợp âm",
+        "body": ["Ba vòng này khác nhau ở hợp âm đứng ngay trước I: doo-wop là V, singer/songwriter là IV, hopscotch là vi."],
+        "schemas": ["singer", "doo-wop", "hopscotch"]
+      },
+      {
+        "id": "goc-blues",
+        "title": "Vòng gốc blues",
+        "body": ["Nhiều bài rock và soul về I từ IV thay vì từ V. Nhạc lý gọi lối về đó là plagal."],
+        "schemas": ["vamp", "double-plagal", "extended-plagal", "plagal-sigh"]
+      },
+      {
+        "id": "co-dien",
+        "title": "Vòng gốc cổ điển",
+        "body": ["Hai vòng của giọng thứ: một vòng có nốt trầm đi xuống, một vòng đi theo quãng 5."],
+        "schemas": ["lament", "circle"]
+      },
+      {
+        "id": "puff",
+        "title": "Vòng puff",
+        "body": ["Mở đầu bằng I – iii – IV. Đổi iii thành trưởng thì nghe gắt và bất ngờ hơn."],
+        "schemas": ["puff", "puff-sharp"]
+      },
+      {
+        "id": "dieu-thuc",
+        "title": "Vòng theo điệu thức",
+        "body": [
+          "Nghe I là trưởng hay thứ trước. I trưởng: bậc 7 giáng là Mixolydian, bậc 4 thăng là Lydian. I thứ: bậc 6 trưởng là Dorian, bậc 6 thứ là Aeolian."
+        ],
+        "schemas": ["subtonic-shuttle", "lydian-shuttle", "aeolian-shuttle", "aeolian-cadence", "dorian-shuttle"]
+      },
+      {
+        "id": "mo-ho",
+        "title": "Khi không rõ giọng nào",
+        "body": [
+          "Bm – G – D – A nghe được cả ở D trưởng lẫn B thứ. Không cần chọn cho bằng được.",
+          "Chủ âm mong manh: hợp âm I có mặt nhưng yếu, ví dụ ở thế đảo.",
+          "Chủ âm nổi dần: để dành I tới điệp khúc.",
+          "Chủ âm vắng mặt: nghe ra giọng mà I không hề vang lên."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blues",
+    "title": "12 ô blues",
+    "sections": [
+      {
+        "id": "khung",
+        "title": "Khung 12 ô",
+        "body": ["Câu 1: I suốt 4 ô. Câu 2: IV hai ô rồi về I. Câu 3: V, IV, rồi về I.", "Lời hát hay theo dạng AAB: hát một câu, hát lại, rồi câu đáp."],
+        "schemas": ["blues-12", "blues-quick"]
+      },
+      { "id": "bien-the", "title": "Biến thể", "body": ["Blues 16 ô thường lặp lại 4 ô I đầu tiên."], "schemas": ["blues-minor", "blues-jazz"] },
+      {
+        "id": "am-giai",
+        "title": "Âm giai blues",
+        "body": [
+          "Pentatonic thứ thêm nốt blue: 1 ♭3 4 ♭5 5 ♭7. Ở giọng A: A C D E♭ E G.",
+          "Blues trưởng: 1 2 ♭3 3 5 6. Ở giọng C có cùng các nốt với blues La thứ.",
+          "Hở ra sau mỗi câu rồi đáp lại, như hai người nói chuyện."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jazz",
+    "title": "Hòa âm jazz",
+    "sections": [
+      {
+        "id": "ii-v-i",
+        "title": "ii – V – I và turnaround",
+        "body": ["Gặp m7, 7, maj7 mà gốc lên quãng 4 mỗi lần thì gần như chắc là ii – V – I."],
+        "schemas": ["two-five-one", "two-five-minor", "turnaround"]
+      },
+      {
+        "id": "voicing",
+        "title": "Xếp nốt trong hợp âm",
+        "body": [
+          "Giữ bậc 3 và bậc 7, hai nốt này cho biết loại hợp âm.",
+          "Thiếu ngón thì bỏ bậc 5 trước. Có bass rồi thì bỏ cả gốc.",
+          "Dưới thưa, trên dày. Bậc 9 và 13 đặt ở trên.",
+          "Đổi hợp âm thì đi đường ngắn nhất: bậc 7 xuống bậc 3 của hợp âm sau, bậc 9 thành bậc 13."
+        ],
+        "table": {
+          "head": ["Hợp âm", "Dây 4", "Dây 3", "Dây 2"],
+          "play": 0,
+          "rows": [["Dm9", "F (♭3)", "C (♭7)", "E (9)"], ["G13", "F (♭7)", "B (3)", "E (13)"], ["Cmaj9", "E (3)", "B (7)", "D (9)"]]
+        }
+      },
+      {
+        "id": "thay",
+        "title": "Hợp âm thay và mượn",
+        "body": [
+          "Thay tritone: đổi V7 bằng hợp âm bảy cách nó ba cung. Hai hợp âm chung cặp bậc 3 và bậc 7.",
+          "V của ii, V của V…: bất kỳ hợp âm nào cũng có thể có một V7 đi trước."
+        ],
+        "schemas": ["applied", "tritone-sub", "mixture", "common-tone"]
+      },
+      {
+        "id": "swing",
+        "title": "Swing",
+        "body": ["Hai nốt móc đơn viết đều nhưng chơi dài – ngắn, gần 2 : 1. Nhạc càng nhanh thì càng gần thẳng.", "Backbeat là nhấn phách 2 và 4."]
+      },
+      {
+        "id": "chon-gam",
+        "title": "Chọn âm giai theo hợp âm",
+        "body": [
+          "Xem bảng “Bảy hợp âm của giọng trưởng” ở trên. Đặt nốt hợp âm vào phách mạnh, các nốt còn lại đi ngang qua.",
+          "Đây là bản đồ để bắt đầu, không phải luật. Câu hay vẫn cần giai điệu."
+        ]
+      }
+    ]
+  }
+]

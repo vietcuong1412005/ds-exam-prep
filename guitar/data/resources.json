@@ -1,0 +1,210 @@
+{
+  "course": {
+    "title": "Kho Tài Liệu Tự Học Guitar Nâng Cao",
+    "language": "vi",
+    "totalModules": 6
+  },
+  "modules": [
+    {
+      "id": "g1",
+      "folder": "01_Nhac_Ly_Va_Hoa_Am",
+      "title": "Nhạc Lý & Hòa Âm (Pop/Ballad, Hợp Âm Màu & Jazz)",
+      "localPdfs": [
+        "01_Nhac_Ly_Va_Hoa_Am/OPEN-MUSIC-THEORY-Full.pdf",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_01_Pop_Schemas.pdf",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_02_Triads_Chord_Symbols.pdf",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_03_Seventh_Chords.pdf",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_04_Jazz_Harmony_Voicing.pdf"
+      ],
+      "localMarkdowns": [
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_01_Pop_Schemas.md",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_02_Triads_Chord_Symbols.md",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_03_Seventh_Chords.md",
+        "01_Nhac_Ly_Va_Hoa_Am/OMT_04_Jazz_Harmony_Voicing.md"
+      ],
+      "webLinks": [
+        {
+          "title": "Open Music Theory (Home)",
+          "url": "https://viva.pressbooks.pub/openmusictheory/"
+        },
+        {
+          "title": "Harmonic Schemas in Pop Music",
+          "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-pop-schemas/"
+        },
+        {
+          "title": "Chord Symbols",
+          "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/"
+        },
+        {
+          "title": "Jazz Harmony & Voicings",
+          "url": "https://viva.pressbooks.pub/openmusictheory/part/jazz/"
+        },
+        {
+          "title": "Open Music Theory PDF Workbook",
+          "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pdf-workbook/"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "g2",
+      "folder": "02_Ky_Thuat_Tay_Phai",
+      "title": "Kỹ Thuật Tay Phải (Giuliani 120 Arpeggio Studies Op. 1)",
+      "localPdfs": [
+        "02_Ky_Thuat_Tay_Phai/00_Giuliani_20_MauDau.pdf",
+        "02_Ky_Thuat_Tay_Phai/01_Giuliani_120_RaiDay_TAB.pdf",
+        "02_Ky_Thuat_Tay_Phai/02_Giuliani_120_Complete_Score.pdf"
+      ],
+      "webLinks": [
+        {
+          "title": "IMSLP - Giuliani Op. 1",
+          "url": "https://imslp.org/wiki/Studio_per_la_chitarra,_Op.1_(Giuliani,_Mauro)"
+        },
+        {
+          "title": "This is Classical Guitar - Giuliani 120",
+          "url": "https://www.thisisclassicalguitar.com/giuliani-120-arpeggio-studies-op-1/"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "g3",
+      "folder": "03_Doc_Not_Am_Giai_2_Tay",
+      "title": "Đọc Nốt, Âm Giai & Kỹ Thuật 2 Tay (Carcassi Op. 59 & Fernando Sor)",
+      "localPdfs": [
+        "03_Doc_Not_Am_Giai_2_Tay/01_Carcassi_Op59_DocNot_AmGiai.pdf",
+        "03_Doc_Not_Am_Giai_2_Tay/02_Sor_KyThuatHaiTay.pdf"
+      ],
+      "webLinks": [
+        {
+          "title": "IMSLP - Carcassi Op. 59",
+          "url": "https://imslp.org/wiki/M%C3%A9thode_compl%C3%A8te_pour_la_guitare,_Op.59_(Carcassi,_Matteo)"
+        },
+        {
+          "title": "IMSLP - Fernando Sor Method",
+          "url": "https://imslp.org/wiki/M%C3%A9thode_compl%C3%A8te_pour_la_guitare_(Sor%2C_Fernando)"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "g4",
+      "folder": "04_Can_Dan_CAGED_Va_Solo",
+      "title": "Cần Đàn, Hệ Thống CAGED & Solo / Câu Lót",
+      "localPdfs": [],
+      "webLinks": [],
+      "videos": [
+        {
+          "order": 1,
+          "title": "Paul Davids – The Truth About the CAGED System",
+          "videoId": "L-0c5QTQ8Q0",
+          "youtubeUrl": "https://www.youtube.com/watch?v=L-0c5QTQ8Q0",
+          "embedUrl": "https://www.youtube.com/embed/L-0c5QTQ8Q0"
+        },
+        {
+          "order": 2,
+          "title": "Song Notes – CAGED Chord Shapes Explained",
+          "videoId": "cie7a8_SrEA",
+          "youtubeUrl": "https://www.youtube.com/watch?v=cie7a8_SrEA",
+          "embedUrl": "https://www.youtube.com/embed/cie7a8_SrEA"
+        },
+        {
+          "order": 3,
+          "title": "Scott Paul Johnson – How to use the CAGED system to play a SOLO",
+          "videoId": "0Qp26KcDrGw",
+          "youtubeUrl": "https://www.youtube.com/watch?v=0Qp26KcDrGw",
+          "embedUrl": "https://www.youtube.com/embed/0Qp26KcDrGw"
+        },
+        {
+          "order": 4,
+          "title": "JustinGuitar – Mix Rhythm and Lead",
+          "videoId": "j1fELBxMqjw",
+          "youtubeUrl": "https://www.youtube.com/watch?v=j1fELBxMqjw",
+          "embedUrl": "https://www.youtube.com/embed/j1fELBxMqjw"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "folder": "05_Tiet_Tau_Va_Dem_Hat",
+      "title": "Tiết Tấu, Đệm Hát (16th-note, Syncopation, Funk, Blues & Bossa Nova)",
+      "localPdfs": [],
+      "webLinks": [
+        {
+          "title": "JustinGuitar – Intermediate Rhythm Guitar 3 (16th-note)",
+          "url": "https://www.justinguitar.com/guitar-lessons/intermediate-rhythm-guitar-3-im-135"
+        },
+        {
+          "title": "JustinGuitar – Intermediate Rhythm Guitar 5 (Syncopation)",
+          "url": "https://www.justinguitar.com/guitar-lessons/intermediate-rhythm-guitar-5-im-155"
+        },
+        {
+          "title": "JustinGuitar – Funk Guitar Course (10 lessons)",
+          "url": "https://www.justinguitar.com/modules/funk-guitar-course"
+        },
+        {
+          "title": "JustinGuitar – Essential Blues Rhythm (10 lessons)",
+          "url": "https://www.justinguitar.com/modules/essential-blues-rhythm"
+        }
+      ],
+      "videos": [
+        {
+          "order": 1,
+          "title": "JustinGuitar – Basic Bossa Nova Guitar Pattern",
+          "videoId": "U4AXvcZ8ePw",
+          "youtubeUrl": "https://www.youtube.com/watch?v=U4AXvcZ8ePw",
+          "embedUrl": "https://www.youtube.com/embed/U4AXvcZ8ePw"
+        },
+        {
+          "order": 2,
+          "title": "LickNRiff – 3 Bossa Nova Rhythm Patterns (kèm TAB)",
+          "videoId": "yDY5FgI5xJU",
+          "youtubeUrl": "https://www.youtube.com/watch?v=yDY5FgI5xJU",
+          "embedUrl": "https://www.youtube.com/embed/yDY5FgI5xJU"
+        },
+        {
+          "order": 3,
+          "title": "Jens Larsen – Bossa Nova Guitar Patterns (5 Levels)",
+          "videoId": "E8HM4RewNII",
+          "youtubeUrl": "https://www.youtube.com/watch?v=E8HM4RewNII",
+          "embedUrl": "https://www.youtube.com/embed/E8HM4RewNII"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "folder": "06_Fingerstyle_Va_Cam_Am",
+      "title": "Fingerstyle Hiện Đại (Percussive / Slap) & Luyện Cảm Âm",
+      "localPdfs": [],
+      "webLinks": [
+        {
+          "title": "musictheory.net – Ear Training Exercises",
+          "url": "https://www.musictheory.net/exercises"
+        }
+      ],
+      "videos": [
+        {
+          "order": 1,
+          "title": "LickNRiff – 6 Percussive Fingerstyle Techniques & 15 Exercises",
+          "videoId": "Nh2thwnNbu4",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Nh2thwnNbu4",
+          "embedUrl": "https://www.youtube.com/embed/Nh2thwnNbu4"
+        },
+        {
+          "order": 2,
+          "title": "LickNRiff – 2 Fingerstyle Slapping Grooves",
+          "videoId": "Kgzx3yWGLOc",
+          "youtubeUrl": "https://www.youtube.com/watch?v=Kgzx3yWGLOc",
+          "embedUrl": "https://www.youtube.com/embed/Kgzx3yWGLOc"
+        },
+        {
+          "order": 3,
+          "title": "Ear Training For Guitar Players Masterclass",
+          "videoId": "GtaonjdL1xc",
+          "youtubeUrl": "https://www.youtube.com/watch?v=GtaonjdL1xc",
+          "embedUrl": "https://www.youtube.com/embed/GtaonjdL1xc"
+        }
+      ]
+    }
+  ]
+}

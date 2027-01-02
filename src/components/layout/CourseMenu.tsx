@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { FlaskConical, GitFork, GraduationCap, Languages, Menu, Piano, X } from 'lucide-react';
+import { FlaskConical, GitFork, GraduationCap, Guitar, Languages, Menu, Piano, X } from 'lucide-react';
 import type { ActiveCourse } from '../../types/dsa';
 
-/** Piano là trang riêng ở /piano/, dùng chung bảng chọn môn này */
-export type MenuCourse = ActiveCourse | 'piano';
+/** Piano và Guitar là trang riêng ở /piano/ và /guitar/, dùng chung bảng chọn môn này */
+export type MenuCourse = ActiveCourse | 'piano' | 'guitar';
 
 const COURSES: { id: MenuCourse; label: string; icon: typeof Menu }[] = [
   { id: 'dsa', label: 'DSA Exam', icon: GitFork },
@@ -11,6 +11,7 @@ const COURSES: { id: MenuCourse; label: string; icon: typeof Menu }[] = [
   { id: 'ielts', label: 'IELTS', icon: Languages },
   { id: 'viva', label: 'Q&A', icon: GraduationCap },
   { id: 'piano', label: 'Piano', icon: Piano },
+  { id: 'guitar', label: 'Guitar', icon: Guitar },
 ];
 
 const ICON_BUTTON =

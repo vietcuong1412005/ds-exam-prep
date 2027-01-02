@@ -10,7 +10,7 @@ const NAV = [
 ] as const;
 export type Section = (typeof NAV)[number]['id'] | 'cai-dat';
 
-const HUB_PATH: Record<Exclude<MenuCourse, 'piano'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
+const HUB_PATH: Record<Exclude<MenuCourse, 'piano' | 'guitar'>, string> = { dsa: 'dsa', ml: 'ml', ielts: 'ielts', viva: 'q-a' };
 
 /** Thanh trên cùng, cùng kiểu với Header của Study Hub; still là không dính theo khi cuộn */
 export function Header({ section, still = false }: { section: Section; still?: boolean }) {
@@ -23,6 +23,7 @@ export function Header({ section, still = false }: { section: Section; still?: b
             onHubPage={section === 'cai-dat'}
             onCourseChange={(course) => {
               if (course === 'piano') window.location.hash = '#/';
+              else if (course === 'guitar') window.location.assign('../guitar/');
               else window.location.assign(`../#/${HUB_PATH[course]}`);
             }}
           />

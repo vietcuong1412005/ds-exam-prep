@@ -1,0 +1,1211 @@
+[
+  {
+    "id": "hop-am-ba",
+    "stage": "g1",
+    "title": "Bậc 3 và bậc 5",
+    "goal": "Dựng được bốn loại hợp âm ba nốt và nghe ra trưởng, thứ.",
+    "steps": [
+      {
+        "title": "Đổi một tầng, đổi cả màu",
+        "text": "Hợp âm ba gồm gốc, bậc 3 và bậc 5.",
+        "sim": "chord",
+        "config": {
+          "root": "C",
+          "parts": ["3", "5"],
+          "tasks": [
+            { "ask": "Hạ bậc 3 để có Cm", "target": "Cm", "hint": "Chỉ đổi tầng bậc 3." },
+            { "ask": "Hạ thêm bậc 5 để có C giảm (C°)", "target": "Cdim", "hint": "Giữ bậc 3 thứ, đổi bậc 5 thành ♭5." },
+            { "ask": "Dựng C tăng (C+)", "target": "Caug", "hint": "Bậc 3 trưởng, bậc 5 thăng." }
+          ]
+        }
+      },
+      {
+        "title": "Bậc 3 nằm ở đâu trong thế bấm",
+        "text": "Chỉ cần đổi nốt này là hợp âm thành trưởng hay thứ.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 4,
+          "chord": "C",
+          "tasks": [
+            { "ask": "Hợp âm C: bấm mọi bậc 3", "degree": "3", "all": true, "hint": "Bậc 3 của C là nốt E." },
+            { "ask": "Hợp âm E: bấm bậc 3", "chord": "E", "degree": "3", "hint": "Bậc 3 của E là G♯, chỉ có một chỗ." },
+            { "ask": "Hợp âm Am: bấm bậc ♭3", "chord": "Am", "degree": "b3", "hint": "Bậc ♭3 của A là nốt C." }
+          ]
+        }
+      },
+      { "title": "Nghe trưởng hay thứ", "text": "Đừng nhìn đàn, chỉ nghe.", "sim": "ear", "config": { "items": ["cmaj", "cm"], "need": 4 } },
+      { "title": "Kiểm tra nhanh", "quiz": ["c01", "c02", "c04"] }
+    ],
+    "recap": ["Trưởng là 1 3 5, thứ là 1 ♭3 5.", "Giảm là 1 ♭3 ♭5, tăng là 1 3 ♯5.", "Chỉ ghi C là C trưởng."]
+  },
+  {
+    "id": "hop-am-bay",
+    "stage": "g1",
+    "title": "Hợp âm bảy",
+    "goal": "Phân biệt C7, Cmaj7, Cm7 bằng mắt và bằng tai.",
+    "steps": [
+      {
+        "title": "Xếp thêm một tầng",
+        "text": "Số 7 đứng một mình là bậc 7 thứ. Bậc 7 trưởng phải ghi maj7.",
+        "sim": "chord",
+        "config": {
+          "root": "C",
+          "parts": ["3", "5", "7"],
+          "tasks": [
+            { "ask": "Dựng C7", "target": "C7", "hint": "C trưởng thêm bậc ♭7." },
+            { "ask": "Dựng Cmaj7", "target": "Cmaj7", "hint": "Đổi ♭7 thành 7." },
+            { "ask": "Dựng Cm7", "target": "Cm7", "hint": "Bậc 3 thứ, bậc 7 thứ." },
+            { "ask": "Dựng Cm7b5, còn ghi là Cø7", "target": "Cm7b5", "hint": "Từ Cm7, hạ thêm bậc 5." }
+          ]
+        }
+      },
+      {
+        "title": "Một ngón đổi cả hợp âm",
+        "text": "Ba thế bấm này chỉ khác nhau một hai ngón.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 4,
+          "chord": "A7",
+          "tasks": [
+            { "ask": "A7: bấm bậc b7", "degree": "b7", "hint": "Bậc ♭7 của A là nốt G." },
+            { "ask": "Amaj7: bấm bậc 7", "chord": "Amaj7", "degree": "7", "hint": "Bậc 7 của A là G♯, cao hơn G một ngăn." },
+            { "ask": "Am7: bấm bậc b3", "chord": "Am7", "degree": "b3", "hint": "Bậc ♭3 của A là nốt C." }
+          ]
+        }
+      },
+      {
+        "title": "Nghe màu của bậc 7",
+        "text": "maj7 êm, 7 muốn đi tiếp, m7 trầm mà mềm.",
+        "sim": "ear",
+        "config": { "items": ["cmaj7", "c7", "cm7"], "need": 5 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["c05", "c06", "c07", "c08"] }
+    ],
+    "recap": ["C7 có ♭7, Cmaj7 có 7.", "Chữ m chỉ nói về bậc 3.", "m7♭5 và ø7 là một."]
+  },
+  {
+    "id": "hop-am-mau",
+    "stage": "g1",
+    "title": "Sus, add9 và 9",
+    "goal": "Đọc đúng ký hiệu hợp âm màu và hợp âm có gạch chéo.",
+    "steps": [
+      {
+        "title": "Treo và thêm",
+        "text": "Sus là thay bậc 3. Add là thêm, không thay gì cả.",
+        "sim": "chord",
+        "config": {
+          "root": "C",
+          "parts": ["3", "7", "9"],
+          "sus": true,
+          "tasks": [
+            { "ask": "Dựng Csus4", "target": "Csus4", "hint": "Thay bậc 3 bằng bậc 4." },
+            { "ask": "Trả lại bậc 3 rồi dựng Cadd9", "target": "Cadd9", "hint": "Ba nốt C E G, thêm đúng bậc 9." },
+            { "ask": "Từ Cadd9, dựng C9", "target": "C9", "hint": "Ghi 9 là phải có cả ♭7." },
+            { "ask": "Dựng Cmaj9", "target": "Cmaj9", "hint": "Giống C9 nhưng bậc 7 là trưởng." }
+          ]
+        }
+      },
+      {
+        "title": "Nốt trầm sau dấu gạch",
+        "text": "G/B là hợp âm G với nốt trầm B.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 4,
+          "chord": "G/B",
+          "tasks": [
+            { "ask": "G/B: bấm nốt trầm nhất", "note": "B", "strings": [5], "hint": "Nốt trầm nằm ở dây 5." },
+            { "ask": "D/F#: bấm nốt trầm nhất", "chord": "D/F#", "note": "F#", "strings": [6], "hint": "Nốt trầm nằm ở dây 6." },
+            { "ask": "Am/G: bấm nốt trầm nhất", "chord": "Am/G", "note": "G", "strings": [6], "hint": "G không thuộc Am, nó nằm ở dây 6." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["c10", "c11", "c12", "c14"] }
+    ],
+    "recap": ["Sus thay bậc 3, add giữ bậc 3.", "C9 có bậc 7, Cadd9 thì không.", "Nốt sau dấu gạch là nốt trầm."]
+  },
+  {
+    "id": "bay-hop-am",
+    "stage": "g1",
+    "title": "Bảy hợp âm của một giọng",
+    "goal": "Biết bậc nào trưởng, bậc nào thứ, ở mọi giọng.",
+    "steps": [
+      {
+        "title": "Lấy cách một nốt",
+        "text": "Chọn một nốt của gam, bỏ một lấy một là ra hợp âm.",
+        "sim": "key",
+        "config": {
+          "key": "C",
+          "tasks": [
+            { "ask": "Dựng hợp âm bậc IV", "pick": [3], "hint": "Bậc IV dựng từ nốt thứ tư, F." },
+            { "ask": "Tìm một hợp âm thứ", "pick": [1, 2, 5], "hint": "Thử bậc 2, 3 hoặc 6." },
+            { "ask": "Tìm hợp âm giảm duy nhất", "pick": [6], "hint": "Nó dựng từ nốt thứ bảy." }
+          ]
+        }
+      },
+      {
+        "title": "Thêm tầng bảy, giọng G",
+        "text": "Giọng khác nhưng thứ tự các loại hợp âm không đổi.",
+        "sim": "key",
+        "config": {
+          "key": "G",
+          "seventh": true,
+          "tasks": [
+            { "ask": "Tìm hợp âm loại 7 (bảy át)", "pick": [4], "hint": "Chỉ bậc V có loại này." },
+            { "ask": "Tìm hợp âm maj7, không phải bậc I", "pick": [3], "hint": "Bậc I và một bậc nữa là maj7." },
+            { "ask": "Tìm hợp âm m7b5", "pick": [6], "hint": "Vẫn là bậc vii." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["c19", "c20", "c21", "c22"] }
+    ],
+    "recap": ["I, IV, V trưởng. ii, iii, vi thứ. vii giảm.", "I và IV là maj7, V là 7, ii iii vi là m7."]
+  },
+  {
+    "id": "bon-hop-am",
+    "stage": "g1",
+    "title": "Vòng bốn hợp âm",
+    "goal": "Nhận ra doo-wop, singer/songwriter và hopscotch.",
+    "steps": [
+      {
+        "title": "Ba vòng hay gặp nhất",
+        "text": "Bấm nghe cả ba. Để ý hợp âm đứng ngay trước I.",
+        "sim": "loop",
+        "config": { "schemas": ["doo-wop", "singer", "hopscotch"] }
+      },
+      {
+        "title": "Tự xếp vòng",
+        "text": "Xếp đủ bốn ô thì vòng tự phát.",
+        "sim": "order",
+        "config": {
+          "key": "G",
+          "palette": ["I", "IV", "V", "vi"],
+          "tasks": [
+            { "ask": "Xếp doo-wop: I – vi – IV – V", "target": ["I", "vi", "IV", "V"], "hint": "Xem bậc La Mã trên từng nút." },
+            { "ask": "Xếp singer/songwriter, bắt đầu từ vi", "target": ["vi", "IV", "I", "V"], "hint": "I – V – vi – IV, xoay để vi đứng đầu." },
+            { "ask": "Xếp hopscotch: lên hai bước rồi nhảy về I", "target": ["IV", "V", "vi", "I"], "hint": "Ba hợp âm đầu có gốc liền nhau." }
+          ]
+        }
+      },
+      {
+        "title": "Nghe đoán vòng",
+        "text": "Chờ hợp âm I và nghe xem đi vào nó từ đâu.",
+        "sim": "guess",
+        "config": { "schemas": ["doo-wop", "singer", "hopscotch"], "need": 4 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["p01", "p02", "p23", "p04"] }
+    ],
+    "recap": [
+      "Doo-wop vào I từ V, singer/songwriter vào từ IV.",
+      "Hopscotch lên hai bước rồi nhảy về I.",
+      "Một vòng có thể bắt đầu ở bất kỳ hợp âm nào của nó."
+    ]
+  },
+  {
+    "id": "goc-blues",
+    "stage": "g1",
+    "title": "Về I bằng bậc IV",
+    "goal": "Nghe ra cú về nhà kiểu plagal trong rock và soul.",
+    "steps": [
+      {
+        "title": "Bốn vòng plagal",
+        "text": "Ở đây IV về I, không cần V.",
+        "sim": "loop",
+        "config": { "schemas": ["vamp", "double-plagal", "extended-plagal", "plagal-sigh"] }
+      },
+      {
+        "title": "Xếp chuỗi về E",
+        "text": "Mỗi gốc sau cao hơn gốc trước một quãng 5.",
+        "sim": "order",
+        "config": {
+          "key": "E",
+          "palette": ["I", "IV", "bVII", "bIII", "bVI"],
+          "tasks": [
+            { "ask": "Xếp double plagal về E", "target": ["bVII", "IV", "I"], "hint": "D lên A, A lên E." },
+            {
+              "ask": "Lùi thêm hai bước: xếp cả chuỗi năm hợp âm",
+              "target": ["bVI", "bIII", "bVII", "IV", "I"],
+              "hint": "C lên G, G lên D, rồi tiếp như lúc nãy."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Nghe đoán",
+        "text": "Plagal sigh có một hợp âm IV bỗng hóa thứ.",
+        "sim": "guess",
+        "config": { "schemas": ["vamp", "double-plagal", "plagal-sigh"], "need": 3 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["p05", "p07", "p08"] }
+    ],
+    "recap": ["Plagal là IV về I.", "Double plagal là ♭VII – IV – I.", "iv thứ về I nghe như tiếng thở dài."]
+  },
+  {
+    "id": "co-dien-puff",
+    "stage": "g1",
+    "title": "Lament, quãng 5 và puff",
+    "goal": "Nghe đường đi của nốt trầm để nhận ra vòng.",
+    "steps": [
+      {
+        "title": "Nghe nốt trầm",
+        "text": "Hát theo nốt thấp nhất trong lúc nghe.",
+        "sim": "loop",
+        "config": { "schemas": ["lament", "circle", "puff", "puff-sharp"] }
+      },
+      {
+        "title": "Xếp vòng giọng La thứ",
+        "sim": "order",
+        "config": {
+          "key": "A",
+          "palette": ["i", "iv", "V", "bIII", "bVI", "bVII"],
+          "tasks": [
+            { "ask": "Xếp lament: nốt trầm đi xuống từng bậc", "target": ["i", "bVII", "bVI", "V"], "hint": "A, G, F, E." },
+            { "ask": "Xếp vòng quãng 5: mỗi gốc thấp hơn một quãng 5", "target": ["i", "iv", "bVII", "bIII"], "hint": "A, D, G, C." }
+          ]
+        }
+      },
+      { "title": "Nghe đoán", "sim": "guess", "config": { "schemas": ["lament", "circle", "puff"], "need": 4 } },
+      { "title": "Kiểm tra nhanh", "quiz": ["p10", "p11", "p12", "p13"] }
+    ],
+    "recap": ["Lament có nốt trầm đi xuống tới bậc 5.", "Vòng quãng 5: i – iv – ♭VII – ♭III.", "Puff mở đầu bằng I – iii – IV."]
+  },
+  {
+    "id": "dieu-thuc",
+    "stage": "g1",
+    "title": "Đổi một nốt, đổi điệu thức",
+    "goal": "Biết nốt riêng của Mixolydian, Lydian và Dorian.",
+    "steps": [
+      {
+        "title": "Từ gam trưởng",
+        "text": "Nốt gốc ngân ở dưới. Đổi từng bậc và nghe màu thay đổi.",
+        "sim": "mode",
+        "config": {
+          "root": "D",
+          "start": "major",
+          "tasks": [
+            { "ask": "Hạ bậc 7 để có Mixolydian", "target": "mixolydian", "hint": "Chỉ đổi một bậc so với gam trưởng." },
+            { "ask": "Trả lại bậc 7, nâng bậc 4 để có Lydian", "target": "lydian", "hint": "Lydian là gam trưởng có bậc 4 thăng." }
+          ]
+        }
+      },
+      {
+        "title": "Từ gam thứ",
+        "sim": "mode",
+        "config": {
+          "root": "A",
+          "start": "minor",
+          "tasks": [
+            { "ask": "Nâng bậc 6 để có Dorian", "target": "dorian", "hint": "Chỉ đổi một bậc so với gam thứ." },
+            { "ask": "Trả lại bậc 6, hạ bậc 2 để có Phrygian", "target": "phrygian", "hint": "Phrygian là gam thứ có bậc 2 giáng." }
+          ]
+        }
+      },
+      {
+        "title": "Vòng mang màu điệu thức",
+        "text": "Mỗi vòng có một hợp âm chứa đúng nốt riêng đó.",
+        "sim": "loop",
+        "config": { "schemas": ["subtonic-shuttle", "lydian-shuttle", "dorian-shuttle", "aeolian-shuttle", "aeolian-cadence"] }
+      },
+      {
+        "title": "Nghe đoán",
+        "text": "Hỏi lần lượt: I trưởng hay thứ? Hợp âm kia sáng hay tối?",
+        "sim": "guess",
+        "config": { "schemas": ["subtonic-shuttle", "dorian-shuttle", "aeolian-shuttle"], "need": 3 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["p16", "p17", "p18", "p19"] }
+    ],
+    "recap": ["Mixolydian là trưởng với ♭7.", "Lydian là trưởng với ♯4.", "Dorian là thứ với bậc 6 trưởng."]
+  },
+  {
+    "id": "blues-12-o",
+    "stage": "g1",
+    "title": "12 ô blues",
+    "goal": "Thuộc khung 12 ô và nghe ra các biến thể.",
+    "steps": [
+      {
+        "title": "Nghe một vòng",
+        "text": "Ba câu, mỗi câu bốn ô. Nhìn ô đang sáng và đếm theo.",
+        "sim": "loop",
+        "config": { "schemas": ["blues-12"] }
+      },
+      {
+        "title": "Điền vào khung",
+        "sim": "order",
+        "config": {
+          "key": "A",
+          "palette": ["I7", "IV7", "V7"],
+          "style": "blues",
+          "bpm": 126,
+          "tasks": [
+            {
+              "ask": "Điền bốn ô còn trống",
+              "target": ["I7", "I7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "I7"],
+              "given": [0, 1, 2, 3, 6, 7, 10, 11],
+              "hint": "Câu 2 mở bằng IV hai ô, câu 3 mở bằng V rồi IV."
+            },
+            {
+              "ask": "Tự xếp cả 12 ô",
+              "target": ["I7", "I7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "I7"],
+              "hint": "I bốn ô. IV hai ô, I hai ô. V, IV, I, I."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Biến thể",
+        "text": "So từng ô với khung gốc.",
+        "sim": "loop",
+        "config": { "schemas": ["blues-quick", "blues-minor", "blues-jazz"] }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["b01", "b02", "b04", "b05"] }
+    ],
+    "recap": ["I bốn ô. IV hai ô, I hai ô. V, IV, I, I.", "Mọi hợp âm đều là bảy át.", "Ô cuối đổi thành V để quay lại đầu."]
+  },
+  {
+    "id": "ii-v-i",
+    "stage": "g1",
+    "title": "ii – V – I",
+    "goal": "Dẫn bậc 3 và bậc 7 qua ba hợp âm bằng bước ngắn nhất.",
+    "steps": [
+      {
+        "title": "Hai nốt dẫn đường",
+        "text": "Bậc 3 và bậc 7 cho biết loại hợp âm. Xem chúng đi đâu.",
+        "sim": "guide",
+        "config": {
+          "from": 1,
+          "to": 7,
+          "steps": [
+            { "chord": "Dm7", "voices": [[4, 3, "b3", "F"], [3, 5, "b7", "C"]], "bass": [5, 5] },
+            { "chord": "G7", "voices": [[4, 3, "b7", "F"], [3, 4, "3", "B"]], "bass": [6, 3] },
+            { "chord": "Cmaj7", "voices": [[4, 2, "3", "E"], [3, 4, "7", "B"]], "bass": [5, 3] }
+          ]
+        }
+      },
+      {
+        "title": "Xếp vòng jazz",
+        "sim": "order",
+        "config": {
+          "key": "C",
+          "palette": ["Imaj7", "ii7", "V7", "vi7"],
+          "style": "swing",
+          "bpm": 126,
+          "tasks": [
+            { "ask": "Xếp ii – V – I, ngân I hai ô", "target": ["ii7", "V7", "Imaj7", "Imaj7"], "hint": "Dm7, G7, rồi Cmaj7 hai lần." },
+            { "ask": "Xếp turnaround I – vi – ii – V", "target": ["Imaj7", "vi7", "ii7", "V7"], "hint": "Bắt đầu từ Cmaj7, kết bằng G7." }
+          ]
+        }
+      },
+      {
+        "title": "Trưởng và thứ",
+        "text": "Nghe hợp âm đầu và hợp âm cuối.",
+        "sim": "guess",
+        "config": { "schemas": ["two-five-one", "two-five-minor"], "need": 3 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["j01", "j02", "j03", "j06"] }
+    ],
+    "recap": ["ii – V – I trưởng: m7, 7, maj7.", "ii – V – i thứ: m7♭5, 7, m7.", "Bậc 7 của hợp âm này xuống bậc 3 của hợp âm sau."]
+  },
+  {
+    "id": "voicing-jazz",
+    "stage": "g1",
+    "title": "Voicing có bậc 9 và 13",
+    "goal": "Thêm bậc 9 và 13 mà tay vẫn di chuyển ít.",
+    "steps": [
+      {
+        "title": "Ba giọng đi cùng nhau",
+        "text": "Thêm một giọng ở dây 2. Bậc 9 của ii cũng là bậc 13 của V.",
+        "sim": "guide",
+        "config": {
+          "from": 1,
+          "to": 7,
+          "steps": [
+            { "chord": "Dm9", "voices": [[4, 3, "b3", "F"], [3, 5, "b7", "C"], [2, 5, "9", "E"]], "bass": [5, 5] },
+            { "chord": "G13", "voices": [[4, 3, "b7", "F"], [3, 4, "3", "B"], [2, 5, "13", "E"]], "bass": [6, 3] },
+            { "chord": "Cmaj9", "voices": [[4, 2, "3", "E"], [3, 4, "7", "B"], [2, 3, "9", "D"]], "bass": [5, 3] }
+          ]
+        }
+      },
+      {
+        "title": "Đọc một thế bấm C9",
+        "text": "Năm nốt, không nốt nào trùng.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 5,
+          "chord": "C9",
+          "tasks": [
+            { "ask": "Bấm bậc 3", "degree": "3", "hint": "Nốt E, ở dây 4." },
+            { "ask": "Bấm bậc b7", "degree": "b7", "hint": "Nốt B♭, ở dây 3." },
+            { "ask": "Bấm bậc 9", "degree": "9", "hint": "Nốt D, ở dây 2." },
+            { "ask": "Thiếu ngón thì bỏ nốt nào trước?", "degree": "5", "hint": "Bậc 5 ít cho biết loại hợp âm nhất. Nó ở dây 1." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["j04", "j05", "j08", "j10"] }
+    ],
+    "recap": ["Giữ bậc 3 và bậc 7, bỏ bậc 5 trước.", "Dưới thưa, trên dày.", "Bậc 9 của ii thành bậc 13 của V."]
+  },
+  {
+    "id": "hop-am-thay",
+    "stage": "g1",
+    "title": "Hợp âm thay và hợp âm mượn",
+    "goal": "Đổi màu một vòng quen mà vẫn về đúng chỗ.",
+    "steps": [
+      {
+        "title": "Thay tritone",
+        "text": "Hợp âm thay nằm đối diện trên vòng tròn 12 nốt.",
+        "sim": "sub",
+        "config": {
+          "tasks": [
+            { "before": "Dm7", "from": "G7", "to": "Cmaj7", "answer": "Db7" },
+            { "before": "Gm7", "from": "C7", "to": "Fmaj7", "answer": "Gb7" },
+            { "before": "Am7", "from": "D7", "to": "Gmaj7", "answer": "Ab7" }
+          ]
+        }
+      },
+      {
+        "title": "Ba cách đổi màu khác",
+        "text": "So với I – vi – ii – V và ii – V – I ở bài trước.",
+        "sim": "loop",
+        "config": { "schemas": ["applied", "mixture", "common-tone"] }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["j11", "j12", "j14", "j16"] }
+    ],
+    "recap": ["Thay V7 bằng hợp âm bảy cách ba cung.", "V của ii ở giọng C là A7.", "Mượn iiø7 và V7♭9 từ giọng thứ cùng tên."]
+  },
+  {
+    "id": "chon-am-giai",
+    "stage": "g1",
+    "title": "Âm giai đi theo hợp âm",
+    "goal": "Đặt nốt hợp âm vào phách mạnh khi vòng đang chạy.",
+    "steps": [
+      {
+        "title": "Một gam, ba hợp âm",
+        "text": "ii, V, I giọng C dùng chung bảy nốt. Chấm màu là nốt của hợp âm đang vang.",
+        "sim": "jam",
+        "config": { "key": "C", "numerals": ["ii7", "V7", "Imaj7", "Imaj7"], "style": "swing", "bpm": 84, "scale": "major", "form": "A", "need": 5 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["j18", "j19", "j20", "j21"] }
+    ],
+    "recap": ["ii Dorian, V Mixolydian, I Ionian.", "Cùng bảy nốt, khác nốt để đậu."]
+  },
+  {
+    "id": "p-i-m-a",
+    "stage": "g2",
+    "title": "p i m a",
+    "goal": "Mỗi ngón một dây, không phải nhìn tay.",
+    "steps": [
+      {
+        "title": "Mỗi ngón một dây",
+        "text": "p lo dây trầm. i, m, a giữ dây 3, 2, 1.",
+        "sim": "hand",
+        "config": {
+          "tasks": [
+            { "ask": "Gảy p i m a trên hợp âm C", "chord": "C", "seq": ["p5", "i3", "m2", "a1"], "hint": "p dây 5, i dây 3, m dây 2, a dây 1." },
+            { "ask": "Gảy p rồi từ a về i", "chord": "C", "seq": ["p5", "a1", "m2", "i3"], "hint": "Sau p là dây 1, 2, 3." },
+            { "ask": "Sang G7: p xuống dây 6", "chord": "G7", "seq": ["p6", "i3", "m2", "a1"], "hint": "Gốc G nằm ở dây 6." }
+          ]
+        }
+      },
+      {
+        "title": "Chụm ba ngón",
+        "text": "m và a giữ hai dây trên, p và i đổi dây bên dưới. Đây là bài số 1 của Giuliani.",
+        "sim": "pattern",
+        "config": { "pattern": "1", "bpm": 60 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r01", "r02", "r03"] }
+    ],
+    "recap": ["p cái, i trỏ, m giữa, a áp út.", "Ngón cái tìm nốt gốc của hợp âm."]
+  },
+  {
+    "id": "rai-len-xuong",
+    "stage": "g2",
+    "title": "Rải lên và rải xuống",
+    "goal": "Bốn ngón đều tiếng ở cả hai chiều.",
+    "steps": [
+      { "title": "Rải lên", "sim": "pattern", "config": { "pattern": "87", "bpm": 40 }, "text": "Bài số 87. Một phách bốn nốt, bắt đầu thật chậm." },
+      { "title": "Rải xuống", "text": "Bài số 88. Cùng bốn dây, ngược chiều.", "sim": "pattern", "config": { "pattern": "88", "bpm": 40 } },
+      { "title": "Kiểm tra nhanh", "quiz": ["r04", "r20"] }
+    ],
+    "recap": ["Đều trước, nhanh sau.", "Tăng 5 BPM khi đã sạch."]
+  },
+  {
+    "id": "chum-ba",
+    "stage": "g2",
+    "title": "Chùm ba",
+    "goal": "Ba nốt đều nhau trong mỗi phách.",
+    "steps": [
+      {
+        "title": "Lên rồi về trong hai phách",
+        "text": "Đếm một-la-li, hai-la-li.",
+        "sim": "hand",
+        "config": {
+          "tasks": [
+            { "ask": "Gảy p i m, rồi a m i", "chord": "C", "seq": ["p5", "i3", "m2", "a1", "m2", "i3"], "hint": "Lên tới dây 1 rồi quay lại dây 3." },
+            { "ask": "Cùng mẫu đó trên G7", "chord": "G7", "seq": ["p6", "i3", "m2", "a1", "m2", "i3"], "hint": "Chỉ p đổi sang dây 6." }
+          ]
+        }
+      },
+      { "title": "Theo nhịp", "sim": "pattern", "config": { "pattern": "31", "bpm": 60 }, "text": "Bài số 31. Mẫu vừa gảy, thêm p đổi sang dây 4." },
+      {
+        "title": "Nốt thứ ba đổi dây",
+        "text": "Bài số 7. i đứng yên, nốt cuối lúc là a, lúc là m.",
+        "sim": "pattern",
+        "config": { "pattern": "7", "bpm": 60 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r05"] }
+    ],
+    "recap": ["Một phách ba nốt, dài bằng nhau.", "Thử thêm số 8, 9 và 10 ở Phòng tập."]
+  },
+  {
+    "id": "muoi-sau-not",
+    "stage": "g2",
+    "title": "Bốn nốt một phách",
+    "goal": "Giữ 16 nốt đều trong cả ô nhịp.",
+    "steps": [
+      { "title": "Xuống rồi lên", "sim": "pattern", "config": { "pattern": "90", "bpm": 45 }, "text": "Bài số 90: ghép số 88 với số 87." },
+      {
+        "title": "Đi hết năm dây",
+        "sim": "pattern",
+        "config": { "pattern": "89", "bpm": 45 },
+        "text": "Bài số 89. p đánh hai dây liền, rồi i m a đi tiếp."
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r06", "r07"] }
+    ],
+    "recap": ["Phách nào p cũng về đúng chỗ.", "Thử kiểu nhấn “16 nốt” của máy đếm nhịp."]
+  },
+  {
+    "id": "hai-be",
+    "stage": "g2",
+    "title": "Hai bè cùng lúc",
+    "goal": "Nghe rõ bass và giai điệu trong một mẫu rải.",
+    "steps": [
+      {
+        "title": "Chụm p với a",
+        "text": "Bài số 36. Hai ngón ngoài cùng gảy đúng một lúc.",
+        "sim": "pattern",
+        "config": { "pattern": "36", "bpm": 50 }
+      },
+      {
+        "title": "Bossa hai bè",
+        "text": "Ngón cái đều, ba ngón lệch. Thử đổi kiểu nhấn sang Bossa Nova.",
+        "sim": "pattern",
+        "config": { "pattern": "bossa", "bpm": 70 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r22", "r23"] }
+    ],
+    "recap": ["Ngón cái là tay bass.", "a là tay hát, cho nó sáng hơn."]
+  },
+  {
+    "id": "not-dau-can",
+    "stage": "g3",
+    "title": "Nốt ở đầu cần",
+    "goal": "Thấy nốt trên khuông là biết bấm đâu.",
+    "steps": [
+      {
+        "title": "Ba dây cao",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 3,
+          "tasks": [
+            { "ask": "Dây 1: tìm F", "note": "F", "strings": [1], "hint": "Dây 1 buông là E, F cách nửa cung." },
+            { "ask": "Dây 1: tìm G", "note": "G", "strings": [1], "hint": "G cách F hai ngăn." },
+            { "ask": "Dây 2: tìm C", "note": "C", "strings": [2], "hint": "Dây 2 buông là B, C cách nửa cung." },
+            { "ask": "Dây 2: tìm D", "note": "D", "strings": [2], "hint": "D cách C hai ngăn." },
+            { "ask": "Dây 3: tìm A", "note": "A", "strings": [3], "hint": "Dây 3 buông là G." }
+          ]
+        }
+      },
+      {
+        "title": "Ba dây trầm",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 3,
+          "tasks": [
+            { "ask": "Dây 4: tìm E", "note": "E", "strings": [4], "hint": "Dây 4 buông là D." },
+            { "ask": "Dây 4: tìm F", "note": "F", "strings": [4], "hint": "F sát ngay sau E." },
+            { "ask": "Dây 5: tìm C", "note": "C", "strings": [5], "hint": "Dây 5 buông là A, B ở ngăn 2." },
+            { "ask": "Dây 6: tìm G", "note": "G", "strings": [6], "hint": "Dây 6 giống hệt dây 1." }
+          ]
+        }
+      },
+      {
+        "title": "Đọc trên khuông nhạc",
+        "text": "Nhạc guitar kêu thấp hơn nốt ghi một quãng tám.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 3,
+          "staff": true,
+          "tasks": [
+            { "ask": "Bấm nốt này", "pitch": "E5", "hint": "Khe trên cùng là E, dây 1 buông." },
+            { "ask": "Bấm nốt này", "pitch": "C5", "hint": "Khe thứ ba là C, ở dây 2." },
+            { "ask": "Bấm nốt này", "pitch": "G4", "hint": "Dòng thứ hai là G, dây 3 buông." },
+            { "ask": "Bấm nốt này", "pitch": "F4", "hint": "Khe dưới cùng là F, ở dây 4." },
+            { "ask": "Bấm nốt này", "pitch": "C4", "hint": "Một dòng phụ bên dưới là C, ở dây 5." },
+            { "ask": "Bấm nốt này", "pitch": "G3", "hint": "Nằm dưới dòng phụ thứ hai là G, ở dây 6." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n09", "n10", "n13"] }
+    ],
+    "recap": ["E – F và B – C cách nhau một ngăn.", "Dây 1 và dây 6 cùng tên nốt."]
+  },
+  {
+    "id": "mot-not-nhieu-cho",
+    "stage": "g3",
+    "title": "Một nốt, nhiều chỗ",
+    "goal": "Chọn được chỗ bấm thuận tay cho cùng một nốt.",
+    "steps": [
+      {
+        "title": "Cùng cao độ",
+        "text": "Kêu y hệt nhau nhưng nằm trên ba dây.",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 12,
+          "tasks": [
+            {
+              "ask": "Tìm đủ chỗ kêu giống dây 1 buông (E)",
+              "pitch": "E5",
+              "all": true,
+              "hint": "Sang dây trầm hơn thì lên khoảng 5 ngăn, riêng dây 3 sang dây 2 là 4."
+            },
+            { "ask": "Tìm đủ chỗ kêu giống dây 3 buông (G)", "pitch": "G4", "all": true, "hint": "Dây 4 ngăn 5, rồi dây 5." }
+          ]
+        }
+      },
+      {
+        "title": "Cùng tên, mọi quãng tám",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 12,
+          "tasks": [
+            {
+              "ask": "Tìm mọi nốt A từ ngăn 0 tới 12",
+              "note": "A",
+              "all": true,
+              "hint": "Từ một nốt A, sang cách một dây và lên 2 hoặc 3 ngăn là A tiếp theo."
+            }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n11", "n15"] }
+    ],
+    "recap": ["Qua một dây trầm hơn thì lên 5 ngăn.", "Giữa dây 3 và dây 2 chỉ là 4 ngăn."]
+  },
+  {
+    "id": "gam-do-truong",
+    "stage": "g3",
+    "title": "Gam Đô trưởng",
+    "goal": "Đi trọn một quãng tám ở hai chỗ, i và m luân phiên.",
+    "steps": [
+      {
+        "title": "Từ gốc lên gốc",
+        "text": "Trên đàn thật, gảy i rồi m, không lặp ngón.",
+        "sim": "box",
+        "config": {
+          "root": "C",
+          "scale": "major",
+          "tasks": [
+            { "ask": "Đi gam Đô trưởng ở đầu cần", "form": "C", "hint": "Giữa bậc 3 và 4, giữa bậc 7 và 8 chỉ cách một ngăn." },
+            { "ask": "Cùng gam đó, tay ở ngăn 2 tới ngăn 6", "form": "A", "hint": "Cùng các nốt, không còn dây buông." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n12"] }
+    ],
+    "recap": ["Luân phiên i m, không lặp ngón.", "Nửa cung nằm giữa bậc 3 – 4 và 7 – 8."]
+  },
+  {
+    "id": "quang-ba-sau",
+    "stage": "g3",
+    "title": "Quãng 3 và quãng 6",
+    "goal": "Đi hai nốt song song trong một gam.",
+    "steps": [
+      {
+        "title": "Quãng 3 trên dây 2 và 1",
+        "text": "Hai ngón cùng trượt lên theo gam Đô trưởng.",
+        "sim": "guide",
+        "config": {
+          "from": 0,
+          "to": 7,
+          "bpm": 92,
+          "steps": [
+            { "chord": "C", "voices": [[2, 1, "1", "C"], [1, 0, "3", "E"]] },
+            { "chord": "C", "voices": [[2, 3, "2", "D"], [1, 1, "4", "F"]] },
+            { "chord": "C", "voices": [[2, 5, "3", "E"], [1, 3, "5", "G"]] },
+            { "chord": "C", "voices": [[2, 6, "4", "F"], [1, 5, "6", "A"]] }
+          ]
+        }
+      },
+      {
+        "title": "Quãng 6 trên dây 3 và 1",
+        "text": "Chừa dây 2 không gảy.",
+        "sim": "guide",
+        "config": {
+          "from": 0,
+          "to": 7,
+          "bpm": 92,
+          "steps": [
+            { "chord": "C", "voices": [[3, 0, "5", "G"], [1, 0, "3", "E"]] },
+            { "chord": "C", "voices": [[3, 2, "6", "A"], [1, 1, "4", "F"]] },
+            { "chord": "C", "voices": [[3, 4, "7", "B"], [1, 3, "5", "G"]] },
+            { "chord": "C", "voices": [[3, 5, "1", "C"], [1, 5, "6", "A"]] }
+          ]
+        }
+      },
+      { "title": "Nghe quãng 3 và quãng 6", "sim": "ear", "config": { "items": ["i3", "i4", "i8", "i9"], "need": 4 } },
+      { "title": "Kiểm tra nhanh", "quiz": ["n16"] }
+    ],
+    "recap": ["Quãng 3 có cặp trưởng và cặp thứ xen nhau.", "Quãng 6 là quãng 3 lật ngược."]
+  },
+  {
+    "id": "nam-hinh",
+    "stage": "g4",
+    "title": "Năm hình C A G E D",
+    "goal": "Lấy một thế mở, dời đi là ra hợp âm khác.",
+    "steps": [
+      {
+        "title": "Giữ hình, đổi hợp âm",
+        "text": "Mỗi ngăn dời lên là nửa cung.",
+        "sim": "caged",
+        "config": {
+          "tasks": [
+            { "ask": "Hình E dời thành G", "root": "G", "form": "E", "hint": "Từ E tới G là 3 ngăn." },
+            { "ask": "Hình A dời thành C", "root": "C", "form": "A", "hint": "Từ A tới C là 3 ngăn." },
+            { "ask": "Hình D dời thành E", "root": "E", "form": "D", "hint": "Từ D tới E là 2 ngăn." }
+          ]
+        }
+      },
+      {
+        "title": "Một hợp âm C, năm chỗ",
+        "text": "Bật “Hiện hai hình kế bên” để thấy các hình móc vào nhau.",
+        "sim": "caged",
+        "config": {
+          "tasks": [
+            { "ask": "C bằng hình A", "root": "C", "form": "A", "hint": "Chọn hình A rồi kéo lên." },
+            { "ask": "C bằng hình G", "root": "C", "form": "G", "hint": "Từ G tới C là 5 ngăn." },
+            { "ask": "C bằng hình E", "root": "C", "form": "E", "hint": "Từ E tới C là 8 ngăn." },
+            { "ask": "C bằng hình D", "root": "C", "form": "D", "hint": "Từ D tới C là 10 ngăn." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n01", "n02", "n04"] }
+    ],
+    "recap": ["Năm thế mở đều dời được.", "Đi lên cần đàn, các hình nối theo thứ tự C, A, G, E, D."],
+    "video": "cie7a8_SrEA"
+  },
+  {
+    "id": "bac-trong-hinh",
+    "stage": "g4",
+    "title": "Bậc 1 3 5 trong mỗi hình",
+    "goal": "Chỉ ngay được gốc, bậc 3, bậc 5 dưới tay.",
+    "steps": [
+      {
+        "title": "Tìm bậc trong thế bấm",
+        "sim": "find",
+        "config": {
+          "from": 0,
+          "to": 4,
+          "chord": "C",
+          "tasks": [
+            { "ask": "Hình G: bấm mọi nốt gốc", "chord": "G", "degree": "1", "all": true, "hint": "Hai dây ngoài cùng và dây 3." },
+            { "ask": "Hình E: bấm bậc 3", "chord": "E", "degree": "3", "hint": "Dây 3, ngăn 1." },
+            { "ask": "Hình A: bấm bậc 3", "chord": "A", "degree": "3", "hint": "Dây 2, ngăn 2." },
+            { "ask": "Hình D: bấm bậc 5", "chord": "D", "degree": "5", "hint": "Dây 3, ngăn 2." },
+            { "ask": "Hình C: bấm mọi bậc 3", "chord": "C", "degree": "3", "all": true, "hint": "Nốt E, ở dây 4 và dây 1." }
+          ]
+        }
+      },
+      {
+        "title": "Hạ bậc 3 thành hình thứ",
+        "sim": "caged",
+        "config": {
+          "quality": "m",
+          "tasks": [
+            { "ask": "Hình Am dời thành Cm", "root": "C", "form": "A", "hint": "Dời 3 ngăn." },
+            { "ask": "Hình Em dời thành Gm", "root": "G", "form": "E", "hint": "Dời 3 ngăn." },
+            { "ask": "Hình Dm dời thành Fm", "root": "F", "form": "D", "hint": "Dời 3 ngăn." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n05", "n06"] }
+    ],
+    "recap": ["Nhớ chỗ nốt gốc trước, rồi tới bậc 3.", "Hạ bậc 3 một ngăn là thành thứ."],
+    "video": "L-0c5QTQ8Q0"
+  },
+  {
+    "id": "pentatonic",
+    "stage": "g4",
+    "title": "Pentatonic và nốt blue",
+    "goal": "Thuộc khung hình E và hình kế bên của La thứ.",
+    "steps": [
+      {
+        "title": "Hai khung cạnh nhau",
+        "text": "Nốt gốc có màu. Đi từ gốc lên gốc.",
+        "sim": "box",
+        "config": {
+          "root": "A",
+          "scale": "minorPent",
+          "tasks": [
+            { "ask": "Khung hình E, ngăn 5 tới 8", "form": "E", "hint": "Mỗi dây đúng hai nốt." },
+            { "ask": "Khung hình D, ngay phía trên", "form": "D", "hint": "Nối tiếp khung trước, chung nhau một cạnh." }
+          ]
+        }
+      },
+      {
+        "title": "Chen nốt blue",
+        "text": "Nốt ♭5 chỉ để đi qua, đừng dừng lại.",
+        "sim": "box",
+        "config": { "root": "A", "scale": "blues", "tasks": [{ "ask": "Đi âm giai blues La", "form": "E", "hint": "Nốt blue nằm giữa bậc 4 và bậc 5." }] }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n07", "n08", "b09"] }
+    ],
+    "recap": ["Pentatonic thứ: 1 ♭3 4 5 ♭7.", "Nốt blue nằm giữa bậc 4 và 5."]
+  },
+  {
+    "id": "cau-lot",
+    "stage": "g4",
+    "title": "Câu lót",
+    "goal": "Kết câu đúng vào nốt của hợp âm đang vang.",
+    "steps": [
+      {
+        "title": "Đậu vào nốt hợp âm",
+        "text": "Chấm màu đổi theo hợp âm. Sang ô mới thì chạm một chấm màu.",
+        "sim": "jam",
+        "config": { "key": "G", "numerals": ["I", "V", "vi", "IV"], "style": "pop", "bpm": 72, "scale": "majorPent", "form": "E", "need": 6 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n14", "b11"] }
+    ],
+    "recap": ["Đi ngang bằng nốt nào cũng được, đậu thì chọn nốt hợp âm.", "Chừa chỗ trống cho câu hát."],
+    "video": "j1fELBxMqjw"
+  },
+  {
+    "id": "solo-blues",
+    "stage": "g4",
+    "title": "Solo 12 ô",
+    "goal": "Chơi trọn 12 ô theo kiểu hỏi, hỏi lại, đáp.",
+    "steps": [
+      {
+        "title": "Solo trên blues La",
+        "text": "Mỗi câu bốn ô: hỏi, hỏi lại, rồi đáp.",
+        "sim": "jam",
+        "config": {
+          "key": "A",
+          "numerals": ["I7", "I7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "I7"],
+          "style": "blues",
+          "bpm": 84,
+          "scale": "blues",
+          "form": "E",
+          "need": 8
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["b10", "b06"] }
+    ],
+    "recap": ["Hai câu đầu gần giống nhau, câu ba trả lời.", "Ô đổi hợp âm là lúc nên đậu."],
+    "video": "0Qp26KcDrGw"
+  },
+  {
+    "id": "swing-backbeat",
+    "stage": "g5",
+    "title": "Swing và backbeat",
+    "goal": "Nghe ra thẳng hay swing, vỗ được phách 2 và 4.",
+    "steps": [
+      { "title": "Thẳng hay swing", "text": "Kéo để nốt đầu dài ra, rồi thử nghe đoán.", "sim": "swing", "config": { "need": 4 } },
+      {
+        "title": "Vỗ vào phách 2 và 4",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 90,
+          "chords": ["A7"],
+          "rows": [{ "id": "bass", "label": "Bass", "kind": "bass" }, { "id": "slap", "label": "Vỗ", "kind": "slap" }],
+          "start": { "bass": [0, 4] },
+          "tasks": [
+            { "ask": "Thêm tiếng vỗ ở phách 2 và 4", "on": { "bass": [0, 4], "slap": [2, 6] }, "hint": "Hàng Vỗ, cột 2 và cột 4." },
+            { "ask": "Cho bass đi cả bốn phách", "on": { "bass": [0, 2, 4, 6], "slap": [2, 6] }, "hint": "Hàng Bass, thêm cột 2 và cột 4." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r08", "r09", "r11"] }
+    ],
+    "recap": ["Swing gần 2 : 1, nhạc nhanh thì thẳng dần.", "Backbeat là phách 2 và 4."]
+  },
+  {
+    "id": "quat-16",
+    "stage": "g5",
+    "title": "Quạt 16 nốt",
+    "goal": "Tay lên xuống đều, chỉ chọn lúc nào chạm dây.",
+    "steps": [
+      {
+        "title": "Chọn nốt để chạm",
+        "text": "Ô số và & là quạt xuống. Ô e và a là quạt lên.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 4,
+          "bpm": 76,
+          "chords": ["Em7"],
+          "rows": [{ "id": "strum", "label": "Quạt", "kind": "strum" }],
+          "start": { "strum": [0, 4, 8, 12] },
+          "tasks": [
+            { "ask": "Thêm & của mỗi phách", "on": { "strum": [0, 2, 4, 6, 8, 10, 12, 14] }, "hint": "Toàn bộ là quạt xuống." },
+            { "ask": "Thêm a của mỗi phách", "on": { "strum": [0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15] }, "hint": "Xuống, xuống lên ở mỗi phách." },
+            {
+              "ask": "Bỏ ô số 3 để thành đảo phách",
+              "on": { "strum": [0, 2, 3, 4, 6, 7, 10, 11, 12, 14, 15] },
+              "hint": "Tay vẫn đi xuống ở phách 3 nhưng không chạm dây."
+            }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r12", "r21"] }
+    ],
+    "recap": ["Cổ tay không dừng, kể cả lúc không chạm dây.", "e và a luôn là quạt lên."]
+  },
+  {
+    "id": "dao-phach",
+    "stage": "g5",
+    "title": "Đảo phách khi đệm hát",
+    "goal": "Dựng kiểu quạt pop có nhịp nhún ở giữa ô.",
+    "steps": [
+      {
+        "title": "Từ đều tới nhún",
+        "text": "Kiểu quạt này hợp với rất nhiều bài pop.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 92,
+          "chords": ["G"],
+          "rows": [{ "id": "strum", "label": "Quạt", "kind": "strum" }],
+          "start": { "strum": [0, 2, 4, 6] },
+          "tasks": [
+            { "ask": "Thêm & sau phách 2 và sau phách 4", "on": { "strum": [0, 2, 3, 4, 6, 7] }, "hint": "Hai ô & đó là quạt lên." },
+            { "ask": "Bỏ phách 3, thêm & sau phách 3", "on": { "strum": [0, 2, 3, 5, 6, 7] }, "hint": "Xuống, xuống lên, lên xuống lên." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r10", "r17"] }
+    ],
+    "recap": ["Xuống, xuống lên, lên xuống lên.", "Chỗ bỏ trống ở phách 3 tạo ra độ nhún."]
+  },
+  {
+    "id": "funk-shuffle",
+    "stage": "g5",
+    "title": "Funk và blues shuffle",
+    "goal": "Dùng nốt câm giữ nhịp, và quạt shuffle có tiếng vỗ.",
+    "steps": [
+      {
+        "title": "Funk: ít hợp âm, nhiều nốt câm",
+        "text": "Buông nhẹ tay trái để dây câm.",
+        "sim": "grid",
+        "config": {
+          "beats": 2,
+          "split": 4,
+          "bpm": 92,
+          "chords": ["E9"],
+          "rows": [{ "id": "strum", "label": "Hợp âm", "kind": "strum" }, { "id": "mute", "label": "Nốt câm", "kind": "mute" }],
+          "start": {  },
+          "tasks": [
+            { "ask": "Hợp âm ở phách 1 và ở a của phách 1", "on": { "strum": [0, 3] }, "hint": "Ô đầu tiên và ô thứ tư." },
+            {
+              "ask": "Lấp mọi ô còn lại bằng nốt câm",
+              "on": { "strum": [0, 3], "mute": [1, 2, 4, 5, 6, 7] },
+              "hint": "Không đặt nốt câm trùng với hợp âm."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Blues shuffle",
+        "text": "Nốt & rơi muộn, nghe lắc lư.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 104,
+          "swing": 0.67,
+          "chords": ["A7"],
+          "rows": [{ "id": "strum", "label": "Quạt", "kind": "strum" }, { "id": "slap", "label": "Vỗ", "kind": "slap" }],
+          "start": { "strum": [0, 2, 4, 6] },
+          "tasks": [
+            { "ask": "Quạt đủ tám nốt", "on": { "strum": [0, 1, 2, 3, 4, 5, 6, 7] }, "hint": "Thêm mọi ô &." },
+            { "ask": "Thêm tiếng vỗ ở phách 2 và 4", "on": { "strum": [0, 1, 2, 3, 4, 5, 6, 7], "slap": [2, 6] }, "hint": "Hàng Vỗ, cột 2 và cột 4." }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r13", "r15"] }
+    ],
+    "recap": ["Funk sống nhờ nốt câm.", "Shuffle là swing áp vào kiểu quạt blues."]
+  },
+  {
+    "id": "bossa",
+    "stage": "g5",
+    "title": "Bossa Nova",
+    "goal": "Ngón cái đi đều, ba ngón nhấn lệch trong hai ô nhịp.",
+    "steps": [
+      {
+        "title": "Dựng từng bè",
+        "text": "Hai ô nhịp ghép thành một mẫu.",
+        "sim": "grid",
+        "config": {
+          "beats": 8,
+          "split": 2,
+          "bpm": 120,
+          "chords": ["Am7", "Am7"],
+          "rows": [{ "id": "chord", "label": "i m a", "kind": "chord" }, { "id": "bass", "label": "p", "kind": "bass" }],
+          "start": {  },
+          "tasks": [
+            { "ask": "Ngón cái: phách 1 và 3 của mỗi ô", "on": { "bass": [0, 4, 8, 12] }, "hint": "Hàng p, cột 1 và cột 3." },
+            {
+              "ask": "Ba ngón, ô nhịp thứ nhất: 1, & sau 2, 4",
+              "on": { "bass": [0, 4, 8, 12], "chord": [0, 3, 6] },
+              "hint": "Cứ cách ba ô lại nhấn một lần."
+            },
+            {
+              "ask": "Ba ngón, ô nhịp thứ hai: 2 và & sau 3",
+              "on": { "bass": [0, 4, 8, 12], "chord": [0, 3, 6, 10, 13] },
+              "hint": "Ô thứ hai vào muộn hơn, ở phách 2."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Tập trên đàn",
+        "text": "Mẫu một ô nhịp, dễ hơn một chút. Bật kiểu nhấn Bossa Nova khi đã quen.",
+        "sim": "pattern",
+        "config": { "pattern": "bossa", "bpm": 80 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r14", "r18"] }
+    ],
+    "recap": ["Ngón cái là nhịp tim, không được lệch.", "Ba ngón: 1, & sau 2, 4, rồi 2, & sau 3."],
+    "video": "U4AXvcZ8ePw"
+  },
+  {
+    "id": "tieng-vo",
+    "stage": "g6",
+    "title": "Tiếng vỗ",
+    "goal": "Ghép bass, giai điệu và tiếng vỗ trên một cây đàn.",
+    "steps": [
+      {
+        "title": "Ghép ba lớp",
+        "text": "Mỗi lớp một ngón hoặc một phần bàn tay.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 80,
+          "chords": ["Am7"],
+          "rows": [
+            { "id": "mel", "label": "Giai điệu", "kind": "mel", "notes": ["E4", "C4", "D4", "G4"] },
+            { "id": "slap", "label": "Vỗ dây", "kind": "slap" },
+            { "id": "bass", "label": "Bass", "kind": "bass" }
+          ],
+          "start": {  },
+          "tasks": [
+            { "ask": "Bass ở phách 1 và 3", "on": { "bass": [0, 4] }, "hint": "Hàng Bass, cột 1 và cột 3." },
+            { "ask": "Vỗ dây ở phách 2 và 4", "on": { "bass": [0, 4], "slap": [2, 6] }, "hint": "Ngón cái đập nhẹ vào dây trầm." },
+            {
+              "ask": "Giai điệu ở 1, & sau 2, & sau 3 và 4",
+              "on": { "bass": [0, 4], "slap": [2, 6], "mel": [0, 3, 5, 6] },
+              "hint": "Hai nốt đầu và cuối rơi cùng lúc với lớp khác."
+            }
+          ]
+        }
+      },
+      {
+        "title": "Thêm tiếng thùng đàn",
+        "text": "Cổ tay gõ thùng đàn thay cho trống bass.",
+        "sim": "grid",
+        "config": {
+          "beats": 4,
+          "split": 2,
+          "bpm": 84,
+          "chords": ["Am7", "Fmaj7"],
+          "rows": [
+            { "id": "chord", "label": "i m a", "kind": "chord" },
+            { "id": "slap", "label": "Vỗ dây", "kind": "slap" },
+            { "id": "thump", "label": "Thùng đàn", "kind": "thump" }
+          ],
+          "start": { "slap": [2, 6] },
+          "tasks": [
+            { "ask": "Gõ thùng ở phách 1 và & sau phách 3", "on": { "slap": [2, 6], "thump": [0, 5] }, "hint": "Hàng Thùng đàn, cột 1 và & sau 3." },
+            {
+              "ask": "Ba ngón chụm vào & sau phách 1 và & sau phách 2",
+              "on": { "slap": [2, 6], "thump": [0, 5], "chord": [1, 3] },
+              "hint": "Hai bên của tiếng vỗ đầu tiên."
+            }
+          ]
+        }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["r16", "r19"] }
+    ],
+    "recap": ["Vỗ dây thay trống snare, thùng đàn thay trống bass.", "Ghép từng lớp, sạch rồi mới thêm."],
+    "video": "Nh2thwnNbu4"
+  },
+  {
+    "id": "nghe-quang",
+    "stage": "g6",
+    "title": "Nghe quãng",
+    "goal": "Nhận ra các quãng làm nền cho giai điệu.",
+    "steps": [
+      { "title": "Ba quãng vững nhất", "sim": "ear", "config": { "items": ["i5", "i7", "i12"], "need": 4 } },
+      { "title": "Quãng 3 trưởng hay thứ", "sim": "ear", "config": { "items": ["i3", "i4"], "need": 4 } },
+      {
+        "title": "Trộn lại, đi xuống",
+        "text": "Chiều đi xuống khó hơn, nghe lại nhiều lần cũng được.",
+        "sim": "ear",
+        "config": { "items": ["i3", "i4", "i5", "i7", "i12"], "need": 5, "direction": "down" }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["n17", "n18"] }
+    ],
+    "recap": ["Bắt đầu từ quãng 4, 5 và 8.", "Mỗi ngày 10 câu hơn là một buổi 100 câu."],
+    "video": "GtaonjdL1xc"
+  },
+  {
+    "id": "nghe-hop-am",
+    "stage": "g6",
+    "title": "Nghe loại hợp âm",
+    "goal": "Gọi tên loại hợp âm sau một lần nghe.",
+    "steps": [
+      {
+        "title": "Bốn hợp âm ba nốt",
+        "text": "Trưởng sáng, thứ buồn, giảm căng, tăng lơ lửng.",
+        "sim": "ear",
+        "config": { "items": ["cmaj", "cm", "cdim", "caug"], "need": 5 }
+      },
+      { "title": "Bốn hợp âm bảy", "sim": "ear", "config": { "items": ["cmaj7", "c7", "cm7", "cm7b5"], "need": 5 } },
+      { "title": "Kiểm tra nhanh", "quiz": ["c03", "c09"] }
+    ],
+    "recap": ["Nghe bậc 3 trước, bậc 7 sau.", "Âm nào hay sai sẽ gặp lại nhiều hơn."]
+  },
+  {
+    "id": "nghe-vong",
+    "stage": "g6",
+    "title": "Nghe vòng hợp âm",
+    "goal": "Đoán vòng của bài hát từ nốt trầm và cú về I.",
+    "steps": [
+      {
+        "title": "Trộn các vòng đã học",
+        "text": "Hát nốt trầm trước khi chọn.",
+        "sim": "guess",
+        "config": { "schemas": ["singer", "lament", "double-plagal", "two-five-one"], "need": 5 }
+      },
+      {
+        "title": "Vòng thứ và vòng điệu thức",
+        "sim": "guess",
+        "config": { "schemas": ["circle", "dorian-shuttle", "aeolian-cadence", "puff"], "need": 4 }
+      },
+      { "title": "Kiểm tra nhanh", "quiz": ["p22", "p24", "p20"] }
+    ],
+    "recap": ["Nốt trầm trước, màu hợp âm sau.", "Tìm I: chỗ nghe như được nghỉ."]
+  }
+]

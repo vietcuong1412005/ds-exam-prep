@@ -1,0 +1,219 @@
+[
+  {
+    "id": "singer",
+    "name": "Singer/songwriter",
+    "numerals": ["I", "V", "vi", "IV"],
+    "key": "G",
+    "note": "Vào I từ IV. Hay được xoay để bắt đầu ở vi: vi – IV – I – V.",
+    "songs": "Despacito (Luis Fonsi), What About Love (Heart)"
+  },
+  {
+    "id": "doo-wop",
+    "name": "Doo-wop",
+    "numerals": ["I", "vi", "IV", "V"],
+    "key": "C",
+    "note": "Vào I từ V nên nghe rất “về nhà”. Có thể thay IV bằng ii.",
+    "songs": "Duke of Earl (Gene Chandler), Viva la Vida (Coldplay, bắt đầu từ IV)"
+  },
+  {
+    "id": "hopscotch",
+    "name": "Hopscotch",
+    "numerals": ["IV", "V", "vi", "I"],
+    "key": "C",
+    "note": "Đi lên hai bước liền rồi nhảy về I.",
+    "songs": "Dancing with a Stranger (Sam Smith và Normani)"
+  },
+  {
+    "id": "vamp",
+    "name": "I – IV qua lại",
+    "numerals": ["I", "IV", "I", "IV"],
+    "key": "A",
+    "note": "Hai hợp âm lặp mãi, rất hay gặp trong soul và R&B.",
+    "songs": "Soul Man (Sam & Dave), In the Midnight Hour (Wilson Pickett)"
+  },
+  {
+    "id": "double-plagal",
+    "name": "Double plagal",
+    "numerals": ["bVII", "IV", "I", "I"],
+    "key": "D",
+    "note": "Hai lần đi từ IV về I nối nhau: C là IV của G, G là IV của D.",
+    "songs": "Đoạn kết Hey Jude (The Beatles)"
+  },
+  {
+    "id": "extended-plagal",
+    "name": "Extended plagal",
+    "numerals": ["bVI", "bIII", "bVII", "IV", "I", "I"],
+    "key": "E",
+    "note": "Kéo dài ý của double plagal: mỗi gốc sau cao hơn gốc trước một quãng 5.",
+    "songs": "Hey Joe (Jimi Hendrix)"
+  },
+  {
+    "id": "plagal-sigh",
+    "name": "Plagal sigh",
+    "numerals": ["IV", "iv", "I", "I"],
+    "key": "C",
+    "note": "IV thành thứ rồi về I. Nốt A xuống A♭ rồi xuống G, như tiếng thở dài.",
+    "songs": "Wake Me Up When September Ends (Green Day)"
+  },
+  {
+    "id": "lament",
+    "name": "Lament",
+    "numerals": ["i", "bVII", "bVI", "V"],
+    "key": "A",
+    "note": "Nốt trầm đi xuống từng bậc từ gốc tới bậc 5.",
+    "songs": "Sultans of Swing (Dire Straits)"
+  },
+  {
+    "id": "circle",
+    "name": "Vòng quãng 5",
+    "numerals": ["i", "iv", "bVII", "bIII"],
+    "key": "A",
+    "note": "Mỗi gốc thấp hơn gốc trước một quãng 5, như bánh xe lăn.",
+    "songs": "Barbie Girl (Aqua), You and Whose Army? (Radiohead)"
+  },
+  {
+    "id": "puff",
+    "name": "Puff",
+    "numerals": ["I", "iii", "IV", "IV"],
+    "key": "C",
+    "note": "Từ I qua iii rồi lên IV, nhẹ và trong.",
+    "songs": "Puff, the Magic Dragon, Let’s Get It On (Marvin Gaye)"
+  },
+  {
+    "id": "puff-sharp",
+    "name": "Puff với III trưởng",
+    "numerals": ["I", "III", "IV", "iv"],
+    "key": "G",
+    "note": "III trưởng nghe như sắp về vi, nhưng lại lên IV.",
+    "songs": "Creep (Radiohead)"
+  },
+  {
+    "id": "subtonic-shuttle",
+    "name": "Subtonic shuttle",
+    "numerals": ["I", "bVII", "I", "bVII"],
+    "key": "A",
+    "note": "Màu Mixolydian: giọng trưởng mà bậc 7 giáng.",
+    "songs": "Tired of Waiting for You (The Kinks)"
+  },
+  {
+    "id": "aeolian-shuttle",
+    "name": "Aeolian shuttle",
+    "numerals": ["i", "bVII", "bVI", "bVII"],
+    "key": "A",
+    "note": "Giọng thứ tự nhiên, đi xuống rồi quay lên, không có V trưởng.",
+    "songs": "Điệp khúc Somebody That I Used to Know (Gotye)"
+  },
+  {
+    "id": "aeolian-cadence",
+    "name": "Aeolian cadence",
+    "numerals": ["bVI", "bVII", "i", "i"],
+    "key": "A",
+    "note": "Hai bước đi lên rồi tới đích, hùng tráng như nhạc phim.",
+    "songs": "Nhạc nền game Mario, chủ đề Fellowship (The Lord of the Rings)"
+  },
+  {
+    "id": "dorian-shuttle",
+    "name": "Dorian shuttle",
+    "numerals": ["i", "IV", "i", "IV"],
+    "key": "A",
+    "note": "Giọng thứ mà IV lại trưởng, nghe sáng và nhún.",
+    "songs": "Get Lucky (Daft Punk)"
+  },
+  {
+    "id": "lydian-shuttle",
+    "name": "Lydian shuttle",
+    "numerals": ["I", "II", "I", "II"],
+    "key": "D",
+    "note": "II trưởng chứa bậc 4 thăng, nghe lơ lửng.",
+    "songs": "Sara (Fleetwood Mac)"
+  },
+  {
+    "id": "blues-12",
+    "name": "12 ô blues",
+    "numerals": ["I7", "I7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "I7"],
+    "key": "A",
+    "note": "Ba câu, mỗi câu 4 ô. Mọi hợp âm đều là bảy át.",
+    "style": "blues"
+  },
+  {
+    "id": "blues-quick",
+    "name": "Đổi sớm ở ô 2",
+    "numerals": ["I7", "IV7", "I7", "I7", "IV7", "IV7", "I7", "I7", "V7", "IV7", "I7", "V7"],
+    "key": "A",
+    "note": "Lên IV ngay ô 2 (quick change), ô cuối là V để quay lại đầu (turnaround).",
+    "style": "blues"
+  },
+  {
+    "id": "blues-minor",
+    "name": "Blues thứ",
+    "numerals": ["i7", "i7", "i7", "i7", "iv7", "iv7", "i7", "i7", "iim7b5", "V7", "i7", "i7"],
+    "key": "A",
+    "note": "i và iv là thứ bảy, câu cuối thay V – IV bằng ii – V.",
+    "style": "blues"
+  },
+  {
+    "id": "blues-jazz",
+    "name": "Jazz blues",
+    "numerals": ["I7", "IV7", "I7", "I7", "IV7", "IV7", "I7", "V7/ii", "ii7", "V7", "I7", "V7"],
+    "key": "F",
+    "note": "Ô 8 là V của ii, dẫn vào ii – V – I ở câu cuối.",
+    "style": "swing"
+  },
+  {
+    "id": "two-five-one",
+    "name": "ii – V – I",
+    "numerals": ["ii7", "V7", "Imaj7", "Imaj7"],
+    "key": "C",
+    "note": "Xương sống của jazz. Ba loại hợp âm: m7, 7, maj7.",
+    "style": "swing",
+    "songs": "Afternoon in Paris (John Lewis)"
+  },
+  {
+    "id": "two-five-minor",
+    "name": "ii – V – i thứ",
+    "numerals": ["iim7b5", "V7", "i7", "i7"],
+    "key": "A",
+    "note": "Cùng đường đi nhưng ii là nửa giảm và đích là hợp âm thứ.",
+    "style": "swing"
+  },
+  {
+    "id": "turnaround",
+    "name": "I – vi – ii – V",
+    "numerals": ["Imaj7", "vi7", "ii7", "V7"],
+    "key": "C",
+    "note": "Bốn hợp âm quay vòng, V kéo về I của vòng sau.",
+    "style": "swing"
+  },
+  {
+    "id": "applied",
+    "name": "Thêm V của ii",
+    "numerals": ["Imaj7", "V7/ii", "ii7", "V7"],
+    "key": "C",
+    "note": "Đổi Am7 thành A7: nốt C♯ kéo thẳng vào Dm7.",
+    "style": "swing"
+  },
+  {
+    "id": "tritone-sub",
+    "name": "Thay tritone",
+    "numerals": ["ii7", "bII7", "Imaj7", "Imaj7"],
+    "key": "C",
+    "note": "D♭7 thay G7, nốt trầm đi D – D♭ – C.",
+    "style": "swing"
+  },
+  {
+    "id": "mixture",
+    "name": "Mượn của giọng thứ",
+    "numerals": ["iim7b5", "V7b9", "Imaj7", "Imaj7"],
+    "key": "C",
+    "note": "ii và V lấy từ C thứ, rồi bất ngờ về C trưởng.",
+    "style": "swing"
+  },
+  {
+    "id": "common-tone",
+    "name": "Giảm bảy chung nốt",
+    "numerals": ["Imaj7", "Idim7", "Imaj7", "Imaj7"],
+    "key": "C",
+    "note": "C°7 giữ nguyên nốt C, các nốt khác tản ra rồi về.",
+    "style": "swing"
+  }
+]
