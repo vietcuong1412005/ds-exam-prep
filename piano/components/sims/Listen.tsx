@@ -93,7 +93,7 @@ export function PatternSim({ config, onDone }: SimProps<PatternSimConfig>) {
       <div className="mx-auto max-w-2xl">
         <div className="mb-2 flex gap-2">
           {CHORDS.map(({ name }, i) => (
-            <span key={i} className={`flex-1 rounded-lg py-1.5 text-center font-bold ${at !== null && i === bar ? 'bg-brand text-black' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
+            <span key={i} className={`flex-1 rounded-lg py-1.5 text-center font-bold ${at !== null && i === bar ? 'bg-brand text-on-brand' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
               {name}
             </span>
           ))}

@@ -1,5 +1,6 @@
 import { Moon } from 'lucide-react';
 import type { Theme } from '../../hooks/useTheme';
+import { AccentPicker } from './AccentPicker';
 import { HubPageLayout } from './HubPageLayout';
 
 interface SettingsPageProps {
@@ -11,7 +12,7 @@ interface SettingsPageProps {
 export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps) {
   return (
     <HubPageLayout title="Cài đặt" onBack={onBack}>
-      <div className="rounded-2xl border border-slate-200 bg-white px-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-5 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           role="switch"
@@ -29,6 +30,7 @@ export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps
             <span className="h-6 w-6 rounded-full bg-white shadow-sm" />
           </span>
         </button>
+        <AccentPicker />
       </div>
     </HubPageLayout>
   );

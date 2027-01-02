@@ -58,7 +58,7 @@ export function FallingNotes({ geometry, events, index, missed, playing, beatNow
             if (center === null || (!playing && i < index - 1)) return null;
             const black = isBlack(note.midi);
             const width = unit * (black ? 0.58 : 0.86);
-            const tone = !playing && i < index ? (missed.includes(i) ? 'bg-rose-500' : 'bg-brand-mid') : note.hand === 'rh' ? 'bg-brand' : 'bg-slate-400';
+            const tone = !playing && i < index ? (missed.includes(i) ? 'bg-rose-500' : 'bg-brand-mid') : note.hand === 'rh' ? 'bg-brand-key' : 'bg-slate-400';
             return (
               <div
                 key={`${i}-${note.midi}`}

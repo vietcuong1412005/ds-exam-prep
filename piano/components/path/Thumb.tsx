@@ -16,8 +16,8 @@ import type { TouchSimConfig } from '../sims/TouchSim';
 
 const LINE = 'stroke-slate-400 dark:stroke-slate-500';
 const INK = 'fill-slate-800 dark:fill-slate-200';
-const MAIN = 'fill-brand';
-const WARM = 'fill-brand-mid';
+const MAIN = 'fill-brand-mid';
+const WARM = 'fill-brand-key';
 const TEAL = 'fill-slate-400';
 const SOFT = 'fill-slate-300 dark:fill-slate-700';
 const ON_MAIN = 'fill-black';

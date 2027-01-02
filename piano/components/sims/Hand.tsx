@@ -57,7 +57,7 @@ function Hand({ geometry, side, keys, down, crossing = null, anchor = [2, 3, 4] 
   ]
     .map((point) => point.join(' '))
     .join('L');
-  const tone = side === 'rh' ? 'fill-brand' : 'fill-slate-400';
+  const tone = side === 'rh' ? 'fill-brand-key' : 'fill-slate-400';
   // Ngón luồn nằm dưới lòng bàn tay nên vẽ trước
   const order = [...fingers].sort((a, b) => (crossing === 1 ? Number(b.finger === 1) - Number(a.finger === 1) : 0));
 

@@ -7,7 +7,7 @@ export const BUTTON =
   'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800';
 
 export const BUTTON_PRIMARY =
-  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-black transition hover:bg-brand-hover disabled:pointer-events-none disabled:opacity-40';
+  'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition hover:bg-brand-hover disabled:pointer-events-none disabled:opacity-40';
 
 export const FIELD =
   'min-h-10 rounded-xl border border-slate-300 bg-white px-3 py-2 text-base text-slate-800 focus:border-brand-line focus:outline-none focus:ring-2 focus:ring-brand-line/25 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:text-sm';
@@ -31,7 +31,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
           onClick={() => onChange(option)}
           className={`inline-flex min-h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition ${
             value === option
-              ? 'bg-brand text-black'
+              ? 'bg-brand-tint text-brand-tint-ink'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
           }`}
         >

@@ -5,6 +5,7 @@ import type { Theme } from '../../../src/hooks/useTheme';
 import { soundShape } from '../../lib/audio';
 import { allTasks, lessons } from '../../lib/course';
 import { exportData, readBackup, resetAll, settingsStore, updateSettings, useStore, type Backup } from '../../lib/storage';
+import { AccentPicker } from '../../../src/components/layout/AccentPicker';
 import { voicing } from '../../lib/theory.js';
 
 export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
@@ -20,6 +21,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
             <span className="h-6 w-6 rounded-full bg-white shadow-sm" />
           </span>
         </button>
+        <AccentPicker />
         <Row label="Nhãn trên cần đàn">
           <Segmented
             label="Nhãn trên cần đàn"

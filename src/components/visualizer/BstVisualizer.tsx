@@ -226,7 +226,7 @@ export function BstVisualizer() {
                 if (isTarget) {
                   fillClass = 'fill-brand';
                   strokeClass = 'stroke-brand-line';
-                  textClass = 'fill-black';
+                  textClass = 'fill-on-brand';
                 } else if (isSecondary) {
                   fillClass = 'fill-slate-300';
                   strokeClass = 'stroke-slate-500';

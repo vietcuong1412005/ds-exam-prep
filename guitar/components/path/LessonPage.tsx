@@ -103,7 +103,7 @@ function Recap({ lesson }: { lesson: PathLesson }) {
       <section className={`${CARD} p-5 sm:p-6`}>
         <h1 className="flex items-center gap-3 text-xl font-bold sm:text-2xl">
           {progress?.done && (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-black">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-on-brand">
               <Check className="h-5 w-5" aria-hidden />
             </span>
           )}

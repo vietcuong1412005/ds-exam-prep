@@ -17,7 +17,7 @@ export function PracticePage({ room, item }: { room: Room; item?: string }) {
             href={href(id)}
             aria-current={room === id ? 'page' : undefined}
             className={`flex min-h-10 flex-1 items-center justify-center rounded-lg px-2 text-sm font-semibold whitespace-nowrap transition ${
-              room === id ? 'bg-brand text-black' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              room === id ? 'bg-brand-tint text-brand-tint-ink' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             {ROOMS[id]}

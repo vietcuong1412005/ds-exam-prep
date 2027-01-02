@@ -51,10 +51,10 @@ const CODE_LABEL: Record<string, string> = { BracketLeft: '[', BracketRight: ']'
 const codeOf = new Map(Object.entries(COMPUTER_KEYS).map(([code, midi]) => [midi, CODE_LABEL[code] ?? code.replace(/^(Key|Digit)/, '')]));
 
 const WHITE_MARK = {
-  rh: 'bg-brand',
+  rh: 'bg-brand-key',
   lh: 'bg-slate-400',
 };
-const BLACK_MARK = { rh: 'bg-brand', lh: 'bg-slate-400' };
+const BLACK_MARK = { rh: 'bg-brand-key', lh: 'bg-slate-400' };
 
 /** Đàn ảo: bấm chuột, chạm nhiều ngón, vuốt qua các phím. Màn hình hẹp thì chỉ hiện một đoạn và có nút dời. */
 export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 'Đàn piano ảo', height: wantedHeight, fit = 0, labelOf, above, overlay, below }: KeyboardProps) {
@@ -176,7 +176,7 @@ export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 
                 style={{ left: `${i * unit}%`, width: `${unit}%` }}
               >
                 {mark?.finger ? <Finger mark={mark} /> : computerKeys && !compact ? <span className="text-[10px] font-medium text-slate-600">{codeOf.get(midi)}</span> : null}
-                {midi === 60 && !compact && <span className="h-1.5 w-1.5 rounded-full bg-[#2b7a36]" title="Đô giữa" />}
+                {midi === 60 && !compact && <span className="h-1.5 w-1.5 rounded-full bg-brand-line" title="Đô giữa" />}
                 {labelOf ? (
                   <span className="text-[11px] leading-none font-semibold text-slate-700">{labelOf(midi)}</span>
                 ) : (keyLabels || compact) && (

@@ -39,7 +39,7 @@ export function HandSim({ config: { tasks }, onDone }: SimProps<HandConfig>) {
       <ol className="flex flex-wrap justify-center gap-2">
         {task.seq.map((token, i) => {
           const { finger } = parseToken(token);
-          const state = run.done || run.passed || i < step ? 'bg-brand text-black' : i === step ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 dark:bg-slate-800';
+          const state = run.done || run.passed || i < step ? 'bg-brand text-on-brand' : i === step ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 dark:bg-slate-800';
           return (
             <li key={i} className={`flex h-11 w-11 items-center justify-center rounded-xl font-mono text-xl font-bold ${state}`}>
               {finger}

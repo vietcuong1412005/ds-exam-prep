@@ -69,7 +69,7 @@ export function TritoneSub({ config: { tasks }, onDone }: SimProps<SubConfig>) {
             const isAnswer = (swapped || run.done) && pc === answer;
             const isShared = shared.some((note) => pcOf(note) === pc);
             const tone = isRoot || isAnswer ? 'fill-ink' : wrong === pc ? 'fill-rose-600' : isShared ? 'fill-brand' : 'fill-slate-100 dark:fill-slate-800';
-            const text = isRoot || isAnswer ? 'fill-white dark:fill-black' : wrong === pc ? 'fill-white' : isShared ? 'fill-black' : 'fill-slate-900 dark:fill-slate-100';
+            const text = isRoot || isAnswer ? 'fill-white dark:fill-black' : wrong === pc ? 'fill-white' : isShared ? 'fill-on-brand' : 'fill-slate-900 dark:fill-slate-100';
             const label = isAnswer ? parseChord(task.answer).root : isRoot ? chord.root : isShared ? shared.find((note) => pcOf(note) === pc)! : name;
             return (
               <g

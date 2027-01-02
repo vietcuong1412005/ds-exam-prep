@@ -71,7 +71,7 @@ export function Header({
                   onClick={() => onTabChange(id)}
                   className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:flex-initial ${
                     isActive
-                      ? 'bg-brand text-black'
+                      ? 'bg-brand-tint text-brand-tint-ink'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -99,7 +99,7 @@ export function Header({
                 onClick={() => onIeltsSkillChange(id)}
                 className={`flex-1 rounded-lg px-1.5 py-1.5 text-sm font-semibold whitespace-nowrap transition sm:px-3 lg:flex-initial ${
                   ieltsSkill === id
-                    ? 'bg-brand text-black'
+                    ? 'bg-brand-tint text-brand-tint-ink'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
@@ -115,16 +115,6 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
-          {/* Guitar là trang riêng, mã nguồn ở thư mục guitar/ */}
-          <a
-            href="./guitar/"
-            aria-label="Guitar"
-            title="Guitar"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 sm:px-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
-            <span aria-hidden>🎸</span>
-            <span className="hidden sm:inline">Guitar</span>
-          </a>
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -135,7 +125,7 @@ export function Header({
               onClick={() => onOpenPage(id)}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
                 page === id
-                  ? 'border-transparent bg-brand text-black'
+                  ? 'border-transparent bg-brand-tint text-brand-tint-ink'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >

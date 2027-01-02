@@ -146,7 +146,7 @@ export function Sidebar({ activeCourse, onCourseChange, place, root }: SidebarPr
                   close();
                   onCourseChange(id);
                 }}
-                className={`${ROW} font-medium ${current ? 'bg-brand text-black' : 'hover:bg-slate-200 dark:hover:bg-slate-800'}`}
+                className={`${ROW} font-medium ${current ? 'bg-brand-tint text-brand-tint-ink' : 'hover:bg-slate-200 dark:hover:bg-slate-800'}`}
               >
                 <Icon className="h-5 w-5 shrink-0" aria-hidden />
                 {label}
