@@ -6,8 +6,8 @@ import { layoutScore, type ScoreKind, type Shape } from './layout';
 export type NoteState = 'now' | 'ok' | 'bad';
 
 const STATE_COLOR: Record<NoteState, string> = {
-  now: 'text-indigo-600 dark:text-indigo-400',
-  ok: 'text-emerald-600 dark:text-emerald-400',
+  now: 'text-brand-line',
+  ok: 'text-brand-mid',
   bad: 'text-rose-600 dark:text-rose-400',
 };
 const TONE = {

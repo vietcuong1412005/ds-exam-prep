@@ -26,12 +26,12 @@ export function QuizHome() {
             <li key={stage.id}>
               <a href={href(`trac-nghiem/${stageNumber(stage.id)}`)} className="group flex min-h-16 items-center gap-4 py-3">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                  <span className="block font-medium group-hover:text-brand-line">
                     Chặng {stageNumber(stage.id)}: {stage.title}
                   </span>
                   {wrong > 0 && <span className="block text-sm text-rose-700 dark:text-rose-400">{wrong} câu đang sai</span>}
                 </span>
-                <span className={`shrink-0 text-sm tabular-nums ${right === list.length ? 'font-semibold text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                <span className={`shrink-0 text-sm tabular-nums ${right === list.length ? 'font-semibold text-brand-line' : 'text-slate-500 dark:text-slate-400'}`}>
                   {right}/{list.length}
                 </span>
               </a>
@@ -78,7 +78,7 @@ export function QuizRunner({ stage }: { stage: Stage }) {
               Câu {index + 1}/{list.length}
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <span className="block h-full rounded-full bg-indigo-500 transition-all" style={{ width: `${((index + (picked !== undefined ? 1 : 0)) / list.length) * 100}%` }} />
+              <span className="block h-full rounded-full bg-brand transition-all" style={{ width: `${((index + (picked !== undefined ? 1 : 0)) / list.length) * 100}%` }} />
             </span>
           </div>
           <section className={`${CARD} mt-4 p-5 sm:p-6`}>

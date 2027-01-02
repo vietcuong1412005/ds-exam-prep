@@ -235,7 +235,7 @@ function Trainer({ pool, count, grand, clef }: { pool: Pool; count: number; gran
           <Stat label="Phản xạ" value={session.ok ? `${(session.ms / session.ok / 1000).toFixed(1).replace('.', ',')} giây` : '–'} />
           <Stat label="Đã đọc" value={`${answered} nốt`} />
           {answered > 0 && (
-            <button type="button" onClick={() => setSession(EMPTY)} className="ml-auto inline-flex min-h-9 items-center gap-1.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+            <button type="button" onClick={() => setSession(EMPTY)} className="ml-auto inline-flex min-h-9 items-center gap-1.5 font-medium text-brand-line hover:underline">
               <RotateCcw className="h-4 w-4" aria-hidden />
               Đếm lại
             </button>
@@ -262,7 +262,7 @@ function Trainer({ pool, count, grand, clef }: { pool: Pool; count: number; gran
               if (!round.missed.includes(round.index)) save(target, false, 0);
               update({ ...latest.current, revealed: true, wrong: null, missed: [...new Set([...round.missed, round.index])] });
             }}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 font-medium text-brand-line hover:underline"
           >
             <Eye className="h-4 w-4" aria-hidden />
             Xem đáp án

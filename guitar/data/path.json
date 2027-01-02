@@ -483,7 +483,7 @@
     "steps": [
       {
         "title": "Một gam, ba hợp âm",
-        "text": "ii, V, I giọng C dùng chung bảy nốt. Chấm màu là nốt của hợp âm đang vang.",
+        "text": "ii, V, I giọng C dùng chung bảy nốt. Chấm có số là nốt của hợp âm đang vang.",
         "sim": "jam",
         "config": { "key": "C", "numerals": ["ii7", "V7", "Imaj7", "Imaj7"], "style": "swing", "bpm": 84, "scale": "major", "form": "A", "need": 5 }
       },
@@ -848,7 +848,7 @@
     "steps": [
       {
         "title": "Hai khung cạnh nhau",
-        "text": "Nốt gốc có màu. Đi từ gốc lên gốc.",
+        "text": "Nốt gốc tô đặc. Đi từ gốc lên gốc.",
         "sim": "box",
         "config": {
           "root": "A",
@@ -877,7 +877,7 @@
     "steps": [
       {
         "title": "Đậu vào nốt hợp âm",
-        "text": "Chấm màu đổi theo hợp âm. Sang ô mới thì chạm một chấm màu.",
+        "text": "Chấm có số đổi theo hợp âm. Sang ô mới thì chạm một chấm có số.",
         "sim": "jam",
         "config": { "key": "G", "numerals": ["I", "V", "vi", "IV"], "style": "pop", "bpm": 72, "scale": "majorPent", "form": "E", "need": 6 }
       },

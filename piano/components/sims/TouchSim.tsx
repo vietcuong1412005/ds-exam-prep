@@ -112,7 +112,7 @@ function Roll({ strokes, notes, touch }: { strokes: Stroke[]; notes: number[]; t
   return (
     <svg ref={box} viewBox="-10 0 580 140" role="img" aria-label="Vệt giữ phím theo thời gian" className="mx-auto block w-full max-w-3xl rounded-xl bg-slate-100 dark:bg-slate-800/70">
       {shapes.map(({ x, width, y, ghost }, i) => (
-        <rect key={i} x={x} y={y} width={width} height={18} rx={5} className={ghost ? 'fill-none stroke-slate-400 dark:stroke-slate-500' : i % 2 ? 'fill-amber-500' : 'fill-indigo-600'} strokeWidth={1.5} strokeDasharray={ghost ? '5 4' : undefined} />
+        <rect key={i} x={x} y={y} width={width} height={18} rx={5} className={ghost ? 'fill-none stroke-slate-400 dark:stroke-slate-500' : i % 2 ? 'fill-slate-400' : 'fill-brand'} strokeWidth={1.5} strokeDasharray={ghost ? '5 4' : undefined} />
       ))}
     </svg>
   );

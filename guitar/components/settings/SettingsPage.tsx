@@ -16,7 +16,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
       <div className={`${CARD} mt-6 divide-y divide-slate-100 px-5 dark:divide-slate-800`}>
         <button type="button" role="switch" aria-checked={theme === 'dark'} onClick={onToggleTheme} className="flex min-h-16 w-full items-center gap-4 py-3 text-left">
           <span className="flex-1 font-medium">Chế độ tối</span>
-          <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition ${theme === 'dark' ? 'justify-end bg-indigo-500' : 'justify-start bg-slate-300 dark:bg-slate-700'}`}>
+          <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition ${theme === 'dark' ? 'justify-end bg-brand' : 'justify-start bg-slate-300 dark:bg-slate-700'}`}>
             <span className="h-6 w-6 rounded-full bg-white shadow-sm" />
           </span>
         </button>
@@ -41,7 +41,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
             aria-label="Âm lượng"
             onChange={(event) => updateSettings({ volume: Number(event.target.value) })}
             onPointerUp={() => soundShape(voicing('G'))}
-            className="w-40 accent-indigo-600"
+            className="w-40 accent-brand-line"
           />
         </Row>
       </div>
@@ -159,7 +159,7 @@ function BackupSection() {
           />
         )}
         {message && (
-          <p role="status" className={`mt-4 text-sm font-medium ${message.error ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+          <p role="status" className={`mt-4 text-sm font-medium ${message.error ? 'text-rose-700 dark:text-rose-400' : 'text-brand-line'}`}>
             {message.text}
           </p>
         )}
@@ -195,7 +195,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 function Out({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <a href={to} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+    <a href={to} target="_blank" rel="noreferrer" className="font-medium text-brand-line hover:underline">
       {children}
     </a>
   );

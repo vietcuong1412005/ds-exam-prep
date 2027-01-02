@@ -51,11 +51,10 @@ const CODE_LABEL: Record<string, string> = { BracketLeft: '[', BracketRight: ']'
 const codeOf = new Map(Object.entries(COMPUTER_KEYS).map(([code, midi]) => [midi, CODE_LABEL[code] ?? code.replace(/^(Key|Digit)/, '')]));
 
 const WHITE_MARK = {
-  rh: 'bg-indigo-200 dark:bg-indigo-300',
-  lh: 'bg-teal-200 dark:bg-teal-300',
+  rh: 'bg-brand',
+  lh: 'bg-slate-400',
 };
-const BLACK_MARK = { rh: 'bg-indigo-500', lh: 'bg-teal-500' };
-const DOT = { rh: 'bg-indigo-600', lh: 'bg-teal-600' };
+const BLACK_MARK = { rh: 'bg-brand', lh: 'bg-slate-400' };
 
 /** Đàn ảo: bấm chuột, chạm nhiều ngón, vuốt qua các phím. Màn hình hẹp thì chỉ hiện một đoạn và có nút dời. */
 export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 'Đàn piano ảo', height: wantedHeight, fit = 0, labelOf, above, overlay, below }: KeyboardProps) {
@@ -168,20 +167,20 @@ export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 
         >
           {shown.map((midi, i) => {
             const mark = marks?.get(midi);
-            const tone = mark?.state === 'bad' ? 'bg-rose-300' : mark?.state === 'ok' ? 'bg-emerald-200 dark:bg-emerald-300' : pressed.has(midi) ? 'bg-amber-200' : mark ? WHITE_MARK[mark.hand ?? 'rh'] : 'bg-white dark:bg-slate-200';
+            const tone = mark?.state === 'bad' ? 'bg-rose-300' : mark?.state === 'ok' ? 'bg-brand-mid' : pressed.has(midi) ? 'bg-brand-mid' : mark ? WHITE_MARK[mark.hand ?? 'rh'] : 'bg-white dark:bg-slate-200';
             return (
               <div
                 key={midi}
                 data-midi={midi}
-                className={`absolute inset-y-0 flex cursor-pointer flex-col items-center justify-end gap-1 rounded-b-lg border border-slate-300 pb-1.5 text-slate-500 dark:border-slate-500 ${tone}`}
+                className={`absolute inset-y-0 flex cursor-pointer flex-col items-center justify-end gap-1 rounded-b-lg border border-slate-300 pb-1.5 text-slate-800 dark:border-slate-500 ${tone}`}
                 style={{ left: `${i * unit}%`, width: `${unit}%` }}
               >
-                {mark?.finger ? <Finger mark={mark} /> : computerKeys && !compact ? <span className="text-[10px] font-medium text-slate-400">{codeOf.get(midi)}</span> : null}
-                {midi === 60 && !compact && <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" title="Đô giữa" />}
+                {mark?.finger ? <Finger mark={mark} /> : computerKeys && !compact ? <span className="text-[10px] font-medium text-slate-600">{codeOf.get(midi)}</span> : null}
+                {midi === 60 && !compact && <span className="h-1.5 w-1.5 rounded-full bg-[#2b7a36]" title="Đô giữa" />}
                 {labelOf ? (
                   <span className="text-[11px] leading-none font-semibold text-slate-700">{labelOf(midi)}</span>
                 ) : (keyLabels || compact) && (
-                  <span className={`text-[11px] leading-none ${midi === 60 ? 'font-bold text-indigo-700' : 'font-medium'}`}>
+                  <span className={`text-[11px] leading-none ${midi === 60 ? 'font-bold text-black' : 'font-medium'}`}>
                     {keyLabel(midi, noteNames)}
                     {midi % 12 === 0 && Math.floor(midi / 12) - 1}
                   </span>
@@ -191,7 +190,7 @@ export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 
           })}
           {blacks.map(({ midi, left }) => {
             const mark = marks?.get(midi);
-            const tone = mark?.state === 'bad' ? 'bg-rose-500' : mark?.state === 'ok' ? 'bg-emerald-500' : pressed.has(midi) ? 'bg-amber-400' : mark ? BLACK_MARK[mark.hand ?? 'rh'] : 'bg-slate-900';
+            const tone = mark?.state === 'bad' ? 'bg-rose-500' : mark?.state === 'ok' ? 'bg-brand-mid' : pressed.has(midi) ? 'bg-brand-mid' : mark ? BLACK_MARK[mark.hand ?? 'rh'] : 'bg-slate-900';
             return (
               <div
                 key={midi}
@@ -213,7 +212,7 @@ export function Keyboard({ low = 48, high = 84, marks, compact = false, label = 
 }
 
 function Finger({ mark }: { mark: KeyMark }) {
-  return <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white ${DOT[mark.hand ?? 'rh']}`}>{mark.finger}</span>;
+  return <span className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ring-1 ring-black ${mark.hand === 'lh' ? 'bg-slate-400 text-black' : 'bg-white text-black'}`}>{mark.finger}</span>;
 }
 
 function ShiftButton({ label, icon: Icon, disabled, onClick }: { label: string; icon: typeof ChevronLeft; disabled: boolean; onClick: () => void }) {

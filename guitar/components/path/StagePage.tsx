@@ -73,7 +73,7 @@ export function StagePage({ stage }: { stage: Stage }) {
         <ul className={`${CARD} mt-3 divide-y divide-slate-100 px-5 dark:divide-slate-800`}>
           {webLinks.map(({ title, url }) => (
             <li key={url}>
-              <a href={url} target="_blank" rel="noreferrer" className="group flex min-h-13 items-center justify-between gap-4 py-2.5 font-medium text-indigo-700 dark:text-indigo-300">
+              <a href={url} target="_blank" rel="noreferrer" className="group flex min-h-13 items-center justify-between gap-4 py-2.5 font-medium text-brand-line">
                 <span className="group-hover:underline">{title}</span>
                 <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
               </a>
@@ -116,8 +116,8 @@ function TaskRow({ task }: { task: Task }) {
         <input type="checkbox" checked={done} onChange={(event) => updateTask(task.id, { done: event.target.checked })} className="peer sr-only" />
         <span
           aria-hidden
-          className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-lg border-2 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-indigo-500 ${
-            done ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-400 dark:border-slate-500'
+          className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-lg border-2 transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-line ${
+            done ? 'border-brand bg-brand text-black' : 'border-slate-400 dark:border-slate-500'
           }`}
         >
           {done && <Check className="h-4.5 w-4.5" />}
@@ -129,7 +129,7 @@ function TaskRow({ task }: { task: Task }) {
       </label>
       <div className="ml-10 flex items-center gap-3 sm:ml-0">
         {task.tool && (
-          <a href={href(task.tool)} className="inline-flex min-h-10 items-center px-1 text-sm font-medium whitespace-nowrap text-indigo-700 hover:underline dark:text-indigo-300">
+          <a href={href(task.tool)} className="inline-flex min-h-10 items-center px-1 text-sm font-medium whitespace-nowrap text-brand-line hover:underline">
             Tập trên web
           </a>
         )}
@@ -162,7 +162,7 @@ function BpmField({ task, value, goal }: { task: Task; value?: number; goal: num
         onChange={(event) => setDraft(event.target.value)}
         onBlur={save}
         onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
-        className={`${FIELD} w-20 text-center font-semibold ${reached ? 'border-emerald-600 dark:border-emerald-500' : ''}`}
+        className={`${FIELD} w-20 text-center font-semibold ${reached ? 'border-brand-line' : ''}`}
       />
       <span className="w-18 text-slate-600 dark:text-slate-400">/ {goal} BPM</span>
     </label>

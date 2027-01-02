@@ -28,9 +28,9 @@ export function VideoPlayer({ videos }: { videos: SourceVideo[] }) {
                 type="button"
                 aria-pressed={video === current}
                 onClick={() => setCurrent(video)}
-                className={`flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2 text-left transition ${video === current ? 'bg-indigo-50 font-semibold dark:bg-indigo-500/15' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                className={`flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2 text-left transition ${video === current ? 'bg-brand-soft font-semibold' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
-                <Play className={`h-4 w-4 shrink-0 ${video === current ? 'text-indigo-600 dark:text-indigo-300' : 'text-slate-500 dark:text-slate-400'}`} aria-hidden />
+                <Play className={`h-4 w-4 shrink-0 ${video === current ? 'text-brand-line' : 'text-slate-500 dark:text-slate-400'}`} aria-hidden />
                 {video.title}
               </button>
             ) : (

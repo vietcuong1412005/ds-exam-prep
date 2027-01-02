@@ -5,7 +5,7 @@ import {
   GitFork,
   Settings,
 } from 'lucide-react';
-import { CourseMenu } from './CourseMenu';
+import { SidebarButton } from './Sidebar';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
 
@@ -14,7 +14,6 @@ type HubPage = 'time' | 'settings';
 
 interface HeaderProps {
   activeCourse: ActiveCourse;
-  onCourseChange: (course: ActiveCourse) => void;
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
   ieltsSkill: IeltsSkill;
@@ -24,12 +23,6 @@ interface HeaderProps {
   onOpenPage: (page: HubPage) => void;
   wrongCount: number;
 }
-
-/** Piano và Guitar là hai trang riêng, mã nguồn ở thư mục piano/ và guitar/ */
-const INSTRUMENTS = [
-  { id: 'piano', label: 'Piano', emoji: '🎹', url: './piano/' },
-  { id: 'guitar', label: 'Guitar', emoji: '🎸', url: './guitar/' },
-] as const;
 
 const PAGES: { id: HubPage; label: string; icon: typeof BookOpen }[] = [
   { id: 'time', label: 'Thời gian học', icon: Clock },
@@ -51,7 +44,6 @@ const IELTS_ITEMS: { id: IeltsSkill; label: string }[] = [
 
 export function Header({
   activeCourse,
-  onCourseChange,
   activeTab,
   onTabChange,
   ieltsSkill,
@@ -64,14 +56,7 @@ export function Header({
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5">
         <div className="flex min-h-10 items-center gap-2 lg:flex-1">
-          <CourseMenu
-            activeCourse={activeCourse}
-            onHubPage={page !== null}
-            onCourseChange={(course) => {
-              if (course === 'piano' || course === 'guitar') window.location.assign(`./${course}/`);
-              else onCourseChange(course);
-            }}
-          />
+          <SidebarButton activeCourse={page ? null : activeCourse} />
         </div>
 
         {/* Center Navigation (DSA sub-tabs or ML info strip) */}
@@ -86,7 +71,7 @@ export function Header({
                   onClick={() => onTabChange(id)}
                   className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:flex-initial ${
                     isActive
-                      ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                      ? 'bg-brand text-black'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -114,7 +99,7 @@ export function Header({
                 onClick={() => onIeltsSkillChange(id)}
                 className={`flex-1 rounded-lg px-1.5 py-1.5 text-sm font-semibold whitespace-nowrap transition sm:px-3 lg:flex-initial ${
                   ieltsSkill === id
-                    ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                    ? 'bg-brand text-black'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
@@ -130,18 +115,16 @@ export function Header({
 
         {/* Right Controls */}
         <div className="order-2 flex items-center justify-end gap-2 lg:order-3 lg:flex-1">
-          {INSTRUMENTS.map(({ id, label, emoji, url }) => (
-            <a
-              key={id}
-              href={url}
-              aria-label={label}
-              title={label}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 sm:px-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-            >
-              <span aria-hidden>{emoji}</span>
-              <span className="hidden sm:inline">{label}</span>
-            </a>
-          ))}
+          {/* Guitar là trang riêng, mã nguồn ở thư mục guitar/ */}
+          <a
+            href="./guitar/"
+            aria-label="Guitar"
+            title="Guitar"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-sm font-semibold whitespace-nowrap text-slate-700 transition hover:bg-slate-100 sm:px-3 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <span aria-hidden>🎸</span>
+            <span className="hidden sm:inline">Guitar</span>
+          </a>
           {PAGES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -152,7 +135,7 @@ export function Header({
               onClick={() => onOpenPage(id)}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
                 page === id
-                  ? 'border-transparent bg-indigo-600 text-white dark:bg-indigo-500'
+                  ? 'border-transparent bg-brand text-black'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >

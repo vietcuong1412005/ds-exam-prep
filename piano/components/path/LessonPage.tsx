@@ -25,7 +25,7 @@ export function LessonPage({ lesson, step }: { lesson: PathLesson; step: number 
 
   return (
     <div>
-      <div className="sticky top-0 z-30 -mx-4 flex items-center gap-3 border-b border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:gap-4 sm:px-6 dark:border-slate-800 dark:bg-slate-950/95">
+      <div className="sticky top-0 z-30 -mx-4 flex items-center gap-3 border-b border-slate-200 bg-white/95 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:gap-4 sm:px-6 dark:border-slate-800 dark:bg-slate-950/95">
         <a href={href('')} aria-label="Về lộ trình" title="Về lộ trình" className="-ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800">
           <X className="h-5 w-5" aria-hidden />
         </a>
@@ -35,7 +35,7 @@ export function LessonPage({ lesson, step }: { lesson: PathLesson; step: number 
         <nav aria-label="Các bước của bài" className="flex min-w-0 flex-1 gap-1">
           {[...lesson.steps, { title: 'Chốt lại' }].map(({ title }, i) => (
             <a key={i} href={href(lessonPath(lesson, i + 1))} aria-current={i + 1 === at ? 'step' : undefined} aria-label={`Bước ${i + 1}: ${title}${finished.includes(i) ? ', đã xong' : ''}`} title={title} className="group flex h-10 flex-1 items-center">
-              <span className={`w-full rounded-full transition-all ${i + 1 === at ? 'h-3' : 'h-2 group-hover:h-3'} ${finished.includes(i) ? 'bg-emerald-600' : i + 1 === at ? 'bg-indigo-600 dark:bg-indigo-400' : 'bg-slate-300 dark:bg-slate-700'}`} />
+              <span className={`w-full rounded-full transition-all ${i + 1 === at ? 'h-3' : 'h-2 group-hover:h-3'} ${finished.includes(i) ? 'bg-brand' : i + 1 === at ? 'bg-ink' : 'bg-slate-300 dark:bg-slate-700'}`} />
             </a>
           ))}
         </nav>
@@ -115,7 +115,7 @@ function Recap({ lesson }: { lesson: PathLesson }) {
       <section className={`${CARD} p-5 sm:p-6`}>
         <h1 className="flex items-center gap-3 text-xl font-bold sm:text-2xl">
           {progress?.done && (
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-black">
               <Check className="h-5 w-5" aria-hidden />
             </span>
           )}
@@ -124,18 +124,18 @@ function Recap({ lesson }: { lesson: PathLesson }) {
         <ul className="mt-4 space-y-2 text-lg">
           {lesson.recap.map((line) => (
             <li key={line} className="flex gap-3">
-              <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+              <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
               {line}
             </li>
           ))}
         </ul>
         {!complete && !progress?.done && (
-          <div className="mt-5 rounded-xl bg-amber-50 px-4 py-3 dark:bg-amber-500/10">
+          <div className="mt-5 rounded-xl bg-brand-soft px-4 py-3">
             <p className="font-medium">Còn {left.length} bước chưa làm:</p>
             <ul className="mt-1">
               {left.map(({ step, i }) => (
                 <li key={i}>
-                  <a href={href(lessonPath(lesson, i + 1))} className="inline-flex min-h-9 items-center font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+                  <a href={href(lessonPath(lesson, i + 1))} className="inline-flex min-h-9 items-center font-medium text-brand-line hover:underline">
                     Bước {i + 1}: {step.title}
                   </a>
                 </li>

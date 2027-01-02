@@ -122,7 +122,7 @@ export function FretboardLab() {
               type="button"
               aria-pressed={view === id}
               onClick={() => change(() => setView(id))}
-              className={`min-h-10 rounded-xl px-3.5 text-sm font-semibold transition ${view === id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}`}
+              className={`min-h-10 rounded-xl px-3.5 text-sm font-semibold transition ${view === id ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}`}
             >
               {id === 'all' ? 'Cả cần đàn' : `Hình ${id}`}
             </button>
@@ -157,7 +157,7 @@ export function FretboardLab() {
         </div>
       </section>
       <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-        Bấm ô nào nghe nốt đó. Màu: gốc xanh chàm, bậc 3 vàng, bậc 5 xanh lá, bậc 7 đỏ.
+        Bấm ô nào nghe nốt đó. Gốc tô đặc, bậc 3 xanh, bậc 5 xám, bậc 7 viền đậm.
         {mode === 'chord' && view !== 'all' && ` Nốt gốc của hình ${view} nằm ở dây ${view === 'D' ? 4 : view === 'C' || view === 'A' ? 5 : 6}.`}
       </p>
     </div>

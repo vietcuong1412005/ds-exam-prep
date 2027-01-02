@@ -24,7 +24,7 @@ export function NotesPage({ item }: { item?: string }) {
             href={href(`so-tay/${id}`)}
             aria-current={id === group.id ? 'page' : undefined}
             className={`inline-flex min-h-10 items-center rounded-xl px-3.5 text-sm font-semibold transition ${
-              id === group.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'
+              id === group.id ? 'bg-ink text-white dark:text-black' : 'bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'
             }`}
           >
             {title}
@@ -38,7 +38,7 @@ export function NotesPage({ item }: { item?: string }) {
       </div>
       <p className="mt-6 text-sm text-slate-600 dark:text-slate-400">
         Viết lại và rút gọn từ{' '}
-        <a href="https://viva.pressbooks.pub/openmusictheory/" target="_blank" rel="noreferrer" className="font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+        <a href="https://viva.pressbooks.pub/openmusictheory/" target="_blank" rel="noreferrer" className="font-medium text-brand-line hover:underline">
           Open Music Theory
         </a>
         , giấy phép CC BY-SA 4.0.
@@ -91,7 +91,7 @@ function Table({ table: { head, rows, play } }: { table: NonNullable<NoteSection
                       onClick={() => soundShape(voicing(cell))}
                       className="-ml-2 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 font-bold hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
-                      <Volume2 className="h-4 w-4 text-indigo-600 dark:text-indigo-300" aria-hidden />
+                      <Volume2 className="h-4 w-4 text-brand-line" aria-hidden />
                       {chordLabel(cell)}
                     </button>
                   ) : (

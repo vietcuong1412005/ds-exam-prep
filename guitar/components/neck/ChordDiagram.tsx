@@ -66,7 +66,7 @@ export function ChordCard({ chord, numeral, active = false, onClick }: ChordCard
       }}
       aria-label={`Nghe ${chordLabel(chord)}`}
       className={`flex w-full flex-col items-center rounded-xl border-2 px-1 pt-2 pb-1 transition ${
-        active ? 'border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/15' : 'border-slate-200 bg-white hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-400'
+        active ? 'border-brand-line bg-brand-soft' : 'border-slate-200 bg-white hover:border-brand-line dark:border-slate-700 dark:bg-slate-900 '
       }`}
     >
       {numeral && <span className="text-sm font-medium text-slate-600 dark:text-slate-400">{numeral}</span>}

@@ -63,10 +63,10 @@ export function CagedSim({ config: { quality = '', tasks }, onDone }: SimProps<C
         <Segmented label="Hình" value={form} options={FORM_IDS.map((value) => ({ value, label: value }))} onChange={(value) => settle(value, offset)} />
         <label className="flex items-center gap-3 text-sm font-medium">
           Kéo hình
-          <input type="range" min={0} max={12} value={offset} aria-label="Dời hình lên số ngăn" aria-valuetext={`Dời ${offset} ngăn, hợp âm ${chordLabel(chord)}`} onChange={(event) => settle(form, Number(event.target.value))} className="w-40 accent-indigo-600 sm:w-56" />
+          <input type="range" min={0} max={12} value={offset} aria-label="Dời hình lên số ngăn" aria-valuetext={`Dời ${offset} ngăn, hợp âm ${chordLabel(chord)}`} onChange={(event) => settle(form, Number(event.target.value))} className="w-40 accent-brand-line sm:w-56" />
         </label>
         <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={near} onChange={(event) => setNear(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+          <input type="checkbox" checked={near} onChange={(event) => setNear(event.target.checked)} className="h-4 w-4 accent-brand-line" />
           Hiện hai hình kế bên
         </label>
       </div>
@@ -213,9 +213,9 @@ export function Jam({ config: { key, numerals, style, bpm: start, scale, form, n
 
   return (
     <div className="space-y-4">
-      <div className={`rounded-xl px-4 py-3 ${hits >= need ? 'bg-emerald-50 dark:bg-emerald-500/10' : 'bg-slate-100 dark:bg-slate-800/70'}`} aria-live="polite">
+      <div className={`rounded-xl px-4 py-3 ${hits >= need ? 'bg-brand-soft' : 'bg-slate-100 dark:bg-slate-800/70'}`} aria-live="polite">
         <p className="flex justify-between gap-4 font-medium">
-          <span>{hits >= need ? 'Đủ rồi. Cứ chơi tiếp, bỏ đếm đi cũng được.' : 'Sang ô nhịp mới thì chạm ngay một chấm màu.'}</span>
+          <span>{hits >= need ? 'Đủ rồi. Cứ chơi tiếp, bỏ đếm đi cũng được.' : 'Sang ô nhịp mới thì chạm ngay một chấm có số.'}</span>
           <span className="shrink-0 tabular-nums">
             {hits}/{need}
           </span>

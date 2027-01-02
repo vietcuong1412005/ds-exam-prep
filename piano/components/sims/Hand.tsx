@@ -57,7 +57,7 @@ function Hand({ geometry, side, keys, down, crossing = null, anchor = [2, 3, 4] 
   ]
     .map((point) => point.join(' '))
     .join('L');
-  const tone = side === 'rh' ? 'fill-indigo-600' : 'fill-teal-600';
+  const tone = side === 'rh' ? 'fill-brand' : 'fill-slate-400';
   // Ngón luồn nằm dưới lòng bàn tay nên vẽ trước
   const order = [...fingers].sort((a, b) => (crossing === 1 ? Number(b.finger === 1) - Number(a.finger === 1) : 0));
 
@@ -77,8 +77,8 @@ function Hand({ geometry, side, keys, down, crossing = null, anchor = [2, 3, 4] 
         const pressed = down?.has(finger);
         return (
           <g key={finger}>
-            <circle cx={x} cy={y} r={Math.max(7.5, size * (pressed ? 0.3 : 0.25))} className={pressed ? 'fill-amber-500' : finger === crossing ? 'fill-rose-600' : tone} />
-            <text x={x} y={y + label * 0.35} textAnchor="middle" fontSize={label} fontWeight={700} fill="white">
+            <circle cx={x} cy={y} r={Math.max(7.5, size * (pressed ? 0.3 : 0.25))} className={pressed ? 'fill-brand-mid' : finger === crossing ? 'fill-rose-600' : tone} />
+            <text x={x} y={y + label * 0.35} textAnchor="middle" fontSize={label} fontWeight={700} className={!pressed && finger === crossing ? 'fill-white' : 'fill-black'}>
               {finger}
             </text>
           </g>

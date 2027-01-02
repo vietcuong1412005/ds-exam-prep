@@ -72,7 +72,7 @@ export function Fretboard({ dots, from = 0, to = 12, onPick, active = [], label,
     <div ref={scroller} className="-mx-1 overflow-x-auto px-1 pb-1">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="mx-auto block w-full touch-manipulation rounded-lg select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+        className="mx-auto block w-full touch-manipulation rounded-lg select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-line"
         style={{ minWidth: Math.min(width, width * 0.84), maxWidth: width * 1.35 }}
         role="application"
         aria-label={`${label}. Dùng phím mũi tên để đi trên cần đàn, Enter để gảy.`}
@@ -80,11 +80,11 @@ export function Fretboard({ dots, from = 0, to = 12, onPick, active = [], label,
         onKeyDown={onKeyDown}
         onBlur={() => setCursor(null)}
       >
-        <rect x={edge} y={TOP} width={(to - first + 1) * W} height={6 * H} className="fill-amber-50 dark:fill-slate-800" />
+        <rect x={edge} y={TOP} width={(to - first + 1) * W} height={6 * H} className="fill-slate-50 dark:fill-slate-800" />
         {INLAYS.filter((fret) => fret >= first && fret <= to).map((fret) => (
           <g key={fret}>
             {(fret === 12 ? [1.5, 4.5] : [3]).map((row) => (
-              <circle key={row} cx={x(fret)} cy={TOP + row * H} r={6} className="fill-amber-200 dark:fill-slate-700" />
+              <circle key={row} cx={x(fret)} cy={TOP + row * H} r={6} className="fill-slate-200 dark:fill-slate-700" />
             ))}
             <text x={x(fret)} y={height - 6} textAnchor="middle" fontSize={12} className="fill-slate-600 dark:fill-slate-400">
               {fret}
@@ -115,7 +115,7 @@ export function Fretboard({ dots, from = 0, to = 12, onPick, active = [], label,
             <g key={`${string}-${fret}`}>
               <circle cx={x(fret)} cy={y(string)} r={13} className={DOT_FILL[tone]} />
               {text && (
-                <text x={x(fret)} y={y(string) + 4.5} textAnchor="middle" fontSize={text.length > 2 ? 10 : 12.5} fontWeight={700} className={DOT_TEXT(tone)}>
+                <text x={x(fret)} y={y(string) + 4.5} textAnchor="middle" fontSize={text.length > 2 ? 10 : 12.5} fontWeight={700} className={DOT_TEXT[tone]}>
                   {text}
                 </text>
               )}
@@ -123,13 +123,13 @@ export function Fretboard({ dots, from = 0, to = 12, onPick, active = [], label,
           )
         )}
         {active.map((cell) => (
-          <circle key={`a${cell.string}-${cell.fret}`} cx={x(cell.fret)} cy={y(cell.string)} r={16} fill="none" strokeWidth={4} className="stroke-indigo-500 dark:stroke-indigo-300" />
+          <circle key={`a${cell.string}-${cell.fret}`} cx={x(cell.fret)} cy={y(cell.string)} r={16} fill="none" strokeWidth={4} className="stroke-brand-mid" />
         ))}
         {hit && (
-          <circle key={hit.at} cx={x(hit.fret)} cy={y(hit.string)} r={15} fill="none" strokeWidth={3} className="guitar-ring stroke-indigo-500 dark:stroke-indigo-300">
+          <circle key={hit.at} cx={x(hit.fret)} cy={y(hit.string)} r={15} fill="none" strokeWidth={3} className="guitar-ring stroke-brand-mid">
           </circle>
         )}
-        {cursor && <rect x={x(cursor.fret) - 17} y={y(cursor.string) - 15} width={34} height={30} rx={8} fill="none" strokeWidth={2.5} className="stroke-indigo-600 dark:stroke-indigo-300" />}
+        {cursor && <rect x={x(cursor.fret) - 17} y={y(cursor.string) - 15} width={34} height={30} rx={8} fill="none" strokeWidth={2.5} className="stroke-brand-line" />}
         {cells.map((cell) => (
           <rect
             key={`${cell.string}-${cell.fret}`}
@@ -139,7 +139,7 @@ export function Fretboard({ dots, from = 0, to = 12, onPick, active = [], label,
             width={cell.fret === 0 ? OPEN + 4 : W}
             height={H}
             fill="transparent"
-            className="cursor-pointer hover:fill-indigo-500/10"
+            className="cursor-pointer hover:fill-brand-mid/20"
             onClick={() => pick(cell)}
           >
             <title>{`Dây ${cell.string}, ${cell.fret ? `ngăn ${cell.fret}` : 'dây buông'}: ${cellName(cell)}`}</title>

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { findPattern } from '../../lib/course';
 import { sound } from '../../lib/audio';
 import { midiAt } from '../../lib/theory.js';
-import { FINGER_FILL, fingerText, fretOf, parseToken, PatternPlayer } from '../practice/PatternPlayer';
+import { fingerFill, fingerText, fretOf, parseToken, PatternPlayer } from '../practice/PatternPlayer';
 import { TaskBar, useTasks, type SimProps } from './parts';
 
 interface HandConfig {
@@ -39,7 +39,7 @@ export function HandSim({ config: { tasks }, onDone }: SimProps<HandConfig>) {
       <ol className="flex flex-wrap justify-center gap-2">
         {task.seq.map((token, i) => {
           const { finger } = parseToken(token);
-          const state = run.done || run.passed || i < step ? 'bg-emerald-600 text-white' : i === step ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800';
+          const state = run.done || run.passed || i < step ? 'bg-brand text-black' : i === step ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 dark:bg-slate-800';
           return (
             <li key={i} className={`flex h-11 w-11 items-center justify-center rounded-xl font-mono text-xl font-bold ${state}`}>
               {finger}
@@ -47,8 +47,8 @@ export function HandSim({ config: { tasks }, onDone }: SimProps<HandConfig>) {
           );
         })}
       </ol>
-      <svg viewBox="0 0 380 216" className="mx-auto w-full max-w-xl touch-manipulation rounded-xl bg-amber-50 select-none dark:bg-slate-800" role="group" aria-label="Sáu dây đàn quanh lỗ thoát âm">
-        <circle cx={200} cy={107} r={92} className="fill-amber-900/80 stroke-amber-700 dark:fill-slate-950 dark:stroke-slate-600" strokeWidth={6} />
+      <svg viewBox="0 0 380 216" className="mx-auto w-full max-w-xl touch-manipulation rounded-xl bg-slate-100 select-none dark:bg-slate-800" role="group" aria-label="Sáu dây đàn quanh lỗ thoát âm">
+        <circle cx={200} cy={107} r={92} className="fill-slate-300 stroke-slate-400 dark:fill-slate-700 dark:stroke-slate-600" strokeWidth={6} />
         {[1, 2, 3, 4, 5, 6].map((string) => {
           const token = task.seq.find((item) => parseToken(item).string === string);
           const finger = token?.[0];
@@ -61,7 +61,7 @@ export function HandSim({ config: { tasks }, onDone }: SimProps<HandConfig>) {
               aria-label={`Gảy dây ${string}`}
               onClick={() => pluck(string)}
               onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), pluck(string))}
-              className="cursor-pointer outline-none [&:focus-visible>rect]:fill-indigo-500/20 [&:hover>rect]:fill-indigo-500/15"
+              className="cursor-pointer outline-none [&:focus-visible>rect]:fill-brand-mid/30 [&:hover>rect]:fill-brand-mid/20"
             >
               <rect x={0} y={line(string) - 17} width={380} height={34} fill="transparent" />
               <line key={hits[string] ?? 0} x1={42} x2={372} y1={line(string)} y2={line(string)} strokeWidth={1.4 + string * 0.55} className={`${hits[string] ? 'guitar-string' : ''} stroke-slate-500 dark:stroke-slate-300`} />
@@ -70,7 +70,7 @@ export function HandSim({ config: { tasks }, onDone }: SimProps<HandConfig>) {
               </text>
               {finger && (
                 <g>
-                  <circle cx={200 + FINGERS.indexOf(finger) * 26 - 40} cy={line(string)} r={14} className={FINGER_FILL[finger]} />
+                  <circle cx={200 + FINGERS.indexOf(finger) * 26 - 40} cy={line(string)} r={14} className={fingerFill(finger)} />
                   <text x={200 + FINGERS.indexOf(finger) * 26 - 40} y={line(string) + 5.5} textAnchor="middle" fontSize={17} fontWeight={700} className={fingerText(finger)}>
                     {finger}
                   </text>
@@ -90,7 +90,7 @@ export function PatternSim({ config: { pattern, bpm, bars = 8 }, onDone }: SimPr
   const [count, setCount] = useState(0);
   return (
     <div>
-      <p className={`mb-4 rounded-xl px-4 py-3 font-medium ${count >= bars ? 'bg-emerald-50 dark:bg-emerald-500/10' : 'bg-slate-100 dark:bg-slate-800/70'}`} aria-live="polite">
+      <p className={`mb-4 rounded-xl px-4 py-3 font-medium ${count >= bars ? 'bg-brand-soft' : 'bg-slate-100 dark:bg-slate-800/70'}`} aria-live="polite">
         {count >= bars ? 'Đủ rồi. Tập tiếp hoặc sang bước sau.' : `Ôm đàn, bấm Bắt đầu và đánh theo ${bars} ô nhịp liền. Đã được ${count}/${bars}.`}
       </p>
       <PatternPlayer

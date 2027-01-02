@@ -24,7 +24,7 @@ const SHEETS: Record<VivaSheet, { src: string; w: number; h: number; name: strin
 /** Chữ A, B, C nối khung trên hình với con số bên dưới */
 export function MarkBadge({ index }: { index: number }) {
   return (
-    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-700 text-sm font-bold text-white">
+    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-black ring-1 ring-black">
       {String.fromCharCode(65 + index)}
     </span>
   );
@@ -58,7 +58,7 @@ function Drawing({ crop, view, showMarks, badges, covered }: DrawingProps) {
       {showMarks && (
         <svg
           viewBox={view.join(' ')}
-          className="absolute inset-0 h-full w-full fill-orange-500/15 stroke-orange-600 dark:stroke-orange-400"
+          className="absolute inset-0 h-full w-full fill-brand/40 stroke-brand-line"
           strokeWidth={2.5}
           aria-hidden
         >

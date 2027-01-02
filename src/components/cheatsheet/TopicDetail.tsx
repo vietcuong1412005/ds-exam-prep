@@ -37,7 +37,7 @@ export function TopicDetail({ item, isMastered, onToggleMastered }: TopicDetailP
           type="button"
           onClick={onToggleMastered}
           aria-pressed={isMastered}
-          className={`${BUTTON} ${isMastered ? 'text-emerald-700 dark:text-emerald-400' : ''}`}
+          className={`${BUTTON} ${isMastered ? 'text-brand-line' : ''}`}
         >
           {isMastered ? <CheckCircle2 className="h-4 w-4" /> : <Circle className="h-4 w-4" />}
           {isMastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}
@@ -82,13 +82,13 @@ export function TopicDetail({ item, isMastered, onToggleMastered }: TopicDetailP
 
       <section>
         <h3 className="mb-2 font-semibold">Cần nhớ</h3>
-        <ul className="max-w-prose list-disc space-y-2 pl-5 leading-relaxed marker:text-indigo-500">
+        <ul className="max-w-prose list-disc space-y-2 pl-5 leading-relaxed marker:text-brand-ink">
           {item.keyPoints.map((point) => <li key={point}>{point}</li>)}
         </ul>
       </section>
 
       {item.examTips.length > 0 && (
-        <section className="rounded-xl bg-amber-50 p-4 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">
+        <section className="rounded-xl bg-brand-soft p-4">
           <h3 className="mb-2 flex items-center gap-2 font-semibold">
             <Lightbulb className="h-4 w-4" /> Bẫy hay gặp khi thi
           </h3>

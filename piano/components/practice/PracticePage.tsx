@@ -87,7 +87,7 @@ function DrillRoom({ item, last }: { item: string | undefined; last: string }) {
             </span>
             {drill.source && <span>Nguồn: {drill.source}</span>}
             {next && (
-              <a href={href(`luyen-ngon/${next.id}`)} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+              <a href={href(`luyen-ngon/${next.id}`)} className="font-medium text-brand-line hover:underline">
                 Bài tiếp: {next.title}
               </a>
             )}
@@ -138,7 +138,7 @@ function RhythmRoom({ item }: { item: string | undefined }) {
           <p className="mt-1 text-slate-600 dark:text-slate-400">{pattern.focus}</p>
           {next && (
             <p className="mt-1 text-sm">
-              <a href={href(`tiet-tau/${next.id}`)} className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+              <a href={href(`tiet-tau/${next.id}`)} className="font-medium text-brand-line hover:underline">
                 Bài tiếp: {next.title}
               </a>
             </p>

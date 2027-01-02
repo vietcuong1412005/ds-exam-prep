@@ -14,7 +14,7 @@ export function BpmControl({ bpm, onChange }: { bpm: number; onChange: (bpm: num
         <Minus className="h-4 w-4" aria-hidden />
       </button>
       <label className="flex min-w-0 items-center gap-2">
-        <input type="range" min={MIN_BPM} max={MAX_BPM} value={bpm} aria-label="Tốc độ, BPM" onChange={(event) => onChange(Number(event.target.value))} className="w-24 min-w-0 accent-indigo-600 sm:w-32" />
+        <input type="range" min={MIN_BPM} max={MAX_BPM} value={bpm} aria-label="Tốc độ, BPM" onChange={(event) => onChange(Number(event.target.value))} className="w-24 min-w-0 accent-brand-line sm:w-32" />
         <span className="w-16 shrink-0 text-sm font-semibold whitespace-nowrap tabular-nums">{bpm} BPM</span>
       </label>
       <button type="button" aria-label="Nhanh hơn 5 BPM" className={STEP} onClick={() => onChange(clamp(bpm + 5))}>

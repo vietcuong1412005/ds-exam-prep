@@ -2,7 +2,7 @@ import { findPattern, findSchema } from '../../lib/course';
 import { chordLabel, formOffset, formShape, cellsOf, neckCells, numeralToChord, parseChord, parseNote, pcAt, pcOf, scaleBox, semitones, voicing, type Cell, type Form, type ScaleId } from '../../lib/theory.js';
 import type { PathLesson } from '../../types';
 import { DOT_FILL, toneOf, type Tone } from '../neck/tones';
-import { FINGER_FILL, fingerText, parseToken } from '../practice/PatternPlayer';
+import { fingerFill, fingerText, parseToken } from '../practice/PatternPlayer';
 import type { SimKind } from '../sims';
 
 const LINE = 'stroke-slate-400 dark:stroke-slate-500';
@@ -42,8 +42,8 @@ function Chords({ chords }: { chords: string[] }) {
     const text = chordLabel(chord);
     return (
       <g key={chord} transform={`translate(${left + i * w} 36)`}>
-        <rect x={2} width={w - 4} height={48} rx={9} className={i === 0 ? 'fill-indigo-600 dark:fill-indigo-500' : 'fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-600'} />
-        <text x={w / 2} y={30} textAnchor="middle" fontSize={Math.min(18, (w - 12) / (text.length * 0.6))} fontWeight={700} className={i === 0 ? 'fill-white' : INK}>
+        <rect x={2} width={w - 4} height={48} rx={9} className={i === 0 ? 'fill-brand' : 'fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-600'} />
+        <text x={w / 2} y={30} textAnchor="middle" fontSize={Math.min(18, (w - 12) / (text.length * 0.6))} fontWeight={700} className={i === 0 ? 'fill-black' : INK}>
           {text}
         </text>
       </g>
@@ -98,7 +98,7 @@ function Picture({ lesson }: { lesson: PathLesson }) {
       return <Neck marks={scaleBox(form as Form, config.scale as ScaleId, root).map((cell) => ({ ...cell, tone: toneOf(cell.degree) }))} />;
     }
     case 'guide': {
-      // Hợp âm đầu có màu, chỗ các giọng sẽ đi tới để xám
+      // Hợp âm đầu hiện theo bậc, chỗ các giọng sẽ đi tới để xám nhạt
       const marks: Mark[] = config.steps.flatMap((step: { voices: [number, number, string][] }, i: number) => step.voices.map(([string, fret, degree]) => ({ string, fret, tone: i ? ('ghost' as const) : toneOf(degree) })));
       return <Neck marks={marks.filter((cell, i) => marks.findIndex((other) => other.string === cell.string && other.fret === cell.fret) === i)} />;
     }
@@ -125,7 +125,7 @@ function Picture({ lesson }: { lesson: PathLesson }) {
       const top = 60 - rows.length * 13;
       return rows.map(([id, cells], row) =>
         Array.from({ length: size }, (_, i) => (
-          <rect key={`${id}${i}`} x={14 + i * 21.8} y={top + row * 26} width={18} height={20} rx={4} className={cells.includes(i) ? DOT_FILL[(['root', 'seventh', 'third'] as const)[row]] : 'fill-slate-300 dark:fill-slate-700'} />
+          <rect key={`${id}${i}`} x={14 + i * 21.8} y={top + row * 26} width={18} height={20} rx={4} className={cells.includes(i) ? DOT_FILL[(['root', 'third', 'fifth'] as const)[row]] : 'fill-slate-300 dark:fill-slate-700'} />
         ))
       );
     }
@@ -134,9 +134,9 @@ function Picture({ lesson }: { lesson: PathLesson }) {
   }
 }
 
-/** Bảy bậc thang, bậc đổi có màu khác */
+/** Bảy bậc thang, bậc đổi tô xanh */
 function Steps() {
-  return Array.from({ length: 7 }, (_, i) => <rect key={i} x={22 + i * 23} y={88 - i * 10} width={18} height={14 + i * 10} rx={4} className={i === 6 ? DOT_FILL.seventh : i === 0 ? DOT_FILL.root : 'fill-slate-300 dark:fill-slate-600'} />);
+  return Array.from({ length: 7 }, (_, i) => <rect key={i} x={22 + i * 23} y={88 - i * 10} width={18} height={14 + i * 10} rx={4} className={i === 6 ? DOT_FILL.third : i === 0 ? DOT_FILL.root : 'fill-slate-300 dark:fill-slate-600'} />);
 }
 
 /** Sáu dây với chữ ngón tay phải */
@@ -152,7 +152,7 @@ function Strings({ steps }: { steps: string[][] }) {
           const { finger, string } = parseToken(token);
           return (
             <g key={`${i}${token}`} transform={`translate(${16 + (i + 0.5) * gap} ${12 + string * 14})`}>
-              <circle r={8.5} className={FINGER_FILL[finger]} />
+              <circle r={8.5} className={fingerFill(finger)} />
               <text y={4} textAnchor="middle" fontSize={12} fontWeight={700} className={fingerText(finger)}>
                 {finger}
               </text>

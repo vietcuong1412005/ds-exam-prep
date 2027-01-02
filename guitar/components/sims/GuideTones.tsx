@@ -86,7 +86,7 @@ export function GuideTones({ config: { from, to, steps, bpm = 76 }, onDone }: Si
       <TaskBar asks={asks} tasks={run} hint={wrong && move ? distance() : null} info="Nốt đang hỏi có vòng sáng. Bấm vào ô nó sẽ đi tới." />
       <ol className="flex flex-wrap items-center justify-center gap-2">
         {steps.map(({ chord }, i) => (
-          <li key={i} className={`rounded-xl px-3.5 py-1.5 text-lg font-bold ${i === current ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-800'}`}>
+          <li key={i} className={`rounded-xl px-3.5 py-1.5 text-lg font-bold ${i === current ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 dark:bg-slate-800'}`}>
             {steady ? i + 1 : chordLabel(chord)}
           </li>
         ))}

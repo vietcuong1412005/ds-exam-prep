@@ -48,9 +48,9 @@ export function QuestionCard({ question, picked, onPick, next }: QuestionCardPro
           const answer = i === question.answer;
           const tone =
             picked === undefined
-              ? 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/60 dark:border-slate-700 dark:hover:bg-indigo-500/10'
+              ? 'border-slate-200 hover:border-brand-line hover:bg-brand-soft dark:border-slate-700'
               : answer
-                ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-500/10'
+                ? 'border-brand-line bg-brand-soft'
                 : picked === i
                   ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/10'
                   : 'border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-400';
@@ -59,7 +59,7 @@ export function QuestionCard({ question, picked, onPick, next }: QuestionCardPro
               <button type="button" disabled={picked !== undefined} onClick={() => pick(i)} className={`flex min-h-12 w-full items-center gap-3 rounded-xl border px-4 py-2.5 text-left transition ${tone}`}>
                 <span className="w-4 shrink-0 text-sm font-semibold text-slate-600 dark:text-slate-400">{i + 1}</span>
                 <span className="flex-1">{option}</span>
-                {picked !== undefined && answer && <Check className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-label="Đáp án đúng" />}
+                {picked !== undefined && answer && <Check className="h-5 w-5 shrink-0 text-brand-line" aria-label="Đáp án đúng" />}
                 {picked === i && !answer && <X className="h-5 w-5 shrink-0 text-rose-700 dark:text-rose-400" aria-label="Bạn chọn sai" />}
               </button>
             </li>

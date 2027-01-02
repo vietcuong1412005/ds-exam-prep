@@ -50,7 +50,7 @@ export function KeyChords({ config: { key, seventh, tasks }, onDone }: SimProps<
                 disabled={i > 6}
                 aria-label={i > 6 ? undefined : `Dựng hợp âm từ bậc ${i + 1}, nốt ${pretty(scale[i])}`}
                 onClick={() => pick(i)}
-                className={`flex h-20 w-11 flex-col items-center justify-center rounded-xl transition ${tone} ${i > 6 ? 'opacity-90' : 'hover:ring-2 hover:ring-indigo-400'} ${i === 7 ? 'ml-2' : ''}`}
+                className={`flex h-20 w-11 flex-col items-center justify-center rounded-xl transition ${tone} ${i > 6 ? 'opacity-90' : 'hover:ring-2 hover:ring-brand-line'} ${i === 7 ? 'ml-2' : ''}`}
               >
                 <span className="text-xs">{(i % 7) + 1}</span>
                 <span className="text-lg font-bold">{pretty(scale[i % 7])}</span>
@@ -63,7 +63,7 @@ export function KeyChords({ config: { key, seventh, tasks }, onDone }: SimProps<
       <Readout>{at === null ? '' : `${numeralLabel(numerals[at])} là ${chordLabel(chords[at])}: ${chord!.notes.map(pretty).join(' – ')}`}</Readout>
       <ul className="flex flex-wrap justify-center gap-2" aria-label="Các hợp âm đã dựng">
         {numerals.map((numeral, i) => (
-          <li key={numeral} className={`min-w-16 rounded-xl border px-3 py-1.5 text-center ${i === at ? 'border-indigo-600 dark:border-indigo-400' : 'border-slate-200 dark:border-slate-700'}`}>
+          <li key={numeral} className={`min-w-16 rounded-xl border px-3 py-1.5 text-center ${i === at ? 'border-brand-line' : 'border-slate-200 dark:border-slate-700'}`}>
             <span className="block text-sm text-slate-600 dark:text-slate-400">{numeralLabel(numeral)}</span>
             <span className="block font-bold">{seen.includes(i) ? chordLabel(chords[i]) : '?'}</span>
           </li>

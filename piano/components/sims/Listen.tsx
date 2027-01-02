@@ -86,14 +86,14 @@ export function PatternSim({ config, onDone }: SimProps<PatternSimConfig>) {
         />
         <PlayButton playing={playing === 'show'} onPlay={() => play('show', pattern)} onStop={() => transport.current?.stop()} />
         <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-          <input type="checkbox" checked={melody} onChange={(event) => setMelody(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+          <input type="checkbox" checked={melody} onChange={(event) => setMelody(event.target.checked)} className="h-4 w-4 accent-brand-line" />
           Kèm giai điệu
         </label>
       </div>
       <div className="mx-auto max-w-2xl">
         <div className="mb-2 flex gap-2">
           {CHORDS.map(({ name }, i) => (
-            <span key={i} className={`flex-1 rounded-lg py-1.5 text-center font-bold ${at !== null && i === bar ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
+            <span key={i} className={`flex-1 rounded-lg py-1.5 text-center font-bold ${at !== null && i === bar ? 'bg-brand text-black' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
               {name}
             </span>
           ))}
@@ -104,7 +104,7 @@ export function PatternSim({ config, onDone }: SimProps<PatternSimConfig>) {
             {steps.map((step, i) => (
               <span
                 key={i}
-                className={`h-9 flex-1 rounded-md ${step.includes(voice) ? (at !== null && at % steps.length === i ? 'bg-amber-500' : 'bg-teal-600') : 'bg-slate-100 dark:bg-slate-800'}`}
+                className={`h-9 flex-1 rounded-md ${step.includes(voice) ? (at !== null && at % steps.length === i ? 'bg-ink' : 'bg-slate-400') : 'bg-slate-100 dark:bg-slate-800'}`}
               />
             ))}
           </div>
@@ -150,7 +150,7 @@ export interface FormMapConfig {
   /** pick: vị trí các câu phải chọn, tính từ 0 */
   tasks: { ask: string; pick: number[] }[];
 }
-const LETTER_TONE: Record<string, string> = { A: 'border-indigo-600 dark:border-indigo-400', B: 'border-amber-500', C: 'border-teal-600 dark:border-teal-400', D: 'border-rose-500' };
+const LETTER_TONE: Record<string, string> = { A: 'border-brand-line', B: 'border-ink', C: 'border-slate-400', D: 'border-rose-500' };
 
 /** Mỗi câu nhạc là một ô có hình lên xuống của giai điệu; câu giống nhau thì hình giống nhau */
 export function FormMap({ config, onDone }: SimProps<FormMapConfig>) {
@@ -197,7 +197,7 @@ export function FormMap({ config, onDone }: SimProps<FormMapConfig>) {
               type="button"
               aria-pressed={picked.includes(i)}
               onClick={() => choose(i)}
-              className={`w-full rounded-xl border-3 bg-slate-50 p-3 text-left transition dark:bg-slate-950 ${tasks.done ? LETTER_TONE[letter] : picked.includes(i) ? 'border-indigo-600 dark:border-indigo-400' : 'border-slate-200 dark:border-slate-700'}`}
+              className={`w-full rounded-xl border-3 bg-slate-50 p-3 text-left transition dark:bg-slate-950 ${tasks.done ? LETTER_TONE[letter] : picked.includes(i) ? 'border-brand-line' : 'border-slate-200 dark:border-slate-700'}`}
             >
               <span className="flex items-center justify-between text-sm font-semibold">
                 <span>Câu {i + 1}</span>
@@ -237,7 +237,7 @@ function Contour({ events, start, end, hand, range }: ContourProps) {
   return (
     <svg aria-hidden viewBox={`0 0 ${(end - start) * 20} 62`} preserveAspectRatio="none" className="mt-2 block h-16 w-full">
       {melody.map(({ beat, beats, midi }, i) => (
-        <rect key={i} x={beat * 20 + 0.6} y={1 + (range.high - midi) * row} width={Math.max(2, beats * 20 - 1.8)} height={6} rx={2} className="fill-indigo-600 dark:fill-indigo-400" />
+        <rect key={i} x={beat * 20 + 0.6} y={1 + (range.high - midi) * row} width={Math.max(2, beats * 20 - 1.8)} height={6} rx={2} className="fill-brand" />
       ))}
     </svg>
   );
@@ -300,9 +300,9 @@ export function BalanceSim({ config, onDone }: SimProps<BalanceSimConfig>) {
               onChange={(event) => setLevel((prev) => ({ ...prev, [hand]: Number(event.target.value) }))}
               onPointerUp={judge}
               onKeyUp={judge}
-              className={`mt-2 h-8 w-full ${hand === 'rh' ? 'accent-indigo-600' : 'accent-teal-600'}`}
+              className={`mt-2 h-8 w-full ${hand === 'rh' ? 'accent-brand-line' : 'accent-slate-500'}`}
             />
-            <span aria-hidden className={`mt-1 block rounded-full transition-all ${hand === 'rh' ? 'bg-indigo-600' : 'bg-teal-600'}`} style={{ width: `${level[hand]}%`, height: 4 + level[hand] / 5 }} />
+            <span aria-hidden className={`mt-1 block rounded-full transition-all ${hand === 'rh' ? 'bg-brand' : 'bg-slate-400'}`} style={{ width: `${level[hand]}%`, height: 4 + level[hand] / 5 }} />
           </label>
         ))}
       </div>
@@ -413,7 +413,7 @@ export function ShapeSim({ config, onDone }: SimProps<ShapeSimConfig>) {
               put(i, latest.current[i] + by);
               judge();
             }}
-            className={active === i ? 'fill-amber-500' : 'fill-indigo-600'}
+            className={active === i ? 'fill-brand-mid' : 'fill-brand'}
           />
         ))}
       </svg>

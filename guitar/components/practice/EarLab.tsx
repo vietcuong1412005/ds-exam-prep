@@ -91,7 +91,7 @@ export function EarLab({ item }: { item?: string }) {
                 <li key={id} className="grid grid-cols-[9.5rem_minmax(0,1fr)_4.5rem] items-center gap-3">
                   <span className="truncate">{label}</span>
                   <span className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                    <span className={`block h-full rounded-full ${rate >= 80 ? 'bg-emerald-600' : 'bg-amber-500'}`} style={{ width: `${rate}%` }} />
+                    <span className={`block h-full rounded-full ${rate >= 80 ? 'bg-brand-mid' : 'bg-slate-400'}`} style={{ width: `${rate}%` }} />
                   </span>
                   <span className="text-right text-sm tabular-nums">
                     {ok}/{ok + miss}

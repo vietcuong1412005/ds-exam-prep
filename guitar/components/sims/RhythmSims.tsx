@@ -31,13 +31,13 @@ const COUNT = { 2: ['', '&'], 3: ['', 'la', 'li'], 4: ['', 'e', '&', 'a'] };
 const same = (a: number[] = [], b: number[] = []) => a.length === b.length && a.every((cell) => b.includes(cell));
 
 const FILL: Record<Kind, string> = {
-  strum: 'bg-indigo-600 text-white',
-  mute: 'bg-slate-600 text-white dark:bg-slate-500',
-  bass: 'bg-indigo-600 text-white',
-  chord: 'bg-amber-400 text-slate-950',
-  slap: 'bg-rose-600 text-white',
-  thump: 'bg-sky-700 text-white',
-  mel: 'bg-emerald-700 text-white',
+  strum: 'bg-brand text-black',
+  mute: 'bg-slate-500 text-white',
+  bass: 'bg-ink text-white dark:text-black',
+  chord: 'bg-brand text-black',
+  slap: 'border-3 border-ink bg-white dark:bg-black',
+  thump: 'bg-slate-500 text-white',
+  mel: 'bg-brand text-black',
 };
 
 /** Lưới tiết tấu nhiều lớp: bật tắt từng ô, nghe vòng lặp, xếp đúng mẫu được giao */
@@ -124,7 +124,7 @@ export function GridSim({ config, onDone }: SimProps<GridConfig>) {
                     data-grid={`${row.id}-${cell}`}
                     onClick={() => toggle(row.id, cell)}
                     className={`flex h-11 items-center justify-center rounded-lg transition-colors ${on ? FILL[row.kind] : cell % split === 0 ? 'bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'} ${
-                      at === cell ? 'ring-2 ring-indigo-500 dark:ring-indigo-300' : ''
+                      at === cell ? 'ring-3 ring-brand-mid' : ''
                     }`}
                   >
                     {on && row.kind === 'strum' && <Arrow className="h-4 w-4" aria-hidden />}
@@ -227,7 +227,7 @@ export function SwingSim({ config: { need }, onDone }: SimProps<{ need: number }
       </div>
       <div className="mx-auto flex h-20 max-w-xl gap-1" role="img" aria-label={shown === null ? 'Tỉ lệ đang giấu' : `Nốt đầu chiếm ${shown} phần trăm phách`}>
         {[shown ?? 50, 100 - (shown ?? 50)].map((size, i) => (
-          <div key={i} style={{ width: `${size}%` }} className={`flex flex-col items-center justify-center rounded-xl font-bold transition-[width] ${at === i ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>
+          <div key={i} style={{ width: `${size}%` }} className={`flex flex-col items-center justify-center rounded-xl font-bold transition-[width] ${at === i ? 'bg-brand text-black' : 'bg-slate-200 dark:bg-slate-700'}`}>
             {shown === null ? '?' : i ? '&' : '1'}
             {shown !== null && <span className="text-sm font-medium tabular-nums">{size}%</span>}
           </div>
@@ -249,7 +249,7 @@ export function SwingSim({ config: { need }, onDone }: SimProps<{ need: number }
                 setRatio(value);
                 live.current = value;
               }}
-              className="w-44 accent-indigo-600 sm:w-64"
+              className="w-44 accent-brand-line sm:w-64"
             />
             Swing
           </label>
@@ -274,7 +274,7 @@ export function SwingSim({ config: { need }, onDone }: SimProps<{ need: number }
                 disabled={picked !== null}
                 onClick={() => answer(value)}
                 className={`flex min-h-12 min-w-36 items-center justify-center gap-2 rounded-xl border-2 px-4 font-semibold transition ${
-                  picked && value === secret ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-500/15' : picked === value ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/15' : 'border-slate-200 hover:border-indigo-400 dark:border-slate-700'
+                  picked && value === secret ? 'border-brand-line bg-brand-soft' : picked === value ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/15' : 'border-slate-200 hover:border-brand-line dark:border-slate-700'
                 }`}
               >
                 {value === 'straight' ? 'Thẳng' : 'Swing'}

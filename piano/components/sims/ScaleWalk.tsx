@@ -106,7 +106,7 @@ export function ScaleWalk({ config, onDone }: SimProps<ScaleWalkConfig>) {
               aria-label={`${noteLabel(name, noteNames, false)}, ngón ${fingers[i]}`}
               onClick={() => go(i)}
               className={`flex w-9 flex-col items-center rounded-xl border-2 py-1 transition sm:w-12 ${
-                i === index ? 'border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/15' : 'border-transparent bg-slate-100 dark:bg-slate-800'
+                i === index ? 'border-brand-line bg-brand-soft' : 'border-transparent bg-slate-100 dark:bg-slate-800'
               }`}
             >
               <span className={`text-lg font-bold ${i > 0 && !joined(i - 1) ? 'text-rose-600 dark:text-rose-400' : ''}`}>{fingers[i]}</span>

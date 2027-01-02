@@ -63,17 +63,17 @@ export function LoopGuess({ options, onRight }: { options: Schema[]; onRight?: (
               onClick={() => pick(option)}
               className={`flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4 py-2 text-left transition ${
                 answer
-                  ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-500/15'
+                  ? 'border-brand-line bg-brand-soft'
                   : wrong
                     ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/15'
-                    : `border-slate-200 dark:border-slate-700 ${picked || !started ? 'text-slate-500 dark:text-slate-400' : 'hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10'}`
+                    : `border-slate-200 dark:border-slate-700 ${picked || !started ? 'text-slate-500 dark:text-slate-400' : 'hover:border-brand-line hover:bg-brand-soft'}`
               }`}
             >
               <span>
                 <span className="block font-semibold">{option.name}</span>
                 {option.numerals.length <= 6 && <span className="block text-sm">{option.numerals.map(numeralLabel).join(' – ')}</span>}
               </span>
-              {answer && <Check className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-label="Đáp án đúng" />}
+              {answer && <Check className="h-5 w-5 shrink-0 text-brand-line" aria-label="Đáp án đúng" />}
               {wrong && <X className="h-5 w-5 shrink-0 text-rose-700 dark:text-rose-400" aria-label="Bạn chọn sai" />}
             </button>
           );

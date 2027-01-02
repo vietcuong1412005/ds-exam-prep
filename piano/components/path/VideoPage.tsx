@@ -40,7 +40,7 @@ export function VideoPage() {
                 <a href={findSource(video.code).youtubeUrl} target="_blank" rel="noreferrer" className="min-w-0 hover:underline">
                   {video.title}
                 </a>
-                <a href={href(lessonPath(lesson))} className="text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+                <a href={href(lessonPath(lesson))} className="text-sm font-medium text-brand-line hover:underline">
                   Học ở Bài {lessonNumber(lesson)}
                 </a>
               </li>
@@ -69,7 +69,7 @@ function List({ list, prefix }: { list: VideoPick[]; prefix: string }) {
         return (
           <li key={video.code} className="py-4">
             <VideoCard video={video}>
-              <a href={href(lessonPath(lesson))} className="mt-1 inline-block text-sm font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+              <a href={href(lessonPath(lesson))} className="mt-1 inline-block text-sm font-medium text-brand-line hover:underline">
                 {prefix} Bài {lessonNumber(lesson)}: {lesson.title}
               </a>
             </VideoCard>

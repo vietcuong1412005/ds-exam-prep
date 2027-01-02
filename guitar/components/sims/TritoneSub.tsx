@@ -56,20 +56,20 @@ export function TritoneSub({ config: { tasks }, onDone }: SimProps<SubConfig>) {
         asks={tasks.map(({ from, to }) => `Thay ${from} trước ${to}: bấm nốt gốc của hợp âm thay thế.`)}
         tasks={run}
         hint={wrong !== null ? `Hợp âm thay nằm đối diện ${pretty(chord.root)} qua tâm vòng tròn, cách đúng ba cung.` : null}
-        info={swapped ? 'Nghe trầm đi xuống từng nửa cung.' : `Đường vàng nối bậc 3 và bậc 7 của ${chordLabel(task.from)}.`}
+        info={swapped ? 'Nghe trầm đi xuống từng nửa cung.' : `Đường xanh nối bậc 3 và bậc 7 của ${chordLabel(task.from)}.`}
       />
       <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
         <svg viewBox="0 0 300 300" className="w-full max-w-80 touch-manipulation" role="group" aria-label="Vòng tròn 12 nốt">
           <circle cx={150} cy={150} r={R} fill="none" className="stroke-slate-300 dark:stroke-slate-700" strokeWidth={2} />
-          <line x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={5} strokeLinecap="round" className="stroke-amber-400" />
-          {(swapped || run.done) && <line x1={point(root, R - 20)[0]} y1={point(root, R - 20)[1]} x2={point(answer, R - 20)[0]} y2={point(answer, R - 20)[1]} strokeWidth={3} strokeDasharray="6 6" className="stroke-indigo-500" />}
+          <line x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={5} strokeLinecap="round" className="stroke-brand-line" />
+          {(swapped || run.done) && <line x1={point(root, R - 20)[0]} y1={point(root, R - 20)[1]} x2={point(answer, R - 20)[0]} y2={point(answer, R - 20)[1]} strokeWidth={3} strokeDasharray="6 6" className="stroke-ink" />}
           {COMMON.map((name, pc) => {
             const [x, y] = point(pc);
             const isRoot = pc === root;
             const isAnswer = (swapped || run.done) && pc === answer;
             const isShared = shared.some((note) => pcOf(note) === pc);
-            const tone = isRoot || isAnswer ? 'fill-indigo-600' : wrong === pc ? 'fill-rose-600' : isShared ? 'fill-amber-400' : 'fill-slate-100 dark:fill-slate-800';
-            const text = isRoot || isAnswer || wrong === pc ? 'fill-white' : isShared ? 'fill-slate-950' : 'fill-slate-900 dark:fill-slate-100';
+            const tone = isRoot || isAnswer ? 'fill-ink' : wrong === pc ? 'fill-rose-600' : isShared ? 'fill-brand' : 'fill-slate-100 dark:fill-slate-800';
+            const text = isRoot || isAnswer ? 'fill-white dark:fill-black' : wrong === pc ? 'fill-white' : isShared ? 'fill-black' : 'fill-slate-900 dark:fill-slate-100';
             const label = isAnswer ? parseChord(task.answer).root : isRoot ? chord.root : isShared ? shared.find((note) => pcOf(note) === pc)! : name;
             return (
               <g
@@ -80,7 +80,7 @@ export function TritoneSub({ config: { tasks }, onDone }: SimProps<SubConfig>) {
                 aria-label={`Nốt ${pretty(label)}`}
                 onClick={() => pick(pc)}
                 onKeyDown={(event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), pick(pc))}
-                className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-indigo-500 [&:hover>circle]:stroke-indigo-400"
+                className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-brand-line [&:hover>circle]:stroke-brand-mid"
               >
                 <circle cx={x} cy={y} r={22} strokeWidth={3} className={`${tone} stroke-white dark:stroke-slate-900`} />
                 <text x={x} y={y + 5.5} textAnchor="middle" fontSize={16} fontWeight={700} className={text}>
@@ -93,7 +93,7 @@ export function TritoneSub({ config: { tasks }, onDone }: SimProps<SubConfig>) {
         <div className="space-y-4">
           <ol className="flex items-center gap-2">
             {[task.before, middle, task.to].map((symbol, i) => (
-              <li key={i} className={`rounded-xl border-2 px-3.5 py-2 text-xl font-bold ${at === i ? 'border-indigo-600 dark:border-indigo-400' : i === 1 && middle !== task.from ? 'border-emerald-600' : 'border-slate-200 dark:border-slate-700'}`}>
+              <li key={i} className={`rounded-xl border-2 px-3.5 py-2 text-xl font-bold ${at === i ? 'border-brand-line bg-brand-soft' : i === 1 && middle !== task.from ? 'border-brand-line' : 'border-slate-200 dark:border-slate-700'}`}>
                 {chordLabel(symbol)}
               </li>
             ))}

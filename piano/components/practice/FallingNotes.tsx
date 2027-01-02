@@ -58,11 +58,11 @@ export function FallingNotes({ geometry, events, index, missed, playing, beatNow
             if (center === null || (!playing && i < index - 1)) return null;
             const black = isBlack(note.midi);
             const width = unit * (black ? 0.58 : 0.86);
-            const tone = !playing && i < index ? (missed.includes(i) ? 'bg-rose-500' : 'bg-emerald-500') : note.hand === 'rh' ? 'bg-indigo-500' : 'bg-teal-600';
+            const tone = !playing && i < index ? (missed.includes(i) ? 'bg-rose-500' : 'bg-brand-mid') : note.hand === 'rh' ? 'bg-brand' : 'bg-slate-400';
             return (
               <div
                 key={`${i}-${note.midi}`}
-                className={`absolute flex items-end justify-center rounded-md border border-slate-950/40 pb-1 text-sm leading-none font-bold text-white ${tone} ${black ? 'z-10 brightness-75' : ''}`}
+                className={`absolute flex items-end justify-center rounded-md border border-slate-950/40 pb-1 text-sm leading-none font-bold text-black ${tone} ${black ? 'z-10 brightness-75' : ''}`}
                 style={{ left: center - width / 2, width, height: Math.max(20, note.beats * perBeat - 3), bottom: event.beat * perBeat }}
               >
                 {note.finger}

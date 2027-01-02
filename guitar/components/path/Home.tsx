@@ -35,7 +35,7 @@ export function Home() {
             <Thumb lesson={next} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+            <p className="text-sm font-semibold text-brand-line">
               {started ? 'Học tiếp' : done ? 'Bài tiếp theo' : 'Bắt đầu'}: Bài {lessonNumber(next)}
             </p>
             <h2 className="mt-0.5 text-xl font-bold sm:text-2xl">{next.title}</h2>
@@ -81,20 +81,20 @@ export function Home() {
                       ref={current ? card : undefined}
                       href={href(lessonPath(lesson))}
                       aria-current={current ? 'step' : undefined}
-                      className={`flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white transition hover:border-indigo-400 dark:bg-slate-900 dark:hover:border-indigo-400 ${
-                        current ? 'border-indigo-600 dark:border-indigo-400' : 'border-slate-200 dark:border-slate-800'
+                      className={`flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-white transition hover:border-brand-line dark:bg-slate-900  ${
+                        current ? 'border-brand-line' : 'border-slate-200 dark:border-slate-800'
                       }`}
                     >
                       <span className="relative block aspect-[5/3] bg-slate-100 dark:bg-slate-800/70">
                         <Thumb lesson={lesson} />
                         {state?.done && (
-                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white">
+                          <span className="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand text-black">
                             <Check className="h-4 w-4" aria-label="Đã xong" />
                           </span>
                         )}
                       </span>
                       <span className="h-1 bg-slate-200 dark:bg-slate-800">
-                        <span className={`block h-full ${state?.done ? 'bg-emerald-600' : 'bg-indigo-600 dark:bg-indigo-400'}`} style={{ width: `${part * 100}%` }} />
+                        <span className="block h-full bg-brand" style={{ width: `${part * 100}%` }} />
                       </span>
                       <span className="flex-1 px-3 py-2.5">
                         <span className="block text-sm text-slate-600 dark:text-slate-400">Bài {lessonNumber(lesson)}</span>

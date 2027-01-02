@@ -12,10 +12,11 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IeltsSkill } from './types/ielts';
 import { baseQuiz } from './utils/practiceData';
 import { goUp, navigate, useRoute } from './hooks/useRoute';
-import { routeTitle } from './utils/routeTitle';
+import { routeLesson, routeTitle } from './utils/routeTitle';
 import { useStudyTimer } from './hooks/useStudyTimer';
 import { useTheme } from './hooks/useTheme';
 import { Header } from './components/layout/Header';
+import { Sidebar } from './components/layout/Sidebar';
 import { SettingsPage } from './components/layout/SettingsPage';
 import { StudyTimePage } from './components/layout/StudyTimePage';
 import { ExamCountdown } from './components/layout/ExamCountdown';
@@ -185,76 +186,86 @@ export function App() {
 
   const wrongCount = Object.keys(quizStorage.wrongAnswers).length;
 
+  const lesson = routeLesson(route.coursePath);
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-      <Header
-        activeCourse={activeCourse}
+    <div className="flex min-h-screen bg-white text-black transition-colors dark:bg-black dark:text-white">
+      <Sidebar
+        root="./"
+        activeCourse={page ? null : activeCourse}
+        place={lesson && { href: `#/${lesson.path}`, title: lesson.title }}
         onCourseChange={(course) => {
+          if (course === 'piano' || course === 'guitar') window.location.assign(`./${course}/`);
           // Đang ở Cài đặt mà chọn lại môn cũ thì về đúng bài đang học
-          if (page && course === activeCourse) closePage();
+          else if (page && course === activeCourse) closePage();
           else navigate(COURSE_PATH[course]);
         }}
-        activeTab={activeTab}
-        onTabChange={(tab) => navigate(`dsa/${TAB_PATH[tab]}`)}
-        ieltsSkill={ieltsSkill}
-        onIeltsSkillChange={(skill) => navigate(`ielts/${skill}`)}
-        page={page}
-        onOpenPage={(next) => navigate(next === 'time' ? 'thoi-gian-hoc' : 'cai-dat')}
-        wrongCount={wrongCount}
       />
+      <div className="min-w-0 flex-1">
+        <Header
+          activeCourse={activeCourse}
+          activeTab={activeTab}
+          onTabChange={(tab) => navigate(`dsa/${TAB_PATH[tab]}`)}
+          ieltsSkill={ieltsSkill}
+          onIeltsSkillChange={(skill) => navigate(`ielts/${skill}`)}
+          page={page}
+          onOpenPage={(next) => navigate(next === 'time' ? 'thoi-gian-hoc' : 'cai-dat')}
+          wrongCount={wrongCount}
+        />
 
-      {page === 'time' && <StudyTimePage onBack={closePage} />}
-      {page === 'settings' && (
-        <SettingsPage theme={theme} onToggleTheme={toggleTheme} onBack={closePage} />
-      )}
-
-      {/* Chỉ ẩn môn học chứ không gỡ ra, để bài đang làm dở còn nguyên khi quay lại */}
-      <div hidden={page !== null}>
-        {activeCourse === 'ml' ? (
-          <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
-        ) : activeCourse === 'ielts' ? (
-          <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
-            <IeltsView key={ieltsSkill} skill={ieltsSkill} />
-          </main>
-        ) : activeCourse === 'viva' ? (
-          <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
-            <VivaView />
-          </main>
-        ) : (
-          <StudyListProvider>
-            <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-              <ExamCountdown />
-
-              {activeTab === 'cheatsheet' && (
-                <CheatSheetTab
-                  data={baseCheatSheet}
-                  masteredIds={masteredIds}
-                  onToggleMastered={handleToggleMastered}
-                />
-              )}
-
-              {activeTab === 'quiz' && (
-                <PracticeTab
-                  quizData={mergedQuizData}
-                  storage={quizStorage}
-                  onAnswer={handleAnswer}
-                  onRecordWrong={handleRecordWrong}
-                  onClearAnswer={handleClearAnswer}
-                  onResetAnswers={handleResetAnswers}
-                  onRemoveWrong={handleRemoveWrong}
-                  onClearAllWrong={handleClearAllWrong}
-                  onImportCustomQuiz={handleImportCustomQuiz}
-                />
-              )}
-
-              {activeTab === 'visualizer' && <VisualizerTab />}
-            </main>
-
-            <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
-              Tiến độ được lưu trên trình duyệt này.
-            </footer>
-          </StudyListProvider>
+        {page === 'time' && <StudyTimePage onBack={closePage} />}
+        {page === 'settings' && (
+          <SettingsPage theme={theme} onToggleTheme={toggleTheme} onBack={closePage} />
         )}
+
+        {/* Chỉ ẩn môn học chứ không gỡ ra, để bài đang làm dở còn nguyên khi quay lại */}
+        <div hidden={page !== null}>
+          {activeCourse === 'ml' ? (
+            <MlStudyView theme={theme} onThemeSyncFromChild={setTheme} />
+          ) : activeCourse === 'ielts' ? (
+            <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+              <IeltsView key={ieltsSkill} skill={ieltsSkill} />
+            </main>
+          ) : activeCourse === 'viva' ? (
+            <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
+              <VivaView />
+            </main>
+          ) : (
+            <StudyListProvider>
+              <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+                <ExamCountdown />
+
+                {activeTab === 'cheatsheet' && (
+                  <CheatSheetTab
+                    data={baseCheatSheet}
+                    masteredIds={masteredIds}
+                    onToggleMastered={handleToggleMastered}
+                  />
+                )}
+
+                {activeTab === 'quiz' && (
+                  <PracticeTab
+                    quizData={mergedQuizData}
+                    storage={quizStorage}
+                    onAnswer={handleAnswer}
+                    onRecordWrong={handleRecordWrong}
+                    onClearAnswer={handleClearAnswer}
+                    onResetAnswers={handleResetAnswers}
+                    onRemoveWrong={handleRemoveWrong}
+                    onClearAllWrong={handleClearAllWrong}
+                    onImportCustomQuiz={handleImportCustomQuiz}
+                  />
+                )}
+
+                {activeTab === 'visualizer' && <VisualizerTab />}
+              </main>
+
+              <footer className="px-4 pb-8 text-center text-sm text-slate-600 dark:text-slate-400">
+                Tiến độ được lưu trên trình duyệt này.
+              </footer>
+            </StudyListProvider>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -41,7 +41,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
               noteOn(60);
               window.setTimeout(() => noteOff(60), 500);
             }}
-            className="w-40 accent-indigo-600"
+            className="w-40 accent-brand-line"
           />
         </Row>
         <Row label="Bù trễ khi gõ tiết tấu" detail="Tăng lên nếu dùng loa hoặc tai nghe Bluetooth">
@@ -54,7 +54,7 @@ export function SettingsPage({ theme, onToggleTheme }: { theme: Theme; onToggleT
               value={settings.latency}
               aria-label="Bù trễ, mili giây"
               onChange={(event) => updateSettings({ latency: Number(event.target.value) })}
-              className="w-32 accent-indigo-600"
+              className="w-32 accent-brand-line"
             />
             <span className="w-16 text-right text-sm">{settings.latency} ms</span>
           </label>
@@ -183,7 +183,7 @@ function BackupSection() {
           />
         )}
         {message && (
-          <p role="status" className={`mt-4 text-sm font-medium ${message.error ? 'text-rose-700 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+          <p role="status" className={`mt-4 text-sm font-medium ${message.error ? 'text-rose-700 dark:text-rose-400' : 'text-brand-line'}`}>
             {message.text}
           </p>
         )}
@@ -227,7 +227,7 @@ function Switch({ label, detail, checked, onChange }: { label: string; detail?: 
         <span className="block font-medium">{label}</span>
         {detail && <span className="block text-sm text-slate-500 dark:text-slate-400">{detail}</span>}
       </span>
-      <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition ${checked ? 'justify-end bg-indigo-500' : 'justify-start bg-slate-300 dark:bg-slate-700'}`}>
+      <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition ${checked ? 'justify-end bg-brand' : 'justify-start bg-slate-300 dark:bg-slate-700'}`}>
         <span className="h-6 w-6 rounded-full bg-white shadow-sm" />
       </span>
     </button>
@@ -236,7 +236,7 @@ function Switch({ label, detail, checked, onChange }: { label: string; detail?: 
 
 function Out({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <a href={to} target="_blank" rel="noreferrer" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+    <a href={to} target="_blank" rel="noreferrer" className="font-medium text-brand-line hover:underline">
       {children}
     </a>
   );

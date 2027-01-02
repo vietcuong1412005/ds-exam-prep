@@ -24,7 +24,7 @@ export function PowerSim() {
               </p>
               <div className="relative mt-1 h-3">
                 <div
-                  className={`h-full rounded-r ${i === 0 && !ok ? 'bg-orange-600 dark:bg-orange-400' : 'bg-indigo-600 dark:bg-indigo-400'}`}
+                  className={`h-full rounded-r ${i === 0 && !ok ? 'bg-rose-600 dark:bg-rose-500' : 'bg-brand'}`}
                   style={{ width: `${(power / MAX) * 100}%` }}
                 />
                 {i === 0 && (

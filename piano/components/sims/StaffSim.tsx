@@ -152,7 +152,7 @@ export function StaffSim({ config, onDone }: SimProps<StaffSimConfig>) {
             </g>
           ))}
           {anchors.map((name) => (
-            <g key={name} className="text-amber-700 dark:text-amber-400">
+            <g key={name} className="text-slate-500 dark:text-slate-400">
               <Ledger step={stepOf(name)} clef={clef} x={WIDTH - 62} y={y} />
               <ellipse cx={WIDTH - 62} cy={y(stepOf(name))} rx={SPACE * 0.56} ry={SPACE * 0.42} fill="currentColor" />
               <text x={WIDTH - 46} y={y(stepOf(name)) + 5} fontSize={14} fontWeight={700} fill="currentColor" className="[paint-order:stroke] stroke-white stroke-[5px] dark:stroke-slate-900">
@@ -166,7 +166,7 @@ export function StaffSim({ config, onDone }: SimProps<StaffSimConfig>) {
               <Whole x={WIDTH * 0.4} y={y(stepOf(from))} />
             </g>
           )}
-          <g className={tasks.passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}>
+          <g className={tasks.passed ? 'text-brand-line' : 'text-brand-line'}>
             <Ledger step={step} clef={clef} x={noteX} y={y} />
             <g style={{ transform: `translateY(${y(step)}px)`, transition: 'transform 90ms ease-out' }}>
               <circle cx={noteX} cy={0} r={SPACE * 1.25} fill="currentColor" opacity={0.14} />

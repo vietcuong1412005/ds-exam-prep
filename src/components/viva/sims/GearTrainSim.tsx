@@ -6,8 +6,8 @@ import { INK, Stage, gearPath, useTicker, vi } from './parts';
 
 const MM = 0.5;
 const CY = 112;
-const FAST = 'fill-indigo-100 stroke-indigo-600 dark:fill-indigo-950 dark:stroke-indigo-400';
-const SLOW = 'fill-orange-100 stroke-orange-600 dark:fill-orange-950 dark:stroke-orange-400';
+const FAST = 'fill-brand-soft stroke-brand-line';
+const SLOW = 'fill-slate-200 stroke-ink dark:fill-slate-800';
 const AXES = [
   { name: 'Trục I', x: 322, speed: '715', torque: '11' },
   { name: 'Trục II', x: 247, speed: '79,4', torque: '96' },

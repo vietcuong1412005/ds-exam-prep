@@ -37,13 +37,13 @@ export function BearingSim() {
             return (
               <g key={i}>
                 <circle cx={track * Math.cos(a)} cy={track * Math.sin(a)} r={ball} className={METAL} strokeWidth={1.5} />
-                <circle cx={track * Math.cos(a)} cy={track * Math.sin(a)} r={ball} className="fill-orange-600 dark:fill-orange-400" opacity={loaded * 0.85} />
+                <circle cx={track * Math.cos(a)} cy={track * Math.sin(a)} r={ball} className="fill-ink" opacity={loaded * 0.85} />
               </g>
             );
           })}
           <circle r={bore + wall} className={METAL} strokeWidth={1.5} />
-          <circle r={bore} className="fill-indigo-100 stroke-indigo-600 dark:fill-indigo-950 dark:stroke-indigo-400" strokeWidth={2} />
-          <Arrow x={0} y={-outer - 14 - factor * 11} dx={0} dy={factor * 11 + 10} tone="blue" />
+          <circle r={bore} className="fill-brand-soft stroke-brand-line" strokeWidth={2} />
+          <Arrow x={0} y={-outer - 14 - factor * 11} dx={0} dy={factor * 11 + 10} tone="brand" />
         </g>
         <g fontSize={14} className={INK}>
           <text x={222} y={104}>{bearing.shaft}</text>

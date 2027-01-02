@@ -411,7 +411,7 @@ export function QuizTab({
             <p
               role="status"
               className={`flex justify-between gap-3 text-sm ${
-                importMessage.type === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'
+                importMessage.type === 'ok' ? 'text-brand-line' : 'text-rose-700 dark:text-rose-400'
               }`}
             >
               {importMessage.text}
@@ -454,7 +454,7 @@ export function QuizTab({
           )}
           <div className="flex items-center gap-4 text-sm">
             <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <div className="h-full rounded-full bg-indigo-600" style={{ width: `${(stats.answered / stats.total) * 100}%` }} />
+              <div className="h-full rounded-full bg-brand" style={{ width: `${(stats.answered / stats.total) * 100}%` }} />
             </div>
             <p className="tabular-nums">
               Đã làm {stats.answered}/{stats.total}

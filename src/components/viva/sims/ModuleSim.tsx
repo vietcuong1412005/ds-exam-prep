@@ -40,7 +40,7 @@ export function ModuleSim() {
           <path d={big} className={METAL} strokeWidth={1.5} />
         </g>
         <g transform={`translate(${contact + (z1 * m * scale) / 2} 110) rotate(180)`}>
-          <path d={small} className="fill-indigo-200 stroke-indigo-600 dark:fill-indigo-900 dark:stroke-indigo-400" strokeWidth={1.5} />
+          <path d={small} className="fill-brand-soft stroke-brand-line" strokeWidth={1.5} />
         </g>
         <g className={INK} fontSize={14} textAnchor="middle">
           <text x={62} y={106}>Bánh lớn</text>

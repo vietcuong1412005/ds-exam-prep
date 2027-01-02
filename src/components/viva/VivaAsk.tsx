@@ -17,7 +17,7 @@ export function VivaAsk({ prompt, answered }: { prompt: VivaPrompt; answered: bo
   return (
     <>
       <div className="flex gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-ink">
           <GraduationCap className="h-5 w-5" aria-hidden />
         </span>
         <p ref={askRef} tabIndex={-1} className="pt-1.5 text-lg font-semibold leading-relaxed outline-none">

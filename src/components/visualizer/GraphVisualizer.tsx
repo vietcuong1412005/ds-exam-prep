@@ -136,13 +136,13 @@ export function GraphVisualizer() {
             </h2>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-indigo-500" /> Đang xét
+                <span className="h-2.5 w-2.5 rounded-full bg-ink" /> Đang xét
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Trong {algo === 'bfs' ? 'Queue' : 'Stack'}
+                <span className="h-2.5 w-2.5 rounded-full bg-slate-400" /> Trong {algo === 'bfs' ? 'Queue' : 'Stack'}
               </span>
               <span className="inline-flex items-center gap-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Đã thăm
+                <span className="h-2.5 w-2.5 rounded-full bg-brand" /> Đã thăm
               </span>
             </div>
           </div>
@@ -170,7 +170,7 @@ export function GraphVisualizer() {
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" className="fill-indigo-500" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" className="fill-ink" />
                 </marker>
               </defs>
 
@@ -207,7 +207,7 @@ export function GraphVisualizer() {
                     }
                     className={
                       active
-                        ? 'stroke-indigo-500 transition-all duration-300'
+                        ? 'stroke-ink transition-all duration-300'
                         : 'stroke-slate-300 dark:stroke-slate-700'
                     }
                   />
@@ -225,17 +225,17 @@ export function GraphVisualizer() {
                 let textClass = 'fill-slate-800 dark:fill-slate-100';
 
                 if (isActive) {
-                  fillClass = 'fill-indigo-600';
-                  strokeClass = 'stroke-indigo-700';
-                  textClass = 'fill-white';
+                  fillClass = 'fill-ink';
+                  strokeClass = 'stroke-ink';
+                  textClass = 'fill-white dark:fill-black';
                 } else if (isVisited) {
-                  fillClass = 'fill-emerald-500';
-                  strokeClass = 'stroke-emerald-600';
-                  textClass = 'fill-white';
+                  fillClass = 'fill-brand';
+                  strokeClass = 'stroke-brand-line';
+                  textClass = 'fill-black';
                 } else if (inFrontier) {
-                  fillClass = 'fill-amber-100 dark:fill-amber-500/20';
-                  strokeClass = 'stroke-amber-400 dark:stroke-amber-400';
-                  textClass = 'fill-amber-900 dark:fill-amber-200';
+                  fillClass = 'fill-slate-300';
+                  strokeClass = 'stroke-slate-500';
+                  textClass = 'fill-black';
                 }
 
                 return (
@@ -318,8 +318,8 @@ export function GraphVisualizer() {
                       key={`${id}-${idx}`}
                       className={`rounded-lg px-2.5 py-1 font-mono text-sm font-semibold ${
                         idx === 0
-                          ? 'bg-amber-500 text-white'
-                          : 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
+                          ? 'bg-ink text-white dark:text-black'
+                          : 'bg-slate-200 text-black dark:bg-slate-700 dark:text-white'
                       }`}
                     >
                       {id}
@@ -336,8 +336,8 @@ export function GraphVisualizer() {
                         key={`${id}-${idx}`}
                         className={`flex items-center justify-between rounded-lg px-3 py-1 font-mono text-sm font-semibold ${
                           isTop
-                            ? 'bg-amber-500 text-white'
-                            : 'bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200'
+                            ? 'bg-ink text-white dark:text-black'
+                            : 'bg-slate-200 text-black dark:bg-slate-700 dark:text-white'
                         }`}
                       >
                         <span>{id}</span>
@@ -360,7 +360,7 @@ export function GraphVisualizer() {
               ) : (
                 currentStep.visitOrder.map((id, idx) => (
                   <div key={`${id}-${idx}`} className="flex items-center gap-1">
-                    <span className="rounded-lg bg-emerald-100 px-2.5 py-1 font-mono text-sm font-semibold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                    <span className="rounded-lg bg-brand-soft px-2.5 py-1 font-mono text-sm font-semibold text-brand-line">
                       {id}
                     </span>
                     {idx < currentStep.visitOrder.length - 1 && (

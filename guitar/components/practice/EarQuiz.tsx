@@ -76,14 +76,14 @@ export function EarQuiz({ items, direction = 'up', onRight }: EarQuizProps) {
               onClick={() => pick(item)}
               className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-3 py-2 font-medium transition ${
                 answer
-                  ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-500/15'
+                  ? 'border-brand-line bg-brand-soft'
                   : wrong
                     ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/15'
-                    : `border-slate-200 dark:border-slate-700 ${picked || !started ? 'text-slate-500 dark:text-slate-400' : 'hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-500/10'}`
+                    : `border-slate-200 dark:border-slate-700 ${picked || !started ? 'text-slate-500 dark:text-slate-400' : 'hover:border-brand-line hover:bg-brand-soft'}`
               }`}
             >
               {item.label}
-              {answer && <Check className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-label="Đáp án đúng" />}
+              {answer && <Check className="h-5 w-5 text-brand-line" aria-label="Đáp án đúng" />}
               {wrong && <X className="h-5 w-5 text-rose-700 dark:text-rose-400" aria-label="Bạn chọn sai" />}
             </button>
           );

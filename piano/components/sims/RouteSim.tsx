@@ -50,7 +50,7 @@ export function RouteSim({ config, onDone }: SimProps<RouteSimConfig>) {
                 type="button"
                 onClick={() => choose(i)}
                 aria-label={`Ô nhịp ${i + 1}${bar.mark ? ', có dấu nhắc lại' : ''}${bar.volta ? `, khung ${bar.volta}` : ''}${bar.text ? `, ${bar.text}` : ''}`}
-                className={`relative block h-24 w-full transition-colors ${i === current ? 'bg-indigo-100 dark:bg-indigo-500/25' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                className={`relative block h-24 w-full transition-colors ${i === current ? 'bg-brand-soft' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 {[0, 1, 2, 3, 4].map((line) => (
                   <span key={line} className="absolute inset-x-0 border-t border-slate-400 dark:border-slate-500" style={{ top: 24 + line * 12 }} />
@@ -65,7 +65,7 @@ export function RouteSim({ config, onDone }: SimProps<RouteSimConfig>) {
                     <span className="h-full border-l-2 border-slate-900 dark:border-slate-100" />
                   </span>
                 )}
-                <span className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${wrong === i ? 'bg-rose-600 text-white' : visits ? 'bg-indigo-600 text-white' : 'bg-white text-slate-800 ring-1 ring-slate-300 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600'}`}>
+                <span className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full text-base font-bold ${wrong === i ? 'bg-rose-600 text-white' : visits ? 'bg-brand text-black' : 'bg-white text-slate-800 ring-1 ring-slate-300 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-600'}`}>
                   {i + 1}
                 </span>
               </button>
@@ -76,7 +76,7 @@ export function RouteSim({ config, onDone }: SimProps<RouteSimConfig>) {
       </ol>
       <p className="flex min-h-9 flex-wrap items-center justify-center gap-1.5" aria-label="Đường đã đi">
         {task.order.slice(0, steps).map((bar, i) => (
-          <span key={i} className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-semibold text-white">
+          <span key={i} className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand font-semibold text-black">
             {bar + 1}
           </span>
         ))}

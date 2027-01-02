@@ -68,7 +68,7 @@ export function ModeSim({ config: { root, start, tasks }, onDone }: SimProps<Mod
                 disabled={pair.length === 1}
                 onClick={() => flip(i)}
                 aria-label={`Bậc ${i + 1} đang là ${pretty(degree)}, nốt ${pretty(spell(root, degree))}${pair.length > 1 ? ', bấm để đổi' : ''}`}
-                className={`relative h-32 rounded-xl border-2 transition ${at === i ? 'border-indigo-600 dark:border-indigo-300' : 'border-slate-200 dark:border-slate-700'} ${pair.length > 1 ? 'hover:border-indigo-400' : ''}`}
+                className={`relative h-32 rounded-xl border-2 transition ${at === i ? 'border-brand-line' : 'border-slate-200 dark:border-slate-700'} ${pair.length > 1 ? 'hover:border-brand-line' : ''}`}
               >
                 <span
                   className={`absolute inset-x-1 flex h-14 flex-col items-center justify-center rounded-lg transition-all duration-200 ${CHIP[toneOf(degree)]}`}

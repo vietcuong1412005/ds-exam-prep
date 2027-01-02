@@ -80,7 +80,7 @@ function Groups({ geometry, low, high }: { geometry: KeyGeometry; low: number; h
         return (
           <div
             key={from}
-            className={`absolute bottom-0 border-t-3 pt-0.5 text-center text-sm font-bold ${size === 2 ? 'border-indigo-500 text-indigo-700 dark:text-indigo-300' : 'border-amber-500 text-amber-700 dark:text-amber-300'}`}
+            className={`absolute bottom-0 border-t-3 pt-0.5 text-center text-sm font-bold ${size === 2 ? 'border-brand-line text-brand-line' : 'border-slate-500 text-slate-600 dark:text-slate-300'}`}
             style={{ left: a - pad, width: b - a + pad * 2 }}
           >
             {size}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { LIFT } from '../../../utils/liftMath';
-import { BLUE, INK, METAL, Readings, Slider, Stage, gearPath, vi } from './parts';
+import { BRAND, INK, METAL, Readings, Slider, Stage, gearPath, vi } from './parts';
 
 const SCALE = 0.46;
 const RADIUS = (LIFT.rackGearMm / 2) * SCALE;
@@ -33,12 +33,12 @@ export function RackSim() {
         <path d={rackTeeth} className={METAL} />
         <g transform={`translate(0 ${y})`}>
           <rect x={axis} y={-6} width={196} height={12} rx={2} className={METAL} strokeWidth={1.5} />
-          <rect x={232} y={-46} width={72} height={40} rx={4} className="fill-orange-500/25 stroke-orange-600 dark:stroke-orange-400" strokeWidth={2} />
+          <rect x={232} y={-46} width={72} height={40} rx={4} className="fill-ink/10 stroke-ink" strokeWidth={2} />
           <text x={268} y={-21} textAnchor="middle" fontSize={14} className={INK}>Hàng</text>
           <g transform={`translate(${axis} 0) rotate(${-360 * turns})`}>
-            <path d={GEAR} className="fill-indigo-200 stroke-indigo-600 dark:fill-indigo-900 dark:stroke-indigo-400" strokeWidth={1.5} />
-            <path d={`M0 0V${-RADIUS + 8}`} strokeWidth={4} strokeLinecap="round" className="stroke-orange-600 dark:stroke-orange-400" />
-            <circle r={7} className={BLUE} strokeWidth={2} />
+            <path d={GEAR} className="fill-brand-soft stroke-brand-line" strokeWidth={1.5} />
+            <path d={`M0 0V${-RADIUS + 8}`} strokeWidth={4} strokeLinecap="round" className="stroke-ink" />
+            <circle r={7} className={BRAND} strokeWidth={2} />
           </g>
         </g>
         <g fontSize={13} className={INK}>

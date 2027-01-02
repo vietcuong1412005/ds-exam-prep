@@ -22,7 +22,7 @@ export function BarGrid({ chords, numerals, active }: { chords: string[]; numera
             type="button"
             onClick={() => soundShape(voicing(chord))}
             className={`flex min-h-14 w-full flex-col items-center justify-center rounded-lg border-2 transition ${
-              active === i ? 'border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/15' : 'border-slate-200 hover:border-indigo-400 dark:border-slate-700 dark:hover:border-indigo-400'
+              active === i ? 'border-brand-line bg-brand-soft' : 'border-slate-200 hover:border-brand-line dark:border-slate-700'
             }`}
           >
             <span className="text-xs text-slate-600 dark:text-slate-400">{numeralLabel(numerals[i])}</span>
@@ -123,7 +123,7 @@ export function LoopListen({ config: { schemas: ids }, onDone }: SimProps<{ sche
               role="tab"
               aria-selected={i === at}
               onClick={() => setAt(i)}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold transition ${i === at ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}`}
+              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold transition ${i === at ? 'bg-ink text-white dark:text-black' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700'}`}
             >
               {heard.includes(item.id) && <Check className="h-4 w-4" aria-label="Đã nghe" />}
               {item.name}
@@ -214,7 +214,7 @@ export function OrderChords({ config: { key, palette, style, bpm = 104, tasks },
                 aria-label={`Ô ${i + 1}: ${slot ? chordLabel(numeralToChord(slot, key)) : 'trống'}${wrong ? ', chưa đúng' : ''}`}
                 className={`flex w-full flex-col items-center justify-center rounded-xl border-2 transition ${long ? 'min-h-14' : 'min-h-20'} ${
                   at === i
-                    ? 'border-indigo-600 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-500/15'
+                    ? 'border-brand-line bg-brand-soft'
                     : wrong
                       ? 'border-rose-600 bg-rose-50 dark:bg-rose-500/15'
                       : slot
@@ -239,7 +239,7 @@ export function OrderChords({ config: { key, palette, style, bpm = 104, tasks },
             key={numeral}
             type="button"
             onClick={() => put(numeral)}
-            className="flex min-h-14 min-w-18 flex-col items-center justify-center rounded-xl bg-indigo-600 px-3 text-white transition hover:bg-indigo-700"
+            className="flex min-h-14 min-w-18 flex-col items-center justify-center rounded-xl bg-brand px-3 text-black transition hover:bg-brand-hover"
           >
             <span className="text-sm">{numeralLabel(numeral)}</span>
             <span className="text-lg leading-tight font-bold">{chordLabel(numeralToChord(numeral, key))}</span>

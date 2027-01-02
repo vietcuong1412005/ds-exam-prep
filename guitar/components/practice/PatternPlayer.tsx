@@ -8,6 +8,7 @@ import { midiAt, voicing, type Shape } from '../../lib/theory.js';
 import { Transport, type Cue } from '../../lib/transport';
 import type { Pattern, PatternStep } from '../../types';
 import { ChordDiagram } from '../neck/ChordDiagram';
+import { DOT_FILL, DOT_TEXT, type Tone } from '../neck/tones';
 import { BpmControl } from './Bpm';
 import { AccentSelect, BeatDots } from './Metronome';
 
@@ -18,9 +19,10 @@ const SHAPE: Record<Hand, Shape> = { C: voicing('C'), G7: [3, 2, 0, 0, 3, 1] };
 export const fretOf = (hand: Hand, string: number) => SHAPE[hand][6 - string] ?? 0;
 export const parseToken = (token: string) => ({ finger: token[0], string: Number(token[1]) });
 
-export const FINGER_FILL: Record<string, string> = { p: 'fill-indigo-600 dark:fill-indigo-500', i: 'fill-emerald-700', m: 'fill-amber-400', a: 'fill-rose-600' };
-const FINGER_TEXT: Record<string, string> = { p: 'text-indigo-700 dark:text-indigo-300', i: 'text-emerald-700 dark:text-emerald-400', m: 'text-amber-700 dark:text-amber-300', a: 'text-rose-700 dark:text-rose-400' };
-export const fingerText = (finger: string) => (finger === 'm' ? 'fill-slate-950' : 'fill-white');
+/** Bốn ngón dùng bốn kiểu chấm của tones.ts: p đen, i xanh, m xám, a viền đậm */
+const FINGER_TONE: Record<string, Tone> = { p: 'root', i: 'third', m: 'fifth', a: 'seventh' };
+export const fingerFill = (finger: string) => DOT_FILL[FINGER_TONE[finger]];
+export const fingerText = (finger: string) => DOT_TEXT[FINGER_TONE[finger]];
 
 /** Một ô nhịp của mẫu rải: mẫu được lặp, và cắt ở vạch nhịp nếu nhịp ngắn hơn mẫu */
 const barSteps = (pattern: Pattern, hand: Hand, beats: number): PatternStep[] => Array.from({ length: beats * pattern.split }, (_, i) => pattern[hand][i % pattern[hand].length]);
@@ -126,7 +128,7 @@ export function PatternPlayer({ pattern, bpm: initial, onBar }: PatternPlayerPro
         <p className="flex flex-wrap items-baseline gap-x-1.5 font-mono text-2xl font-bold sm:gap-x-2" aria-label={`Ngón tay phải: ${cell.map((step) => step.join(' cùng ')).join(', ') }`}>
           {cell.map((step, i) => (
             <span key={i} className={`${i && i % pattern.split === 0 ? 'ml-3' : ''} ${at && at.step % cell.length === i ? 'underline decoration-4 underline-offset-8' : ''}`}>
-              {step.length ? step.map((finger) => <span key={finger} className={FINGER_TEXT[finger]}>{finger}</span>) : <span className="text-slate-400">–</span>}
+              {step.length ? step.join('') : <span className="text-slate-400">–</span>}
             </span>
           ))}
         </p>
@@ -177,13 +179,13 @@ export function PatternPlayer({ pattern, bpm: initial, onBar }: PatternPlayerPro
 function Tick({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
     <label className="inline-flex min-h-10 cursor-pointer items-center gap-2">
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-indigo-600" />
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 accent-brand-line" />
       {label}
     </label>
   );
 }
 
-/** Một ô nhịp TAB, mỗi nốt tô màu theo ngón tay phải */
+/** Một ô nhịp TAB, kiểu chấm theo ngón tay phải */
 function TabBar({ pattern, hand, beats, active }: { pattern: Pattern; hand: Hand; beats: number; active: number | null }) {
   const steps = barSteps(pattern, hand, beats);
   const gap = [84, 42, 31, 26][pattern.split - 1];
@@ -197,7 +199,7 @@ function TabBar({ pattern, hand, beats, active }: { pattern: Pattern; hand: Hand
         <p className="text-center text-lg font-bold">{hand}</p>
       </div>
       <svg viewBox={`0 0 ${width} 164`} className="min-w-0 flex-1" role="img" aria-label={`TAB hợp âm ${hand}: ${steps.map((step) => step.map((token) => `${token[0]} dây ${token[1]}`).join(' và ') || 'nghỉ').join(', ')}`}>
-        {active !== null && active >= 0 && <rect x={left + active * gap} y={1} width={gap} height={142} rx={6} className="fill-indigo-100 dark:fill-indigo-500/25" />}
+        {active !== null && active >= 0 && <rect x={left + active * gap} y={1} width={gap} height={142} rx={6} className="fill-brand-soft" />}
         {[1, 2, 3, 4, 5, 6].map((string) => (
           <line key={string} x1={left} x2={width - left} y1={line(string)} y2={line(string)} className="stroke-slate-400 dark:stroke-slate-600" />
         ))}
@@ -213,7 +215,7 @@ function TabBar({ pattern, hand, beats, active }: { pattern: Pattern; hand: Hand
                 const { finger, string } = parseToken(token);
                 return (
                   <g key={token}>
-                    <circle cx={x} cy={line(string)} r={10.5} className={FINGER_FILL[finger]} />
+                    <circle cx={x} cy={line(string)} r={10.5} className={fingerFill(finger)} />
                     <text x={x} y={line(string) + 5} textAnchor="middle" fontSize={14.5} fontWeight={700} className={fingerText(finger)}>
                       {fretOf(hand, string)}
                     </text>

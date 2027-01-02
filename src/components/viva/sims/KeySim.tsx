@@ -20,10 +20,10 @@ export function KeySim() {
     <>
       <Stage viewBox="0 0 360 196" label={`Then dài ${l} mm nhìn từ trên xuống, phần thẳng chịu ép dài ${working} mm`}>
         <rect x={-4} y={32} width={368} height={128} className={METAL} />
-        <rect x={x} y={y} width={l * S} height={h} rx={h / 2} className="fill-orange-500/30 stroke-orange-600 dark:stroke-orange-400" strokeWidth={2} />
-        <path d={`M${x + h / 2} ${y}H${x + l * S - h / 2}`} className="stroke-indigo-600 dark:stroke-indigo-400" strokeWidth={5} />
+        <rect x={x} y={y} width={l * S} height={h} rx={h / 2} className="fill-ink/10 stroke-ink" strokeWidth={2} />
+        <path d={`M${x + h / 2} ${y}H${x + l * S - h / 2}`} className="stroke-brand-line" strokeWidth={5} />
         {Array.from({ length: arrows }, (_, i) => (
-          <Arrow key={i} x={x + h / 2 + ((i + 0.5) / arrows) * working * S} y={y - 28} dx={0} dy={25} tone="blue" />
+          <Arrow key={i} x={x + h / 2 + ((i + 0.5) / arrows) * working * S} y={y - 28} dx={0} dy={25} tone="brand" />
         ))}
         <g fontSize={13} className={INK} textAnchor="middle">
           <text x={180} y={21}>Mayơ ép vào cạnh then</text>
