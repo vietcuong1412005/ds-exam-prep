@@ -1,22 +1,26 @@
 import { useRef } from 'react';
-import { FlaskConical, GitFork, GraduationCap, Languages, Menu, X } from 'lucide-react';
+import { FlaskConical, GitFork, GraduationCap, Languages, Menu, Piano, X } from 'lucide-react';
 import type { ActiveCourse } from '../../types/dsa';
 
-const COURSES: { id: ActiveCourse; label: string; icon: typeof Menu }[] = [
+/** Piano là trang riêng ở /piano/, dùng chung bảng chọn môn này */
+export type MenuCourse = ActiveCourse | 'piano';
+
+const COURSES: { id: MenuCourse; label: string; icon: typeof Menu }[] = [
   { id: 'dsa', label: 'DSA Exam', icon: GitFork },
   { id: 'ml', label: 'ML Research', icon: FlaskConical },
   { id: 'ielts', label: 'IELTS', icon: Languages },
   { id: 'viva', label: 'Q&A', icon: GraduationCap },
+  { id: 'piano', label: 'Piano', icon: Piano },
 ];
 
 const ICON_BUTTON =
   'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-700 transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800';
 
 interface CourseMenuProps {
-  activeCourse: ActiveCourse;
+  activeCourse: MenuCourse;
   /** Đang ở trang chung (giờ học, cài đặt) thì không mục nào được tô */
   onHubPage: boolean;
-  onCourseChange: (course: ActiveCourse) => void;
+  onCourseChange: (course: MenuCourse) => void;
 }
 
 /** Nút ba gạch mở bảng chọn môn học bên trái, rộng vừa nội dung và cao hết màn hình. */

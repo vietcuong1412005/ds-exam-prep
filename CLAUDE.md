@@ -1,17 +1,18 @@
-# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS + Q&A)
+# CLAUDE.md — Unified Study Hub (DSA Exam Prep + ML Milk Research + IELTS + Q&A + Piano)
 
-Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
+Cổng web ôn thi & tự học thống nhất gồm **5 phần tích hợp chung 1 giao diện**, chạy hoàn toàn phía client (không cần backend, lưu toàn bộ tiến độ bằng `localStorage`):
 
 1. **DSA Exam Prep** (`src/`): Ôn thi Cấu trúc dữ liệu & Giải thuật (3 tab: Lý thuyết, Luyện đề môn IT3011E gồm trắc nghiệm, lập trình và thi thử, Mô phỏng BST & Graph BFS/DFS).
 2. **ML Milk Research** (`public/ml-study/index.html`, tích hợp từ repo `vietcuong1412005/eng-ai-ml-study`): Tự học Machine Learning & tái lập bài báo cảm biến điện hóa (Lộ trình & Checklist, Quiz song ngữ 20 câu, Tự đánh giá Rubric & Radar Chart, Nhật ký lỗi sai, Xuất/Nhập JSON).
 3. **IELTS** (`src/components/ielts/`): 4 kỹ năng, mỗi kỹ năng có phần tóm tắt cấu trúc và cách làm (`src/data/ielts.json`) cùng sổ kinh nghiệm người học tự ghi. Chưa có đề thi.
 4. **Q&A** (trên menu; trong code tên là `viva`, `src/components/viva/`): Luyện trả lời câu hỏi bảo vệ đồ án hộp giảm tốc. "Thầy" hỏi từng câu, so câu trả lời với từ khóa (`src/utils/vivaMatch.js`), chỉ ra ý còn thiếu rồi hỏi xoáy. Luyện từng phần là trắc nghiệm (`VivaChoice.tsx`, đáp án nhiễu dài ngang đáp án đúng để không đoán được). Số liệu cần thuộc học bằng hình, che số được (`VivaFacts.tsx`). Hiểu đồ án bằng hình: 15 bài ngắn (`VivaLesson.tsx`, dữ liệu `src/data/viva-lessons.json`), mỗi bài gồm hình tương tác trong `viva/sims/`, phép tính và câu tự kiểm tra; công thức và số liệu của hình ở `src/utils/liftMath.ts`. Mọi số lấy từ thuyết minh đề 4-1, không lấy từ đề khác. Mỗi câu có hình cắt từ bản vẽ (`src/assets/viva/`, `VivaFigure.tsx`) hoặc hình vẽ SVG (`VivaSketch.tsx`), trả lời xong hiện số liệu (`VivaEvidence.tsx`). Ảnh không được chứa khung tên. Dữ liệu ở `src/data/viva.json`; không ghi tên, MSSV, tên giảng viên.
+5. **Piano** (`piano/`): Trang riêng ở `/piano/` (`piano/index.html`, một entry thứ hai của Vite), dùng chung `CourseMenu`, `ui.tsx`, `useTheme` và Tailwind với Hub nhưng không dùng chung state. Lộ trình 43 bài trong 8 chặng, đánh số từ Bài 1; mỗi bài gồm vài bước, mỗi màn hình một việc (mô phỏng, đánh đàn theo nốt rơi, gõ nhịp, kiểm tra nhanh). 63 video và 3 sách PDF chỉ là nguồn để soạn bài, không bắt người học xem hết. Xem mục "Phần Piano" bên dưới.
 
 ## Tech Stack & Commands
 - **Framework**: React 19 + Vite 6 (`base: './'`) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`
 - **Dev server**: `npm run dev` (mặc định `http://localhost:5173/`)
 - **Typecheck & Build**: `npm run build` (`tsc -b && vite build`) — **luôn chạy lệnh này sau khi sửa code để đảm bảo 0 lỗi TypeScript/Vite.**
-- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json`, `src/data/review.json` `src/data/viva.json` hoặc `src/data/viva-lessons.json`.
+- **Kiểm tra dữ liệu**: `npm run check:data`, chạy sau khi sửa `src/data/quiz/`, `src/data/coding/`, `src/data/knowledge.json`, `src/data/theory-quiz.json`, `src/data/review.json` `src/data/viva.json`, `src/data/viva-lessons.json` hoặc `piano/data/` (phần piano do `scripts/validate-piano.mjs` kiểm tra).
 - **Deploy lên link online (GitHub Pages)**: `npm run deploy` (tự build `dist/` và push lên nhánh `gh-pages` để cập nhật `https://vietcuong1412005.github.io/studyhub/`).
 
 ## Quy tắc kiến trúc quan trọng
@@ -34,6 +35,7 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
    - IELTS: `ielts-notes`, `ielts-note-drafts`.
    - Viva: `viva-progress`, `viva-lessons`.
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
+   - Piano: mọi khóa bắt đầu bằng `piano_` (`piano/lib/storage.ts`). Chế độ sáng/tối dùng chung `dsa-prep-theme`.
 
 ## Cấu trúc mã nguồn chính
 - `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh trên cùng; nút ba gạch (`CourseMenu.tsx`) mở bảng chọn môn bên trái, rộng vừa nội dung và cao hết màn hình; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Khi mở hai trang này, môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
@@ -52,3 +54,17 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
 - `src/components/visualizer/`: `BstVisualizer.tsx` (`bstEngine.ts`), `GraphVisualizer.tsx` (`graphEngine.ts`), `StepControls.tsx`.
 - `src/components/ml/MlStudyView.tsx` + `public/ml-study/index.html`: Module ML Milk Research.
 - `docs/`: Tài liệu DSA gốc (5 PDF Quiz + 6 ảnh đề 50 câu).
+
+## Phần Piano (`piano/`)
+- **Nguyên tắc nội dung**: người học muốn nhìn và làm thử, không muốn đọc chữ hay xem hết video. Mỗi bước chỉ một hai câu ngắn, còn lại để mô phỏng giải thích. Không liệt kê cả 63 video thành bài học.
+- **Dữ liệu ở `piano/data/`**, không viết nội dung bài vào component. Kiểu dữ liệu ở `piano/types.ts`.
+  - `path.json`: lộ trình. Số bài là vị trí trong file, tiến độ lưu theo `id` và số thứ tự bước, nên giữ nguyên `id`, không đổi thứ tự bước của bài đã có. Mỗi bước có đúng một trong `sim` (kèm `config`), `drill`, `rhythm`, `quiz`.
+  - `videos.json`: kết luận cho từng video: `watch` (nên xem, có `why`), `song` (bài còn bản quyền, xem khi muốn tập), `skip` (bài học đã thay thế). Chọn theo tên, loại bài và độ dài, chưa dựa vào nội dung video.
+  - `lessons.json`: danh sách 63 video gốc, giữ nguyên. `stages.json`: sổ tay 8 chặng để tra lại. `drills.json`, `rhythms.json`: bản nhạc ngắn. `quiz.json`: giữ nguyên `id` câu hỏi cũ.
+  - Nhạc viết bằng chuỗi, mỗi ô nhịp cách nhau bởi `|`; cú pháp ghi ở đầu `piano/lib/notation.js` (trang web và script kiểm tra dùng chung file này).
+- **Mô phỏng ở `piano/components/sims/`**, khai báo trong `sims/index.tsx`. Mỗi mô phỏng nhận `config` và gọi `onDone` khi người học làm xong. Thêm loại mới thì thêm cả hình nhỏ ở `path/Thumb.tsx` và phần kiểm tra `config` trong `SIMS` của `scripts/validate-piano.mjs`.
+- **Bản quyền**: chỉ chép nhạc đã thuộc phạm vi công cộng. Bài còn bản quyền (Làng Tôi, Ánh Trăng Hòa Bình…) chỉ để link video, không chép giai điệu. Không đưa PDF sách vào repo. Sổ tay và câu hỏi dựa trên Open Music Theory nên theo giấy phép CC BY-SA 4.0, ghi nguồn ở trang Cài đặt Piano.
+- **Không mô tả nội dung video**, vì video chưa được xem lại.
+- `piano/PianoApp.tsx`: khung trang và địa chỉ sau dấu `#` (trang chủ là lộ trình, `#/bai/3/2` là bài 3 bước 2, `#/chang/4` là sổ tay, `#/luyen-ngon/<id>`, `#/thi-tau/m3`, `#/tiet-tau/<id>`, `#/dan`, `#/trac-nghiem/2`, `#/video`, `#/cai-dat`). Dùng `piano/lib/route.ts`, không dùng `src/hooks/useRoute.ts`.
+- `piano/lib/`: `audio.ts` (Web Audio), `transport.ts` (lịch phát theo phách, mỗi lúc chỉ một cái chạy; tạo cái mới thì cái cũ gọi `onStop`, nên đặt state sau khi tạo), `input.ts` (chuột, bàn phím máy tính và MIDI chung một luồng nốt), `storage.ts` (tiến độ bài ở khóa `piano_path`), `course.ts`, `music.ts`, `glyphs.ts` (ký hiệu Bravura).
+- `piano/components/`: `path/` (trang chủ, trang bài học, trang video), `sims/`, `staff/` (dàn trang khuông nhạc SVG), `keyboard/` (đàn ảo, `PianoDock` dính cuối màn hình), `practice/` (phòng tập, `FallingNotes.tsx` là nốt rơi), `course/` (sổ tay), `quiz/`, `settings/`.
