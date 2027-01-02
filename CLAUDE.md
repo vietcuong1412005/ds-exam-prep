@@ -35,7 +35,8 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
    - ML Milk Research: `ml_milk_research_study_hub_v1`.
 
 ## Cấu trúc mã nguồn chính
-- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh trên cùng; nút ba gạch (`CourseMenu.tsx`) mở bảng chọn môn bên trái, rộng vừa nội dung và cao hết màn hình; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Hai trang này mở bằng hash (`src/hooks/useHubPage.ts`), môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
+- `src/App.tsx` & `src/components/layout/Header.tsx`: Thanh trên cùng; nút ba gạch (`CourseMenu.tsx`) mở bảng chọn môn bên trái, rộng vừa nội dung và cao hết màn hình; nút đồng hồ mở trang Thời gian học (`StudyTimePage.tsx`, đếm ở `src/hooks/useStudyTimer.ts`) và nút răng cưa mở trang Cài đặt (`SettingsPage.tsx`, có chế độ tối). Khi mở hai trang này, môn học bên dưới chỉ bị ẩn để không mất bài đang làm dở.
+- `src/hooks/useRoute.ts`: mỗi mục có địa chỉ riêng sau dấu `#` (`#/dsa/ly-thuyet/quick-sort`, `#/q-a/bai/thanh-rang/tinh`…) để nút quay lại của trình duyệt dùng được. Mở mục bằng `navigate()`, nút về mục cha bằng `goUp()`; không dùng `useState` để chuyển trang. Thêm mục mới thì thêm tên tab ở `src/utils/routeTitle.ts`.
 - `src/components/layout/ExamCountdown.tsx`: Đếm ngược đến giờ thi DSA; đổi ngày thi tại `src/data/exam.json`.
 - `src/components/cheatsheet/`: Tab Lý thuyết. `CheatSheetTab.tsx` (danh mục bên trái, mỗi lần mở một chủ đề), `BigOTables.tsx` (bảng so sánh), `TopicDetail.tsx`, `ComplexityValue.tsx`.
 - `src/components/layout/ui.tsx`: Kiểu nút, ô chọn, khung và `Segmented` dùng chung; giữ giao diện DSA gọn, tùy chọn ít dùng đặt trong nút "Tùy chọn".

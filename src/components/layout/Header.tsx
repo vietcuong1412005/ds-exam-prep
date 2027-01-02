@@ -8,7 +8,9 @@ import {
 import { CourseMenu } from './CourseMenu';
 import type { ActiveCourse, ActiveTab } from '../../types/dsa';
 import type { IeltsSkill } from '../../types/ielts';
-import type { HubPage } from '../../hooks/useHubPage';
+
+/** Trang chung của Study Hub, nằm ngoài các môn */
+type HubPage = 'time' | 'settings';
 
 interface HeaderProps {
   activeCourse: ActiveCourse;

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { navigate } from '../../hooks/useRoute';
 import type { VivaLesson as Lesson, VivaQuestion } from '../../types/viva';
 import { BUTTON, BUTTON_PRIMARY, CARD, Segmented } from '../layout/ui';
 import { SIMS } from './sims';
@@ -7,9 +8,13 @@ import { VivaChoice } from './VivaChoice';
 import { MarkBadge, VivaFigure } from './VivaFigure';
 
 type Part = 'see' | 'calc' | 'check';
+/** Đoạn cuối địa chỉ của từng phần */
+const PART_PATH: Record<Part, string> = { see: '', calc: '/tinh', check: '/tu-kiem-tra' };
 
 interface VivaLessonProps {
   lesson: Lesson;
+  /** Phần đang mở, lấy từ địa chỉ */
+  part?: string;
   questions: VivaQuestion[];
   /** Tên bài kế tiếp, trống nếu đây là bài cuối */
   nextTitle?: string;
@@ -20,8 +25,8 @@ interface VivaLessonProps {
 }
 
 /** Một bài: chạm thử trên hình, tính lại bằng số của đồ án, rồi trả lời vài câu. */
-export function VivaLesson({ lesson, questions, nextTitle, onRate, onDone, onNext, onExit }: VivaLessonProps) {
-  const [part, setPart] = useState<Part>('see');
+export function VivaLesson({ lesson, part: segment, questions, nextTitle, onRate, onDone, onNext, onExit }: VivaLessonProps) {
+  const part = (Object.keys(PART_PATH) as Part[]).find((key) => PART_PATH[key] === `/${segment}`) ?? 'see';
   const [shown, setShown] = useState(1);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Record<string, boolean>>({});
@@ -34,10 +39,7 @@ export function VivaLesson({ lesson, questions, nextTitle, onRate, onDone, onNex
     if (shown > 1) lastLine.current?.scrollIntoView({ block: 'nearest' });
   }, [shown]);
 
-  const open = (next: Part) => {
-    setPart(next);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const open = (next: Part) => navigate(`q-a/bai/${lesson.id}${PART_PATH[next]}`);
 
   const nextQuestion = () => {
     if (index + 1 === questions.length) onDone();

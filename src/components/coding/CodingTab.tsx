@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
+import { goUp, navigate, useCourseSegments } from '../../hooks/useRoute';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import type { CodingStatus } from '../../types/dsa';
 import { codingGroups, codingProblems } from '../../utils/practiceData';
 import { BUTTON, FIELD } from '../layout/ui';
 import { CodingProblemDetail } from './CodingProblemDetail';
+
+const HOME = 'dsa/luyen-de/lap-trinh';
 
 type StatusFilter = 'all' | 'todo' | CodingStatus;
 
@@ -13,7 +16,8 @@ export function CodingTab() {
   const [group, setGroup] = useState('all');
   const [status, setStatus] = useState<StatusFilter>('all');
   // null: chưa chọn bài. Màn hình rộng hiện bài đầu tiên, điện thoại hiện danh sách.
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const requestedId = useCourseSegments()[3];
+  const selectedId = codingProblems.some((p) => p.id === requestedId) ? requestedId : null;
 
   const visible = codingProblems.filter(
     (p) => (group === 'all' || p.group === group) && (status === 'all' || (progress[p.id] ?? 'todo') === status)
@@ -24,14 +28,13 @@ export function CodingTab() {
   const next = codingProblems[position + 1];
   const doneCount = codingProblems.filter((p) => progress[p.id] === 'done').length;
 
-  const open = (id: string | null) => {
-    setSelectedId(id);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const open = (id: string) => navigate(`${HOME}/${id}`);
 
   const changeStatus = (value: CodingStatus | null) => {
     // Giữ nguyên bài đang mở dù bộ lọc không còn khớp
-    setSelectedId((id) => id ?? (window.matchMedia('(min-width: 1024px)').matches ? current.id : id));
+    if (!selectedId && window.matchMedia('(min-width: 1024px)').matches) {
+      navigate(`${HOME}/${current.id}`, { replace: true, scrollTo: null });
+    }
     setProgress((prev) => {
       const nextProgress = { ...prev };
       if (value) nextProgress[current.id] = value;
@@ -115,7 +118,7 @@ export function CodingTab() {
       </nav>
 
       <div className={`min-w-0 ${selectedId ? '' : 'hidden lg:block'}`}>
-        <button type="button" onClick={() => open(null)} className={`${BUTTON} mb-4 lg:hidden`}>
+        <button type="button" onClick={() => goUp(HOME)} className={`${BUTTON} mb-4 lg:hidden`}>
           <ChevronLeft className="h-4 w-4" /> Danh sách bài
         </button>
         <CodingProblemDetail

@@ -9,6 +9,7 @@ import {
   Upload,
 } from 'lucide-react';
 import type { Level, QuizData, QuizDeck, QuizQuestion, QuizStorageState } from '../../types/dsa';
+import { goUp, navigate, useRoute } from '../../hooks/useRoute';
 import { CHAPTERS, LEVEL_LABELS } from '../../utils/practiceData';
 import { splitIntoParts } from '../../utils/quizParts';
 import { QuizCard } from './QuizCard';
@@ -32,6 +33,10 @@ interface QuizTabProps {
 type QuizSubTab = 'home' | 'practice' | 'wrong';
 type GroupBy = 'chapter' | 'deck' | 'review';
 
+const HOME = 'dsa/luyen-de';
+const GROUP_PATH: Record<GroupBy, string> = { chapter: HOME, deck: `${HOME}/theo-de`, review: `${HOME}/on-tap` };
+const WRONG_PATH = `${HOME}/cau-sai`;
+
 // Câu nằm ngoài sáu chương, ví dụ Đồ thị
 const OTHER_CHAPTER = 'other';
 const chapterKey = (q: QuizQuestion) => (q.chapter ? String(q.chapter) : OTHER_CHAPTER);
@@ -53,8 +58,14 @@ export function QuizTab({
   onClearAllWrong,
   onImportCustomQuiz,
 }: QuizTabProps) {
-  const [subTab, setSubTab] = useState<QuizSubTab>('home');
-  const [groupBy, setGroupBy] = useState<GroupBy>('chapter');
+  // Địa chỉ: dsa/luyen-de[/theo-de | /on-tap | /cau-sai | /chuong/<số> | /de/<id>]
+  const { coursePath, from } = useRoute();
+  const [, , kind, rawId] = coursePath.split('/');
+  const inSet = (q: QuizQuestion) => (kind === 'de' ? q.deckId : chapterKey(q)) === rawId;
+  const setId = (kind === 'chuong' || kind === 'de') && quizData.questions.some(inSet) ? rawId : null;
+  const subTab: QuizSubTab = setId ? 'practice' : coursePath === WRONG_PATH ? 'wrong' : 'home';
+  const groupBy: GroupBy = kind === 'theo-de' || kind === 'de' ? 'deck' : kind === 'on-tap' ? 'review' : 'chapter';
+  const [loadedPath, setLoadedPath] = useState<string | null>(null);
   const [partIndex, setPartIndex] = useState(0);
   const [selectedDeck, setSelectedDeck] = useState<string>('all');
   const [selectedChapter, setSelectedChapter] = useState<string>('all');
@@ -177,27 +188,30 @@ export function QuizTab({
     setPartIndex(index);
     // Mở đúng câu chưa làm đầu tiên
     setCurrentIndex(Math.max(0, questions.findIndex((q) => !isAnswered(q))));
-    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const openSet = (id: string) => {
-    const questions = quizData.questions.filter((q) => (groupBy === 'chapter' ? chapterKey(q) : q.deckId) === id);
+  if (!setId && loadedPath !== null) setLoadedPath(null);
+  // Vừa vào một bộ (bấm trong trang, quay lại hay mở thẳng bằng địa chỉ) thì bỏ bộ lọc cũ
+  if (setId && loadedPath !== coursePath) {
+    setLoadedPath(coursePath);
+    const questions = quizData.questions.filter(inSet);
     const setParts = splitIntoParts(questions);
     const firstOpen = Math.max(0, setParts.findIndex((part) => !part.every(isAnswered)));
-    setSelectedDeck(groupBy === 'deck' ? id : 'all');
-    setSelectedChapter(groupBy === 'chapter' ? id : 'all');
+    setSelectedDeck(groupBy === 'deck' ? setId : 'all');
+    setSelectedChapter(groupBy === 'chapter' ? setId : 'all');
     setSelectedTopic('all');
     setSelectedLevel('all');
     setSelectedType('all');
     setShuffleSeed(0);
     setShowOptions(false);
     openPart(firstOpen, setParts[firstOpen]);
-    setSubTab('practice');
-  };
+  }
+
+  const openSet = (id: string) => navigate(`${HOME}/${groupBy === 'deck' ? 'de' : 'chuong'}/${id}`);
 
   const goHome = () => {
-    setSubTab('home');
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const wasHome = Object.values(GROUP_PATH).find((path) => path === from);
+    goUp(subTab === 'wrong' && wasHome ? wasHome : GROUP_PATH[groupBy]);
   };
 
   // Đổi bộ lọc thì quay về phần đầu
@@ -239,14 +253,14 @@ export function QuizTab({
             <Segmented
               label="Chia câu hỏi"
               value={groupBy}
-              onChange={setGroupBy}
+              onChange={(value) => navigate(GROUP_PATH[value], { scrollTo: null })}
               options={[
                 { value: 'chapter', label: 'Theo chương' },
                 { value: 'deck', label: 'Theo đề' },
                 { value: 'review', label: 'Ôn tập' },
               ]}
             />
-            <button type="button" onClick={() => setSubTab('wrong')} className={`${BUTTON} ml-auto whitespace-nowrap`}>
+            <button type="button" onClick={() => navigate(WRONG_PATH)} className={`${BUTTON} ml-auto whitespace-nowrap`}>
               Câu làm sai
               {wrongCount > 0 && <span className="tabular-nums text-rose-600 dark:text-rose-400">{wrongCount}</span>}
             </button>

@@ -5987,6 +5987,7 @@
  ],
  "facts": [
   {
+   "id": "truyen-dong",
    "title": "Truyền động",
    "cards": [
     {
@@ -6149,6 +6150,7 @@
    ]
   },
   {
+   "id": "banh-rang",
    "title": "Bánh răng",
    "cards": [
     {
@@ -6374,6 +6376,7 @@
    ]
   },
   {
+   "id": "truc-then-o",
    "title": "Trục, then, ổ",
    "cards": [
     {
@@ -6657,6 +6660,7 @@
    ]
   },
   {
+   "id": "vo-va-dau",
    "title": "Vỏ và dầu",
    "cards": [
     {

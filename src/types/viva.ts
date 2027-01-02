@@ -75,6 +75,8 @@ export interface VivaFactCard {
 }
 
 export interface VivaFactGroup {
+  /** Nằm trong địa chỉ web */
+  id: string;
   title: string;
   cards: VivaFactCard[];
 }
