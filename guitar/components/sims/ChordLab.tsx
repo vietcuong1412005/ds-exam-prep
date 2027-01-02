@@ -105,7 +105,7 @@ export function ChordLab({ config: { root, parts, sus, tasks }, onDone }: SimPro
                     type="button"
                     aria-pressed={on}
                     onClick={() => change({ upper: on ? stack.upper.filter((item) => item !== degree) : [...stack.upper, degree] })}
-                    className={`min-h-10 flex-1 rounded-xl border text-sm font-semibold transition ${on ? 'border-transparent bg-brand text-on-brand' : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'}`}
+                    className={`min-h-10 flex-1 rounded-xl border text-sm font-semibold transition ${on ? 'border-transparent bg-brand-tint text-brand-tint-ink' : 'border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'}`}
                   >
                     {degree}
                   </button>

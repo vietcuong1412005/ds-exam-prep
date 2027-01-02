@@ -31,7 +31,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
           onClick={() => onChange(option)}
           className={`inline-flex min-h-9 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition ${
             value === option
-              ? 'bg-brand text-on-brand'
+              ? 'bg-brand-tint text-brand-tint-ink'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
           }`}
         >

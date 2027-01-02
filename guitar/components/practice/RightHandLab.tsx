@@ -56,7 +56,7 @@ export function RightHandLab({ item }: { item?: string }) {
                     key={id}
                     href={href(`tay-phai/${id}`)}
                     aria-current={id === pattern.id ? 'page' : undefined}
-                    className={`flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 ${id === pattern.id ? 'bg-brand font-semibold text-on-brand' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                    className={`flex min-h-10 items-center gap-2 rounded-lg px-3 py-1.5 ${id === pattern.id ? 'bg-brand-tint font-semibold text-brand-tint-ink' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                   >
                     <span className="w-7 shrink-0 text-right tabular-nums">{isGiuliani(id) ? id : ''}</span>
                     <span className="min-w-0 flex-1 leading-tight">{title}</span>

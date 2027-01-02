@@ -4,17 +4,17 @@ import { useLocalStorage } from '../../hooks/useLocalStorage';
 
 /** Mã màu của từng tông ở public/accents.css */
 const ACCENTS = [
-  { id: 'blue', label: 'Xanh dương' },
-  { id: 'sky', label: 'Xanh da trời' },
-  { id: 'navy', label: 'Xanh navy' },
+  { id: 'moss', label: 'Xanh rêu' },
   { id: 'teal', label: 'Xanh ngọc' },
-  { id: 'green', label: 'Xanh lá' },
+  { id: 'smoke', label: 'Xanh khói' },
+  { id: 'blue', label: 'Xanh dương' },
+  { id: 'navy', label: 'Xanh navy' },
 ] as const;
 type Accent = (typeof ACCENTS)[number]['id'];
 
 /** Chọn màu chủ đạo, áp dụng ngay cho mọi môn */
 export function AccentPicker() {
-  const [accent, setAccent] = useLocalStorage<Accent>('study-hub-accent', 'blue');
+  const [accent, setAccent] = useLocalStorage<Accent>('study-hub-accent', 'moss');
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
   }, [accent]);

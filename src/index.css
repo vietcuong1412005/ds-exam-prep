@@ -28,6 +28,8 @@
   --color-brand-line: var(--brand-line);
   --color-brand-ink: var(--brand-ink);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-tint-ink: var(--brand-tint-ink);
   --color-brand-key: var(--brand-key);
   --color-brand-mid: var(--brand-mid);
   --color-ink: var(--ink);
