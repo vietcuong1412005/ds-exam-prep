@@ -186,7 +186,7 @@ export function App() {
   const wrongCount = Object.keys(quizStorage.wrongAnswers).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-white text-black transition-colors dark:bg-black dark:text-white">
       <Header
         activeCourse={activeCourse}
         onCourseChange={(course) => {

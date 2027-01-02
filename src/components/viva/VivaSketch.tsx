@@ -29,7 +29,7 @@ function Chain({ values }: { values?: boolean }) {
           cy={112}
           r={d / 4}
           strokeWidth={2}
-          className={slow ? 'fill-orange-500/15 stroke-orange-600 dark:stroke-orange-400' : 'fill-indigo-500/15 stroke-indigo-600 dark:stroke-indigo-400'}
+          className={slow ? 'fill-ink/10 stroke-ink' : 'fill-brand-soft stroke-brand-line'}
         />
       ))}
       <g className={INK} fontSize={12} textAnchor="middle">
@@ -56,7 +56,7 @@ function Key({ blank }: { blank?: boolean }) {
   return (
     <svg viewBox="0 0 320 200" className={FRAME} role="img" aria-label={blank ? 'Mặt cắt then của bánh răng 4' : 'Mặt cắt then 18 nhân 11 trên trục 60'}>
       <circle cx={110} cy={100} r={30 * k} className={`fill-slate-200 dark:fill-slate-800 ${LINE}`} strokeWidth={2} />
-      <rect x={110 - 9 * k} y={top - 4 * k} width={18 * k} height={11 * k} className="fill-orange-500/30 stroke-orange-600 dark:stroke-orange-400" strokeWidth={2} />
+      <rect x={110 - 9 * k} y={top - 4 * k} width={18 * k} height={11 * k} className="fill-ink/10 stroke-ink" strokeWidth={2} />
       <path d={`M${110 + 9 * k} ${top - 2 * k}H200M${110 + 9 * k} ${top + 4 * k}H200`} className={LINE} strokeWidth={1} />
       <g className={INK} fontSize={12}>
         <text x={110} y={106} textAnchor="middle">Trục Ø60</text>
@@ -77,8 +77,8 @@ function Cycle({ title, pulsating }: { title: string; pulsating?: boolean }) {
     <svg viewBox="0 0 320 176" className={FRAME} role="img" aria-label={title}>
       <text x={12} y={16} fontSize={12} fontWeight={700} className={INK}>{title}</text>
       <path d="M30 90H300M30 32V148" className={LINE} strokeWidth={1} />
-      <path d={wave(90, 46)} fill="none" strokeWidth={2.5} className="stroke-orange-600 dark:stroke-orange-400" />
-      {pulsating && <path d={wave(67, 23)} fill="none" strokeWidth={2.5} strokeDasharray="5 4" className="stroke-indigo-600 dark:stroke-indigo-400" />}
+      <path d={wave(90, 46)} fill="none" strokeWidth={2.5} className="stroke-ink" />
+      {pulsating && <path d={wave(67, 23)} fill="none" strokeWidth={2.5} strokeDasharray="5 4" className="stroke-brand-line" />}
       <g fontSize={12} className={INK}>
         <text x={14} y={48}>+</text>
         <text x={14} y={142}>−</text>
@@ -109,7 +109,7 @@ function Fit({ title, zones }: { title: string; zones: { label: string; low: num
               width={48}
               height={y(z.low) - y(z.high)}
               strokeWidth={2}
-              className={shaft ? 'fill-orange-500/25 stroke-orange-600 dark:stroke-orange-400' : 'fill-indigo-500/25 stroke-indigo-600 dark:stroke-indigo-400'}
+              className={shaft ? 'fill-ink/10 stroke-ink' : 'fill-brand-soft stroke-brand-line'}
             />
             <text x={cx} y={y(z.high) - 5} className={INK}>{signed(z.high)}</text>
             <text x={cx} y={Math.abs(y(z.low) + 9 - y(0)) < 8 ? y(0) + 13 : y(z.low) + 13} className={INK}>{signed(z.low)}</text>

@@ -29,8 +29,8 @@ export function OilSim() {
           <circle cx={132} cy={centre} r={r4} className={METAL} strokeWidth={2} />
           <circle cx={132 + 240 * S} cy={centre} r={r2} className={METAL} strokeWidth={2} />
           <circle cx={132 + 390 * S} cy={centre} r={8} className={METAL} strokeWidth={2} />
-          <rect x={25} y={y(level)} width={320} height={FLOOR + 2 - y(level)} className="fill-amber-500/45" />
-          <path d={`M25 ${y(level)}H345`} className="stroke-amber-700 dark:stroke-amber-400" strokeWidth={2.5} />
+          <rect x={25} y={y(level)} width={320} height={FLOOR + 2 - y(level)} className="fill-brand/60" />
+          <path d={`M25 ${y(level)}H345`} className="stroke-brand-line" strokeWidth={2.5} />
         </g>
         {[
           { label: 'MAX', at: OIL.max },

@@ -82,7 +82,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
         aria-current={currentId === id ? 'true' : undefined}
         className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition ${
           currentId === id
-            ? 'lg:bg-indigo-50 lg:font-semibold lg:text-indigo-700 dark:lg:bg-indigo-500/15 dark:lg:text-indigo-300'
+            ? 'lg:bg-brand-soft lg:font-semibold lg:text-brand-ink'
             : 'hover:bg-slate-100 dark:hover:bg-slate-800'
         }`}
       >
@@ -123,7 +123,7 @@ export function CheatSheetTab({ data, masteredIds, onToggleMastered }: CheatShee
             <span className="tabular-nums">{masteredCount}/{topics.length}</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div className="h-full rounded-full bg-emerald-600" style={{ width: `${(masteredCount / topics.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-brand" style={{ width: `${(masteredCount / topics.length) * 100}%` }} />
           </div>
         </div>
 

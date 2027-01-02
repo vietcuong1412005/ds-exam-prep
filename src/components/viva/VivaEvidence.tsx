@@ -23,7 +23,7 @@ export function VivaEvidence({ data }: { data: Evidence }) {
               </div>
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden>
                 <div
-                  className={`h-full rounded-full ${value / limit > 0.95 ? 'bg-orange-600 dark:bg-orange-400' : 'bg-indigo-600 dark:bg-indigo-400'}`}
+                  className={`h-full rounded-full ${value / limit > 0.95 ? 'bg-ink' : 'bg-brand'}`}
                   style={{ width: `${(value / limit) * 100}%` }}
                 />
               </div>

@@ -72,7 +72,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
       ) : (
         <div className="space-y-5 sm:pl-13">
           {said && (
-            <p className="ml-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-indigo-600 px-4 py-2.5 leading-relaxed text-white">
+            <p className="ml-auto w-fit max-w-[90%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-brand px-4 py-2.5 leading-relaxed text-black">
               {said}
             </p>
           )}
@@ -92,7 +92,7 @@ export function VivaTurn({ prompt, onResult }: VivaTurnProps) {
                   <span
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                       got[i]
-                        ? 'border-emerald-600 bg-emerald-600 text-white'
+                        ? 'border-brand-line bg-brand text-black'
                         : 'border-slate-400 dark:border-slate-500'
                     }`}
                   >

@@ -27,6 +27,7 @@ Cổng web ôn thi & tự học thống nhất gồm **4 phần tích hợp chun
    - Khi muốn sửa nội dung/giao diện ML Milk Research, sửa trực tiếp `public/ml-study/index.html`.
 3. **Đồng bộ Dark/Light Mode 2 chiều**:
    - Header cha dùng Tailwind v4 (`class="dark"` trên `<html>`, hook `src/hooks/useTheme.ts`).
+   - Bảng màu chỉ có `#9edba2`, đen, trắng và xám trung tính, khai báo ở đầu `src/index.css` (trang ML: biến CSS đầu `public/ml-study/index.html`). `brand` là màu nền, chữ trên đó luôn đen; chữ và nét mảnh dùng `brand-line`, `brand-ink`, `ink`. Xanh nghĩa là đúng, đỏ (`rose`) chỉ dành cho sai và cảnh báo, không thêm màu khác.
    - `MlStudyView.tsx` gửi `postMessage({ type: 'STUDY_HUB_THEME', theme })` vào iframe và lắng nghe `ML_HUB_THEME_CHANGED` ngược lại để cả 2 môn luôn đồng bộ Sáng/Tối.
 4. **Lưu trạng thái `localStorage` tách biệt (không bao giờ đè nhau)**:
    - Hub & DSA: `study-hub-active-course`, `study-hub-study-time`, `dsa-prep-theme`, `dsa-prep-mastered-topics`, `dsa-prep-quiz-progress`, `dsa-prep-custom-quiz`, `dsa-prep-coding-progress`, `dsa-prep-mock-exam`, `dsa-prep-study-list`, `dsa-prep-theory-quiz`.

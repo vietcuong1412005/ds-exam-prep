@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SHAFTS, shaftAt } from '../../../utils/liftMath';
 import { Segmented } from '../../layout/ui';
-import { BLUE, INK, LINE, Readings, Slider, Stage, vi } from './parts';
+import { BRAND, INK, LINE, Readings, Slider, Stage, vi } from './parts';
 
 /** Đường kính đã chọn tại các điểm đặt lực, theo thứ tự `loads` */
 const CHOSEN = [
@@ -49,7 +49,7 @@ export function ShaftSim() {
         className="w-full"
       />
       <Stage viewBox="0 0 360 250" label={`Đường kính cần dọc theo ${shaft.name}, lớn nhất ở chỗ mô-men lớn nhất`}>
-        <path d={outline} className={BLUE} strokeWidth={2} />
+        <path d={outline} className={BRAND} strokeWidth={2} />
         <path d={`M${LEFT - 14} ${AXIS}H${LEFT + WIDTH + 14}`} className={LINE} strokeDasharray="10 3 2 3" />
         {shaft.loads.map((load, i) => (
           <g key={load.z}>
@@ -57,7 +57,7 @@ export function ShaftSim() {
               d={`M${x(load.z)} ${AXIS - (chosen[i] / 2) * S}V${AXIS + (chosen[i] / 2) * S}`}
               strokeWidth={4}
               strokeLinecap="round"
-              className="stroke-orange-600 dark:stroke-orange-400"
+              className="stroke-ink"
             />
             <text x={x(load.z)} y={AXIS + 82} textAnchor="middle" fontSize={13} className={INK}>{load.name}</text>
             <text x={x(load.z)} y={AXIS + 99} textAnchor="middle" fontSize={13} fontWeight={700} className={INK}>
@@ -68,9 +68,9 @@ export function ShaftSim() {
         <path d={`M${x(z)} 50V${AXIS + 66}`} className="stroke-slate-900 dark:stroke-white" strokeWidth={1.5} strokeDasharray="4 3" />
         <circle cx={x(z)} cy={50} r={5} className={INK} />
         <g fontSize={13} className={INK}>
-          <rect x={14} y={13} width={14} height={11} className={BLUE} strokeWidth={1.5} />
+          <rect x={14} y={13} width={14} height={11} className={BRAND} strokeWidth={1.5} />
           <text x={34} y={23}>Cần theo sức bền</text>
-          <path d="M183 12V26" strokeWidth={4} strokeLinecap="round" className="stroke-orange-600 dark:stroke-orange-400" />
+          <path d="M183 12V26" strokeWidth={4} strokeLinecap="round" className="stroke-ink" />
           <text x={192} y={23}>Đã chọn (mm)</text>
         </g>
       </Stage>

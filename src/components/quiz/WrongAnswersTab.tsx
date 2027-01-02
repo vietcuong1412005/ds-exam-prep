@@ -32,7 +32,7 @@ export function WrongAnswersTab({
   if (wrongQuestions.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-line">
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
@@ -89,7 +89,7 @@ export function WrongAnswersTab({
                   onClick={() => onRemoveWrong(q.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition ${
                     fixedNow
-                      ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                      ? 'bg-brand text-black hover:bg-brand-hover'
                       : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                   }`}
                 >

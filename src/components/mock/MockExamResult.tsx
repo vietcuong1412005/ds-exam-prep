@@ -59,7 +59,7 @@ export function MockExamResult({ exam, questions, onRestart }: MockExamResultPro
               <span className="text-right tabular-nums sm:order-last">{c.right}/{c.total} đúng</span>
               <span aria-hidden="true" className="col-span-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 sm:col-span-1">
                 <span
-                  className={`block h-full rounded-full ${c.percent < 60 ? 'bg-rose-600' : 'bg-emerald-600'}`}
+                  className={`block h-full rounded-full ${c.percent < 60 ? 'bg-rose-600' : 'bg-brand'}`}
                   style={{ width: `${c.percent}%` }}
                 />
               </span>

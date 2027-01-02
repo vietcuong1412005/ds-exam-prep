@@ -31,8 +31,8 @@ export function GearForceSim() {
   // Khi hạ, hàng vẫn kéo về phía cũ nên lực không đổi chiều, chỉ chiều quay đổi.
   const down = onDriver ? 1 : -1;
   const spin = way === 'up' ? 1 : -1;
-  const big = 'fill-orange-500/15 stroke-orange-600 dark:stroke-orange-400';
-  const small = 'fill-indigo-500/15 stroke-indigo-600 dark:stroke-indigo-400';
+  const big = 'fill-ink/10 stroke-ink';
+  const small = 'fill-brand-soft stroke-brand-line';
 
   return (
     <>
@@ -51,8 +51,8 @@ export function GearForceSim() {
         <circle cx={CX + 54} cy={CY} r={54} className={small} strokeWidth={2} opacity={onDriver ? 1 : 0.35} />
         <Turn x={CX - 96} r={72} way={-spin} />
         <Turn x={CX + 54} r={36} way={spin} />
-        <Arrow x={CX} y={CY} dx={0} dy={down * 84} tone="blue" />
-        <Arrow x={CX} y={CY} dx={(onDriver ? 1 : -1) * 84 * (fr / ft)} dy={0} tone="orange" />
+        <Arrow x={CX} y={CY} dx={0} dy={down * 84} tone="brand" />
+        <Arrow x={CX} y={CY} dx={(onDriver ? 1 : -1) * 84 * (fr / ft)} dy={0} tone="ink" />
         <circle cx={CX} cy={CY} r={4} className={INK} />
         <g className={INK} fontSize={13}>
           <text x={CX - 96} y={CY + 34} textAnchor="middle" fontWeight={onDriver ? 400 : 700}>{driven}</text>

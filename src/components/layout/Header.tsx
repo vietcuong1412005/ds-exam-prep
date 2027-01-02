@@ -73,7 +73,7 @@ export function Header({
                   onClick={() => onTabChange(id)}
                   className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition lg:flex-initial ${
                     isActive
-                      ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                      ? 'bg-brand text-black'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -101,7 +101,7 @@ export function Header({
                 onClick={() => onIeltsSkillChange(id)}
                 className={`flex-1 rounded-lg px-1.5 py-1.5 text-sm font-semibold whitespace-nowrap transition sm:px-3 lg:flex-initial ${
                   ieltsSkill === id
-                    ? 'bg-white text-indigo-600 shadow-xs dark:bg-slate-800 dark:text-indigo-400'
+                    ? 'bg-brand text-black'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
@@ -127,7 +127,7 @@ export function Header({
               onClick={() => onOpenPage(id)}
               className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
                 page === id
-                  ? 'border-transparent bg-indigo-600 text-white dark:bg-indigo-500'
+                  ? 'border-transparent bg-brand text-black'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >

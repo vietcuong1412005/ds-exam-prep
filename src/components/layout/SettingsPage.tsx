@@ -23,7 +23,7 @@ export function SettingsPage({ theme, onToggleTheme, onBack }: SettingsPageProps
           <span className="flex-1">Chế độ tối</span>
           <span
             className={`flex h-7 w-12 items-center rounded-full p-0.5 transition ${
-              theme === 'dark' ? 'justify-end bg-indigo-500' : 'justify-start bg-slate-300'
+              theme === 'dark' ? 'justify-end bg-brand' : 'justify-start bg-slate-300'
             }`}
           >
             <span className="h-6 w-6 rounded-full bg-white shadow-sm" />

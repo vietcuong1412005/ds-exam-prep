@@ -38,7 +38,7 @@ function Table({ columns, rows, onOpen }: {
                 <button
                   type="button"
                   onClick={() => onOpen(row.id)}
-                  className="min-h-10 py-1 text-left font-semibold text-slate-900 underline-offset-4 hover:text-indigo-600 hover:underline dark:text-slate-100 dark:hover:text-indigo-400"
+                  className="min-h-10 py-1 text-left font-semibold text-slate-900 underline-offset-4 hover:text-brand-ink hover:underline dark:text-slate-100 "
                 >
                   {row.name}
                 </button>

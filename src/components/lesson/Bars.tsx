@@ -33,12 +33,12 @@ export function Bars({ array, max, min = 0, pivot, marks = {}, onPick, label }: 
             <span
               className={`block w-full rounded-t-lg transition-colors ${
                 isPivot
-                  ? 'bg-indigo-600 dark:bg-indigo-500'
+                  ? 'bg-brand ring-2 ring-inset ring-brand-line'
                   : 'bg-slate-300 group-enabled/bar:group-hover/bar:bg-slate-400 dark:bg-slate-700 dark:group-enabled/bar:group-hover/bar:bg-slate-600'
               }`}
               style={{ height: `${20 + ((value - min) / (max - min)) * 100}px` }}
             />
-            <span className="mt-1.5 h-6 text-center text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+            <span className="mt-1.5 h-6 text-center text-sm font-semibold text-brand-ink">
               {isPivot ? 'mốc' : ''}
             </span>
           </button>
@@ -47,7 +47,7 @@ export function Bars({ array, max, min = 0, pivot, marks = {}, onPick, label }: 
       {/* Nhãn i, j gắn với vị trí ô nên không trượt theo cột */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-full flex">
         {array.map((_, index) => (
-          <span key={index} className="flex-1 text-center font-mono text-sm font-bold text-amber-700 dark:text-amber-300">
+          <span key={index} className="flex-1 text-center font-mono text-sm font-bold text-ink">
             {marks[index] ?? ''}
           </span>
         ))}

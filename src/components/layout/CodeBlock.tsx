@@ -34,14 +34,14 @@ function highlightLine(line: string) {
         }
         if (KEYWORDS.has(tok)) {
           return (
-            <span key={i} className="font-medium text-indigo-600 dark:text-indigo-400">
+            <span key={i} className="font-medium text-brand-line">
               {tok}
             </span>
           );
         }
         if (/^\d+$/.test(tok)) {
           return (
-            <span key={i} className="text-amber-600 dark:text-amber-300">
+            <span key={i} className="text-slate-500 dark:text-slate-400">
               {tok}
             </span>
           );
@@ -85,7 +85,7 @@ export function CodeBlock({ code, title, language = 'cpp' }: CodeBlockProps) {
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           title="Sao chép code"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? <Check className="h-3.5 w-3.5 text-brand-line" /> : <Copy className="h-3.5 w-3.5" />}
           <span>{copied ? 'Đã chép' : 'Copy'}</span>
         </button>
       </div>

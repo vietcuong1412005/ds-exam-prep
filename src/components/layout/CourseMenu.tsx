@@ -61,7 +61,7 @@ export function CourseMenu({ activeCourse, onHubPage, onCourseChange }: CourseMe
                       onCourseChange(id);
                     }}
                     className={`flex min-h-12 w-full items-center gap-3 whitespace-nowrap rounded-xl pl-3 pr-8 text-left font-semibold transition ${
-                      current ? 'bg-indigo-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                      current ? 'bg-brand text-black' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
                     <Icon className="h-5 w-5 shrink-0" aria-hidden />

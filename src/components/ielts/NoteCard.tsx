@@ -32,7 +32,7 @@ export function NoteCard({ note, onEdit, onDelete, onTogglePin }: NoteCardProps)
             title={note.pinned ? 'Bỏ ghim' : 'Ghim lên đầu'}
             className={ICON_BUTTON}
           >
-            <Pin className={`h-4 w-4 ${note.pinned ? 'fill-current text-indigo-600 dark:text-indigo-400' : ''}`} />
+            <Pin className={`h-4 w-4 ${note.pinned ? 'fill-current text-brand-ink' : ''}`} />
           </button>
           <button type="button" onClick={onEdit} aria-label="Sửa" title="Sửa" className={ICON_BUTTON}>
             <Pencil className="h-4 w-4" />
@@ -47,7 +47,7 @@ export function NoteCard({ note, onEdit, onDelete, onTogglePin }: NoteCardProps)
         <p className="mt-3 break-all text-sm text-slate-600 dark:text-slate-400">
           Nguồn:{' '}
           {isLink ? (
-            <a href={note.source} target="_blank" rel="noreferrer" className="text-indigo-700 underline dark:text-indigo-300">
+            <a href={note.source} target="_blank" rel="noreferrer" className="text-brand-ink underline ">
               {note.source}
             </a>
           ) : (

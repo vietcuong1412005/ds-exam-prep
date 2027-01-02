@@ -47,7 +47,7 @@ export function SaveKnowledgeButton({ questionId }: { questionId: string }) {
       onClick={() => (saved ? remove([questionId]) : save(questionId))}
       className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
         saved
-          ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300'
+          ? 'border-brand-line bg-brand-soft text-brand-ink'
           : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800'
       }`}
     >

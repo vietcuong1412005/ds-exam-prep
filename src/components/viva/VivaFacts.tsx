@@ -27,10 +27,10 @@ function NumberTile({ item, hidden, onReveal }: { item: VivaFactNumber; hidden: 
       <button
         type="button"
         onClick={onReveal}
-        className={`${box} border-2 border-dashed border-slate-300 transition hover:border-indigo-500 dark:border-slate-700 dark:hover:border-indigo-400`}
+        className={`${box} border-2 border-dashed border-slate-300 transition hover:border-brand-line dark:border-slate-700`}
       >
         {label}
-        <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
+        <span className="text-2xl font-bold text-brand-ink">
           <span aria-hidden>?</span>
           <span className="sr-only">Chạm để xem số</span>
         </span>
@@ -51,7 +51,7 @@ function NumberTile({ item, hidden, onReveal }: { item: VivaFactNumber; hidden: 
           <>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-300 dark:bg-slate-700">
               <div
-                className={`h-full rounded-full ${percent > 95 ? 'bg-orange-600 dark:bg-orange-400' : 'bg-indigo-600 dark:bg-indigo-400'}`}
+                className={`h-full rounded-full ${percent > 95 ? 'bg-ink' : 'bg-brand'}`}
                 style={{ width: `${percent}%` }}
               />
             </div>
@@ -126,7 +126,7 @@ export function VivaFacts({ title, cards, onExit }: VivaFactsProps) {
       </ul>
 
       {allShown && (
-        <p className="flex gap-3 rounded-xl bg-amber-50 p-4 leading-relaxed text-amber-950 dark:bg-amber-500/10 dark:text-amber-100">
+        <p className="flex gap-3 rounded-xl bg-brand-soft p-4 leading-relaxed">
           <Lightbulb className="mt-1 h-5 w-5 shrink-0" aria-hidden />
           <span>{card.tip}</span>
         </p>

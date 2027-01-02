@@ -34,7 +34,7 @@ export function QuizSetList({ sections, onOpen }: QuizSetListProps) {
                     className="hidden h-1.5 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 sm:block"
                   >
                     <span
-                      className="block h-full rounded-full bg-indigo-600 dark:bg-indigo-500"
+                      className="block h-full rounded-full bg-brand"
                       style={{ width: `${(row.answered / row.total) * 100}%` }}
                     />
                   </span>
